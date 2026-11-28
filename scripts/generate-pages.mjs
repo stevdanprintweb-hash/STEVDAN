@@ -100,17 +100,20 @@ function head({ title, description, path, robots = 'index, follow', schemas = []
 </head>`
 }
 
-function header(path) {
-  const links = shopNav
-    .map(([href, label]) => `<a href="${href}"${href === path ? ' aria-current="page"' : ''}>${label}</a>`)
-    .join('')
+function header() {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="mast">
   <div class="cmyk" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="bar">
-    <a class="logo" href="/">STEVDAN <span>Prints</span></a>
+    <a class="logo" href="/"><img src="/logo.svg" alt="Stevdan Graphics" width="210" height="48"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Products">${links}</nav>
+    <nav id="site-nav" aria-label="Company">
+      <a href="/about.html">About</a>
+      <a href="/services.html">Services</a>
+      <a href="/production.html">Production</a>
+      <a href="/wholesale.html">Wholesale</a>
+      <a href="/industries.html">Industries</a>
+    </nav>
     <a class="order-link" href="/cart.html">Order <span data-cart-count>0</span></a>
   </div>
 </header>`
@@ -124,9 +127,9 @@ function footer() {
   return `<footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <strong>STEVDAN PRINTS</strong>
+      <strong>Stevdan Graphics</strong>
       <p>Stevdan Graphics, Inc.<br>${SHOP.street}<br>${SHOP.city}, ${SHOP.region} ${SHOP.postal}</p>
-      <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a><br><a href="${SHOP.maps}">Google listing</a></p>
+      <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
     <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/faq.html">FAQ</a></nav>
@@ -138,7 +141,7 @@ function footer() {
 function shell(page, body) {
   return `${head(page)}
 <body>
-${header(page.path)}
+${header()}
 <main id="main">
 ${body}
 </main>
@@ -173,7 +176,7 @@ function orgSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'PrintShop',
-    name: 'Stevdan Prints',
+    name: 'Stevdan Graphics',
     legalName: SHOP.legalName,
     url: SITE,
     email: EMAIL,
@@ -192,7 +195,7 @@ function orgSchema() {
     hasMap: SHOP.maps,
     areaServed: { '@type': 'AdministrativeArea', name: 'New York' },
     description:
-      'Stevdan Prints is the print shop of Stevdan Graphics, Inc. at 459 S Broadway, Hicksville, NY. Customers choose a design or upload a file for print, signage, window graphics, and packaging.',
+      'Stevdan Graphics is a New York commercial printing and graphics company. Digital printing, large-format production, custom signage, and visual branding from Hicksville, with roots in Greenwich Village.',
   }
 }
 
@@ -239,7 +242,7 @@ function homePage() {
   const sheets = featured
     .map((product, index) => {
       const { low } = range(product)
-      return `<a class="press-sheet" href="/${product.slug}.html" style="--sheet:${product.color}">
+      return `<a class="press-sheet" href="/${product.slug}.html">
         <span>0${index + 1}</span>
         <strong>${esc(product.h1)}</strong>
         <small>${esc(product.blurb)}</small>
@@ -260,35 +263,37 @@ function homePage() {
   const faqs = homeFaqs()
   return shell(
     {
-      title: 'Custom Printing in Hicksville | STEVDAN PRINTS',
+      title: 'Commercial Printing in Hicksville | Stevdan Graphics',
       description:
-        'Stevdan Prints at 459 S Broadway, Hicksville, NY. Choose a design or upload a file. We print cards, signs, window graphics, and packaging.',
+        'Stevdan Graphics prints, signs, and brands from Hicksville, NY. Your vision. Our print. Digital, large-format, and custom graphics.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
     `<section class="billboard">
   <div class="wrap billboard-grid">
     <div>
-      <p class="kicker">Print shop · Hicksville, NY</p>
-      <h1>Custom printing in Hicksville.</h1>
-      <p class="lede">Stevdan Prints, at 459 S Broadway. Choose a design or upload your file. Spot UV cards, window graphics, signs, and packaging. Pick it up, or we ship it.</p>
+      <p class="kicker">Your vision. Our print.</p>
+      <h1>Commercial printing and graphics in Hicksville.</h1>
+      <p class="lede">Stevdan Graphics produces digital printing, large-format graphics, custom signage, and visual branding for businesses. The shop grew out of Stevdan Stationers, a family business in Greenwich Village, and now prints from 459 S Broadway.</p>
       <div class="actions">
-        <a class="button" href="/business-cards.html">Start a card</a>
-        <a class="button ghost" href="#visit">459 S Broadway</a>
+        <a class="button" href="/services.html">See the services</a>
+        <a class="button ghost" href="/business-cards.html">Start an order</a>
       </div>
     </div>
-    <div class="sample-card" aria-hidden="true">
-      <span>Spot UV</span>
-      <strong>Stevdan</strong>
-      <em>Prints</em>
-    </div>
+    <ul class="pillars" aria-label="What we do">
+      <li>Design</li>
+      <li>Print</li>
+      <li>Signage</li>
+      <li>Brand</li>
+      <li>Create</li>
+    </ul>
   </div>
 </section>
 <section class="press-floor" aria-label="Featured print products">
   ${sheets}
 </section>
 <section class="wrap band">
-  <h2>Also on the press</h2>
+  <h2>Order print</h2>
   <div class="catalog-list">${rows}</div>
 </section>
 <section class="wrap band">
@@ -463,7 +468,7 @@ function guidePage(guide) {
     .join('')
   return shell(
     {
-      title: `${guide.title} | STEVDAN PRINTS`,
+      title: `${guide.title} | Stevdan Graphics`,
       description: guide.description,
       path,
       schemas: [crumb.schema, howTo, article],
@@ -517,9 +522,9 @@ const howFaqs = [
 write(
   'how-it-works.html',
   simplePage({
-    title: 'How Custom Printing Orders Work | STEVDAN PRINTS',
+    title: 'How Custom Printing Orders Work | Stevdan Graphics',
     description:
-      'See how a STEVDAN PRINTS order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.',
+      'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.',
     path: '/how-it-works.html',
     h1: 'How custom printing orders work',
     kicker: 'Ordering',
@@ -539,7 +544,7 @@ ${faqHtml(howFaqs)}`,
 write(
   'shipping.html',
   simplePage({
-    title: 'Pickup and Shipping | STEVDAN PRINTS',
+    title: 'Pickup and Shipping | Stevdan Graphics',
     description:
       'Pick up print orders free at 459 S Broadway, Hicksville, NY, or ship them in the U.S. Ground shipping is $8.95 and free at $75.',
     path: '/shipping.html',
@@ -565,9 +570,9 @@ const allFaqs = [
 write(
   'faq.html',
   simplePage({
-    title: 'Custom Printing FAQ | STEVDAN PRINTS',
+    title: 'Custom Printing FAQ | Stevdan Graphics',
     description:
-      'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a STEVDAN PRINTS order ticket is saved.',
+      'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.',
     path: '/faq.html',
     h1: 'Custom printing questions',
     kicker: 'FAQ',
@@ -578,11 +583,119 @@ write(
 )
 
 write(
+  'about.html',
+  simplePage({
+    title: 'About Stevdan Graphics',
+    description:
+      'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.',
+    path: '/about.html',
+    h1: 'Who we are',
+    kicker: 'Introduction',
+    body: `<p class="lede">Stevdan Graphics is a New York commercial printing and graphics company. The work covers digital printing, large-format production, custom signage, and visual branding.</p>
+<p>The business carries more than 40 years of heritage through Stevdan Stationers, a family-owned shop in Greenwich Village, Manhattan. It has grown from traditional office services into a commercial printing operation at 459 S Broadway, Hicksville.</p>
+<h2>Vision</h2>
+<p>To be recognized for quality, innovation, and reliability in commercial printing and visual communications, with a wider wholesale and corporate network across New York and beyond.</p>
+<h2>Mission</h2>
+<p>Deliver high-quality printing, signage, and custom graphics through production technology, creative work, and dependable service.</p>
+<h2>Core values</h2>
+<ul class="values">
+  <li><strong>Quality and precision.</strong> Accurate reproduction and consistent results.</li>
+  <li><strong>Reliability and accountability.</strong> Clear communication from the file to the finished piece.</li>
+  <li><strong>Innovation and growth.</strong> Modern presses and methods as the work changes.</li>
+  <li><strong>Client partnerships.</strong> Flexible production for one project or a recurring account.</li>
+</ul>`,
+  }),
+)
+
+write(
+  'services.html',
+  simplePage({
+    title: 'Printing and Signage Services | Stevdan Graphics',
+    description:
+      'Commercial printing, large-format graphics, signage, custom branding, and print finishing from Stevdan Graphics in Hicksville.',
+    path: '/services.html',
+    h1: 'Services',
+    kicker: 'What we produce',
+    body: `<div class="catalog-list">
+  <a class="catalog-row" href="/business-cards.html"><strong>Commercial and digital printing</strong><span>Business cards, flyers, brochures, booklets, postcards, and publications.</span><em>Order</em></a>
+  <a class="catalog-row" href="/posters.html"><strong>Large-format printing</strong><span>Posters, banners, adhesive vinyl, window graphics, and wall murals.</span><em>Order</em></a>
+  <a class="catalog-row" href="/banners.html"><strong>Signage and displays</strong><span>Coroplast signs, storefront graphics, promotional displays, and commercial signage.</span><em>Order</em></a>
+  <a class="catalog-row" href="/window-graphics.html"><strong>Custom graphics and branding</strong><span>Window graphics, decals, magnets, labels, and branded print.</span><em>Order</em></a>
+  <a class="catalog-row" href="/production.html"><strong>Design and finishing</strong><span>Artwork preparation, layout support, cutting, folding, and binding.</span><em>See</em></a>
+</div>`,
+  }),
+)
+
+write(
+  'production.html',
+  simplePage({
+    title: 'Print Production Equipment | Stevdan Graphics',
+    description:
+      'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel at the Stevdan Graphics shop in Hicksville.',
+    path: '/production.html',
+    h1: 'Production',
+    kicker: 'The floor',
+    body: `<ol class="steps">
+  <li><strong>Canon Colorado UVgel</strong><span>Large-format UVgel printing with dual-roll media and matte or gloss for banners, vinyl, window graphics, and signage.</span></li>
+  <li><strong>Xerox Versant 280</strong><span>Digital color for business cards, brochures, catalogs, and booklets, with folding and saddle-stitch finishing.</span></li>
+  <li><strong>Summa vinyl cutting</strong><span>Decals, vinyl lettering, contour graphics, and custom signage.</span></li>
+  <li><strong>DTF and custom apparel</strong><span>T-shirts, uniforms, and promotional apparel with DTF transfer graphics.</span></li>
+</ol>
+<h2>How a job moves</h2>
+<ol class="steps">
+  <li><strong>Artwork and prepress</strong><span>Dimensions, resolution, and a print-ready file.</span></li>
+  <li><strong>Print production</strong><span>Color, material, and the press that fits the piece.</span></li>
+  <li><strong>Finishing and inspection</strong><span>Cutting, folding, binding, and a quality check.</span></li>
+  <li><strong>Pickup or delivery</strong><span>Packed at 459 S Broadway, or shipped.</span></li>
+</ol>`,
+  }),
+)
+
+write(
+  'wholesale.html',
+  simplePage({
+    title: 'Wholesale Printing Partnerships | Stevdan Graphics',
+    description:
+      'Wholesale print production, print-shop partnerships, and recurring commercial accounts with Stevdan Graphics in Hicksville.',
+    path: '/wholesale.html',
+    h1: 'Wholesale and partnerships',
+    kicker: 'Business',
+    body: `<p class="lede">Stevdan Graphics takes recurring orders and larger commercial runs for businesses and other print shops.</p>
+<ol class="steps">
+  <li><strong>Wholesale print production</strong><span>Marketing materials, publications, signage, and custom graphics for businesses that need a production source.</span></li>
+  <li><strong>Print shop partnerships</strong><span>A partner for shops that want to send out selected jobs or add large-format and specialty work.</span></li>
+  <li><strong>Recurring commercial accounts</strong><span>Branded materials on a schedule, with one shop handling the coordination.</span></li>
+</ol>
+<p><a class="button" href="mailto:${EMAIL}">Email ${EMAIL}</a></p>`,
+  }),
+)
+
+write(
+  'industries.html',
+  simplePage({
+    title: 'Industries We Print For | Stevdan Graphics',
+    description:
+      'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.',
+    path: '/industries.html',
+    h1: 'Industries we serve',
+    kicker: 'Who the work is for',
+    body: `<ol class="steps">
+  <li><strong>Real estate and property</strong><span>Brochures, listing booklets, signs, and window graphics.</span></li>
+  <li><strong>Retail and hospitality</strong><span>Storefront graphics, menus, posters, decals, and displays.</span></li>
+  <li><strong>Construction and development</strong><span>Site banners, project boards, and construction signs.</span></li>
+  <li><strong>Corporate and professional</strong><span>Business cards, folders, company profiles, catalogs, and stationery.</span></li>
+  <li><strong>Education and organizations</strong><span>Programs, booklets, banners, and posters.</span></li>
+  <li><strong>Print and design partners</strong><span>Wholesale production and outsourced large-format graphics.</span></li>
+</ol>`,
+  }),
+)
+
+write(
   'cart.html',
   shell(
     {
-      title: 'Your Print Order | STEVDAN PRINTS',
-      description: 'Review the print jobs in your STEVDAN PRINTS order before you add a U.S. shipping address.',
+      title: 'Your Print Order | Stevdan Graphics',
+      description: 'Review the print jobs in your Stevdan Graphics order before you add a U.S. shipping address.',
       path: '/cart.html',
       robots: 'noindex, follow',
     },
@@ -598,8 +711,8 @@ write(
   'checkout.html',
   shell(
     {
-      title: 'Ship a Print Order | STEVDAN PRINTS',
-      description: 'Enter a U.S. shipping address for your STEVDAN PRINTS order. Card payment is not charged on this version.',
+      title: 'Ship a Print Order | Stevdan Graphics',
+      description: 'Enter a U.S. shipping address for your Stevdan Graphics order. Card payment is not charged on this version.',
       path: '/checkout.html',
       robots: 'noindex, follow',
     },
@@ -633,8 +746,8 @@ write(
   'order.html',
   shell(
     {
-      title: 'Print Order Ticket | STEVDAN PRINTS',
-      description: 'Your STEVDAN PRINTS job ticket, saved in this browser.',
+      title: 'Print Order Ticket | Stevdan Graphics',
+      description: 'Your Stevdan Graphics job ticket, saved in this browser.',
       path: '/order.html',
       robots: 'noindex, nofollow',
     },
@@ -646,12 +759,17 @@ write(
 )
 
 const indexable = [
-  ['/', 'Custom Printing in Hicksville | STEVDAN PRINTS', 'Stevdan Prints at 459 S Broadway, Hicksville, NY. Choose a design or upload a file. We print cards, signs, window graphics, and packaging.'],
+  ['/', 'Commercial Printing in Hicksville | Stevdan Graphics', 'Stevdan Graphics prints, signs, and brands from Hicksville, NY. Your vision. Our print. Digital, large-format, and custom graphics.'],
+  ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
+  ['/services.html', 'Printing and Signage Services | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing from Stevdan Graphics in Hicksville.'],
+  ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel at the Stevdan Graphics shop in Hicksville.'],
+  ['/wholesale.html', 'Wholesale Printing Partnerships | Stevdan Graphics', 'Wholesale print production, print-shop partnerships, and recurring commercial accounts with Stevdan Graphics in Hicksville.'],
+  ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.'],
   ...products.map((product) => [`/${product.slug}.html`, product.title, product.description]),
-  ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | STEVDAN PRINTS`, guide.description]),
-  ['/how-it-works.html', 'How Custom Printing Orders Work | STEVDAN PRINTS', 'See how a STEVDAN PRINTS order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
-  ['/shipping.html', 'Pickup and Shipping | STEVDAN PRINTS', 'Pick up print orders free at 459 S Broadway, Hicksville, NY, or ship them in the U.S. Ground shipping is $8.95 and free at $75.'],
-  ['/faq.html', 'Custom Printing FAQ | STEVDAN PRINTS', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a STEVDAN PRINTS order ticket is saved.'],
+  ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
+  ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
+  ['/shipping.html', 'Pickup and Shipping | Stevdan Graphics', 'Pick up print orders free at 459 S Broadway, Hicksville, NY, or ship them in the U.S. Ground shipping is $8.95 and free at $75.'],
+  ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
 ]
 for (const [path, title, description] of indexable) remember(title, description, path)
 
@@ -672,7 +790,7 @@ writeFileSync(
 mkdirSync(join(publicDir, 'og'), { recursive: true })
 writeFileSync(
   join(publicDir, 'og', 'mark.svg'),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#14120f"/><rect x="0" y="0" width="1200" height="16" fill="#0c7c86"/><rect x="0" y="16" width="1200" height="16" fill="#9d2458"/><rect x="0" y="32" width="1200" height="16" fill="#d4a017"/><text x="80" y="280" fill="#f3efe6" font-family="Georgia" font-size="92">STEVDAN PRINTS</text><text x="80" y="380" fill="#f3efe6" font-family="Georgia" font-size="42">Custom printing online</text></svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#14120f"/><rect x="0" y="0" width="1200" height="16" fill="#0c7c86"/><rect x="0" y="16" width="1200" height="16" fill="#9d2458"/><rect x="0" y="32" width="1200" height="16" fill="#d4a017"/><text x="80" y="280" fill="#f3efe6" font-family="Georgia" font-size="92">Stevdan Graphics</text><text x="80" y="380" fill="#f3efe6" font-family="Georgia" font-size="42">Custom printing online</text></svg>\n`,
 )
 
 const problems = lengths.filter((item) => item.title > 60 || item.description < 120 || item.description > 160)
