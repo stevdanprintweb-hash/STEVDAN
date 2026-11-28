@@ -1,6 +1,6 @@
 export const SITE = 'https://stevdanprints.com'
-export const SITE_NAME = 'STEVDAN PRINTS'
-export const EMAIL = 'hello@stevdanprints.com'
+export const SITE_NAME = 'Stevdan Graphics'
+export const EMAIL = 'gstevdan@gmail.com'
 
 export const SHOP = {
   legalName: 'Stevdan Graphics, Inc.',
@@ -22,7 +22,7 @@ export const products = [
     slug: 'business-cards',
     name: 'Business cards',
     h1: 'Business card printing',
-    title: 'Business Card Printing | STEVDAN PRINTS',
+    title: 'Business Card Printing | Stevdan Graphics',
     description:
       'Order business card printing online. Choose a design or upload your file, pick stock and quantity, and ship cards anywhere in the U.S.',
     blurb: '3.5 × 2 in cards with a design on the page or your own file.',
@@ -57,7 +57,7 @@ export const products = [
     slug: 'postcards',
     name: 'Postcards',
     h1: 'Postcard printing',
-    title: 'Postcard Printing | STEVDAN PRINTS',
+    title: 'Postcard Printing | Stevdan Graphics',
     description:
       'Order postcard printing online. Choose 4 × 6 or 5 × 7, use a design or upload your file, then ship the finished cards in the U.S.',
     blurb: '4 × 6 and 5 × 7 postcards, including a size that can qualify for USPS card postage.',
@@ -91,7 +91,7 @@ export const products = [
     slug: 'die-cut-postcards',
     name: 'Die-cut postcards',
     h1: 'Die-cut postcard printing',
-    title: 'Die-Cut Postcard Printing | STEVDAN PRINTS',
+    title: 'Die-Cut Postcard Printing | Stevdan Graphics',
     description:
       'Order die-cut postcard printing. Upload a file with a cut path, or start from a layout, then ship the finished cards in the U.S.',
     blurb: 'A custom outline. Put the cut on its own path named Cut.',
@@ -125,7 +125,7 @@ export const products = [
     slug: 'flyers',
     name: 'Flyers',
     h1: 'Flyer printing',
-    title: 'Flyer Printing | STEVDAN PRINTS',
+    title: 'Flyer Printing | Stevdan Graphics',
     description:
       'Order flyer printing online. Choose half-letter or letter size, start from a design or upload your file, and ship them in the U.S.',
     blurb: 'Half-letter and letter flyers for an event, a menu, or a sale.',
@@ -159,7 +159,7 @@ export const products = [
     slug: 'posters',
     name: 'Posters',
     h1: 'Poster printing',
-    title: 'Poster Printing | STEVDAN PRINTS',
+    title: 'Poster Printing | Stevdan Graphics',
     description:
       'Order poster printing in 18 × 24 or 24 × 36 in. Upload a large file or start from a layout, then ship the poster in the U.S.',
     blurb: '18 × 24 and 24 × 36 in posters, priced by size and quantity.',
@@ -193,7 +193,7 @@ export const products = [
     slug: 'stickers',
     name: 'Stickers',
     h1: 'Sticker printing',
-    title: 'Sticker Printing | STEVDAN PRINTS',
+    title: 'Sticker Printing | Stevdan Graphics',
     description:
       'Order sticker printing online. Choose 2 × 2 or 3 × 3 in, upload art or use a layout, and ship kiss-cut stickers in the U.S.',
     blurb: 'Kiss-cut stickers at 2 × 2 or 3 × 3 in.',
@@ -227,7 +227,7 @@ export const products = [
     slug: 'banners',
     name: 'Banners',
     h1: 'Banner printing',
-    title: 'Banner Printing | STEVDAN PRINTS',
+    title: 'Banner Printing | Stevdan Graphics',
     description:
       'Order vinyl banner printing in 2 × 4 or 3 × 6 ft. Upload a wide file or start from a layout, and ship the banner in the U.S.',
     blurb: '2 × 4 ft and 3 × 6 ft vinyl banners with hems and grommets.',
@@ -260,7 +260,7 @@ export const products = [
     slug: 'stationery',
     name: 'Stationery',
     h1: 'Stationery printing',
-    title: 'Stationery Printing | STEVDAN PRINTS',
+    title: 'Stationery Printing | Stevdan Graphics',
     description:
       'Order stationery printing for letterhead. Choose a layout or upload your own file, then we print it and ship it in the U.S.',
     blurb: 'Letterhead on 8.5 × 11 in, with a layout or your file.',
@@ -293,7 +293,7 @@ export const products = [
     slug: 'window-graphics',
     name: 'Window graphics',
     h1: 'Window graphics printing',
-    title: 'Window Graphics Printing | STEVDAN PRINTS',
+    title: 'Window Graphics Printing | Stevdan Graphics',
     description:
       'Order custom window graphics from Stevdan Prints in Hicksville. Upload the art or start from a layout, then pick up at the shop or ship it.',
     blurb: 'Storefront and window graphics, printed for the glass.',
@@ -327,7 +327,7 @@ export const products = [
     slug: 'packaging',
     name: 'Packaging',
     h1: 'Custom packaging printing',
-    title: 'Custom Packaging Printing | STEVDAN PRINTS',
+    title: 'Custom Packaging Printing | Stevdan Graphics',
     description:
       'Order custom packaging from Stevdan Prints in Hicksville. Upload a dieline or start from a layout, then pick the job up or ship it.',
     blurb: 'Custom packaging and corporate marketing pieces.',
@@ -365,7 +365,7 @@ export const guides = [
     title: 'How to Make a Print-Ready PDF',
     h1: 'How to make a print-ready PDF',
     description:
-      'Make a print-ready PDF with bleed, embedded fonts, 300 ppi images, and CMYK color before you upload it to STEVDAN PRINTS.',
+      'Make a print-ready PDF with bleed, embedded fonts, 300 ppi images, and CMYK color before you upload it to Stevdan Graphics.',
     lede: 'A print-ready PDF is the file a press can print without guessing. These are the checks that stop the usual reprints.',
     steps: [
       ['Set the page to the trim size plus bleed', 'Add 0.125 in on every edge. A 3.5 × 2 in card becomes 3.75 × 2.25 in.'],

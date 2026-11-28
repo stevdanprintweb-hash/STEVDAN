@@ -4,7 +4,7 @@
   --paper-2: #fffaf2;
   --line: #ddd4c4;
   --muted: #5c5348;
-  --press: #c4310c;
+  --press: #3c2778;
   --cyan: #0c7c86;
   --magenta: #9d2458;
   --yellow: #d4a017;
@@ -47,10 +47,11 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.8rem; }
   position: sticky;
   top: 0;
   z-index: 4;
-  background: #0c0b0a;
-  color: #f4efe6;
-  border-bottom: 0;
+  background: #fff;
+  color: #2a2158;
+  border-bottom: 1px solid #e4dff2;
 }
+.logo img { display: block; width: 210px; height: auto; }
 .bar, .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
 .bar {
   min-height: 4.4rem;
@@ -87,6 +88,7 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.8rem; }
   padding: 0.35rem 0.85rem;
   cursor: pointer;
 }
+.button, .order-link { background: #3c2778; border-color: #3c2778; color: #fff; }
 .button.ghost, .nav-toggle { background: transparent; color: inherit; border-color: currentColor; }
 .button:hover, .order-link:hover, .line button:hover, .nav-toggle:hover {
   background: var(--press);
@@ -109,11 +111,13 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.8rem; }
 #site-nav a { text-decoration: none; padding: 0.65rem 0; border-bottom: 1px solid var(--line); color: var(--ink); }
 #site-nav a[aria-current="page"] { color: var(--press); }
 
-.billboard { background: #0c0b0a; color: #f4efe6; padding: 3.2rem 0 3.6rem; }
+.billboard { background: #fff; color: #2a2158; padding: 3.2rem 0 2.4rem; }
 .billboard-grid { display: grid; gap: 2rem; align-items: end; }
-.billboard h1 { max-width: 8ch; font-size: clamp(4.2rem, 12vw, 8.4rem); }
-.billboard .lede { color: #ebe4d6; }
-.billboard .button.ghost { color: #f4efe6; border-color: #f4efe6; }
+.billboard h1 { max-width: 12ch; font-size: clamp(3.4rem, 8vw, 6.4rem); color: #3c2778; }
+.billboard .lede { color: #3d3658; }
+.billboard .button.ghost { color: #3c2778; border-color: #3c2778; }
+.pillars { list-style: none; margin: 0; padding: 1rem 0; display: grid; gap: 0.35rem; letter-spacing: 0.18em; text-transform: uppercase; color: #7a68b5; font-size: 0.85rem; border-left: 2px solid #d9d0ee; padding-left: 1rem; }
+.values { display: grid; gap: 0.8rem; padding-left: 1.1rem; }
 .sample-card {
   justify-self: end;
   width: min(280px, 100%);
@@ -142,7 +146,11 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.8rem; }
 .press-sheet strong { font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 4.6rem); letter-spacing: -0.05em; line-height: 0.9; max-width: 10ch; }
 .press-sheet small { max-width: 28rem; font-size: 1rem; }
 .press-sheet em { font-style: normal; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); }
-.press-sheet:hover { filter: saturate(1.15) brightness(1.05); }
+.press-sheet:nth-child(1) { --sheet: #3c2778; }
+.press-sheet:nth-child(2) { --sheet: #5a4696; }
+.press-sheet:nth-child(3) { --sheet: #241b45; }
+.press-sheet:nth-child(4) { --sheet: #6d5caf; }
+.press-sheet:hover { filter: saturate(1.08) brightness(1.06); }
 .catalog-list { display: grid; }
 .catalog-row {
   display: grid;
@@ -154,11 +162,11 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.8rem; }
 .catalog-row:last-child { border-bottom: 1px solid var(--ink); }
 .catalog-row strong { font-family: var(--serif); font-size: 1.7rem; }
 .catalog-row em { font-style: normal; color: var(--press); font-weight: 600; }
-.visit { background: #0c0b0a; color: #f4efe6; padding: 3rem 0; }
+.visit { background: #2a2158; color: #f4efe6; padding: 3rem 0; }
 .visit h2 { font-size: clamp(2.8rem, 8vw, 6rem); margin: 0.2rem 0; }
 .visit-place { font-size: 1.25rem; }
 .visit-links { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; }
-.visit a { color: #ffb199; }
+.visit a { color: #d7cef5; }
 .hero { background: var(--ink); color: var(--paper); padding: 3.5rem 0 3rem; }
 .hero .button.ghost { color: var(--paper); border-color: var(--paper); }
 .kicker, .card-kicker {
@@ -289,7 +297,7 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
     background: transparent;
     box-shadow: none;
   }
-  #site-nav a { border: 0; padding: 0.2rem; color: #f4efe6; }
+  #site-nav a { border: 0; padding: 0.2rem; color: #2a2158; }
   .catalog { grid-template-columns: 1fr 1fr; }
   .builder .designs { grid-template-columns: 1fr 1fr 1fr; }
   .builder { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
