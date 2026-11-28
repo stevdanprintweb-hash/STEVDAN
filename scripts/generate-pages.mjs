@@ -94,7 +94,7 @@ function head({ title, description, path, robots = 'index, follow', schemas = []
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,560;12..96,720&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
   ${schemas.map((schema) => jsonLd(schema)).join('\n  ')}
 </head>`
@@ -233,13 +233,26 @@ function write(path, html) {
 }
 
 function homePage() {
-  const cards = products
+  const featuredSlugs = ['business-cards', 'window-graphics', 'packaging', 'banners']
+  const featured = featuredSlugs.map((slug) => products.find((product) => product.slug === slug)).filter(Boolean)
+  const rest = products.filter((product) => !featuredSlugs.includes(product.slug))
+  const sheets = featured
+    .map((product, index) => {
+      const { low } = range(product)
+      return `<a class="press-sheet" href="/${product.slug}.html" style="--sheet:${product.color}">
+        <span>0${index + 1}</span>
+        <strong>${esc(product.h1)}</strong>
+        <small>${esc(product.blurb)}</small>
+        <em>From $${money(low)}</em>
+      </a>`
+    })
+    .join('')
+  const rows = rest
     .map((product) => {
       const { low } = range(product)
-      return `<a class="card" href="/${product.slug}.html" style="--accent:${product.color}">
-        <span class="card-kicker">${esc(product.name)}</span>
+      return `<a class="catalog-row" href="/${product.slug}.html">
         <strong>${esc(product.h1)}</strong>
-        <p>${esc(product.blurb)}</p>
+        <span>${esc(product.blurb)}</span>
         <em>From $${money(low)}</em>
       </a>`
     })
@@ -253,20 +266,30 @@ function homePage() {
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
-    `<section class="hero">
-  <div class="wrap">
-    <p class="kicker">stevdanprints.com</p>
-    <h1>Custom printing in Hicksville, from the file to your door.</h1>
-    <p class="lede">Stevdan Prints is the shop at 459 S Broadway, Hicksville, NY. Choose a design or upload your own. Pick it up, or we ship it.</p>
-    <div class="actions">
-      <a class="button" href="/business-cards.html">Start with business cards</a>
-      <a class="button ghost" href="#visit">Shop address and phone</a>
+    `<section class="billboard">
+  <div class="wrap billboard-grid">
+    <div>
+      <p class="kicker">Print shop · Hicksville, NY</p>
+      <h1>Custom printing in Hicksville.</h1>
+      <p class="lede">Stevdan Prints, at 459 S Broadway. Choose a design or upload your file. Spot UV cards, window graphics, signs, and packaging. Pick it up, or we ship it.</p>
+      <div class="actions">
+        <a class="button" href="/business-cards.html">Start a card</a>
+        <a class="button ghost" href="#visit">459 S Broadway</a>
+      </div>
+    </div>
+    <div class="sample-card" aria-hidden="true">
+      <span>Spot UV</span>
+      <strong>Stevdan</strong>
+      <em>Prints</em>
     </div>
   </div>
 </section>
+<section class="press-floor" aria-label="Featured print products">
+  ${sheets}
+</section>
 <section class="wrap band">
-  <h2>Print products</h2>
-  <div class="catalog">${cards}</div>
+  <h2>Also on the press</h2>
+  <div class="catalog-list">${rows}</div>
 </section>
 <section class="wrap band">
   <h2>How an order moves</h2>
@@ -276,17 +299,14 @@ function homePage() {
     <li><strong>Pick it up or ship it</strong><span>Free pickup at the Hicksville shop. Ground shipping is $8.95, or free at $75.</span></li>
   </ol>
 </section>
-<section class="wrap band" id="visit">
-  <h2>The shop</h2>
-  <div class="specs">
-    <div><dt>Name</dt><dd>Stevdan Prints</dd></div>
-    <div><dt>Company</dt><dd>${SHOP.legalName}</dd></div>
-    <div><dt>Address</dt><dd>${SHOP.street}, ${SHOP.city}, ${SHOP.region} ${SHOP.postal}</dd></div>
-    <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></dd></div>
-    <div><dt>Instagram</dt><dd><a href="${SHOP.instagram}">${SHOP.instagramHandle}</a></dd></div>
-    <div><dt>Google</dt><dd><a href="${SHOP.maps}">${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews</a></dd></div>
+<section class="visit" id="visit">
+  <div class="wrap">
+    <p class="kicker">The shop</p>
+    <h2>${SHOP.street}</h2>
+    <p class="visit-place">${SHOP.city}, ${SHOP.region} ${SHOP.postal} · ${SHOP.legalName}</p>
+    <p class="visit-links"><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> <a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a> <a href="${SHOP.maps}">${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews</a></p>
+    <p>Window graphics, signage, banners, posters, spot UV business cards, brochures, and custom packaging. Hours change, so check the Google listing before you drive over.</p>
   </div>
-  <p>The Google listing also describes storefront and signage, custom window graphics, banners, posters, business cards with spot UV, brochures, custom packaging, and corporate marketing materials. Hours change, so check that Google listing before you drive over.</p>
 </section>
 <section class="wrap band">
   <h2>Questions before you order</h2>
@@ -369,7 +389,7 @@ function productPage(product) {
       schemas: [crumb.schema, offer, faqSchema(product.faqs)],
     },
     `${crumb.html}
-<article class="wrap product">
+<article class="wrap product" style="--accent:${product.color}">
   <p class="kicker">Custom printing</p>
   <h1>${esc(product.h1)}</h1>
   ${copy}
