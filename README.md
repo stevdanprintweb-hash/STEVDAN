@@ -9,4 +9,6 @@ npm run dev
 
 The dev server listens on port 5173. `npm run build` writes the static site to `dist/`.
 
+Vercel uses `vercel.json`: install with `npm ci`, build with `npm run build`, and publish `dist`. Import this GitHub repository in Vercel and add `stevdanprints.com` under Domains.
+
 Page copy is generated from `src/data/catalog.js` by `npm run generate`. Prices in that file are the shop's starting prices.
