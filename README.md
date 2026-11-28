@@ -1,1 +1,12 @@
-# STEVDAN
+# STEVDAN PRINTS
+
+Custom printing store for [stevdanprints.com](https://stevdanprints.com). Stevdan Prints is Stevdan Graphics, Inc. at 459 S Broadway, Hicksville, NY 11801. A customer chooses a product, picks a layout or uploads a file, then picks the job up or ships it.
+
+```bash
+npm ci
+npm run dev
+```
+
+The dev server listens on port 5173. `npm run build` writes the static site to `dist/`.
+
+Page copy is generated from `src/data/catalog.js` by `npm run generate`. Prices in that file are the shop's starting prices.

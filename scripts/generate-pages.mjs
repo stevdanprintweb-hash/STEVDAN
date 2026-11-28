@@ -1,0 +1,665 @@
+import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { EMAIL, SHOP, SITE, SITE_NAME, guides, products, shopNav } from '../src/data/catalog.js'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const guideDir = join(root, 'guides')
+const publicDir = join(root, 'public')
+
+const esc = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[char])
+
+const money = (value) => (Math.round(value * 100) / 100).toFixed(2)
+
+function priceFor(product, sizeId, stockId, qty) {
+  const size = product.sizes.find((item) => item.id === sizeId)
+  const stock = product.stocks.find((item) => item.id === stockId)
+  return Number(product.base[qty]) * size.factor * stock.factor
+}
+
+function priceMatrix(product) {
+  const matrix = {}
+  for (const size of product.sizes) {
+    matrix[size.id] = {}
+    for (const stock of product.stocks) {
+      matrix[size.id][stock.id] = {}
+      for (const qty of Object.keys(product.base)) {
+        matrix[size.id][stock.id][qty] = Number(money(priceFor(product, size.id, stock.id, qty)))
+      }
+    }
+  }
+  return matrix
+}
+
+function range(product) {
+  const values = []
+  for (const size of product.sizes) {
+    for (const stock of product.stocks) {
+      for (const qty of Object.keys(product.base)) {
+        values.push(priceFor(product, size.id, stock.id, qty))
+      }
+    }
+  }
+  return { low: Math.min(...values), high: Math.max(...values) }
+}
+
+function designSvg(kind, color) {
+  const ink = '#14120f'
+  const paper = '#f3efe6'
+  if (kind === 'rule') {
+    return `<svg viewBox="0 0 160 96" role="img" aria-label="Rule layout"><rect width="160" height="96" fill="${paper}"/><rect x="14" y="22" width="46" height="6" fill="${color}"/><rect x="14" y="36" width="78" height="3" fill="${ink}"/><rect x="14" y="46" width="60" height="3" fill="${ink}"/><rect x="14" y="62" width="28" height="2" fill="${ink}"/></svg>`
+  }
+  if (kind === 'block') {
+    return `<svg viewBox="0 0 160 96" role="img" aria-label="Block layout"><rect width="160" height="96" fill="${color}"/><rect x="18" y="24" width="70" height="8" fill="${paper}"/><rect x="18" y="42" width="48" height="3" fill="${paper}"/><rect x="18" y="52" width="56" height="3" fill="${paper}"/></svg>`
+  }
+  return `<svg viewBox="0 0 160 96" role="img" aria-label="Split layout"><rect width="78" height="96" fill="${color}"/><rect x="78" width="82" height="96" fill="${paper}"/><rect x="92" y="30" width="50" height="5" fill="${ink}"/><rect x="92" y="42" width="36" height="3" fill="${ink}"/><rect x="92" y="52" width="42" height="3" fill="${ink}"/></svg>`
+}
+
+const designs = [
+  ['rule', 'Rule', 'A bar of color, then the name and the contact line.'],
+  ['block', 'Block', 'Type reversed out of a solid field of color.'],
+  ['split', 'Split', 'Color on one half, type on the paper half.'],
+]
+
+function jsonLd(data) {
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
+}
+
+function head({ title, description, path, robots = 'index, follow', schemas = [] }) {
+  const url = `${SITE}${path}`
+  const image = `${SITE}/og/mark.svg`
+  return `<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="robots" content="${robots}">
+  <link rel="canonical" href="${url}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="${image}">
+  <meta property="og:locale" content="en_US">
+  <meta name="theme-color" content="#14120f">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css">
+  ${schemas.map((schema) => jsonLd(schema)).join('\n  ')}
+</head>`
+}
+
+function header(path) {
+  const links = shopNav
+    .map(([href, label]) => `<a href="${href}"${href === path ? ' aria-current="page"' : ''}>${label}</a>`)
+    .join('')
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="cmyk" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="bar">
+    <a class="logo" href="/">STEVDAN <span>Prints</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Products">${links}</nav>
+    <a class="order-link" href="/cart.html">Order <span data-cart-count>0</span></a>
+  </div>
+</header>`
+}
+
+function footer() {
+  const shop = shopNav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')
+  const guideLinks = guides
+    .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
+    .join('')
+  return `<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <strong>STEVDAN PRINTS</strong>
+      <p>Stevdan Graphics, Inc.<br>${SHOP.street}<br>${SHOP.city}, ${SHOP.region} ${SHOP.postal}</p>
+      <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a><br><a href="${SHOP.maps}">Google listing</a></p>
+    </div>
+    <nav aria-label="Shop">${shop}</nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/faq.html">FAQ</a></nav>
+  </div>
+</footer>
+<script type="module" src="/src/shop.js"></script>`
+}
+
+function shell(page, body) {
+  return `${head(page)}
+<body>
+${header(page.path)}
+<main id="main">
+${body}
+</main>
+${footer()}
+</body>
+</html>
+`
+}
+
+function crumbs(items) {
+  const visual = items
+    .map((item, index) =>
+      index === items.length - 1
+        ? `<span aria-current="page">${esc(item.name)}</span>`
+        : `<a href="${item.path}">${esc(item.name)}</a>`,
+    )
+    .join('<span aria-hidden="true"> / </span>')
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: `${SITE}${item.path}`,
+    })),
+  }
+  return { html: `<nav class="crumbs" aria-label="Breadcrumb">${visual}</nav>`, schema }
+}
+
+function orgSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'PrintShop',
+    name: 'Stevdan Prints',
+    legalName: SHOP.legalName,
+    url: SITE,
+    email: EMAIL,
+    telephone: SHOP.phoneTel,
+    image: `${SITE}/og/mark.svg`,
+    logo: `${SITE}/favicon.svg`,
+    sameAs: [SHOP.instagram],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SHOP.street,
+      addressLocality: SHOP.city,
+      addressRegion: SHOP.region,
+      postalCode: SHOP.postal,
+      addressCountry: 'US',
+    },
+    hasMap: SHOP.maps,
+    areaServed: { '@type': 'AdministrativeArea', name: 'New York' },
+    description:
+      'Stevdan Prints is the print shop of Stevdan Graphics, Inc. at 459 S Broadway, Hicksville, NY. Customers choose a design or upload a file for print, signage, window graphics, and packaging.',
+  }
+}
+
+function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: SITE,
+  }
+}
+
+function faqSchema(faqs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  }
+}
+
+function homeFaqs() {
+  return [
+    ['Can I upload my own design?', 'Yes. Every product page accepts a PDF, PNG, or JPG. You can also start from one of three layouts on the page.'],
+    ['Do you ship?', 'Yes. Checkout takes a U.S. street address. Ground shipping is $8.95, and it is free when the print total is $75 or more. Pickup at the Hicksville shop is free.'],
+    ['Where is the shop?', 'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Instagram is @stevdanprints. Current hours are on the Google listing.'],
+    ['Will I be charged when I place an order on this site?', 'No. Placing an order saves the job ticket in your browser. Card payment is not connected yet, so the site does not charge you.'],
+  ]
+}
+
+function write(path, html) {
+  const file = join(root, path)
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, html)
+}
+
+function homePage() {
+  const cards = products
+    .map((product) => {
+      const { low } = range(product)
+      return `<a class="card" href="/${product.slug}.html" style="--accent:${product.color}">
+        <span class="card-kicker">${esc(product.name)}</span>
+        <strong>${esc(product.h1)}</strong>
+        <p>${esc(product.blurb)}</p>
+        <em>From $${money(low)}</em>
+      </a>`
+    })
+    .join('')
+  const faqs = homeFaqs()
+  return shell(
+    {
+      title: 'Custom Printing in Hicksville | STEVDAN PRINTS',
+      description:
+        'Stevdan Prints at 459 S Broadway, Hicksville, NY. Choose a design or upload a file. We print cards, signs, window graphics, and packaging.',
+      path: '/',
+      schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
+    },
+    `<section class="hero">
+  <div class="wrap">
+    <p class="kicker">stevdanprints.com</p>
+    <h1>Custom printing in Hicksville, from the file to your door.</h1>
+    <p class="lede">Stevdan Prints is the shop at 459 S Broadway, Hicksville, NY. Choose a design or upload your own. Pick it up, or we ship it.</p>
+    <div class="actions">
+      <a class="button" href="/business-cards.html">Start with business cards</a>
+      <a class="button ghost" href="#visit">Shop address and phone</a>
+    </div>
+  </div>
+</section>
+<section class="wrap band">
+  <h2>Print products</h2>
+  <div class="catalog">${cards}</div>
+</section>
+<section class="wrap band">
+  <h2>How an order moves</h2>
+  <ol class="steps">
+    <li><strong>Choose the product</strong><span>Cards with spot UV, window graphics, signage, banners, posters, packaging, flyers, and more.</span></li>
+    <li><strong>Choose a design or upload a file</strong><span>Three press layouts, or a PDF, PNG, or JPG you already have.</span></li>
+    <li><strong>Pick it up or ship it</strong><span>Free pickup at the Hicksville shop. Ground shipping is $8.95, or free at $75.</span></li>
+  </ol>
+</section>
+<section class="wrap band" id="visit">
+  <h2>The shop</h2>
+  <div class="specs">
+    <div><dt>Name</dt><dd>Stevdan Prints</dd></div>
+    <div><dt>Company</dt><dd>${SHOP.legalName}</dd></div>
+    <div><dt>Address</dt><dd>${SHOP.street}, ${SHOP.city}, ${SHOP.region} ${SHOP.postal}</dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></dd></div>
+    <div><dt>Instagram</dt><dd><a href="${SHOP.instagram}">${SHOP.instagramHandle}</a></dd></div>
+    <div><dt>Google</dt><dd><a href="${SHOP.maps}">${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews</a></dd></div>
+  </div>
+  <p>The Google listing also describes storefront and signage, custom window graphics, banners, posters, business cards with spot UV, brochures, custom packaging, and corporate marketing materials. Hours change, so check that Google listing before you drive over.</p>
+</section>
+<section class="wrap band">
+  <h2>Questions before you order</h2>
+  ${faqHtml(faqs)}
+</section>`,
+  )
+}
+
+function faqHtml(faqs) {
+  return `<div class="faqs">${faqs
+    .map(
+      ([q, a]) => `<details>
+      <summary>${esc(q)}</summary>
+      <p>${esc(a)}</p>
+    </details>`,
+    )
+    .join('')}</div>`
+}
+
+function productPage(product) {
+  const path = `/${product.slug}.html`
+  const { low, high } = range(product)
+  const matrix = priceMatrix(product)
+  const crumb = crumbs([
+    { name: 'Home', path: '/' },
+    { name: product.h1, path },
+  ])
+  const sizeOptions = product.sizes
+    .map((size, index) => `<option value="${size.id}" data-note="${esc(size.note)}"${index === 0 ? ' selected' : ''}>${esc(size.label)}</option>`)
+    .join('')
+  const stockOptions = product.stocks
+    .map((stock, index) => `<option value="${stock.id}"${index === 0 ? ' selected' : ''}>${esc(stock.label)}</option>`)
+    .join('')
+  const qtyOptions = Object.keys(product.base)
+    .map((qty, index) => `<option value="${qty}"${index === 0 ? ' selected' : ''}>${qty}</option>`)
+    .join('')
+  const designButtons = designs
+    .map(
+      ([id, name, note]) => `<button class="design" type="button" data-design="${id}" data-design-name="${esc(name)}" aria-pressed="false">
+        ${designSvg(id, product.color)}
+        <span>${esc(name)}</span>
+        <small>${esc(note)}</small>
+      </button>`,
+    )
+    .join('')
+  const specs = product.specs
+    .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
+    .join('')
+  const copy = product.copy.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')
+  const related = product.faqs.length
+    ? guides
+        .slice(0, 3)
+        .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
+        .join('')
+    : ''
+  const offer = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.h1,
+    description: product.description,
+    brand: { '@type': 'Brand', name: SITE_NAME },
+    url: `${SITE}${path}`,
+    image: `${SITE}/og/mark.svg`,
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'USD',
+      lowPrice: money(low),
+      highPrice: money(high),
+      offerCount: Object.keys(product.base).length * product.sizes.length * product.stocks.length,
+      availability: 'https://schema.org/PreOrder',
+      url: `${SITE}${path}`,
+    },
+  }
+  const defaultPrice = money(priceFor(product, product.sizes[0].id, product.stocks[0].id, Object.keys(product.base)[0]))
+  return shell(
+    {
+      title: product.title,
+      description: product.description,
+      path,
+      schemas: [crumb.schema, offer, faqSchema(product.faqs)],
+    },
+    `${crumb.html}
+<article class="wrap product">
+  <p class="kicker">Custom printing</p>
+  <h1>${esc(product.h1)}</h1>
+  ${copy}
+  <dl class="specs">${specs}</dl>
+  <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
+    <div>
+      <h2>Choose a design or upload your file</h2>
+      <div class="designs">${designButtons}</div>
+      <label class="upload">
+        <span>Upload a PDF, PNG, or JPG</span>
+        <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+      </label>
+      <p id="file-note" class="note" aria-live="polite"></p>
+      <div id="preview"></div>
+    </div>
+    <form class="options" id="options">
+      <h2>Size, stock, and quantity</h2>
+      <label><span>Size</span><select name="size">${sizeOptions}</select></label>
+      <p id="size-note" class="note">${esc(product.sizes[0].note)}</p>
+      <label><span>Stock</span><select name="stock">${stockOptions}</select></label>
+      <label><span>Quantity</span><select name="qty">${qtyOptions}</select></label>
+      <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
+      <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
+      <p id="form-error" class="error" role="alert"></p>
+      <button class="button" id="add-to-order" type="submit">Add to order</button>
+    </form>
+  </div>
+  <h2>Questions about ${esc(product.name.toLowerCase())}</h2>
+  ${faqHtml(product.faqs)}
+  <h2>File guides</h2>
+  <div class="text-links">${related}</div>
+</article>`,
+  )
+}
+
+function guidePage(guide) {
+  const path = `/guides/${guide.slug}.html`
+  const crumb = crumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides/print-ready-pdf.html' },
+    { name: guide.h1, path },
+  ])
+  const steps = guide.steps
+    .map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`)
+    .join('')
+  const howTo = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: guide.h1,
+    description: guide.description,
+    step: guide.steps.map(([name, text], index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name,
+      text,
+    })),
+  }
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.h1,
+    description: guide.description,
+    datePublished: '2026-11-28',
+    dateModified: '2026-11-28',
+    author: { '@type': 'Organization', name: SITE_NAME, url: SITE },
+    mainEntityOfPage: `${SITE}${path}`,
+  }
+  const shopLinks = products
+    .slice(0, 4)
+    .map((product) => `<a href="/${product.slug}.html">${esc(product.h1)}</a>`)
+    .join('')
+  return shell(
+    {
+      title: `${guide.title} | STEVDAN PRINTS`,
+      description: guide.description,
+      path,
+      schemas: [crumb.schema, howTo, article],
+    },
+    `${crumb.html}
+<article class="wrap sheet">
+  <p class="kicker">Print guide</p>
+  <h1>${esc(guide.h1)}</h1>
+  <p class="lede">${esc(guide.lede)}</p>
+  <ol class="steps">${steps}</ol>
+  <h2>Order from this guide</h2>
+  <div class="text-links">${shopLinks}</div>
+</article>`,
+  )
+}
+
+function simplePage({ title, description, path, h1, kicker, body, schemas = [] }) {
+  const crumb = crumbs([
+    { name: 'Home', path: '/' },
+    { name: h1, path },
+  ])
+  return shell(
+    { title, description, path, schemas: [crumb.schema, ...schemas] },
+    `${crumb.html}
+<article class="wrap sheet">
+  <p class="kicker">${kicker}</p>
+  <h1>${esc(h1)}</h1>
+  ${body}
+</article>`,
+  )
+}
+
+const lengths = []
+function remember(title, description, path) {
+  lengths.push({ path, title: title.length, description: description.length })
+}
+
+mkdirSync(guideDir, { recursive: true })
+mkdirSync(publicDir, { recursive: true })
+rmSync(join(root, 'services.html'), { force: true })
+rmSync(join(root, 'quote.html'), { force: true })
+
+write('index.html', homePage())
+for (const product of products) write(`${product.slug}.html`, productPage(product))
+for (const guide of guides) write(`guides/${guide.slug}.html`, guidePage(guide))
+
+const howFaqs = [
+  ['What can I order?', 'Business cards, postcards, die-cut postcards, flyers, posters, stickers, banners, and letterhead.'],
+  ['Do I need my own design?', 'No. Each product page has three layouts. You can also upload a PDF, PNG, or JPG.'],
+]
+write(
+  'how-it-works.html',
+  simplePage({
+    title: 'How Custom Printing Orders Work | STEVDAN PRINTS',
+    description:
+      'See how a STEVDAN PRINTS order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.',
+    path: '/how-it-works.html',
+    h1: 'How custom printing orders work',
+    kicker: 'Ordering',
+    schemas: [faqSchema(howFaqs)],
+    body: `<p class="lede">An order is a product, a design or a file, a quantity, and a U.S. address. The price is on the product page before you add it.</p>
+<ol class="steps">
+  <li><strong>Open a product</strong><span>Each product page is one kind of print, with the sizes and stocks that page can price.</span></li>
+  <li><strong>Choose a layout or upload</strong><span>Rule, Block, and Split are the three layouts. Upload replaces the layout with your file name.</span></li>
+  <li><strong>Set size, stock, and quantity</strong><span>The price changes when those change. Notes are for names, colors, or a cut path.</span></li>
+  <li><strong>Pick it up or ship it</strong><span>Pickup is free at 459 S Broadway, Hicksville. Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
+  <li><strong>Save the job ticket</strong><span>This version stores the ticket in your browser. Card payment is not connected, so you are not charged.</span></li>
+</ol>
+${faqHtml(howFaqs)}`,
+  }),
+)
+
+write(
+  'shipping.html',
+  simplePage({
+    title: 'Pickup and Shipping | STEVDAN PRINTS',
+    description:
+      'Pick up print orders free at 459 S Broadway, Hicksville, NY, or ship them in the U.S. Ground shipping is $8.95 and free at $75.',
+    path: '/shipping.html',
+    h1: 'Pickup and shipping',
+    kicker: 'Shipping',
+    body: `<p class="lede">Pickup is free at Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Shipping goes to U.S. addresses.</p>
+<dl class="specs">
+  <div><dt>Pickup</dt><dd>Free at 459 S Broadway, Hicksville, NY 11801.</dd></div>
+  <div><dt>Ground</dt><dd>$8.95. Free when the print total is $75 or more.</dd></div>
+  <div><dt>Faster</dt><dd>$18.95. Not free at $75.</dd></div>
+  <div><dt>Hours</dt><dd><a href="${SHOP.maps}">Current hours are on the Google listing.</a></dd></div>
+</dl>
+<p>Production starts after the job ticket is reviewed. If the file is missing bleed or the cut path, we need a new file before printing. This site does not charge a card yet.</p>`,
+  }),
+)
+
+const allFaqs = [
+  ...homeFaqs(),
+  ['Which file types can I upload?', 'PDF, PNG, and JPG. PDF is the best file for type and for a die line.'],
+  ['What is bleed?', 'Bleed is extra artwork past the cut line, usually 0.125 in, so a short cut does not leave a white edge. Read the print-ready PDF guide.'],
+  ['Can I order die-cut postcards?', 'Yes. Upload a PDF with a closed path named Cut, or describe the outline in the notes.'],
+]
+write(
+  'faq.html',
+  simplePage({
+    title: 'Custom Printing FAQ | STEVDAN PRINTS',
+    description:
+      'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a STEVDAN PRINTS order ticket is saved.',
+    path: '/faq.html',
+    h1: 'Custom printing questions',
+    kicker: 'FAQ',
+    schemas: [faqSchema(allFaqs)],
+    body: `${faqHtml(allFaqs)}
+<p><a href="/guides/print-ready-pdf.html">How to make a print-ready PDF</a></p>`,
+  }),
+)
+
+write(
+  'cart.html',
+  shell(
+    {
+      title: 'Your Print Order | STEVDAN PRINTS',
+      description: 'Review the print jobs in your STEVDAN PRINTS order before you add a U.S. shipping address.',
+      path: '/cart.html',
+      robots: 'noindex, follow',
+    },
+    `<article class="wrap sheet">
+  <h1>Your order</h1>
+  <div id="cart-root"></div>
+  <p id="cart-empty">The order is empty. <a href="/business-cards.html">Start with business cards</a>.</p>
+</article>`,
+  ),
+)
+
+write(
+  'checkout.html',
+  shell(
+    {
+      title: 'Ship a Print Order | STEVDAN PRINTS',
+      description: 'Enter a U.S. shipping address for your STEVDAN PRINTS order. Card payment is not charged on this version.',
+      path: '/checkout.html',
+      robots: 'noindex, follow',
+    },
+    `<article class="wrap sheet">
+  <h1>Shipping address</h1>
+  <p class="lede">The job ticket stays in this browser. Card payment is not connected, so placing the order does not charge you.</p>
+  <form id="checkout" class="checkout">
+    <div id="checkout-lines"></div>
+    <label><span>Name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    <label><span>Street</span><input name="street" autocomplete="address-line1" required></label>
+    <label><span>City</span><input name="city" autocomplete="address-level2" required></label>
+    <label><span>State</span><input name="state" autocomplete="address-level1" maxlength="2" placeholder="NY" required></label>
+    <label><span>ZIP code</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
+    <fieldset>
+      <legend>Shipping</legend>
+      <label class="choice"><input type="radio" name="ship" value="pickup" checked> Pickup at 459 S Broadway, Hicksville, free</label>
+      <label class="choice"><input type="radio" name="ship" value="ground"> Ground, $8.95 (free at $75 print total)</label>
+      <label class="choice"><input type="radio" name="ship" value="faster"> Faster, $18.95</label>
+    </fieldset>
+    <p id="checkout-total" class="price" aria-live="polite"></p>
+    <p id="checkout-error" class="error" role="alert"></p>
+    <button class="button" type="submit">Place the order</button>
+  </form>
+</article>`,
+  ),
+)
+
+write(
+  'order.html',
+  shell(
+    {
+      title: 'Print Order Ticket | STEVDAN PRINTS',
+      description: 'Your STEVDAN PRINTS job ticket, saved in this browser.',
+      path: '/order.html',
+      robots: 'noindex, nofollow',
+    },
+    `<article class="wrap sheet">
+  <h1>Job ticket</h1>
+  <div id="order-root"><p>This browser does not have a saved ticket.</p></div>
+</article>`,
+  ),
+)
+
+const indexable = [
+  ['/', 'Custom Printing in Hicksville | STEVDAN PRINTS', 'Stevdan Prints at 459 S Broadway, Hicksville, NY. Choose a design or upload a file. We print cards, signs, window graphics, and packaging.'],
+  ...products.map((product) => [`/${product.slug}.html`, product.title, product.description]),
+  ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | STEVDAN PRINTS`, guide.description]),
+  ['/how-it-works.html', 'How Custom Printing Orders Work | STEVDAN PRINTS', 'See how a STEVDAN PRINTS order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
+  ['/shipping.html', 'Pickup and Shipping | STEVDAN PRINTS', 'Pick up print orders free at 459 S Broadway, Hicksville, NY, or ship them in the U.S. Ground shipping is $8.95 and free at $75.'],
+  ['/faq.html', 'Custom Printing FAQ | STEVDAN PRINTS', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a STEVDAN PRINTS order ticket is saved.'],
+]
+for (const [path, title, description] of indexable) remember(title, description, path)
+
+writeFileSync(
+  join(publicDir, 'robots.txt'),
+  `User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /order.html\n\nSitemap: ${SITE}/sitemap.xml\n`,
+)
+writeFileSync(
+  join(publicDir, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable
+    .map(([path]) => `  <url><loc>${SITE}${path === '/' ? '/' : path}</loc><lastmod>2026-11-28</lastmod></url>`)
+    .join('\n')}\n</urlset>\n`,
+)
+writeFileSync(
+  join(publicDir, 'favicon.svg'),
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#14120f"/><rect x="6" y="8" width="20" height="4" fill="#c4310c"/><rect x="6" y="16" width="14" height="2" fill="#f3efe6"/><rect x="6" y="21" width="10" height="2" fill="#f3efe6"/></svg>\n`,
+)
+mkdirSync(join(publicDir, 'og'), { recursive: true })
+writeFileSync(
+  join(publicDir, 'og', 'mark.svg'),
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#14120f"/><rect x="0" y="0" width="1200" height="16" fill="#0c7c86"/><rect x="0" y="16" width="1200" height="16" fill="#9d2458"/><rect x="0" y="32" width="1200" height="16" fill="#d4a017"/><text x="80" y="280" fill="#f3efe6" font-family="Georgia" font-size="92">STEVDAN PRINTS</text><text x="80" y="380" fill="#f3efe6" font-family="Georgia" font-size="42">Custom printing online</text></svg>\n`,
+)
+
+const problems = lengths.filter((item) => item.title > 60 || item.description < 120 || item.description > 160)
+console.log(lengths.map((item) => `${item.title}c title, ${item.description}c desc  ${item.path}`).join('\n'))
+if (problems.length) {
+  console.error('\nSEO length problems:')
+  for (const item of problems) console.error(item)
+  process.exit(1)
+}
+console.log(`\nGenerated ${lengths.length} indexable pages.`)
