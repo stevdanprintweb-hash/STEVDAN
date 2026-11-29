@@ -51,21 +51,21 @@ function range(product) {
 }
 
 function designSvg(kind, color) {
-  const ink = '#14120f'
-  const paper = '#f3efe6'
-  if (kind === 'rule') {
-    return `<svg viewBox="0 0 160 96" role="img" aria-label="Rule layout"><rect width="160" height="96" fill="${paper}"/><rect x="14" y="22" width="46" height="6" fill="${color}"/><rect x="14" y="36" width="78" height="3" fill="${ink}"/><rect x="14" y="46" width="60" height="3" fill="${ink}"/><rect x="14" y="62" width="28" height="2" fill="${ink}"/></svg>`
+  const ink = '#2a2158'
+  const paper = '#f7f4ff'
+  if (kind === 'name') {
+    return `<svg viewBox="0 0 280 160" role="img" aria-label="Example name card for Stevdan Graphics"><rect width="280" height="160" fill="${paper}"/><rect x="16" y="22" width="36" height="6" fill="${color}"/><text x="16" y="58" fill="${ink}" font-family="Georgia, serif" font-size="22">Stevdan Graphics</text><text x="16" y="82" fill="${color}" font-family="Arial, sans-serif" font-size="11" letter-spacing="1.5">YOUR VISION. OUR PRINT.</text><text x="16" y="112" fill="${ink}" font-family="Arial, sans-serif" font-size="13">(646) 796-8947</text><text x="16" y="132" fill="${ink}" font-family="Arial, sans-serif" font-size="12">gstevdan@gmail.com</text></svg>`
   }
-  if (kind === 'block') {
-    return `<svg viewBox="0 0 160 96" role="img" aria-label="Block layout"><rect width="160" height="96" fill="${color}"/><rect x="18" y="24" width="70" height="8" fill="${paper}"/><rect x="18" y="42" width="48" height="3" fill="${paper}"/><rect x="18" y="52" width="56" height="3" fill="${paper}"/></svg>`
+  if (kind === 'services') {
+    return `<svg viewBox="0 0 280 160" role="img" aria-label="Example services card for Stevdan Graphics"><rect width="280" height="160" fill="${color}"/><text x="18" y="42" fill="${paper}" font-family="Georgia, serif" font-size="20">Stevdan</text><text x="18" y="68" fill="${paper}" font-family="Arial, sans-serif" font-size="13">Design</text><text x="18" y="88" fill="${paper}" font-family="Arial, sans-serif" font-size="13">Print</text><text x="18" y="108" fill="${paper}" font-family="Arial, sans-serif" font-size="13">Signage</text><text x="18" y="128" fill="${paper}" font-family="Arial, sans-serif" font-size="13">Brand</text><text x="120" y="128" fill="${paper}" font-family="Arial, sans-serif" font-size="12">Ships nationwide</text></svg>`
   }
-  return `<svg viewBox="0 0 160 96" role="img" aria-label="Split layout"><rect width="78" height="96" fill="${color}"/><rect x="78" width="82" height="96" fill="${paper}"/><rect x="92" y="30" width="50" height="5" fill="${ink}"/><rect x="92" y="42" width="36" height="3" fill="${ink}"/><rect x="92" y="52" width="42" height="3" fill="${ink}"/></svg>`
+  return `<svg viewBox="0 0 280 160" role="img" aria-label="Example split card for Stevdan Graphics"><rect width="108" height="160" fill="${color}"/><rect x="108" width="172" height="160" fill="${paper}"/><text x="18" y="78" fill="${paper}" font-family="Georgia, serif" font-size="28">SG</text><text x="124" y="58" fill="${ink}" font-family="Georgia, serif" font-size="16">Stevdan Graphics</text><text x="124" y="82" fill="${color}" font-family="Arial, sans-serif" font-size="11">YOUR VISION. OUR PRINT.</text><text x="124" y="112" fill="${ink}" font-family="Arial, sans-serif" font-size="12">Cards · Signs · Banners</text><text x="124" y="132" fill="${ink}" font-family="Arial, sans-serif" font-size="12">(646) 796-8947</text></svg>`
 }
 
 const designs = [
-  ['rule', 'Rule', 'A bar of color, then the name and the contact line.'],
-  ['block', 'Block', 'Type reversed out of a solid field of color.'],
-  ['split', 'Split', 'Color on one half, type on the paper half.'],
+  ['name', 'Name card', 'Example: company name, tagline, phone, and email.'],
+  ['services', 'Services', 'Example: design, print, signage, and brand.'],
+  ['mark', 'Split mark', 'Example: initials on one side, contact line on the other.'],
 ]
 
 function jsonLd(data) {
@@ -396,7 +396,8 @@ function productPage(product) {
   <dl class="specs">${specs}</dl>
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
     <div>
-      <h2>Choose a design or upload your file</h2>
+      <h2 id="examples">Choose an example or upload your file</h2>
+      <p class="note">These three pieces use Stevdan Graphics details so you can see the layout. Your own file replaces them.</p>
       <div class="designs">${designButtons}</div>
       <label class="upload">
         <span>Upload a PDF, PNG, or JPG</span>
