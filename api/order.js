@@ -109,68 +109,51 @@ export function messageFor(order, audience) {
     audience === 'shop'
       ? `${who.name} placed ${order.id}. Review the job below.`
       : `Thank you, ${who.name}. Order ${order.id} is saved. Pay cash. A card was not charged.`
+  const swatches = ['#9d2458', '#0c7c86', '#3c2778']
   const itemRows = order.items
-    .map(
-      (item) => `<tr>
-        <td style="padding:14px 16px;border-bottom:1px solid #ddd4c4;font-family:Georgia,serif;font-size:18px;color:#14120f;">
-          <strong>${esc(item.name)}</strong><br>
-          <span style="font-family:Arial,sans-serif;font-size:13px;color:#5c5348;">${esc(item.design)}<br>${esc(specLine(item))}${item.notes ? `<br>${esc(item.notes)}` : ''}</span>
-        </td>
-        <td style="padding:14px 8px;border-bottom:1px solid #ddd4c4;font-family:Arial,sans-serif;font-size:14px;color:#14120f;text-align:center;">${esc(item.qty)}</td>
-        <td style="padding:14px 16px;border-bottom:1px solid #ddd4c4;font-family:Georgia,serif;font-size:18px;color:#3c2778;text-align:right;">${money(item.price)}</td>
-      </tr>`,
-    )
+    .map((item, index) => {
+      const ink = swatches[index % swatches.length]
+      return `<tr><td bgcolor="${ink}" style="background:${ink};padding:22px 28px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td style="font-family:Georgia,serif;color:#fffaf2;">
+            <div style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;color:#d4a017;">QTY ${esc(item.qty)}</div>
+            <div style="font-size:28px;line-height:1.05;margin-top:6px;">${esc(item.name)}</div>
+            <div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.45;color:#fffaf2;margin-top:8px;">${esc(item.design)}<br>${esc(specLine(item))}${item.notes ? `<br>${esc(item.notes)}` : ''}</div>
+          </td>
+          <td align="right" valign="top" style="font-family:Georgia,serif;font-size:32px;color:#d4a017;white-space:nowrap;">${money(item.price)}</td>
+        </tr></table>
+      </td></tr>`
+    })
     .join('')
-  const html = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f0e6;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f0e6;padding:24px 12px;">
+  const html = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#100818;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#100818;padding:0;">
     <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#fffaf2;">
-        <tr>
-          <td width="150" height="8" bgcolor="#0c7c86" style="background:#0c7c86;font-size:0;line-height:0;">&nbsp;</td>
-          <td width="150" height="8" bgcolor="#9d2458" style="background:#9d2458;font-size:0;line-height:0;">&nbsp;</td>
-          <td width="150" height="8" bgcolor="#d4a017" style="background:#d4a017;font-size:0;line-height:0;">&nbsp;</td>
-          <td width="150" height="8" bgcolor="#14120f" style="background:#14120f;font-size:0;line-height:0;">&nbsp;</td>
-        </tr>
-        <tr><td colspan="4" bgcolor="#3c2778" style="background:#3c2778;padding:28px 32px 24px;">
-          <p style="margin:0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;color:#d4a017;">STEVDAN GRAPHICS</p>
-          <p style="margin:8px 0 0;font-family:Georgia,serif;font-size:32px;line-height:1.05;color:#fffaf2;">${esc(headline)}</p>
-          <p style="margin:12px 0 0;font-family:Arial,sans-serif;font-size:16px;line-height:1.45;color:#e4dcf6;">${esc(intro)}</p>
-          <p style="margin:18px 0 0;display:inline-block;background:#d4a017;color:#14120f;font-family:Arial,sans-serif;font-size:14px;letter-spacing:1px;padding:8px 12px;"><strong>${esc(order.id)}</strong> · ${esc(order.paymentLabel)}</p>
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#100818;">
+        <tr><td width="600" height="18" bgcolor="#0c7c86" style="width:600px;background:#0c7c86;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td width="600" height="18" bgcolor="#9d2458" style="width:600px;background:#9d2458;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td width="600" height="18" bgcolor="#d4a017" style="width:600px;background:#d4a017;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td bgcolor="#100818" style="background:#100818;padding:36px 28px 28px;">
+          <p style="margin:0;font-family:Arial,sans-serif;font-size:13px;letter-spacing:3px;color:#d4a017;">YOUR VISION. OUR PRINT.</p>
+          <p style="margin:14px 0 0;font-family:Georgia,serif;font-size:44px;line-height:0.95;color:#fffaf2;">${esc(headline)}</p>
+          <p style="margin:18px 0 0;font-family:Georgia,serif;font-size:54px;line-height:1;color:#ff4d6a;">${esc(order.id)}</p>
+          <p style="margin:14px 0 0;font-family:Arial,sans-serif;font-size:16px;line-height:1.45;color:#f4f0e6;">${esc(intro)}</p>
         </td></tr>
-        <tr><td colspan="4" style="padding:8px 24px 0;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-            <tr>
-              <td style="padding:16px 16px 8px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;color:#9d2458;">PRINT JOB</td>
-              <td style="padding:16px 8px 8px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;color:#9d2458;text-align:center;">QTY</td>
-              <td style="padding:16px 16px 8px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;color:#9d2458;text-align:right;">PRICE</td>
-            </tr>
-            ${itemRows}
-          </table>
+        ${itemRows}
+        <tr><td bgcolor="#241448" style="background:#241448;padding:18px 28px;font-family:Arial,sans-serif;font-size:16px;color:#f4f0e6;">
+          Print ${money(goods)}<br>${esc(deliveryLine(order))} ${money(order.shipping)}
         </td></tr>
-        <tr><td colspan="4" style="padding:8px 24px 20px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f0e6;">
-            <tr><td style="padding:14px 16px;font-family:Arial,sans-serif;font-size:14px;color:#5c5348;">Print</td><td style="padding:14px 16px;font-family:Arial,sans-serif;font-size:14px;color:#14120f;text-align:right;">${money(goods)}</td></tr>
-            <tr><td style="padding:0 16px 14px;font-family:Arial,sans-serif;font-size:14px;color:#5c5348;">${esc(deliveryLine(order))}</td><td style="padding:0 16px 14px;font-family:Arial,sans-serif;font-size:14px;color:#14120f;text-align:right;">${money(order.shipping)}</td></tr>
-            <tr><td bgcolor="#3c2778" style="background:#3c2778;padding:16px;font-family:Arial,sans-serif;font-size:14px;letter-spacing:1px;color:#fffaf2;">${esc(dueLabel).toUpperCase()}</td><td bgcolor="#3c2778" style="background:#3c2778;padding:16px;font-family:Georgia,serif;font-size:28px;color:#d4a017;text-align:right;">${money(order.total)}</td></tr>
-          </table>
+        <tr><td bgcolor="#d4a017" style="background:#d4a017;padding:26px 28px;">
+          <div style="font-family:Arial,sans-serif;font-size:14px;letter-spacing:2px;color:#100818;">${esc(dueLabel).toUpperCase()}</div>
+          <div style="font-family:Georgia,serif;font-size:56px;line-height:1;color:#100818;margin-top:4px;">${money(order.total)}</div>
+          <div style="font-family:Arial,sans-serif;font-size:16px;color:#100818;margin-top:6px;">${esc(order.paymentLabel)}. No card was charged.</div>
         </td></tr>
-        <tr><td colspan="4" style="padding:0 24px 24px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-            <tr>
-              <td width="50%" valign="top" style="background:#fff;border-top:4px solid #0c7c86;padding:16px;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#14120f;">
-                <strong style="color:#0c7c86;letter-spacing:1px;font-size:12px;">${order.method === 'pickup' ? 'PICKUP' : 'SHIP TO'}</strong><br>
-                ${esc(who.name)}<br>${esc(who.street)}<br>${esc(who.city)}, ${esc(who.state)} ${esc(who.zip)}<br>${esc(who.email)}<br>${esc(who.phone)}
-              </td>
-              <td width="16"></td>
-              <td width="50%" valign="top" style="background:#fff;border-top:4px solid #9d2458;padding:16px;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#14120f;">
-                <strong style="color:#9d2458;letter-spacing:1px;font-size:12px;">PAYMENT</strong><br>
-                ${esc(order.paymentLabel)}<br>No card was charged.<br>Questions: (646) 796-8947
-              </td>
-            </tr>
-          </table>
+        <tr><td bgcolor="#0c7c86" style="background:#0c7c86;padding:24px 28px;font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#fffaf2;">
+          <div style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;">${order.method === 'pickup' ? 'PICKUP' : 'SHIP TO'}</div>
+          <div style="font-family:Georgia,serif;font-size:26px;line-height:1.15;margin-top:6px;">${esc(who.name)}</div>
+          ${esc(who.street)}<br>${esc(who.city)}, ${esc(who.state)} ${esc(who.zip)}<br>${esc(who.email)} · ${esc(who.phone)}
         </td></tr>
-        <tr><td colspan="4" bgcolor="#14120f" style="background:#14120f;padding:20px 32px;font-family:Arial,sans-serif;font-size:13px;line-height:1.5;color:#f4f0e6;">
-          Stevdan Graphics, Inc.<br>459 S Broadway, Hicksville, NY 11801<br>
+        <tr><td bgcolor="#100818" style="background:#100818;padding:22px 28px 32px;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#f4f0e6;">
+          Stevdan Graphics, Inc.<br>459 S Broadway, Hicksville, NY 11801<br>(646) 796-8947<br>
           <a href="https://stevdanprints.com" style="color:#d4a017;">stevdanprints.com</a>
         </td></tr>
       </table>
