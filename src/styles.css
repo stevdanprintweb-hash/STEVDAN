@@ -220,6 +220,10 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.8rem; }
 .lede { font-size: 1.15rem; max-width: 40rem; color: var(--muted); }
 .hero .lede { color: #ebe4d6; }
 .actions, .text-links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.answers-index { display: grid; gap: 0.35rem; }
+.answers-index a { padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
+.answers-index { display: grid; gap: 0.35rem; }
+.answers-index a { padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
 .band { padding: 2.4rem 0; }
 .catalog, .designs { display: grid; gap: 0.8rem; }
 .card, .design, .options, .line, .checkout, .specs, details {
