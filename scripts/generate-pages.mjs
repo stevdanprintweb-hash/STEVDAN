@@ -179,7 +179,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/long-island.html">Long Island</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
   </div>
 </footer>
 <script type="module" src="/src/shop.js"></script>`
@@ -344,6 +344,18 @@ function homePage() {
     <p><strong>Live price</strong><span>Size, stock, sides, corners, and quantity.</span></p>
     <p><strong>Ships nationwide</strong><span>Free ground shipping at $75.</span></p>
   </div>
+</section>
+<section class="wrap band" aria-labelledby="trades-heading">
+  <h2 id="trades-heading">Print for your business</h2>
+  <div class="text-links">${[
+    ['/restaurants.html', 'Restaurants'],
+    ['/real-estate.html', 'Real estate'],
+    ['/contractors.html', 'Contractors'],
+    ['/salons.html', 'Salons'],
+    ['/events.html', 'Events'],
+    ['/packaging-brands.html', 'Packaging'],
+    ['/long-island.html', 'Long Island'],
+  ].map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</div>
 </section>
 <section class="wrap band" aria-labelledby="shop-heading">
   <h2 id="shop-heading">Shop print</h2>
@@ -913,6 +925,131 @@ write(
   }),
 )
 
+const bySlug = Object.fromEntries(products.map((product) => [product.slug, product]))
+const trades = [
+  {
+    slug: 'restaurants',
+    title: 'Printing for Restaurants | Stevdan Graphics',
+    description: 'Menus, posters, stickers, and window graphics for restaurants. See starting prices and order from Stevdan Graphics. Cash on delivery.',
+    h1: 'Printing for restaurants',
+    kicker: 'Restaurants',
+    lede: 'A restaurant order is usually a menu, a window sign, and a poster for the special. Each of those is a priced product on this site.',
+    pieces: [
+      ['flyers', 'Menus and specials', 'Print a menu or a daily sheet on 100 lb text, at 8.5 by 11 or 5.5 by 8.5 inches. Ask for a fold in the notes.'],
+      ['posters', 'Wall posters', 'An 18 by 24 or 24 by 36 inch poster for the window or the dining room. Satin hides glare. Gloss makes the photo brighter.'],
+      ['stickers', 'Labels and stickers', 'Kiss-cut stickers for packaging, jars, or a takeout window. A custom shape needs a path named Cut.'],
+      ['window-graphics', 'Storefront glass', 'Clear film or white vinyl sized to the pane. The film ships to you. Installing it is done at the restaurant.'],
+    ],
+  },
+  {
+    slug: 'real-estate',
+    title: 'Printing for Real Estate | Stevdan Graphics',
+    description: 'Listing flyers, postcards, window graphics, and cards for real estate agents. Starting prices are on each product. Ships in the U.S.',
+    h1: 'Printing for real estate agents',
+    kicker: 'Real estate',
+    lede: 'An agent usually needs a listing flyer, a postcard, a card, and sometimes a sign in the window. Upload the listing art or start from a layout.',
+    pieces: [
+      ['flyers', 'Listing flyers', 'One sheet for an open house or a new listing. Both sides are available when the back carries the details.'],
+      ['postcards', 'Just-listed mailers', 'A 4 by 6 inch card can qualify for postcard postage if it stays within USPS thickness. A 5 by 7 does not.'],
+      ['business-cards', 'Agent cards', '3.5 by 2 inches. One side or both. Matte is easier to write on. Spot UV is the shiny logo finish.'],
+      ['window-graphics', 'Office window', 'A panel for the brokerage glass. Measure the pane and put the size in the notes.'],
+    ],
+  },
+  {
+    slug: 'contractors',
+    title: 'Printing for Contractors | Stevdan Graphics',
+    description: 'Site banners, project posters, and cards for contractors. See starting prices, then order. Stevdan Graphics ships banners nationwide.',
+    h1: 'Printing for contractors',
+    kicker: 'Contractors',
+    lede: 'A job site needs a banner people can read from the street, a poster for the fence, and cards for the crew. The banner includes a hem and grommets.',
+    pieces: [
+      ['banners', 'Site banners', '2 by 4 feet or 3 by 6 feet, 13 oz vinyl. Keep type about 1 inch inside the hem.'],
+      ['posters', 'Job posters', '18 by 24 or 24 by 36 inches when the sign is smaller than a banner and ships flat or in a tube.'],
+      ['business-cards', 'Crew cards', 'Name, phone, and trade on a 16 pt card. Both sides fit a license number or a second language.'],
+      ['stickers', 'Hard-hat and tool labels', 'A 2 by 2 or 3 by 3 inch kiss-cut sticker. Clear vinyl is available when the background should disappear.'],
+    ],
+  },
+  {
+    slug: 'salons',
+    title: 'Printing for Salons | Stevdan Graphics',
+    description: 'Cards, window film, posters, and stickers for salons and barbershops. Starting prices are listed. Order online and pay cash on delivery.',
+    h1: 'Printing for salons and barbershops',
+    kicker: 'Salons',
+    lede: 'A salon order is usually cards for the chair, a poster for the price list, and film on the front glass. Upload the art or start from a layout.',
+    pieces: [
+      ['business-cards', 'Appointment cards', 'A 3.5 by 2 inch card. Rounded corners are cut after printing. Keep type out of the corners.'],
+      ['posters', 'Price-list posters', 'Satin if the shop is bright. Gloss if the portrait should look sharper.'],
+      ['window-graphics', 'Front window', 'White vinyl when the sign should block the view. Clear film when the shop should still show through.'],
+      ['stickers', 'Product stickers', 'Small kiss-cut labels for bottles or bags. A JPG cannot hold a transparent background.'],
+    ],
+  },
+  {
+    slug: 'events',
+    title: 'Printing for Events | Stevdan Graphics',
+    description: 'Banners, posters, flyers, and postcards for events and weddings. See starting prices and order from Stevdan Graphics. Ships in the U.S.',
+    h1: 'Printing for events and weddings',
+    kicker: 'Events',
+    lede: 'An event needs a banner for the entrance, a poster for the schedule, and a card guests can keep. Order the pieces that have a price on this site.',
+    pieces: [
+      ['banners', 'Entrance banners', 'A 2 by 4 or 3 by 6 foot vinyl banner with grommets, so it can be tied to a stand.'],
+      ['posters', 'Schedule posters', '18 by 24 or 24 by 36 inches. 150 pixels per inch is enough for a poster read from a few feet away.'],
+      ['flyers', 'Programs', 'An 8.5 by 11 or half-letter sheet. A fold can be requested in the notes.'],
+      ['postcards', 'Save-the-date cards', 'Use 4 by 6 when the card must stay inside USPS postcard size. Say so in the notes if postage matters.'],
+    ],
+  },
+  {
+    slug: 'packaging-brands',
+    title: 'Printing for Packaging | Stevdan Graphics',
+    description: 'Mailers, sleeves, labels, and cards for small brands. A dieline is the right file. See starting prices and order from Stevdan Graphics.',
+    h1: 'Printing for packaging brands',
+    kicker: 'Packaging',
+    lede: 'A small brand needs a mailer or a sleeve, a label, and a card that matches. Send a dieline, or write the length, width, and depth in the notes.',
+    pieces: [
+      ['packaging', 'Mailers and sleeves', 'A mailer closes. A sleeve slides over the product. The structure is confirmed before it is printed.'],
+      ['stickers', 'Product labels', 'Kiss-cut vinyl for a jar, a box, or a bag. Name the cut layer Cut when the shape is not a square.'],
+      ['business-cards', 'Brand cards', 'The same name and colors as the package, on 16 pt or 32 pt stock.'],
+      ['flyers', 'Insert cards', 'A half-letter sheet that goes inside the box. Both sides are available.'],
+    ],
+  },
+  {
+    slug: 'long-island',
+    title: 'Long Island Printing | Stevdan Graphics',
+    description: 'Printing for Long Island restaurants, agents, contractors, and salons. The shop is in Hicksville. Pickup is free. Orders also ship in the U.S.',
+    h1: 'Printing for Long Island businesses',
+    kicker: 'Long Island',
+    lede: 'The press is at 459 S Broadway, Hicksville, NY 11801. A Long Island business can pick the job up there, or ship it anywhere in the United States.',
+    pieces: [
+      ['business-cards', 'Cards', 'The usual first order: 100 cards at the starting price, then a larger run when the names stay the same.'],
+      ['flyers', 'Menus and listings', 'Restaurant menus and real-estate flyers use the same flyer page. The art is what changes.'],
+      ['banners', 'Site and store banners', 'Contractors and storefronts use the vinyl banner. Grommets are included.'],
+      ['window-graphics', 'Shop windows', 'Salons, brokerages, and restaurants measure the glass and order the film to that size.'],
+    ],
+  },
+]
+
+function tradePage(trade) {
+  const rows = trade.pieces
+    .map(([slug, name, text]) => {
+      const product = bySlug[slug]
+      const low = range(product).low
+      return `<li><strong>${esc(name)}</strong><span>${esc(text)} Starts at $${money(low)}. <a href="/${slug}.html">Order ${esc(product.name.toLowerCase())}</a>.</span></li>`
+    })
+    .join('')
+  return simplePage({
+    title: trade.title,
+    description: trade.description,
+    path: `/${trade.slug}.html`,
+    h1: trade.h1,
+    kicker: trade.kicker,
+    body: `<p class="lede">${esc(trade.lede)}</p>
+<ol class="steps">${rows}</ol>
+<p>Standard production is the base schedule. Faster production shortens the time on the press and raises the print price. Shipping is chosen at checkout: ground is $8.95 and free at $75, faster shipping is $18.95, and pickup at the Hicksville shop is free. The <a href="/policies.html">proof and reprint policy</a> says what happens if the file or the press is wrong.</p>
+<p><a class="button" href="/shop.html">See all products</a></p>`,
+  })
+}
+
+for (const trade of trades) write(`${trade.slug}.html`, tradePage(trade))
+
 write(
   'policies.html',
   simplePage({
@@ -943,6 +1080,7 @@ const indexable = [
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.'],
   ['/wholesale.html', 'Wholesale Printing Partnerships | Stevdan Graphics', 'Wholesale print production, print-shop partnerships, and recurring commercial accounts. Stevdan Graphics ships nationwide.'],
   ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.'],
+  ...trades.map((trade) => [`/${trade.slug}.html`, trade.title, trade.description]),
   ...products.map((product) => [`/${product.slug}.html`, product.title, product.description]),
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
