@@ -21,10 +21,10 @@ export const products = [
   {
     slug: 'business-cards',
     name: 'Business cards',
-    h1: 'Business card printing',
-    title: 'Business Card Printing | Stevdan Graphics',
+    h1: 'Business card printing, shipped nationwide',
+    title: 'Business Cards, Ships Nationwide | Stevdan Graphics',
     description:
-      'Order business card printing online. Choose a design or upload your file, pick stock and quantity, and ship cards anywhere in the U.S.',
+      'Order business card printing and ship nationwide. Choose a design or upload your file, then pick the stock and quantity.',
     blurb: '3.5 × 2 in cards with a design on the page or your own file.',
     color: '#1d4e89',
     sizes: [
@@ -56,8 +56,8 @@ export const products = [
   {
     slug: 'postcards',
     name: 'Postcards',
-    h1: 'Postcard printing',
-    title: 'Postcard Printing | Stevdan Graphics',
+    h1: 'Postcard printing, shipped nationwide',
+    title: 'Postcards, Ships Nationwide | Stevdan Graphics',
     description:
       'Order postcard printing online. Choose 4 × 6 or 5 × 7, use a design or upload your file, then ship the finished cards in the U.S.',
     blurb: '4 × 6 and 5 × 7 postcards, including a size that can qualify for USPS card postage.',
@@ -90,8 +90,8 @@ export const products = [
   {
     slug: 'die-cut-postcards',
     name: 'Die-cut postcards',
-    h1: 'Die-cut postcard printing',
-    title: 'Die-Cut Postcard Printing | Stevdan Graphics',
+    h1: 'Die-cut postcard printing, shipped nationwide',
+    title: 'Die-Cut Postcards, Ships Nationwide | Stevdan Graphics',
     description:
       'Order die-cut postcard printing. Upload a file with a cut path, or start from a layout, then ship the finished cards in the U.S.',
     blurb: 'A custom outline. Put the cut on its own path named Cut.',
@@ -124,8 +124,8 @@ export const products = [
   {
     slug: 'flyers',
     name: 'Flyers',
-    h1: 'Flyer printing',
-    title: 'Flyer Printing | Stevdan Graphics',
+    h1: 'Flyer printing, shipped nationwide',
+    title: 'Flyers, Ships Nationwide | Stevdan Graphics',
     description:
       'Order flyer printing online. Choose half-letter or letter size, start from a design or upload your file, and ship them in the U.S.',
     blurb: 'Half-letter and letter flyers for an event, a menu, or a sale.',
@@ -158,8 +158,8 @@ export const products = [
   {
     slug: 'posters',
     name: 'Posters',
-    h1: 'Poster printing',
-    title: 'Poster Printing | Stevdan Graphics',
+    h1: 'Poster printing, shipped nationwide',
+    title: 'Posters, Ships Nationwide | Stevdan Graphics',
     description:
       'Order poster printing in 18 × 24 or 24 × 36 in. Upload a large file or start from a layout, then ship the poster in the U.S.',
     blurb: '18 × 24 and 24 × 36 in posters, priced by size and quantity.',
@@ -192,8 +192,8 @@ export const products = [
   {
     slug: 'stickers',
     name: 'Stickers',
-    h1: 'Sticker printing',
-    title: 'Sticker Printing | Stevdan Graphics',
+    h1: 'Sticker printing, shipped nationwide',
+    title: 'Stickers, Ships Nationwide | Stevdan Graphics',
     description:
       'Order sticker printing online. Choose 2 × 2 or 3 × 3 in, upload art or use a layout, and ship kiss-cut stickers in the U.S.',
     blurb: 'Kiss-cut stickers at 2 × 2 or 3 × 3 in.',
@@ -226,8 +226,8 @@ export const products = [
   {
     slug: 'banners',
     name: 'Banners',
-    h1: 'Banner printing',
-    title: 'Banner Printing | Stevdan Graphics',
+    h1: 'Banner printing, shipped nationwide',
+    title: 'Banners, Ships Nationwide | Stevdan Graphics',
     description:
       'Order vinyl banner printing in 2 × 4 or 3 × 6 ft. Upload a wide file or start from a layout, and ship the banner in the U.S.',
     blurb: '2 × 4 ft and 3 × 6 ft vinyl banners with hems and grommets.',
@@ -259,8 +259,8 @@ export const products = [
   {
     slug: 'stationery',
     name: 'Stationery',
-    h1: 'Stationery printing',
-    title: 'Stationery Printing | Stevdan Graphics',
+    h1: 'Stationery printing, shipped nationwide',
+    title: 'Stationery, Ships Nationwide | Stevdan Graphics',
     description:
       'Order stationery printing for letterhead. Choose a layout or upload your own file, then we print it and ship it in the U.S.',
     blurb: 'Letterhead on 8.5 × 11 in, with a layout or your file.',
@@ -292,10 +292,10 @@ export const products = [
   {
     slug: 'window-graphics',
     name: 'Window graphics',
-    h1: 'Window graphics printing',
-    title: 'Window Graphics Printing | Stevdan Graphics',
+    h1: 'Window graphics, shipped nationwide',
+    title: 'Window Graphics, Ships Nationwide | Stevdan Graphics',
     description:
-      'Order custom window graphics from Stevdan Prints in Hicksville. Upload the art or start from a layout, then pick up at the shop or ship it.',
+      'Order custom window graphics and ship them nationwide. Upload the art or start from a layout for storefront film and vinyl.',
     blurb: 'Storefront and window graphics, printed for the glass.',
     color: '#243b8f',
     sizes: [
@@ -308,14 +308,14 @@ export const products = [
     ],
     base: { 1: 45, 2: 80, 4: 140 },
     specs: [
-      ['Shop', '459 S Broadway, Hicksville, NY 11801'],
+      ['Shipping', 'Nationwide in the United States'],
       ['Use', 'Storefront and window graphics'],
       ['File', 'PDF or PNG, with the finished panel size'],
       ['Install notes', 'Write the window size in the order notes'],
     ],
     copy: [
-      'Window graphics are part of the Stevdan Prints shop in Hicksville: custom film and vinyl for storefront glass, plus signage and posters.',
-      'Upload the artwork or start from a layout. Pickup at 459 S Broadway is free. Shipping is for jobs that need to leave the shop.',
+      'Window graphics ship nationwide: custom film and vinyl for storefront glass, plus signage and posters.',
+      'Upload the artwork or start from a layout. Ground shipping is $8.95, and free when the print total is $75 or more.',
     ],
     faqs: [
       ['Do you print window graphics?', 'Yes. Stevdan Prints lists custom window graphics, signage, banners, and posters.'],
@@ -326,10 +326,10 @@ export const products = [
   {
     slug: 'packaging',
     name: 'Packaging',
-    h1: 'Custom packaging printing',
-    title: 'Custom Packaging Printing | Stevdan Graphics',
+    h1: 'Custom packaging, shipped nationwide',
+    title: 'Custom Packaging, Ships Nationwide | Stevdan Graphics',
     description:
-      'Order custom packaging from Stevdan Prints in Hicksville. Upload a dieline or start from a layout, then pick the job up or ship it.',
+      'Order custom packaging and ship nationwide. Upload a dieline or start from a layout for mailers, sleeves, and branded boxes.',
     blurb: 'Custom packaging and corporate marketing pieces.',
     color: '#6b3f1f',
     sizes: [
@@ -342,10 +342,10 @@ export const products = [
     ],
     base: { 50: 90, 100: 150, 250: 280 },
     specs: [
-      ['Shop', '459 S Broadway, Hicksville, NY 11801'],
+      ['Shipping', 'Nationwide in the United States'],
       ['Products', 'Custom packaging and corporate print'],
       ['File', 'PDF with a dieline, or a layout on this page'],
-      ['Pickup', 'Free at the Hicksville shop'],
+      ['Quantity', 'Priced for 50, 100, or 250'],
     ],
     copy: [
       'Custom packaging is listed with the Stevdan Prints print work, next to business cards, brochures, and corporate marketing materials.',
