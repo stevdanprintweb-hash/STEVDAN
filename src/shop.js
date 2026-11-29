@@ -56,6 +56,44 @@ toggle?.addEventListener('click', () => {
 
 paintCount()
 
+const slider = document.querySelector('[data-slider]')
+if (slider) {
+  const slides = [...slider.querySelectorAll('[data-slide]')]
+  const dots = [...slider.querySelectorAll('[data-slider-dot]')]
+  let index = 0
+  let timer = 0
+  const show = (next) => {
+    index = (next + slides.length) % slides.length
+    slides.forEach((slide, i) => {
+      const on = i === index
+      slide.hidden = !on
+      slide.classList.toggle('is-on', on)
+    })
+    dots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === index)))
+  }
+  const queue = () => {
+    window.clearInterval(timer)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    timer = window.setInterval(() => show(index + 1), 6000)
+  }
+  slider.querySelector('[data-slider-prev]')?.addEventListener('click', () => {
+    show(index - 1)
+    queue()
+  })
+  slider.querySelector('[data-slider-next]')?.addEventListener('click', () => {
+    show(index + 1)
+    queue()
+  })
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      show(i)
+      queue()
+    })
+  })
+  show(0)
+  queue()
+}
+
 const query = new URLSearchParams(window.location.search).get('q')?.trim().toLowerCase()
 const searchBox = document.querySelector('#q')
 if (searchBox && query) searchBox.value = query

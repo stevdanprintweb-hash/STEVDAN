@@ -137,6 +137,37 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.8rem; }
 .billboard-grid { display: grid; gap: 2rem; align-items: end; }
 .billboard h1 { max-width: 12ch; font-size: clamp(3.4rem, 8vw, 6.4rem); color: #3c2778; }
 .billboard .lede { color: #3d3658; }
+.slider { background: #14120f; color: #fffaf2; }
+.slider-viewport { min-height: 320px; }
+.slide[hidden] { display: none; }
+.slide {
+  min-height: 320px;
+  width: 100%;
+  padding: 3rem 8vw 2.4rem;
+  background: var(--slide);
+  display: grid;
+  align-content: center;
+  gap: 0.7rem;
+}
+.slide .kicker { color: #d4a017; }
+.slide h1, .slide h2 { margin: 0; font-size: clamp(2.8rem, 7vw, 5rem); }
+.slide p { margin: 0; max-width: 38rem; font-size: 1.15rem; }
+.slide .button { justify-self: start; background: #d4a017; color: #14120f; border-color: #d4a017; }
+.slider-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.8rem 8vw 1rem;
+  background: #14120f;
+}
+.slider-controls button {
+  background: transparent;
+  color: #fffaf2;
+  border: 1px solid #5c5348;
+  padding: 0.45rem 0.7rem;
+}
+.slider-dots { display: flex; gap: 0.4rem; flex: 1; }
+.slider-dots button[aria-selected="true"] { background: #d4a017; color: #14120f; border-color: #d4a017; }
 .billboard .button.ghost { color: #3c2778; border-color: #3c2778; }
 .pillars { list-style: none; margin: 0; padding: 1rem 0; display: grid; gap: 0.35rem; letter-spacing: 0.18em; text-transform: uppercase; color: #7a68b5; font-size: 0.85rem; border-left: 2px solid #d9d0ee; padding-left: 1rem; }
 .values { display: grid; gap: 0.8rem; padding-left: 1.1rem; }
