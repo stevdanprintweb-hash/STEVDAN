@@ -193,9 +193,9 @@ function orgSchema() {
       addressCountry: 'US',
     },
     hasMap: SHOP.maps,
-    areaServed: { '@type': 'AdministrativeArea', name: 'New York' },
+    areaServed: { '@type': 'Country', name: 'United States' },
     description:
-      'Stevdan Graphics is a New York commercial printing and graphics company. Digital printing, large-format production, custom signage, and visual branding from Hicksville, with roots in Greenwich Village.',
+      'Stevdan Graphics ships commercial printing, large-format graphics, signage, and custom branding nationwide across the United States.',
   }
 }
 
@@ -223,7 +223,7 @@ function faqSchema(faqs) {
 function homeFaqs() {
   return [
     ['Can I upload my own design?', 'Yes. Every product page accepts a PDF, PNG, or JPG. You can also start from one of three layouts on the page.'],
-    ['Do you ship?', 'Yes. Checkout takes a U.S. street address. Ground shipping is $8.95, and it is free when the print total is $75 or more. Pickup at the Hicksville shop is free.'],
+    ['Do you ship?', 'Yes. Orders ship nationwide in the United States. Ground shipping is $8.95, and it is free when the print total is $75 or more.'],
     ['Where is the shop?', 'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Instagram is @stevdanprints. Current hours are on the Google listing.'],
     ['Will I be charged when I place an order on this site?', 'No. Placing an order saves the job ticket in your browser. Card payment is not connected yet, so the site does not charge you.'],
   ]
@@ -263,9 +263,9 @@ function homePage() {
   const faqs = homeFaqs()
   return shell(
     {
-      title: 'Commercial Printing in Hicksville | Stevdan Graphics',
+      title: 'Commercial Printing, Ships Nationwide | Stevdan Graphics',
       description:
-        'Stevdan Graphics prints, signs, and brands from Hicksville, NY. Your vision. Our print. Digital, large-format, and custom graphics.',
+        'Order commercial printing from Stevdan Graphics. Business cards, signs, banners, and packaging ship nationwide across the United States.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
@@ -273,8 +273,8 @@ function homePage() {
   <div class="wrap billboard-grid">
     <div>
       <p class="kicker">Your vision. Our print.</p>
-      <h1>Commercial printing and graphics in Hicksville.</h1>
-      <p class="lede">Stevdan Graphics produces digital printing, large-format graphics, custom signage, and visual branding for businesses. The shop grew out of Stevdan Stationers, a family business in Greenwich Village, and now prints from 459 S Broadway.</p>
+      <h1>Commercial printing, shipped nationwide.</h1>
+      <p class="lede">Stevdan Graphics prints business cards, signs, banners, window graphics, and packaging for companies across the United States. Upload a file or start from a layout. Ground shipping is $8.95, and free at $75.</p>
       <div class="actions">
         <a class="button" href="/services.html">See the services</a>
         <a class="button ghost" href="/business-cards.html">Start an order</a>
@@ -301,13 +301,13 @@ function homePage() {
   <ol class="steps">
     <li><strong>Choose the product</strong><span>Cards with spot UV, window graphics, signage, banners, posters, packaging, flyers, and more.</span></li>
     <li><strong>Choose a design or upload a file</strong><span>Three press layouts, or a PDF, PNG, or JPG you already have.</span></li>
-    <li><strong>Pick it up or ship it</strong><span>Free pickup at the Hicksville shop. Ground shipping is $8.95, or free at $75.</span></li>
+    <li><strong>Ship it nationwide</strong><span>Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
   </ol>
 </section>
 <section class="visit" id="visit">
   <div class="wrap">
-    <p class="kicker">The shop</p>
-    <h2>${SHOP.street}</h2>
+    <p class="kicker">Contact</p>
+    <h2>Ships nationwide</h2>
     <p class="visit-place">${SHOP.city}, ${SHOP.region} ${SHOP.postal} · ${SHOP.legalName}</p>
     <p class="visit-links"><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> <a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a> <a href="${SHOP.maps}">${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews</a></p>
     <p>Window graphics, signage, banners, posters, spot UV business cards, brochures, and custom packaging. Hours change, so check the Google listing before you drive over.</p>
@@ -534,7 +534,7 @@ write(
   <li><strong>Open a product</strong><span>Each product page is one kind of print, with the sizes and stocks that page can price.</span></li>
   <li><strong>Choose a layout or upload</strong><span>Rule, Block, and Split are the three layouts. Upload replaces the layout with your file name.</span></li>
   <li><strong>Set size, stock, and quantity</strong><span>The price changes when those change. Notes are for names, colors, or a cut path.</span></li>
-  <li><strong>Pick it up or ship it</strong><span>Pickup is free at 459 S Broadway, Hicksville. Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
+  <li><strong>Ship it nationwide</strong><span>Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
   <li><strong>Save the job ticket</strong><span>This version stores the ticket in your browser. Card payment is not connected, so you are not charged.</span></li>
 </ol>
 ${faqHtml(howFaqs)}`,
@@ -544,13 +544,13 @@ ${faqHtml(howFaqs)}`,
 write(
   'shipping.html',
   simplePage({
-    title: 'Pickup and Shipping | Stevdan Graphics',
+    title: 'Nationwide Print Shipping | Stevdan Graphics',
     description:
-      'Pick up print orders free at 459 S Broadway, Hicksville, NY, or ship them in the U.S. Ground shipping is $8.95 and free at $75.',
+      'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.',
     path: '/shipping.html',
-    h1: 'Pickup and shipping',
+    h1: 'Nationwide shipping',
     kicker: 'Shipping',
-    body: `<p class="lede">Pickup is free at Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Shipping goes to U.S. addresses.</p>
+    body: `<p class="lede">Print orders ship to U.S. addresses. Ground shipping is $8.95 and free when the print total is $75 or more.</p>
 <dl class="specs">
   <div><dt>Pickup</dt><dd>Free at 459 S Broadway, Hicksville, NY 11801.</dd></div>
   <div><dt>Ground</dt><dd>$8.95. Free when the print total is $75 or more.</dd></div>
@@ -610,9 +610,9 @@ write(
 write(
   'services.html',
   simplePage({
-    title: 'Printing and Signage Services | Stevdan Graphics',
+    title: 'Print Services, Ships Nationwide | Stevdan Graphics',
     description:
-      'Commercial printing, large-format graphics, signage, custom branding, and print finishing from Stevdan Graphics in Hicksville.',
+      'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.',
     path: '/services.html',
     h1: 'Services',
     kicker: 'What we produce',
@@ -631,7 +631,7 @@ write(
   simplePage({
     title: 'Print Production Equipment | Stevdan Graphics',
     description:
-      'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel at the Stevdan Graphics shop in Hicksville.',
+      'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.',
     path: '/production.html',
     h1: 'Production',
     kicker: 'The floor',
@@ -656,7 +656,7 @@ write(
   simplePage({
     title: 'Wholesale Printing Partnerships | Stevdan Graphics',
     description:
-      'Wholesale print production, print-shop partnerships, and recurring commercial accounts with Stevdan Graphics in Hicksville.',
+      'Wholesale print production, print-shop partnerships, and recurring commercial accounts. Stevdan Graphics ships nationwide.',
     path: '/wholesale.html',
     h1: 'Wholesale and partnerships',
     kicker: 'Business',
@@ -730,8 +730,8 @@ write(
     <label><span>ZIP code</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
     <fieldset>
       <legend>Shipping</legend>
-      <label class="choice"><input type="radio" name="ship" value="pickup" checked> Pickup at 459 S Broadway, Hicksville, free</label>
-      <label class="choice"><input type="radio" name="ship" value="ground"> Ground, $8.95 (free at $75 print total)</label>
+      <label class="choice"><input type="radio" name="ship" value="ground" checked> Ground, ships nationwide, $8.95 (free at $75)</label>
+      <label class="choice"><input type="radio" name="ship" value="pickup"> Pickup at the shop, free</label>
       <label class="choice"><input type="radio" name="ship" value="faster"> Faster, $18.95</label>
     </fieldset>
     <p id="checkout-total" class="price" aria-live="polite"></p>
@@ -759,16 +759,16 @@ write(
 )
 
 const indexable = [
-  ['/', 'Commercial Printing in Hicksville | Stevdan Graphics', 'Stevdan Graphics prints, signs, and brands from Hicksville, NY. Your vision. Our print. Digital, large-format, and custom graphics.'],
+  ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics. Business cards, signs, banners, and packaging ship nationwide across the United States.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
-  ['/services.html', 'Printing and Signage Services | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing from Stevdan Graphics in Hicksville.'],
-  ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel at the Stevdan Graphics shop in Hicksville.'],
-  ['/wholesale.html', 'Wholesale Printing Partnerships | Stevdan Graphics', 'Wholesale print production, print-shop partnerships, and recurring commercial accounts with Stevdan Graphics in Hicksville.'],
+  ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
+  ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.'],
+  ['/wholesale.html', 'Wholesale Printing Partnerships | Stevdan Graphics', 'Wholesale print production, print-shop partnerships, and recurring commercial accounts. Stevdan Graphics ships nationwide.'],
   ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.'],
   ...products.map((product) => [`/${product.slug}.html`, product.title, product.description]),
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
-  ['/shipping.html', 'Pickup and Shipping | Stevdan Graphics', 'Pick up print orders free at 459 S Broadway, Hicksville, NY, or ship them in the U.S. Ground shipping is $8.95 and free at $75.'],
+  ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
 ]
 for (const [path, title, description] of indexable) remember(title, description, path)
