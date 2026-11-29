@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ship a Print Order | Stevdan Graphics</title>
-  <meta name="description" content="Enter a U.S. shipping address for your Stevdan Graphics order. Card payment is not charged on this version.">
+  <title>Checkout, Cash on Delivery | Stevdan Graphics</title>
+  <meta name="description" content="Enter a U.S. address and pay cash on delivery. Stevdan Graphics does not charge a card on this order.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://stevdanprints.com/checkout.html">
-  <meta property="og:title" content="Ship a Print Order | Stevdan Graphics">
-  <meta property="og:description" content="Enter a U.S. shipping address for your Stevdan Graphics order. Card payment is not charged on this version.">
+  <meta property="og:title" content="Checkout, Cash on Delivery | Stevdan Graphics">
+  <meta property="og:description" content="Enter a U.S. address and pay cash on delivery. Stevdan Graphics does not charge a card on this order.">
   <meta property="og:url" content="https://stevdanprints.com/checkout.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://stevdanprints.com/og/mark.svg">
@@ -38,26 +38,38 @@
 </header>
 <main id="main">
 <article class="wrap sheet">
-  <h1>Shipping address</h1>
-  <p class="lede">The job ticket stays in this browser. Card payment is not connected, so placing the order does not charge you.</p>
+  <h1>Checkout</h1>
+  <p class="lede">Review the print, enter where it goes, and pay cash on delivery. A card is not charged.</p>
   <form id="checkout" class="checkout">
     <div id="checkout-lines"></div>
-    <label><span>Name</span><input name="name" autocomplete="name" required></label>
-    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
-    <label><span>Street</span><input name="street" autocomplete="address-line1" required></label>
-    <label><span>City</span><input name="city" autocomplete="address-level2" required></label>
-    <label><span>State</span><input name="state" autocomplete="address-level1" maxlength="2" placeholder="NY" required></label>
-    <label><span>ZIP code</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
+    <fieldset>
+      <legend>Contact</legend>
+      <label><span>Name</span><input name="name" autocomplete="name" required></label>
+      <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    </fieldset>
     <fieldset>
       <legend>Shipping</legend>
       <label class="choice"><input type="radio" name="ship" value="ground" checked> Ground, ships nationwide, $8.95 (free at $75)</label>
       <label class="choice"><input type="radio" name="ship" value="pickup"> Pickup at the shop, free</label>
       <label class="choice"><input type="radio" name="ship" value="faster"> Faster, $18.95</label>
     </fieldset>
+    <fieldset id="address-fields">
+      <legend>Ship to</legend>
+      <label><span>Street</span><input name="street" autocomplete="address-line1" required></label>
+      <label><span>City</span><input name="city" autocomplete="address-level2" required></label>
+      <label><span>State</span><input name="state" autocomplete="address-level1" maxlength="2" placeholder="NY" required></label>
+      <label><span>ZIP code</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
+    </fieldset>
+    <fieldset>
+      <legend>Payment</legend>
+      <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery. Pay when the order arrives.</span></label>
+      <label class="choice"><input type="radio" name="pay" value="card" disabled> Card. Closed for this test.</label>
+    </fieldset>
     <p id="checkout-total" class="price" aria-live="polite"></p>
+    <p id="checkout-due" class="note"></p>
     <p id="checkout-error" class="error" role="alert"></p>
-    <button class="button" type="submit">Place the order</button>
+    <button class="button" type="submit">Place cash on delivery order</button>
   </form>
 </article>
 </main>

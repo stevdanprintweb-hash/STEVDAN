@@ -1,3 +1,5 @@
+import { EMAIL } from './data/catalog.js'
+
 const CART_KEY = 'stevdan-cart'
 const ORDER_KEY = 'stevdan-order'
 const GROUND = 8.95
@@ -167,6 +169,40 @@ function lineMarkup(item, { removable = false } = {}) {
   </article>`
 }
 
+function ticketMail(order, copy) {
+  const lines = [
+    order.id,
+    order.paymentLabel,
+    `${copy.due} ${money(order.total)}`,
+    '',
+    ...order.items.map(
+      (item) =>
+        `${item.name} · ${item.design} · ${item.size} · ${item.stock} · qty ${item.qty} · ${money(item.price)}`,
+    ),
+    '',
+    order.customer.name,
+    order.customer.street,
+    `${order.customer.city}, ${order.customer.state} ${order.customer.zip}`,
+    `${order.customer.email} · ${order.customer.phone}`,
+  ]
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(`Print order ${order.id}`)}&body=${encodeURIComponent(lines.join('\n'))}`
+}
+
+function paymentCopy(method) {
+  if (method === 'pickup') {
+    return {
+      label: 'Cash at pickup. Pay when you collect the order at the shop.',
+      due: 'Due at pickup',
+      ticket: 'Pay this amount in cash when you pick up the order at 459 S Broadway, Hicksville. No card was charged.',
+    }
+  }
+  return {
+    label: 'Cash on delivery. Pay when the order arrives.',
+    due: 'Due on delivery',
+    ticket: 'Pay this amount in cash when the order is delivered. No card was charged.',
+  }
+}
+
 const cartRoot = document.querySelector('#cart-root')
 if (cartRoot) {
   const empty = document.querySelector('#cart-empty')
@@ -184,6 +220,7 @@ if (cartRoot) {
     cartRoot.innerHTML = `${items.map((item) => lineMarkup(item, { removable: true })).join('')}
       <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
       <p class="price">Print ${money(total)} + shipping ${money(shipping)} = ${money(total + shipping)}</p>
+      <p>Payment at checkout is cash on delivery.</p>
       <div class="actions">
         <a class="button" href="/checkout.html">Checkout</a>
         <a class="button ghost" href="/shop.html">Keep shopping</a>
@@ -202,7 +239,10 @@ const checkout = document.querySelector('#checkout')
 if (checkout) {
   const lines = document.querySelector('#checkout-lines')
   const totalNode = document.querySelector('#checkout-total')
+  const dueNode = document.querySelector('#checkout-due')
   const errorNode = document.querySelector('#checkout-error')
+  const addressFields = document.querySelector('#address-fields')
+  const codLabel = document.querySelector('#cod-label')
   const items = readCart()
   if (!items.length) {
     lines.innerHTML = '<p>The order is empty. <a href="/business-cards.html">Choose a product</a>.</p>'
@@ -211,11 +251,28 @@ if (checkout) {
     lines.innerHTML = items.map(lineMarkup).join('')
   }
 
+  const shipMethod = () => {
+    const value = checkout.ship.value
+    if (value === 'faster' || value === 'pickup') return value
+    return 'ground'
+  }
+
   const paintTotal = () => {
-    const method = checkout.ship.value
+    const method = shipMethod()
+    const copy = paymentCopy(method)
     const goods = subtotal(readCart())
     const shipping = shipCost(goods, method)
-    totalNode.textContent = `Print ${money(goods)} + shipping ${money(shipping)} = ${money(goods + shipping)}`
+    const due = goods + shipping
+    const pickup = method === 'pickup'
+    addressFields.hidden = pickup
+    for (const input of addressFields.querySelectorAll('input')) {
+      input.required = !pickup
+      input.disabled = pickup
+    }
+    codLabel.textContent = copy.label
+    checkout.querySelector('button').textContent = pickup ? 'Place cash at pickup order' : 'Place cash on delivery order'
+    totalNode.textContent = `Print ${money(goods)} + shipping ${money(shipping)} = ${money(due)}`
+    dueNode.textContent = `${copy.due}: ${money(due)}. No card is charged.`
   }
   checkout.addEventListener('change', paintTotal)
   paintTotal()
@@ -228,6 +285,10 @@ if (checkout) {
       return
     }
     const data = new FormData(checkout)
+    if (data.get('pay') !== 'cod') {
+      errorNode.textContent = 'Choose cash on delivery. Card payment is closed for this test.'
+      return
+    }
     const customer = {
       name: String(data.get('name') || '').trim(),
       email: String(data.get('email') || '').trim(),
@@ -241,7 +302,7 @@ if (checkout) {
     if (!customer.name) problems.push('Add the name for the shipment.')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) problems.push('Add a real email address.')
     if (customer.phone.replace(/\D/g, '').length < 10) problems.push('Add a phone number.')
-    const method = data.get('ship') === 'faster' ? 'faster' : data.get('ship') === 'ground' ? 'ground' : 'pickup'
+    const method = shipMethod()
     if (method === 'pickup') {
       customer.street = '459 S Broadway'
       customer.city = 'Hicksville'
@@ -263,13 +324,18 @@ if (checkout) {
       items: current,
       customer,
       method,
+      payment: 'cod',
+      paymentLabel: method === 'pickup' ? 'Cash at pickup' : 'Cash on delivery',
       shipping,
-      total: goods + shipping,
+      total: Math.round((goods + shipping) * 100) / 100,
       placedAt: new Date().toISOString(),
     }
-    sessionStorage.setItem(ORDER_KEY, JSON.stringify(order))
+    const saved = JSON.stringify(order)
+    sessionStorage.setItem(ORDER_KEY, saved)
+    localStorage.setItem(ORDER_KEY, saved)
     localStorage.removeItem(CART_KEY)
     paintCount([])
+    errorNode.textContent = ''
     window.location.href = '/order.html'
   })
 }
@@ -278,7 +344,7 @@ const orderRoot = document.querySelector('#order-root')
 if (orderRoot && document.querySelector('body') && window.location.pathname.endsWith('/order.html')) {
   let order = null
   try {
-    order = JSON.parse(sessionStorage.getItem(ORDER_KEY) || 'null')
+    order = JSON.parse(sessionStorage.getItem(ORDER_KEY) || localStorage.getItem(ORDER_KEY) || 'null')
   } catch {
     order = null
   }
@@ -288,14 +354,19 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
       timeStyle: 'short',
       timeZone: 'America/New_York',
     }).format(new Date(order.placedAt))
-    orderRoot.innerHTML = `<p class="kicker">Saved in this browser</p>
+    const copy = paymentCopy(order.method)
+    orderRoot.innerHTML = `<p class="kicker">Order placed</p>
       <p class="price">${esc(order.id)}</p>
-      <p>Saved ${esc(when)} Eastern. You were not charged. Card payment is not connected on this version.</p>
+      <p>Placed ${esc(when)} Eastern.</p>
       ${order.items.map(lineMarkup).join('')}
-      <h2>Ship to</h2>
+      <h2>${order.method === 'pickup' ? 'Pickup' : 'Ship to'}</h2>
       <p>${esc(order.customer.name)}<br>${esc(order.customer.street)}<br>${esc(order.customer.city)}, ${esc(order.customer.state)} ${esc(order.customer.zip)}</p>
       <p>${esc(order.customer.email)} · ${esc(order.customer.phone)}</p>
-      <p>Delivery: ${order.method === 'faster' ? 'Faster' : order.method === 'ground' ? 'Ground' : 'Pickup at 459 S Broadway, Hicksville'}, ${money(order.shipping)}</p>
-      <p class="price">Total ${money(order.total)}</p>`
+      <p>Delivery: ${order.method === 'faster' ? 'Faster' : order.method === 'ground' ? 'Ground' : 'Pickup at the shop'}, ${money(order.shipping)}</p>
+      <h2>Payment</h2>
+      <p>${esc(order.paymentLabel || 'Cash on delivery')}</p>
+      <p>${esc(copy.ticket)}</p>
+      <p class="price">${esc(copy.due)} ${money(order.total)}</p>
+      <p><a class="button" href="${ticketMail(order, copy)}">Send this ticket to the shop</a></p>`
   }
 }

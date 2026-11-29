@@ -292,7 +292,9 @@ input, select, textarea {
   padding: 0.55rem 0.65rem;
 }
 textarea { min-height: 6.5rem; resize: vertical; }
-fieldset { border: 1px solid var(--line); margin: 0.8rem 0; }
+fieldset { border: 1px solid var(--line); margin: 0.8rem 0; padding: 0.8rem 1rem 0.4rem; }
+.checkout input { scroll-margin-top: 7rem; }
+legend { font-weight: 700; padding: 0 0.3rem; }
 .price, .line-price { font-family: var(--serif); font-size: 2rem; margin: 0.4rem 0; }
 .note, .error { color: var(--muted); }
 .error:not(:empty) { color: var(--press); }
