@@ -184,6 +184,8 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.8rem; }
   padding: 1rem;
   min-height: 11rem;
 }
+.store-card .shot { display: block; background: #efeae2; overflow: hidden; }
+.store-card .shot svg { width: 100%; height: 150px; display: block; }
 .store-card span { letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.72rem; color: #7a68b5; }
 .store-card strong { font-family: var(--serif); font-size: 1.6rem; letter-spacing: -0.04em; }
 .store-card p { margin: 0; color: var(--muted); }

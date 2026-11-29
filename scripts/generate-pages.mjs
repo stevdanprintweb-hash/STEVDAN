@@ -50,23 +50,68 @@ function range(product) {
   return { low: Math.min(...values), high: Math.max(...values) }
 }
 
-function designSvg(kind, color) {
-  const ink = '#2a2158'
-  const paper = '#f7f4ff'
-  if (kind === 'name') {
-    return `<svg viewBox="0 0 280 160" role="img" aria-label="Example name card for Stevdan Graphics"><rect width="280" height="160" fill="${paper}"/><rect x="16" y="22" width="36" height="6" fill="${color}"/><text x="16" y="58" fill="${ink}" font-family="Georgia, serif" font-size="22">Stevdan Graphics</text><text x="16" y="82" fill="${color}" font-family="Arial, sans-serif" font-size="11" letter-spacing="1.5">YOUR VISION. OUR PRINT.</text><text x="16" y="112" fill="${ink}" font-family="Arial, sans-serif" font-size="13">(646) 796-8947</text><text x="16" y="132" fill="${ink}" font-family="Arial, sans-serif" font-size="12">gstevdan@gmail.com</text></svg>`
+function productScenes(slug) {
+  const frame = (label, inner) =>
+    `<svg viewBox="0 0 320 200" role="img" aria-label="${label}"><rect width="320" height="200" fill="#efeae2"/>${inner}</svg>`
+  const scenes = {
+    'business-cards': [
+      ['Stack', frame('Stack of business cards', '<rect x="78" y="36" width="150" height="92" rx="6" fill="#f7f4ff" transform="rotate(-8 150 80)"/><rect x="86" y="58" width="150" height="92" rx="6" fill="#3c2778"/><rect x="102" y="78" width="72" height="10" rx="2" fill="#f7f4ff"/><rect x="102" y="96" width="46" height="6" fill="#d7cef5"/>')],
+      ['Single', frame('Single business card', '<rect x="70" y="58" width="180" height="100" rx="8" fill="#fff"/><rect x="86" y="76" width="64" height="64" rx="6" fill="#e23b2f"/><rect x="162" y="84" width="70" height="8" fill="#1c1612"/><rect x="162" y="100" width="52" height="6" fill="#8a8178"/>')],
+      ['Pair', frame('Two business cards', '<rect x="40" y="70" width="110" height="70" rx="6" fill="#1c1612"/><rect x="168" y="60" width="110" height="70" rx="6" fill="#f4efe6" stroke="#1c1612"/><circle cx="210" cy="95" r="16" fill="#3c2778"/>')],
+    ],
+    postcards: [
+      ['Photo', frame('Photo postcard', '<rect x="36" y="40" width="248" height="130" rx="4" fill="#fff"/><rect x="48" y="52" width="110" height="106" fill="#2f6f8f"/><circle cx="96" cy="96" r="22" fill="#f2d27a"/><rect x="172" y="70" width="90" height="8" fill="#1c1612"/><rect x="172" y="88" width="70" height="6" fill="#8a8178"/>')],
+      ['Note', frame('Note postcard', '<rect x="36" y="40" width="248" height="130" rx="4" fill="#f7f1e4"/><rect x="56" y="62" width="120" height="10" fill="#1c1612"/><rect x="56" y="84" width="160" height="6" fill="#8a8178"/><rect x="56" y="100" width="140" height="6" fill="#8a8178"/>')],
+      ['Bold', frame('Bold postcard', '<rect x="36" y="40" width="248" height="130" rx="4" fill="#e23b2f"/><rect x="56" y="78" width="150" height="16" fill="#fff"/><rect x="56" y="104" width="90" height="8" fill="#f2d27a"/>')],
+    ],
+    'die-cut-postcards': [
+      ['Circle', frame('Circle die-cut card', '<circle cx="160" cy="104" r="70" fill="#3c2778"/><circle cx="160" cy="104" r="28" fill="#f7f4ff"/>')],
+      ['Ticket', frame('Ticket-shaped card', '<rect x="48" y="58" width="224" height="96" rx="18" fill="#f4efe6"/><circle cx="48" cy="106" r="16" fill="#efeae2"/><circle cx="272" cy="106" r="16" fill="#efeae2"/><rect x="78" y="86" width="120" height="10" fill="#1c1612"/>')],
+      ['Arch', frame('Arch die-cut card', '<path d="M70 160 V90 a90 70 0 0 1 180 0 V160 Z" fill="#2f6f8f"/><rect x="110" y="108" width="100" height="10" fill="#fff"/>')],
+    ],
+    flyers: [
+      ['Sheet', frame('Flyer sheet', '<rect x="108" y="24" width="104" height="156" fill="#fff"/><rect x="108" y="24" width="104" height="48" fill="#3c2778"/><rect x="120" y="88" width="80" height="6" fill="#1c1612"/><rect x="120" y="102" width="64" height="5" fill="#8a8178"/><rect x="120" y="116" width="72" height="5" fill="#8a8178"/>')],
+      ['Sale', frame('Sale flyer', '<rect x="108" y="24" width="104" height="156" fill="#e23b2f"/><circle cx="160" cy="96" r="28" fill="#f2d27a"/><rect x="124" y="136" width="72" height="8" fill="#fff"/>')],
+      ['Half', frame('Half-letter flyer', '<rect x="118" y="30" width="84" height="146" fill="#f7f4ff"/><rect x="130" y="48" width="60" height="40" fill="#2f6f8f"/><rect x="130" y="102" width="60" height="5" fill="#1c1612"/><rect x="130" y="114" width="48" height="5" fill="#8a8178"/>')],
+    ],
+    posters: [
+      ['Wall', frame('Poster on a wall', '<rect x="96" y="18" width="128" height="164" fill="#1c1612"/><rect x="108" y="30" width="104" height="140" fill="#f2d27a"/><rect x="122" y="86" width="76" height="12" fill="#1c1612"/>')],
+      ['Photo', frame('Photo poster', '<rect x="96" y="18" width="128" height="164" fill="#2f6f8f"/><circle cx="160" cy="84" r="28" fill="#f2d27a"/><rect x="118" y="132" width="84" height="8" fill="#fff"/>')],
+      ['Type', frame('Type poster', '<rect x="96" y="18" width="128" height="164" fill="#f7f4ff"/><rect x="114" y="48" width="92" height="14" fill="#3c2778"/><rect x="114" y="74" width="70" height="8" fill="#1c1612"/><rect x="114" y="92" width="84" height="8" fill="#1c1612"/>')],
+    ],
+    stickers: [
+      ['Dots', frame('Round stickers', '<circle cx="110" cy="100" r="48" fill="#e23b2f"/><circle cx="200" cy="92" r="40" fill="#3c2778"/><circle cx="168" cy="140" r="28" fill="#f2d27a"/>')],
+      ['Sheet', frame('Sticker sheet', '<rect x="70" y="36" width="180" height="130" rx="6" fill="#fff"/><rect x="88" y="54" width="36" height="36" rx="4" fill="#2f6f8f"/><rect x="136" y="54" width="36" height="36" rx="4" fill="#e23b2f"/><rect x="184" y="54" width="36" height="36" rx="4" fill="#3c2778"/><rect x="88" y="104" width="36" height="36" rx="18" fill="#f2d27a"/><rect x="136" y="104" width="36" height="36" rx="18" fill="#1c1612"/>')],
+      ['Label', frame('Die-cut label', '<rect x="70" y="70" width="180" height="64" rx="32" fill="#f4efe6" stroke="#1c1612" stroke-width="3"/><rect x="96" y="94" width="90" height="8" fill="#1c1612"/>')],
+    ],
+    banners: [
+      ['Vinyl', frame('Vinyl banner with grommets', '<rect x="24" y="70" width="272" height="64" fill="#3c2778"/><circle cx="40" cy="86" r="5" fill="#efeae2"/><circle cx="280" cy="86" r="5" fill="#efeae2"/><circle cx="40" cy="118" r="5" fill="#efeae2"/><circle cx="280" cy="118" r="5" fill="#efeae2"/><rect x="70" y="94" width="140" height="12" fill="#fff"/>')],
+      ['Street', frame('Outdoor banner', '<rect x="24" y="64" width="272" height="72" fill="#e23b2f"/><rect x="48" y="88" width="160" height="12" fill="#fff"/><rect x="48" y="108" width="90" height="8" fill="#f2d27a"/>')],
+      ['White', frame('White banner', '<rect x="24" y="70" width="272" height="64" fill="#fff" stroke="#1c1612"/><circle cx="40" cy="86" r="4" fill="#1c1612"/><circle cx="280" cy="118" r="4" fill="#1c1612"/><rect x="60" y="94" width="120" height="10" fill="#1c1612"/>')],
+    ],
+    stationery: [
+      ['Letter', frame('Letterhead and envelope', '<rect x="48" y="36" width="120" height="150" fill="#fff"/><rect x="64" y="52" width="70" height="8" fill="#3c2778"/><rect x="64" y="70" width="88" height="4" fill="#cfc6bc"/><rect x="150" y="78" width="130" height="86" fill="#f4efe6" stroke="#1c1612"/><polygon points="150,78 215,118 280,78" fill="#e7dfd4"/>')],
+      ['Set', frame('Stationery set', '<rect x="40" y="48" width="100" height="120" fill="#f7f4ff"/><rect x="120" y="64" width="100" height="120" fill="#fff"/><rect x="190" y="80" width="90" height="70" fill="#3c2778"/>')],
+      ['Note', frame('Note card', '<rect x="70" y="48" width="180" height="110" rx="4" fill="#fff"/><rect x="88" y="68" width="80" height="8" fill="#1c1612"/><rect x="88" y="88" width="120" height="5" fill="#8a8178"/>')],
+    ],
+    'window-graphics': [
+      ['Glass', frame('Storefront window graphic', '<rect x="70" y="28" width="180" height="150" fill="#d7e6ee"/><rect x="86" y="44" width="148" height="118" fill="#2f6f8f"/><rect x="110" y="90" width="100" height="12" fill="#fff"/>')],
+      ['Decal', frame('Window decal', '<rect x="90" y="30" width="140" height="146" fill="#eef5f8"/><circle cx="160" cy="100" r="40" fill="#e23b2f"/><rect x="124" y="146" width="72" height="8" fill="#1c1612"/>')],
+      ['Hours', frame('Hours panel on glass', '<rect x="96" y="28" width="128" height="150" fill="#f7f4ff"/><rect x="110" y="48" width="100" height="8" fill="#3c2778"/><rect x="110" y="70" width="80" height="5" fill="#1c1612"/><rect x="110" y="84" width="80" height="5" fill="#1c1612"/><rect x="110" y="98" width="80" height="5" fill="#1c1612"/>')],
+    ],
+    packaging: [
+      ['Mailer', frame('Mailer box', '<polygon points="70,90 160,50 250,90 160,130" fill="#c4a574"/><polygon points="70,90 160,130 160,170 70,130" fill="#a88858"/><polygon points="250,90 160,130 160,170 250,130" fill="#8c6d42"/>')],
+      ['Sleeve', frame('Slip sleeve', '<rect x="78" y="48" width="164" height="110" rx="6" fill="#3c2778"/><rect x="98" y="78" width="90" height="12" fill="#f7f4ff"/>')],
+      ['Label', frame('Product label on a box', '<rect x="90" y="40" width="140" height="120" fill="#e7d7b8"/><rect x="112" y="62" width="96" height="70" rx="4" fill="#fff"/><rect x="124" y="80" width="72" height="8" fill="#e23b2f"/>')],
+    ],
   }
-  if (kind === 'services') {
-    return `<svg viewBox="0 0 280 160" role="img" aria-label="Example services card for Stevdan Graphics"><rect width="280" height="160" fill="${color}"/><text x="18" y="42" fill="${paper}" font-family="Georgia, serif" font-size="20">Stevdan</text><text x="18" y="68" fill="${paper}" font-family="Arial, sans-serif" font-size="13">Design</text><text x="18" y="88" fill="${paper}" font-family="Arial, sans-serif" font-size="13">Print</text><text x="18" y="108" fill="${paper}" font-family="Arial, sans-serif" font-size="13">Signage</text><text x="18" y="128" fill="${paper}" font-family="Arial, sans-serif" font-size="13">Brand</text><text x="120" y="128" fill="${paper}" font-family="Arial, sans-serif" font-size="12">Ships nationwide</text></svg>`
-  }
-  return `<svg viewBox="0 0 280 160" role="img" aria-label="Example split card for Stevdan Graphics"><rect width="108" height="160" fill="${color}"/><rect x="108" width="172" height="160" fill="${paper}"/><text x="18" y="78" fill="${paper}" font-family="Georgia, serif" font-size="28">SG</text><text x="124" y="58" fill="${ink}" font-family="Georgia, serif" font-size="16">Stevdan Graphics</text><text x="124" y="82" fill="${color}" font-family="Arial, sans-serif" font-size="11">YOUR VISION. OUR PRINT.</text><text x="124" y="112" fill="${ink}" font-family="Arial, sans-serif" font-size="12">Cards · Signs · Banners</text><text x="124" y="132" fill="${ink}" font-family="Arial, sans-serif" font-size="12">(646) 796-8947</text></svg>`
+  return (scenes[slug] || scenes['business-cards']).map(([name, svg]) => ({
+    id: name.toLowerCase(),
+    name,
+    note: 'Picture of the product. Your file replaces it.',
+    svg,
+  }))
 }
-
-const designs = [
-  ['name', 'Name card', 'Example: company name, tagline, phone, and email.'],
-  ['services', 'Services', 'Example: design, print, signage, and brand.'],
-  ['mark', 'Split mark', 'Example: initials on one side, contact line on the other.'],
-]
 
 function jsonLd(data) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
@@ -240,10 +285,10 @@ function storeCards() {
   return products
     .map((product) => {
       const { low } = range(product)
+      const picture = productScenes(product.slug)[0].svg
       return `<a class="store-card" href="/${product.slug}.html">
-        <span>Ships nationwide</span>
+        <span class="shot">${picture}</span>
         <strong>${esc(product.name)}</strong>
-        <p>${esc(product.blurb)}</p>
         <em>From $${money(low)}</em>
       </a>`
     })
@@ -343,12 +388,12 @@ function productPage(product) {
   const qtyOptions = Object.keys(product.base)
     .map((qty, index) => `<option value="${qty}"${index === 0 ? ' selected' : ''}>${qty}</option>`)
     .join('')
-  const designButtons = designs
+  const designButtons = productScenes(product.slug)
     .map(
-      ([id, name, note]) => `<button class="design" type="button" data-design="${id}" data-design-name="${esc(name)}" aria-pressed="false">
-        ${designSvg(id, product.color)}
-        <span>${esc(name)}</span>
-        <small>${esc(note)}</small>
+      (scene) => `<button class="design" type="button" data-design="${scene.id}" data-design-name="${esc(scene.name)}" aria-pressed="false">
+        ${scene.svg}
+        <span>${esc(scene.name)}</span>
+        <small>${esc(scene.note)}</small>
       </button>`,
     )
     .join('')
@@ -397,7 +442,7 @@ function productPage(product) {
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
     <div>
       <h2 id="examples">Choose an example or upload your file</h2>
-      <p class="note">These three pieces use Stevdan Graphics details so you can see the layout. Your own file replaces them.</p>
+      <p class="note">These pictures show the product. They are examples, not your name. Upload a file to replace them.</p>
       <div class="designs">${designButtons}</div>
       <label class="upload">
         <span>Upload a PDF, PNG, or JPG</span>
