@@ -418,6 +418,51 @@ export const guides = [
       ['Black type', 'Build small black type as black only, not as a mix of cyan, magenta, yellow, and black. A four-color black can look blurry.'],
     ],
   },
+  {
+    slug: 'banner-sizes',
+    title: 'Banner Size Guide',
+    h1: 'Banner size guide',
+    description:
+      'Choose a 2 by 4 foot or 3 by 6 foot vinyl banner, set the file at 100 ppi, and keep type 1 inch inside the hem and grommets.',
+    lede: 'The priced banners are 2 by 4 feet and 3 by 6 feet. A custom size can be written in the notes and is confirmed before printing.',
+    steps: [
+      ['2 by 4 feet', 'A table banner or a small storefront. At 100 pixels per inch the file is 2400 by 4800 pixels.'],
+      ['3 by 6 feet', 'The larger size on the price list. At 100 pixels per inch the file is 3600 by 7200 pixels.'],
+      ['Hem and grommets', 'Keep type about 1 inch inside the edge. The hem and grommets take that border.'],
+      ['Material', 'The priced banners are 13 oz vinyl with a hem and grommets.'],
+      ['Order', 'Open the banner page, pick a size, and upload the file or start from an example.'],
+    ],
+  },
+  {
+    slug: 'window-graphic-install',
+    title: 'Window Graphic Installation',
+    h1: 'How to install a window graphic',
+    description:
+      'Measure the glass, clean it, and apply clear film or white vinyl from the center out. Installation is done at the storefront.',
+    lede: 'The film ships to you. Putting it on the glass is a separate step at the storefront. Measure the pane, not the whole building.',
+    steps: [
+      ['Measure the glass', 'Width and height of the pane. The priced panels are 24 by 36 inches and 48 by 36 inches.'],
+      ['Clear film or white vinyl', 'Clear film leaves the window visible around the print. White vinyl reads like a solid sign on the glass.'],
+      ['Clean the glass', 'Wash the pane and let it dry. Dust under the film shows up as a bubble.'],
+      ['Apply it', 'Start at the center and smooth toward the edges. A squeegee pushes out the water or the air.'],
+      ['File', 'A PNG with a real transparent background, or a PDF. A JPG will print its background as white.'],
+    ],
+  },
+  {
+    slug: 'matte-vs-gloss',
+    title: 'Matte vs Gloss Paper',
+    h1: 'Matte vs gloss paper',
+    description:
+      'Matte paper hides glare. Gloss paper makes photos look brighter. The size of the piece does not change, only the surface.',
+    lede: 'Matte and gloss are surfaces, not different sizes. Pick matte when people handle the piece. Pick gloss when the photograph matters more.',
+    steps: [
+      ['Matte', 'Little shine. Fingerprints and glare show less. Photos look softer than they do on gloss.'],
+      ['Gloss', 'Shiny. Photographs and solid colors look brighter. Lights reflect off the sheet.'],
+      ['Cards', 'Both are available on 16 pt cardstock. 32 pt is the thick card. Spot UV adds shine on part of a card.'],
+      ['Flyers and posters', 'Flyers use 100 lb text in gloss or matte. Posters use satin or gloss. Satin is the quieter poster surface.'],
+      ['The file', 'The same PDF prints on either surface. You do not rebuild the file when you change the stock.'],
+    ],
+  },
 ]
 
 export const shopNav = [
