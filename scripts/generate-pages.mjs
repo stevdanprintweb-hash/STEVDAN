@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { answers } from '../src/data/answers.js'
+import { nyPlaces } from '../src/data/ny-places.js'
 import { EMAIL, SHOP, SITE, SITE_NAME, guides, products, shopNav } from '../src/data/catalog.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -151,7 +152,7 @@ function header() {
     .map(([href, label]) => `<a href="${href}">${label}</a>`)
     .join('')
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="promise">Ships nationwide · Free ground shipping at $75 · Design on the page or upload a file</div>
+<div class="promise">Press in Hicksville · New York City and New York State ship from here · Nationwide too</div>
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/"><img src="/logo.svg" alt="Stevdan Graphics" width="210" height="48"></a>
@@ -179,7 +180,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/long-island.html">Long Island</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
   </div>
 </footer>
 <script type="module" src="/src/shop.js"></script>`
@@ -240,9 +241,14 @@ function orgSchema() {
       addressCountry: 'US',
     },
     hasMap: SHOP.maps,
-    areaServed: { '@type': 'Country', name: 'United States' },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Long Island' },
+      { '@type': 'City', name: 'New York City' },
+      { '@type': 'State', name: 'New York' },
+      { '@type': 'Country', name: 'United States' },
+    ],
     description:
-      'Stevdan Graphics ships commercial printing, large-format graphics, signage, and custom branding nationwide across the United States.',
+      'Stevdan Graphics prints in Hicksville on Long Island, ships to New York City and New York State, and also ships across the United States.',
   }
 }
 
@@ -300,9 +306,9 @@ function homePage() {
   const faqs = homeFaqs()
   return shell(
     {
-      title: 'Commercial Printing, Ships Nationwide | Stevdan Graphics',
+      title: 'Printing in New York | Stevdan Graphics',
       description:
-        'Order commercial printing from Stevdan Graphics. Business cards, signs, banners, and packaging ship nationwide across the United States.',
+        'Stevdan Graphics prints in Hicksville on Long Island. New York City and New York State orders ship from that shop. Pickup is free. The rest of the U.S. ships.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
@@ -343,6 +349,19 @@ function homePage() {
     <p><strong>Design or upload</strong><span>Three layouts, or your PDF, PNG, or JPG.</span></p>
     <p><strong>Live price</strong><span>Size, stock, sides, corners, and quantity.</span></p>
     <p><strong>Ships nationwide</strong><span>Free ground shipping at $75.</span></p>
+  </div>
+</section>
+<section class="wrap band" aria-labelledby="ny-heading">
+  <h2 id="ny-heading">New York first</h2>
+  <p>The press is in Hicksville. Long Island jobs can be picked up there. New York City and the rest of New York State are shipped from that shop. Other states use the same ground shipping after New York.</p>
+  <div class="text-links">
+    <a href="/hicksville.html">Hicksville</a>
+    <a href="/nassau-county.html">Nassau</a>
+    <a href="/suffolk-county.html">Suffolk</a>
+    <a href="/long-island.html">Long Island</a>
+    <a href="/new-york-city.html">New York City</a>
+    <a href="/new-york.html">New York State</a>
+    <a href="/new-york-places.html">All New York places</a>
   </div>
 </section>
 <section class="wrap band" aria-labelledby="trades-heading">
@@ -1051,6 +1070,85 @@ function tradePage(trade) {
 for (const trade of trades) write(`${trade.slug}.html`, tradePage(trade))
 
 write(
+  'new-york-city.html',
+  simplePage({
+    title: 'Printing for New York City | Stevdan Graphics',
+    description:
+      'New York City print jobs are made in Hicksville and shipped to the five boroughs. There is no borough shop. Pickup is on Long Island.',
+    path: '/new-york-city.html',
+    h1: 'Printing for New York City',
+    kicker: 'New York City',
+    body: `<p class="lede">There is no Stevdan shop in Manhattan, Brooklyn, Queens, the Bronx, or Staten Island. The press is in Hicksville. A city order is shipped there, or you pick it up on Long Island.</p>
+<h2>The five boroughs</h2>
+<ul class="steps">
+  <li><strong>Manhattan</strong><span>Cards, menus, and window film ship to the address. A banner ships in a tube or flat. Nobody delivers it the same day from a Manhattan store.</span></li>
+  <li><strong>Brooklyn</strong><span>Same rule as Manhattan. Ground shipping is $8.95 and free when the print total is $75.</span></li>
+  <li><strong>Queens</strong><span>Queens is the closest borough to the Hicksville shop. It is still a shipment unless you drive to 459 S Broadway for pickup.</span></li>
+  <li><strong>The Bronx</strong><span>Ground shipping from Hicksville. Pickup is not in the Bronx.</span></li>
+  <li><strong>Staten Island</strong><span>Ground shipping from Hicksville. The ferry is not a delivery route we run.</span></li>
+</ul>
+<p>Restaurants, agents, contractors, and salons in the city use the same products as everywhere else. Start with <a href="/restaurants.html">restaurants</a>, <a href="/real-estate.html">real estate</a>, <a href="/contractors.html">contractors</a>, or <a href="/salons.html">salons</a>.</p>
+<p><a href="/long-island.html">Long Island pickup</a> is the other choice. <a href="/new-york.html">The rest of New York State</a> ships the same way.</p>`,
+  }),
+)
+
+write(
+  'new-york.html',
+  simplePage({
+    title: 'Printing for New York State | Stevdan Graphics',
+    description:
+      'New York State print orders ship from Hicksville on Long Island. Pickup is only at that shop. Ground shipping is $8.95 and free at $75.',
+    path: '/new-york.html',
+    h1: 'Printing for New York State',
+    kicker: 'New York',
+    body: `<p class="lede">Outside New York City and Long Island, the order still comes from the Hicksville press. There is no second shop upstate. Ground shipping is the same price as a city shipment.</p>
+<h2>How the state is served</h2>
+<ul class="steps">
+  <li><strong>Long Island</strong><span>Nassau and Suffolk can pick up at 459 S Broadway, Hicksville, NY 11801, when the job is ready. That is the only pickup counter. <a href="/long-island.html">Long Island details</a>.</span></li>
+  <li><strong>New York City</strong><span>The five boroughs are shipped. There is no borough counter. <a href="/new-york-city.html">New York City details</a>.</span></li>
+  <li><strong>Hudson Valley, Albany, Syracuse, Rochester, and Buffalo</strong><span>These orders ship ground. We do not run a truck to those cities. Faster shipping is $18.95 and is a carrier upgrade, not a local route.</span></li>
+</ul>
+<p>After New York, the same ground service is what reaches the rest of the United States. New York is the first place the press serves because the shop is here.</p>
+<p>Every New York place we spell out is on <a href="/new-york-places.html">the New York list</a>. Hicksville is the shop. The boroughs and the upstate regions ship from there.</p>
+<p><a class="button" href="/shop.html">See the products</a></p>`,
+  }),
+)
+
+const placeLinks = nyPlaces.map((place) => `<a href="/${place.slug}.html">${esc(place.h1)}</a>`).join('')
+for (const place of nyPlaces) {
+  const points = place.points
+    .map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`)
+    .join('')
+  write(
+    `${place.slug}.html`,
+    simplePage({
+      title: place.title,
+      description: place.description,
+      path: `/${place.slug}.html`,
+      h1: place.h1,
+      kicker: place.kicker,
+      body: `<p class="lede">${esc(place.lede)}</p>
+<ul class="steps">${points}</ul>
+<p>Order from the <a href="/shop.html">product list</a>. Read the <a href="/policies.html">proof and reprint policy</a>. The shop phone is <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>.</p>
+<p><a href="/new-york-places.html">All New York places</a> · <a href="/hicksville.html">Hicksville shop</a> · <a href="/new-york-city.html">New York City</a> · <a href="/long-island.html">Long Island</a></p>`,
+    }),
+  )
+}
+write(
+  'new-york-places.html',
+  simplePage({
+    title: 'New York Print Places | Stevdan Graphics',
+    description:
+      'Hicksville is the shop. Nassau can pick up. Suffolk, New York City, and the rest of New York State are shipped from that press.',
+    path: '/new-york-places.html',
+    h1: 'New York places we print for',
+    kicker: 'New York',
+    body: `<p class="lede">These pages are different because the service is different. Hicksville is the counter. Nassau can drive there. Everywhere else in New York is a shipment from that shop.</p>
+<div class="text-links answers-index">${placeLinks}<a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a></div>`,
+  }),
+)
+
+write(
   'policies.html',
   simplePage({
     title: 'Proof and Reprint Policy | Stevdan Graphics',
@@ -1074,13 +1172,17 @@ write(
 
 const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
-  ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics. Business cards, signs, banners, and packaging ship nationwide across the United States.'],
+  ['/', 'Printing in New York | Stevdan Graphics', 'Stevdan Graphics prints in Hicksville on Long Island. New York City and New York State orders ship from that shop. Pickup is free. The rest of the U.S. ships.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.'],
   ['/wholesale.html', 'Wholesale Printing Partnerships | Stevdan Graphics', 'Wholesale print production, print-shop partnerships, and recurring commercial accounts. Stevdan Graphics ships nationwide.'],
   ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.'],
   ...trades.map((trade) => [`/${trade.slug}.html`, trade.title, trade.description]),
+  ['/new-york-city.html', 'Printing for New York City | Stevdan Graphics', 'New York City print jobs are made in Hicksville and shipped to the five boroughs. There is no borough shop. Pickup is on Long Island.'],
+  ['/new-york.html', 'Printing for New York State | Stevdan Graphics', 'New York State print orders ship from Hicksville on Long Island. Pickup is only at that shop. Ground shipping is $8.95 and free at $75.'],
+  ['/new-york-places.html', 'New York Print Places | Stevdan Graphics', 'Hicksville is the shop. Nassau can pick up. Suffolk, New York City, and the rest of New York State are shipped from that press.'],
+  ...nyPlaces.map((place) => [`/${place.slug}.html`, place.title, place.description]),
   ...products.map((product) => [`/${product.slug}.html`, product.title, product.description]),
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
