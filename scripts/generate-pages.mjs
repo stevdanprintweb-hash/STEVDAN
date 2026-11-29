@@ -53,64 +53,75 @@ function range(product) {
 }
 
 function productScenes(slug) {
+  const tx = (x, y, size, fill, text, weight = 700) =>
+    `<text x="${x}" y="${y}" fill="${fill}" font-family="Arial, sans-serif" font-size="${size}" font-weight="${weight}">${String(text).replace(/&/g, '&amp;')}</text>`
   const frame = (label, inner) =>
     `<svg viewBox="0 0 320 200" role="img" aria-label="${label}"><rect width="320" height="200" fill="#efeae2"/>${inner}</svg>`
+  const card = (name, role, phone, color) =>
+    frame(
+      `${name} business card`,
+      `<rect x="58" y="46" width="204" height="116" rx="8" fill="#fff" filter=""/>
+       <rect x="58" y="46" width="12" height="116" fill="${color}"/>
+       ${tx(86, 92, 20, '#14120f', name)}
+       ${tx(86, 114, 12, '#5c5348', role, 500)}
+       ${tx(86, 140, 12, color, phone, 600)}`,
+    )
   const scenes = {
     'business-cards': [
-      ['Stack', frame('Stack of business cards', '<rect x="78" y="36" width="150" height="92" rx="6" fill="#f7f4ff" transform="rotate(-8 150 80)"/><rect x="86" y="58" width="150" height="92" rx="6" fill="#3c2778"/><rect x="102" y="78" width="72" height="10" rx="2" fill="#f7f4ff"/><rect x="102" y="96" width="46" height="6" fill="#d7cef5"/>')],
-      ['Single', frame('Single business card', '<rect x="70" y="58" width="180" height="100" rx="8" fill="#fff"/><rect x="86" y="76" width="64" height="64" rx="6" fill="#e23b2f"/><rect x="162" y="84" width="70" height="8" fill="#1c1612"/><rect x="162" y="100" width="52" height="6" fill="#8a8178"/>')],
-      ['Pair', frame('Two business cards', '<rect x="40" y="70" width="110" height="70" rx="6" fill="#1c1612"/><rect x="168" y="60" width="110" height="70" rx="6" fill="#f4efe6" stroke="#1c1612"/><circle cx="210" cy="95" r="16" fill="#3c2778"/>')],
+      ['Ellis Lane', 'Maya Ellis, broker · Hicksville', card('Ellis Lane', 'Real estate', '516-555-0148', '#3c2778')],
+      ['Harbor & Rye', 'Restaurant card · both sides', card('Harbor & Rye', 'Hicksville dining', '516-555-0194', '#9d2458')],
+      ['Keel Site Co', 'Contractor card · 16 pt', card('Keel Site Co', 'Site work', '516-555-0172', '#0c7c86')],
     ],
     postcards: [
-      ['Photo', frame('Photo postcard', '<rect x="36" y="40" width="248" height="130" rx="4" fill="#fff"/><rect x="48" y="52" width="110" height="106" fill="#2f6f8f"/><circle cx="96" cy="96" r="22" fill="#f2d27a"/><rect x="172" y="70" width="90" height="8" fill="#1c1612"/><rect x="172" y="88" width="70" height="6" fill="#8a8178"/>')],
-      ['Note', frame('Note postcard', '<rect x="36" y="40" width="248" height="130" rx="4" fill="#f7f1e4"/><rect x="56" y="62" width="120" height="10" fill="#1c1612"/><rect x="56" y="84" width="160" height="6" fill="#8a8178"/><rect x="56" y="100" width="140" height="6" fill="#8a8178"/>')],
-      ['Bold', frame('Bold postcard', '<rect x="36" y="40" width="248" height="130" rx="4" fill="#e23b2f"/><rect x="56" y="78" width="150" height="16" fill="#fff"/><rect x="56" y="104" width="90" height="8" fill="#f2d27a"/>')],
+      ['Ellis Lane', 'Just listed · 4 × 6 in', frame('Ellis Lane postcard', `<rect x="28" y="42" width="264" height="124" rx="4" fill="#fff"/><rect x="28" y="42" width="108" height="124" fill="#3c2778"/>${tx(152, 92, 18, '#14120f', 'Just listed')}${tx(152, 114, 13, '#5c5348', 'Ellis Lane', 500)}${tx(152, 138, 12, '#3c2778', '4 x 6 in', 600)}`)],
+      ['Harbor & Rye', 'Sunday supper mailer', frame('Harbor and Rye postcard', `<rect x="28" y="42" width="264" height="124" rx="4" fill="#9d2458"/>${tx(48, 100, 26, '#fffaf2', 'Harbor & Rye')}${tx(48, 128, 14, '#d4a017', 'Sunday supper', 600)}`)],
+      ['Keel Site Co', 'Open house for the job site', frame('Keel Site postcard', `<rect x="28" y="42" width="264" height="124" rx="4" fill="#0c7c86"/>${tx(48, 100, 24, '#fffaf2', 'Keel Site Co')}${tx(48, 128, 14, '#f4efe6', 'Now hiring crews', 500)}`)],
     ],
     'die-cut-postcards': [
-      ['Circle', frame('Circle die-cut card', '<circle cx="160" cy="104" r="70" fill="#3c2778"/><circle cx="160" cy="104" r="28" fill="#f7f4ff"/>')],
-      ['Ticket', frame('Ticket-shaped card', '<rect x="48" y="58" width="224" height="96" rx="18" fill="#f4efe6"/><circle cx="48" cy="106" r="16" fill="#efeae2"/><circle cx="272" cy="106" r="16" fill="#efeae2"/><rect x="78" y="86" width="120" height="10" fill="#1c1612"/>')],
-      ['Arch', frame('Arch die-cut card', '<path d="M70 160 V90 a90 70 0 0 1 180 0 V160 Z" fill="#2f6f8f"/><rect x="110" y="108" width="100" height="10" fill="#fff"/>')],
+      ['Harbor & Rye', 'Circle coaster card', frame('Harbor and Rye die-cut', `<circle cx="160" cy="104" r="72" fill="#9d2458"/>${tx(108, 100, 16, '#fffaf2', 'Harbor')}${tx(124, 122, 14, '#d4a017', '& Rye')}`)],
+      ['Ellis Lane', 'Key-tag card', frame('Ellis Lane ticket card', `<rect x="46" y="62" width="228" height="84" rx="20" fill="#3c2778"/><circle cx="46" cy="104" r="14" fill="#efeae2"/><circle cx="274" cy="104" r="14" fill="#efeae2"/>${tx(78, 100, 16, '#fffaf2', 'Ellis Lane')}${tx(78, 122, 12, '#d4a017', 'Open Sunday', 500)}`)],
+      ['Marlowe Room', 'Arch appointment card', frame('Marlowe Room arch card', `<path d="M78 156 V96 a82 64 0 0 1 164 0 V156 Z" fill="#14120f"/>${tx(112, 118, 16, '#fffaf2', 'Marlowe')}${tx(128, 140, 13, '#d4a017', 'Room', 500)}`)],
     ],
     flyers: [
-      ['Sheet', frame('Flyer sheet', '<rect x="108" y="24" width="104" height="156" fill="#fff"/><rect x="108" y="24" width="104" height="48" fill="#3c2778"/><rect x="120" y="88" width="80" height="6" fill="#1c1612"/><rect x="120" y="102" width="64" height="5" fill="#8a8178"/><rect x="120" y="116" width="72" height="5" fill="#8a8178"/>')],
-      ['Sale', frame('Sale flyer', '<rect x="108" y="24" width="104" height="156" fill="#e23b2f"/><circle cx="160" cy="96" r="28" fill="#f2d27a"/><rect x="124" y="136" width="72" height="8" fill="#fff"/>')],
-      ['Half', frame('Half-letter flyer', '<rect x="118" y="30" width="84" height="146" fill="#f7f4ff"/><rect x="130" y="48" width="60" height="40" fill="#2f6f8f"/><rect x="130" y="102" width="60" height="5" fill="#1c1612"/><rect x="130" y="114" width="48" height="5" fill="#8a8178"/>')],
+      ['Harbor & Rye', 'Dinner menu · 8.5 × 11', frame('Harbor and Rye menu', `<rect x="104" y="18" width="112" height="164" fill="#fff"/><rect x="104" y="18" width="112" height="46" fill="#9d2458"/>${tx(118, 46, 13, '#fffaf2', 'Harbor & Rye')}${tx(118, 88, 14, '#14120f', 'Dinner')}${tx(118, 110, 11, '#5c5348', 'Mains from $18', 500)}${tx(118, 128, 11, '#5c5348', 'Hicksville', 500)}`)],
+      ['Ellis Lane', 'Listing flyer · both sides', frame('Ellis Lane flyer', `<rect x="104" y="18" width="112" height="164" fill="#f7f4ff"/><rect x="116" y="34" width="88" height="52" fill="#3c2778"/>${tx(116, 112, 13, '#14120f', 'Ellis Lane')}${tx(116, 132, 11, '#5c5348', '3 bed · Nassau', 500)}${tx(116, 150, 11, '#3c2778', 'Open Sunday', 600)}`)],
+      ['Parcel & Pine', 'Pack-in card · half letter', frame('Parcel and Pine flyer', `<rect x="118" y="22" width="84" height="156" fill="#fffaf2"/><rect x="118" y="22" width="84" height="28" fill="#0c7c86"/>${tx(126, 42, 11, '#fffaf2', 'Parcel')}${tx(126, 78, 13, '#14120f', '& Pine')}${tx(126, 102, 10, '#5c5348', 'Inside the box', 500)}`)],
     ],
     posters: [
-      ['Wall', frame('Poster on a wall', '<rect x="96" y="18" width="128" height="164" fill="#1c1612"/><rect x="108" y="30" width="104" height="140" fill="#f2d27a"/><rect x="122" y="86" width="76" height="12" fill="#1c1612"/>')],
-      ['Photo', frame('Photo poster', '<rect x="96" y="18" width="128" height="164" fill="#2f6f8f"/><circle cx="160" cy="84" r="28" fill="#f2d27a"/><rect x="118" y="132" width="84" height="8" fill="#fff"/>')],
-      ['Type', frame('Type poster', '<rect x="96" y="18" width="128" height="164" fill="#f7f4ff"/><rect x="114" y="48" width="92" height="14" fill="#3c2778"/><rect x="114" y="74" width="70" height="8" fill="#1c1612"/><rect x="114" y="92" width="84" height="8" fill="#1c1612"/>')],
+      ['Harbor & Rye', 'Tonight’s special · 18 × 24', frame('Harbor and Rye poster', `<rect x="98" y="14" width="124" height="172" fill="#9d2458"/>${tx(112, 70, 16, '#fffaf2', 'Tonight')}${tx(112, 96, 18, '#d4a017', 'Harbor')}${tx(112, 122, 14, '#fffaf2', '& Rye', 500)}${tx(112, 156, 12, '#fffaf2', '18 x 24 in', 500)}`)],
+      ['Keel Site Co', 'Job board · 24 × 36', frame('Keel Site poster', `<rect x="98" y="14" width="124" height="172" fill="#0c7c86"/>${tx(110, 78, 16, '#fffaf2', 'Keel Site')}${tx(110, 104, 13, '#f4efe6', 'Now hiring', 500)}${tx(110, 150, 12, '#fffaf2', '24 x 36 in', 500)}`)],
+      ['Marlowe Room', 'Price list · satin', frame('Marlowe Room poster', `<rect x="98" y="14" width="124" height="172" fill="#fffaf2"/><rect x="98" y="14" width="124" height="36" fill="#14120f"/>${tx(110, 38, 13, '#d4a017', 'Marlowe')}${tx(112, 90, 16, '#14120f', 'Cut  $48')}${tx(112, 116, 16, '#14120f', 'Color $92')}${tx(112, 156, 12, '#5c5348', 'Satin poster', 500)}`)],
     ],
     stickers: [
-      ['Dots', frame('Round stickers', '<circle cx="110" cy="100" r="48" fill="#e23b2f"/><circle cx="200" cy="92" r="40" fill="#3c2778"/><circle cx="168" cy="140" r="28" fill="#f2d27a"/>')],
-      ['Sheet', frame('Sticker sheet', '<rect x="70" y="36" width="180" height="130" rx="6" fill="#fff"/><rect x="88" y="54" width="36" height="36" rx="4" fill="#2f6f8f"/><rect x="136" y="54" width="36" height="36" rx="4" fill="#e23b2f"/><rect x="184" y="54" width="36" height="36" rx="4" fill="#3c2778"/><rect x="88" y="104" width="36" height="36" rx="18" fill="#f2d27a"/><rect x="136" y="104" width="36" height="36" rx="18" fill="#1c1612"/>')],
-      ['Label', frame('Die-cut label', '<rect x="70" y="70" width="180" height="64" rx="32" fill="#f4efe6" stroke="#1c1612" stroke-width="3"/><rect x="96" y="94" width="90" height="8" fill="#1c1612"/>')],
+      ['Harbor & Rye', 'Jar label · 2 × 2 in', frame('Harbor and Rye sticker', `<circle cx="160" cy="104" r="62" fill="#9d2458"/>${tx(118, 100, 16, '#fffaf2', 'Harbor')}${tx(132, 122, 14, '#d4a017', '& Rye')}`)],
+      ['Parcel & Pine', 'Box seal · clear vinyl', frame('Parcel and Pine sticker', `<rect x="78" y="62" width="164" height="76" rx="38" fill="#fff" stroke="#0c7c86" stroke-width="4"/>${tx(104, 96, 16, '#0c7c86', 'Parcel')}${tx(118, 118, 14, '#14120f', '& Pine', 600)}`)],
+      ['Keel Site Co', 'Hard-hat mark · 3 × 3', frame('Keel Site sticker', `<circle cx="118" cy="104" r="46" fill="#0c7c86"/><circle cx="202" cy="104" r="40" fill="#14120f"/>${tx(92, 108, 12, '#fffaf2', 'KEEL')}${tx(178, 108, 12, '#d4a017', 'SITE')}`)],
     ],
     banners: [
-      ['Vinyl', frame('Vinyl banner with grommets', '<rect x="24" y="70" width="272" height="64" fill="#3c2778"/><circle cx="40" cy="86" r="5" fill="#efeae2"/><circle cx="280" cy="86" r="5" fill="#efeae2"/><circle cx="40" cy="118" r="5" fill="#efeae2"/><circle cx="280" cy="118" r="5" fill="#efeae2"/><rect x="70" y="94" width="140" height="12" fill="#fff"/>')],
-      ['Street', frame('Outdoor banner', '<rect x="24" y="64" width="272" height="72" fill="#e23b2f"/><rect x="48" y="88" width="160" height="12" fill="#fff"/><rect x="48" y="108" width="90" height="8" fill="#f2d27a"/>')],
-      ['White', frame('White banner', '<rect x="24" y="70" width="272" height="64" fill="#fff" stroke="#1c1612"/><circle cx="40" cy="86" r="4" fill="#1c1612"/><circle cx="280" cy="118" r="4" fill="#1c1612"/><rect x="60" y="94" width="120" height="10" fill="#1c1612"/>')],
+      ['Keel Site Co', '2 × 4 ft · hem and grommets', frame('Keel Site banner', `<rect x="18" y="68" width="284" height="68" fill="#0c7c86"/><circle cx="34" cy="84" r="4" fill="#efeae2"/><circle cx="286" cy="84" r="4" fill="#efeae2"/><circle cx="34" cy="120" r="4" fill="#efeae2"/><circle cx="286" cy="120" r="4" fill="#efeae2"/>${tx(56, 100, 22, '#fffaf2', 'Keel Site Co')}${tx(56, 122, 12, '#d4a017', 'Site banner', 500)}`)],
+      ['Harbor & Rye', '3 × 6 ft storefront', frame('Harbor and Rye banner', `<rect x="18" y="64" width="284" height="76" fill="#9d2458"/>${tx(40, 100, 26, '#fffaf2', 'Harbor & Rye')}${tx(40, 124, 13, '#d4a017', 'Open for dinner', 500)}`)],
+      ['Ellis Lane', 'Open house banner', frame('Ellis Lane banner', `<rect x="18" y="68" width="284" height="68" fill="#3c2778"/>${tx(40, 100, 22, '#fffaf2', 'Ellis Lane')}${tx(40, 122, 13, '#d4a017', 'Open Sunday 1–3', 500)}`)],
     ],
     stationery: [
-      ['Letter', frame('Letterhead and envelope', '<rect x="48" y="36" width="120" height="150" fill="#fff"/><rect x="64" y="52" width="70" height="8" fill="#3c2778"/><rect x="64" y="70" width="88" height="4" fill="#cfc6bc"/><rect x="150" y="78" width="130" height="86" fill="#f4efe6" stroke="#1c1612"/><polygon points="150,78 215,118 280,78" fill="#e7dfd4"/>')],
-      ['Set', frame('Stationery set', '<rect x="40" y="48" width="100" height="120" fill="#f7f4ff"/><rect x="120" y="64" width="100" height="120" fill="#fff"/><rect x="190" y="80" width="90" height="70" fill="#3c2778"/>')],
-      ['Note', frame('Note card', '<rect x="70" y="48" width="180" height="110" rx="4" fill="#fff"/><rect x="88" y="68" width="80" height="8" fill="#1c1612"/><rect x="88" y="88" width="120" height="5" fill="#8a8178"/>')],
+      ['Ellis Lane', 'Letterhead · 70 lb writing', frame('Ellis Lane letterhead', `<rect x="46" y="28" width="128" height="156" fill="#fff"/>${tx(62, 56, 14, '#3c2778', 'Ellis Lane')}${tx(62, 76, 10, '#5c5348', 'Hicksville', 500)}<rect x="168" y="78" width="112" height="78" fill="#f4efe6" stroke="#14120f"/><polygon points="168,78 224,112 280,78" fill="#e7dfd4"/>${tx(188, 128, 11, '#14120f', 'Ellis Lane', 600)}`)],
+      ['Harbor & Rye', 'Note card for reservations', frame('Harbor and Rye note', `<rect x="48" y="48" width="224" height="108" rx="4" fill="#fff"/>${tx(68, 92, 22, '#9d2458', 'Harbor & Rye')}${tx(68, 118, 13, '#5c5348', 'Table for two', 500)}`)],
+      ['Parcel & Pine', 'Packing list sheet', frame('Parcel and Pine letterhead', `<rect x="70" y="24" width="120" height="156" fill="#fffaf2"/><rect x="70" y="24" width="120" height="22" fill="#0c7c86"/>${tx(82, 40, 12, '#fffaf2', 'Parcel & Pine')}${tx(82, 72, 11, '#5c5348', 'Packed in NY', 500)}`)],
     ],
     'window-graphics': [
-      ['Glass', frame('Storefront window graphic', '<rect x="70" y="28" width="180" height="150" fill="#d7e6ee"/><rect x="86" y="44" width="148" height="118" fill="#2f6f8f"/><rect x="110" y="90" width="100" height="12" fill="#fff"/>')],
-      ['Decal', frame('Window decal', '<rect x="90" y="30" width="140" height="146" fill="#eef5f8"/><circle cx="160" cy="100" r="40" fill="#e23b2f"/><rect x="124" y="146" width="72" height="8" fill="#1c1612"/>')],
-      ['Hours', frame('Hours panel on glass', '<rect x="96" y="28" width="128" height="150" fill="#f7f4ff"/><rect x="110" y="48" width="100" height="8" fill="#3c2778"/><rect x="110" y="70" width="80" height="5" fill="#1c1612"/><rect x="110" y="84" width="80" height="5" fill="#1c1612"/><rect x="110" y="98" width="80" height="5" fill="#1c1612"/>')],
+      ['Harbor & Rye', 'Clear film on the glass', frame('Harbor and Rye window', `<rect x="78" y="24" width="164" height="156" fill="#d7e6ee"/><rect x="92" y="40" width="136" height="124" fill="#9d2458"/>${tx(104, 100, 16, '#fffaf2', 'Harbor')}${tx(118, 124, 16, '#d4a017', '& Rye')}`)],
+      ['Marlowe Room', 'White vinyl hours panel', frame('Marlowe Room window', `<rect x="96" y="22" width="128" height="160" fill="#eef5f8"/><rect x="108" y="40" width="104" height="124" fill="#fff"/>${tx(118, 68, 13, '#14120f', 'Marlowe')}${tx(118, 96, 12, '#5c5348', 'Tue–Sat', 500)}${tx(118, 116, 12, '#5c5348', '10–7', 500)}${tx(118, 142, 11, '#9d2458', 'Walk in', 600)}`)],
+      ['Ellis Lane', 'Office glass · 24 × 36', frame('Ellis Lane window', `<rect x="100" y="20" width="120" height="164" fill="#d5e4ee"/><rect x="112" y="36" width="96" height="132" fill="#3c2778"/>${tx(122, 96, 13, '#fffaf2', 'Ellis')}${tx(122, 116, 13, '#d4a017', 'Lane')}${tx(122, 146, 11, '#fffaf2', '24 x 36', 500)}`)],
     ],
     packaging: [
-      ['Mailer', frame('Mailer box', '<polygon points="70,90 160,50 250,90 160,130" fill="#c4a574"/><polygon points="70,90 160,130 160,170 70,130" fill="#a88858"/><polygon points="250,90 160,130 160,170 250,130" fill="#8c6d42"/>')],
-      ['Sleeve', frame('Slip sleeve', '<rect x="78" y="48" width="164" height="110" rx="6" fill="#3c2778"/><rect x="98" y="78" width="90" height="12" fill="#f7f4ff"/>')],
-      ['Label', frame('Product label on a box', '<rect x="90" y="40" width="140" height="120" fill="#e7d7b8"/><rect x="112" y="62" width="96" height="70" rx="4" fill="#fff"/><rect x="124" y="80" width="72" height="8" fill="#e23b2f"/>')],
+      ['Parcel & Pine', 'Mailer · dieline in the notes', frame('Parcel and Pine mailer', `<polygon points="70,88 160,48 250,88 160,128" fill="#d4a017"/><polygon points="70,88 160,128 160,168 70,128" fill="#b88912"/><polygon points="250,88 160,128 160,168 250,128" fill="#8c6a10"/>${tx(118, 108, 14, '#14120f', 'Parcel')}`)],
+      ['Harbor & Rye', 'Sleeve for the bottle', frame('Harbor and Rye sleeve', `<rect x="86" y="46" width="148" height="112" rx="6" fill="#9d2458"/>${tx(104, 100, 16, '#fffaf2', 'Harbor')}${tx(118, 124, 14, '#d4a017', '& Rye')}`)],
+      ['Keel Site Co', 'Carton label', frame('Keel Site label', `<rect x="92" y="36" width="136" height="128" fill="#e7d7b8"/><rect x="108" y="56" width="104" height="88" fill="#fff"/>${tx(118, 92, 14, '#0c7c86', 'Keel Site')}${tx(118, 114, 11, '#5c5348', 'Job carton', 500)}`)],
     ],
   }
-  return (scenes[slug] || scenes['business-cards']).map(([name, svg]) => ({
-    id: name.toLowerCase(),
+  return (scenes[slug] || scenes['business-cards']).map(([name, note, svg]) => ({
+    id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
     name,
-    note: 'Picture of the product. Your file replaces it.',
+    note,
     svg,
   }))
 }
@@ -292,10 +303,12 @@ function storeCards() {
   return products
     .map((product) => {
       const { low } = range(product)
-      const picture = productScenes(product.slug)[0].svg
+      const scene = productScenes(product.slug)[0]
       return `<a class="store-card" href="/${product.slug}.html">
-        <span class="shot">${picture}</span>
+        <span class="shot">${scene.svg}</span>
         <strong>${esc(product.name)}</strong>
+        <p>${esc(scene.name)}</p>
+        <span>${esc(scene.note)}</span>
         <em>From $${money(low)}</em>
       </a>`
     })
@@ -378,6 +391,7 @@ function homePage() {
 </section>
 <section class="wrap band" aria-labelledby="shop-heading">
   <h2 id="shop-heading">Shop print</h2>
+  <p>Each picture is an example brand. Your file replaces it.</p>
   <div class="store-grid">${storeCards()}</div>
 </section>
 <section class="wrap band">
@@ -688,7 +702,7 @@ write(
     path: '/shop.html',
     h1: 'Print products, shipped nationwide',
     kicker: 'Shop',
-    body: `<p class="lede">Every product can start from a layout or your own file. Set the size, stock, sides, corners, quantity, and production speed. The price updates before the item goes in the cart.</p>
+    body: `<p class="lede">Every tile shows an example brand on the piece. Your file replaces it. Set the size, stock, sides, corners, quantity, and production speed. The price updates before the item goes in the cart.</p>
 <div class="store-grid">${storeCards()}</div>`,
   }),
 )
