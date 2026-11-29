@@ -31,13 +31,14 @@
     <a class="logo" href="/"><img src="/logo.svg" alt="Stevdan Graphics" width="210" height="48"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" aria-label="Company">
+      <a href="/shop.html">Shop</a>
       <a href="/about.html">About</a>
       <a href="/services.html">Services</a>
       <a href="/production.html">Production</a>
       <a href="/wholesale.html">Wholesale</a>
       <a href="/industries.html">Industries</a>
     </nav>
-    <a class="order-link" href="/cart.html">Order <span data-cart-count>0</span></a>
+    <a class="order-link" href="/cart.html">Cart <span data-cart-count>0</span></a>
   </div>
 </header>
 <main id="main">
@@ -75,6 +76,18 @@
       <label><span>Size</span><select name="size"><option value="4x6" data-note="4 in high × 6 in long fits USPS First-Class Mail card maximums. Thickness still has to be 0.007–0.016 in." selected>4 × 6 in</option><option value="5x7" data-note="Larger than the USPS card-price maximum, so it mails at letter or flat postage.">5 × 7 in</option></select></label>
       <p id="size-note" class="note">4 in high × 6 in long fits USPS First-Class Mail card maximums. Thickness still has to be 0.007–0.016 in.</p>
       <label><span>Stock</span><select name="stock"><option value="14pt-matte" selected>14 pt matte</option><option value="16pt-gloss">16 pt gloss</option></select></label>
+      <label><span>Sides</span><select name="sides">
+        <option value="front" data-factor="1" selected>Front only</option>
+        <option value="both" data-factor="1.6">Front and back</option>
+      </select></label>
+      <label><span>Corners</span><select name="corners">
+        <option value="square" data-factor="1" selected>Square</option>
+        <option value="rounded" data-factor="1.08">Rounded</option>
+      </select></label>
+      <label><span>Production</span><select name="turn">
+        <option value="standard" data-factor="1" selected>Standard, ships nationwide</option>
+        <option value="faster" data-factor="1.25">Faster production</option>
+      </select></label>
       <label><span>Quantity</span><select name="qty"><option value="100" selected>100</option><option value="250">250</option><option value="500">500</option><option value="1000">1000</option></select></label>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price">$<span id="price" aria-live="polite">32.00</span></p>

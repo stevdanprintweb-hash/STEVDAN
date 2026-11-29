@@ -108,13 +108,14 @@ function header() {
     <a class="logo" href="/"><img src="/logo.svg" alt="Stevdan Graphics" width="210" height="48"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" aria-label="Company">
+      <a href="/shop.html">Shop</a>
       <a href="/about.html">About</a>
       <a href="/services.html">Services</a>
       <a href="/production.html">Production</a>
       <a href="/wholesale.html">Wholesale</a>
       <a href="/industries.html">Industries</a>
     </nav>
-    <a class="order-link" href="/cart.html">Order <span data-cart-count>0</span></a>
+    <a class="order-link" href="/cart.html">Cart <span data-cart-count>0</span></a>
   </div>
 </header>`
 }
@@ -235,31 +236,21 @@ function write(path, html) {
   writeFileSync(file, html)
 }
 
-function homePage() {
-  const featuredSlugs = ['business-cards', 'window-graphics', 'packaging', 'banners']
-  const featured = featuredSlugs.map((slug) => products.find((product) => product.slug === slug)).filter(Boolean)
-  const rest = products.filter((product) => !featuredSlugs.includes(product.slug))
-  const sheets = featured
-    .map((product, index) => {
-      const { low } = range(product)
-      return `<a class="press-sheet" href="/${product.slug}.html">
-        <span>0${index + 1}</span>
-        <strong>${esc(product.h1)}</strong>
-        <small>${esc(product.blurb)}</small>
-        <em>From $${money(low)}</em>
-      </a>`
-    })
-    .join('')
-  const rows = rest
+function storeCards() {
+  return products
     .map((product) => {
       const { low } = range(product)
-      return `<a class="catalog-row" href="/${product.slug}.html">
-        <strong>${esc(product.h1)}</strong>
-        <span>${esc(product.blurb)}</span>
+      return `<a class="store-card" href="/${product.slug}.html">
+        <span>Ships nationwide</span>
+        <strong>${esc(product.name)}</strong>
+        <p>${esc(product.blurb)}</p>
         <em>From $${money(low)}</em>
       </a>`
     })
     .join('')
+}
+
+function homePage() {
   const faqs = homeFaqs()
   return shell(
     {
@@ -289,12 +280,9 @@ function homePage() {
     </ul>
   </div>
 </section>
-<section class="press-floor" aria-label="Featured print products">
-  ${sheets}
-</section>
-<section class="wrap band">
-  <h2>Order print</h2>
-  <div class="catalog-list">${rows}</div>
+<section class="wrap band" aria-labelledby="shop-heading">
+  <h2 id="shop-heading">Shop print</h2>
+  <div class="store-grid">${storeCards()}</div>
 </section>
 <section class="wrap band">
   <h2>How an order moves</h2>
@@ -415,6 +403,18 @@ function productPage(product) {
       <label><span>Size</span><select name="size">${sizeOptions}</select></label>
       <p id="size-note" class="note">${esc(product.sizes[0].note)}</p>
       <label><span>Stock</span><select name="stock">${stockOptions}</select></label>
+      <label><span>Sides</span><select name="sides">
+        <option value="front" data-factor="1" selected>Front only</option>
+        <option value="both" data-factor="1.6">Front and back</option>
+      </select></label>
+      ${['banners', 'posters', 'window-graphics', 'packaging'].includes(product.slug) ? '' : `<label><span>Corners</span><select name="corners">
+        <option value="square" data-factor="1" selected>Square</option>
+        <option value="rounded" data-factor="1.08">Rounded</option>
+      </select></label>`}
+      <label><span>Production</span><select name="turn">
+        <option value="standard" data-factor="1" selected>Standard, ships nationwide</option>
+        <option value="faster" data-factor="1.25">Faster production</option>
+      </select></label>
       <label><span>Quantity</span><select name="qty">${qtyOptions}</select></label>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
@@ -579,6 +579,20 @@ write(
     schemas: [faqSchema(allFaqs)],
     body: `${faqHtml(allFaqs)}
 <p><a href="/guides/print-ready-pdf.html">How to make a print-ready PDF</a></p>`,
+  }),
+)
+
+write(
+  'shop.html',
+  simplePage({
+    title: 'Print Products, Ships Nationwide | Stevdan Graphics',
+    description:
+      'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.',
+    path: '/shop.html',
+    h1: 'Print products, shipped nationwide',
+    kicker: 'Shop',
+    body: `<p class="lede">Every product can start from a layout or your own file. Set the size, stock, sides, corners, quantity, and production speed. The price updates before the item goes in the cart.</p>
+<div class="store-grid">${storeCards()}</div>`,
   }),
 )
 
@@ -759,6 +773,7 @@ write(
 )
 
 const indexable = [
+  ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
   ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics. Business cards, signs, banners, and packaging ship nationwide across the United States.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
