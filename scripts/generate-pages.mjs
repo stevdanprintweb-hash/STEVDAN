@@ -101,22 +101,22 @@ function head({ title, description, path, robots = 'index, follow', schemas = []
 }
 
 function header() {
+  const cats = shopNav
+    .map(([href, label]) => `<a href="${href}">${label}</a>`)
+    .join('')
   return `<a class="skip" href="#main">Skip to content</a>
+<div class="promise">Ships nationwide · Free ground shipping at $75 · Design on the page or upload a file</div>
 <header class="mast">
-  <div class="cmyk" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="bar">
     <a class="logo" href="/"><img src="/logo.svg" alt="Stevdan Graphics" width="210" height="48"></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Company">
-      <a href="/shop.html">Shop</a>
-      <a href="/about.html">About</a>
-      <a href="/services.html">Services</a>
-      <a href="/production.html">Production</a>
-      <a href="/wholesale.html">Wholesale</a>
-      <a href="/industries.html">Industries</a>
-    </nav>
+    <form class="find" action="/shop.html" role="search">
+      <label class="sr" for="q">Search products</label>
+      <input id="q" name="q" type="search" placeholder="Search cards, banners, stickers">
+    </form>
     <a class="order-link" href="/cart.html">Cart <span data-cart-count>0</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
+  <nav id="site-nav" class="cats" aria-label="Products">${cats}<a href="/about.html">About</a></nav>
 </header>`
 }
 
@@ -267,8 +267,8 @@ function homePage() {
       <h1>Commercial printing, shipped nationwide.</h1>
       <p class="lede">Stevdan Graphics prints business cards, signs, banners, window graphics, and packaging for companies across the United States. Upload a file or start from a layout. Ground shipping is $8.95, and free at $75.</p>
       <div class="actions">
-        <a class="button" href="/services.html">See the services</a>
-        <a class="button ghost" href="/business-cards.html">Start an order</a>
+        <a class="button" href="/shop.html">Shop all products</a>
+        <a class="button ghost" href="/business-cards.html">Start with cards</a>
       </div>
     </div>
     <ul class="pillars" aria-label="What we do">
@@ -278,6 +278,13 @@ function homePage() {
       <li>Brand</li>
       <li>Create</li>
     </ul>
+  </div>
+</section>
+<section class="trust" aria-label="How ordering works">
+  <div class="wrap trust-row">
+    <p><strong>Design or upload</strong><span>Three layouts, or your PDF, PNG, or JPG.</span></p>
+    <p><strong>Live price</strong><span>Size, stock, sides, corners, and quantity.</span></p>
+    <p><strong>Ships nationwide</strong><span>Free ground shipping at $75.</span></p>
   </div>
 </section>
 <section class="wrap band" aria-labelledby="shop-heading">

@@ -54,6 +54,18 @@ toggle?.addEventListener('click', () => {
 
 paintCount()
 
+const query = new URLSearchParams(window.location.search).get('q')?.trim().toLowerCase()
+const searchBox = document.querySelector('#q')
+if (searchBox && query) searchBox.value = query
+function filterCards(term) {
+  const needle = term.trim().toLowerCase()
+  document.querySelectorAll('.store-card').forEach((card) => {
+    card.hidden = needle.length > 0 && !card.textContent.toLowerCase().includes(needle)
+  })
+}
+if (query) filterCards(query)
+searchBox?.addEventListener('input', () => filterCards(searchBox.value))
+
 const builder = document.querySelector('#builder')
 if (builder) {
   const form = document.querySelector('#options')
