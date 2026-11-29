@@ -155,7 +155,7 @@ function header() {
     .map(([href, label]) => `<a href="${href}">${label}</a>`)
     .join('')
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="promise">Press in Hicksville · New York City and New York State ship from here · Nationwide too</div>
+<div class="promise">Ships nationwide · Free ground shipping at $75 · Design on the page or upload a file</div>
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/"><img src="/logo.svg" alt="Stevdan Graphics" width="210" height="48"></a>
@@ -259,13 +259,11 @@ function orgSchema() {
     },
     hasMap: SHOP.maps,
     areaServed: [
-      { '@type': 'AdministrativeArea', name: 'Long Island' },
-      { '@type': 'City', name: 'New York City' },
-      { '@type': 'State', name: 'New York' },
       { '@type': 'Country', name: 'United States' },
+      { '@type': 'State', name: 'New York' },
     ],
     description:
-      'Stevdan Graphics prints in Hicksville on Long Island, ships to New York City and New York State, and also ships across the United States.',
+      'Stevdan Graphics prints commercial work and ships it nationwide across the United States.',
   }
 }
 
@@ -325,9 +323,9 @@ function homePage() {
   const faqs = homeFaqs()
   return shell(
     {
-      title: 'Printing in New York | Stevdan Graphics',
+      title: 'Commercial Printing, Ships Nationwide | Stevdan Graphics',
       description:
-        'Stevdan Graphics prints in Hicksville on Long Island. New York City and New York State orders ship from that shop. Pickup is free. The rest of the U.S. ships.',
+        'Order commercial printing from Stevdan Graphics and ship it in the United States. Cards, banners, stickers, and packaging. Ground shipping is free at $75.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
@@ -337,7 +335,7 @@ function homePage() {
     <article class="slide is-on" data-slide style="--slide:#3c2778">
       <p class="kicker">February 1, 2027</p>
       <h1>Start your print order</h1>
-      <p>Stevdan Graphics is taking orders for that date. Pick the product, upload the file, and pay cash on delivery.</p>
+      <p>Pick the product, upload the file, and ship it anywhere in the United States. Pay cash on delivery.</p>
       <a class="button" href="/shop.html">Start an order</a>
     </article>
     <article class="slide" data-slide hidden style="--slide:#0c7c86">
@@ -367,12 +365,13 @@ function homePage() {
   <div class="wrap trust-row">
     <p><strong>Design or upload</strong><span>Three layouts, or your PDF, PNG, or JPG.</span></p>
     <p><strong>Live price</strong><span>Size, stock, sides, corners, and quantity.</span></p>
-    <p><strong>Ships nationwide</strong><span>Free ground shipping at $75.</span></p>
+    <p><strong>All 50 states</strong><span>Free ground shipping at $75.</span></p>
+    <p><strong>Reprint if we err</strong><span><a href="/policies.html">A press mistake is reprinted.</a></span></p>
   </div>
 </section>
 <section class="wrap band" aria-labelledby="ny-heading">
-  <h2 id="ny-heading">New York first</h2>
-  <p>The press is in Hicksville. Long Island jobs can be picked up there. New York City and the rest of New York State are shipped from that shop. Other states use the same ground shipping after New York.</p>
+  <h2 id="ny-heading">Ships to every state</h2>
+  <p>The order form takes a U.S. address. Ground shipping is $8.95 and free at $75. The same products go to New York and to the rest of the country. Pickup is available at the shop if you want it.</p>
   <div class="text-links">
     <a href="/hicksville.html">Hicksville</a>
     <a href="/nassau-county.html">Nassau</a>
@@ -1228,7 +1227,7 @@ write(
 
 const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
-  ['/', 'Printing in New York | Stevdan Graphics', 'Stevdan Graphics prints in Hicksville on Long Island. New York City and New York State orders ship from that shop. Pickup is free. The rest of the U.S. ships.'],
+  ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics and ship it in the United States. Cards, banners, stickers, and packaging. Ground shipping is free at $75.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.'],
