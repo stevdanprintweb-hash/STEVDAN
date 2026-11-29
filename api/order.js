@@ -82,6 +82,7 @@ export function readOrder(raw) {
       paymentLabel: body.method === 'pickup' ? 'Cash at pickup' : 'Cash on delivery',
       shipping,
       total,
+      placedAt: typeof body.placedAt === 'string' && !Number.isNaN(Date.parse(body.placedAt)) ? body.placedAt : '',
     },
   }
 }
@@ -109,71 +110,78 @@ export function messageFor(order, audience) {
     audience === 'shop'
       ? `${who.name} placed ${order.id}. Review the job below.`
       : `Thank you, ${who.name}. Order ${order.id} is saved. Pay cash. A card was not charged.`
+  const when = order.placedAt
+    ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/New_York' }).format(new Date(order.placedAt)) + ' Eastern'
+    : ''
   const itemRows = order.items
     .map(
-      (item) => `<tr><td colspan="4" style="padding:0 28px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:6px solid #3c2778;background:#ffffff;">
-          <tr>
-            <td style="padding:18px 16px 16px;font-family:Arial,Helvetica,sans-serif;">
-              <div style="font-size:11px;letter-spacing:2px;color:#7a68b5;">QTY ${esc(item.qty)}</div>
-              <div style="font-family:Georgia,serif;font-size:26px;line-height:1.05;color:#14120f;margin-top:4px;">${esc(item.name)}</div>
-              <div style="font-size:14px;line-height:1.45;color:#5c5348;margin-top:8px;">${esc(item.design)}<br>${esc(specLine(item))}${item.notes ? `<br>${esc(item.notes)}` : ''}</div>
-            </td>
-            <td align="right" valign="top" style="padding:18px 16px 16px;font-family:Georgia,serif;font-size:28px;color:#3c2778;white-space:nowrap;">${money(item.price)}</td>
-          </tr>
-        </table>
-      </td></tr>`,
+      (item) => `<tr>
+        <td style="padding:14px 0;border-bottom:1px solid #e6e0d6;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#14120f;vertical-align:top;">
+          <strong>${esc(item.name)}</strong><br>
+          <span style="color:#5c5348;font-size:13px;line-height:1.45;">${esc(item.design)}<br>Size: ${esc(item.size)}<br>Paper: ${esc(item.stock)}<br>Sides: ${esc(item.sides)}${item.corners ? `<br>Corners: ${esc(item.corners)}` : ''}${item.turn ? `<br>Production: ${esc(item.turn)}` : ''}${item.notes ? `<br>Notes: ${esc(item.notes)}` : ''}</span>
+        </td>
+        <td style="padding:14px 8px;border-bottom:1px solid #e6e0d6;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#14120f;text-align:center;vertical-align:top;">${esc(item.qty)}</td>
+        <td style="padding:14px 0;border-bottom:1px solid #e6e0d6;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#14120f;text-align:right;vertical-align:top;">${money(item.price)}</td>
+      </tr>`,
     )
     .join('')
   const html = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f0e6;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f0e6;">
-    <tr><td align="center" style="padding:20px 12px;">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#fffaf2;">
-        <tr>
-          <td width="150" height="10" bgcolor="#0c7c86" style="background:#0c7c86;font-size:0;line-height:0;">&nbsp;</td>
-          <td width="150" height="10" bgcolor="#9d2458" style="background:#9d2458;font-size:0;line-height:0;">&nbsp;</td>
-          <td width="150" height="10" bgcolor="#d4a017" style="background:#d4a017;font-size:0;line-height:0;">&nbsp;</td>
-          <td width="150" height="10" bgcolor="#14120f" style="background:#14120f;font-size:0;line-height:0;">&nbsp;</td>
-        </tr>
-        <tr><td colspan="4" bgcolor="#2a2158" style="background:#2a2158;padding:10px 28px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1px;color:#f4efe6;">Ships nationwide · Cash on delivery · Free ground shipping at $75</td></tr>
-        <tr><td colspan="4" bgcolor="#3c2778" style="background:#3c2778;padding:32px 28px 28px;">
-          <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:3px;color:#d4a017;">YOUR VISION. OUR PRINT.</p>
-          <p style="margin:12px 0 0;font-family:Georgia,serif;font-size:40px;line-height:0.98;color:#fffaf2;">${esc(headline)}</p>
-          <p style="margin:16px 0 0;font-family:Georgia,serif;font-size:32px;line-height:1;color:#d4a017;">${esc(order.id)}</p>
-          <p style="margin:12px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.45;color:#f4efe6;">${esc(intro)}</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f0e6;padding:24px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#ffffff;">
+        <tr><td bgcolor="#3c2778" style="background:#3c2778;padding:22px 32px;">
+          <div style="font-family:Georgia,serif;font-size:26px;color:#fffaf2;">Stevdan Graphics</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;color:#d4a017;margin-top:4px;">YOUR VISION. OUR PRINT.</div>
         </td></tr>
-        <tr><td colspan="4" height="18" style="font-size:0;line-height:0;">&nbsp;</td></tr>
-        ${itemRows}
-        <tr><td colspan="4" style="padding:16px 28px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#5c5348;">
-          Print ${money(goods)}<span style="color:#ddd4c4;"> · </span>${esc(deliveryLine(order))} ${money(order.shipping)}
+        <tr><td style="padding:28px 32px 8px;font-family:Arial,Helvetica,sans-serif;color:#14120f;">
+          <div style="font-size:22px;font-weight:700;">Thank you for your order</div>
+          <p style="margin:14px 0 0;font-size:16px;line-height:1.5;">Hi ${esc(who.name)},</p>
+          <p style="margin:10px 0 0;font-size:16px;line-height:1.5;">${audience === 'shop' ? `We received job ${esc(order.id)} from this customer.` : `We received your order and started the file check. Pay cash. A card was not charged.`}</p>
         </td></tr>
-        <tr><td colspan="4" style="padding:16px 28px 0;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-            <td bgcolor="#3c2778" style="background:#3c2778;padding:22px 20px;">
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;color:#d4a017;">${esc(dueLabel).toUpperCase()}</div>
-              <div style="font-family:Georgia,serif;font-size:48px;line-height:1;color:#fffaf2;margin-top:6px;">${money(order.total)}</div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#f4efe6;margin-top:8px;">${esc(order.paymentLabel)}. No card was charged.</div>
-            </td>
-          </tr></table>
+        <tr><td style="padding:8px 32px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f4ff;border:1px solid #e4dcf6;">
+            <tr><td style="padding:14px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#5c5348;">Order number</td></tr>
+            <tr><td style="padding:0 16px 14px;font-family:Georgia,serif;font-size:28px;color:#3c2778;">${esc(order.id)}</td></tr>
+          </table>
         </td></tr>
-        <tr><td colspan="4" style="padding:16px 28px 24px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-            <td width="48%" valign="top" bgcolor="#0c7c86" style="background:#0c7c86;padding:18px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#fffaf2;">
-              <div style="font-size:11px;letter-spacing:2px;">${order.method === 'pickup' ? 'PICKUP' : 'SHIP TO'}</div>
-              <div style="font-family:Georgia,serif;font-size:22px;line-height:1.1;margin:6px 0;">${esc(who.name)}</div>
-              ${esc(who.street)}<br>${esc(who.city)}, ${esc(who.state)} ${esc(who.zip)}<br>${esc(who.email)}<br>${esc(who.phone)}
-            </td>
-            <td width="4%"></td>
-            <td width="48%" valign="top" bgcolor="#9d2458" style="background:#9d2458;padding:18px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#fffaf2;">
-              <div style="font-size:11px;letter-spacing:2px;">PAYMENT</div>
-              <div style="font-family:Georgia,serif;font-size:22px;line-height:1.1;margin:6px 0;">${esc(order.paymentLabel)}</div>
-              Pay when it arrives.<br>No card is charged.<br>(646) 796-8947
-            </td>
-          </tr></table>
+        <tr><td style="padding:18px 32px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#14120f;">
+          <strong>What happens next</strong>
+          <ol style="margin:8px 0 0;padding-left:18px;">
+            <li>This email confirms the order.</li>
+            <li>We check the file. If bleed or a cut path is missing, we email you before printing.</li>
+            <li>${order.method === 'pickup' ? 'We email you when the order is ready for pickup at 459 S Broadway, Hicksville.' : 'We email you again when the order ships.'}</li>
+          </ol>
         </td></tr>
-        <tr><td colspan="4" bgcolor="#14120f" style="background:#14120f;padding:20px 28px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#f4f0e6;">
-          Stevdan Graphics, Inc.<br>459 S Broadway, Hicksville, NY 11801<br>
-          <a href="https://stevdanprints.com" style="color:#d4a017;text-decoration:none;">stevdanprints.com</a>
+        <tr><td style="padding:18px 32px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#5c5348;">
+          ${when ? `Order date: ${esc(when)}<br>` : ''}Delivery: ${esc(deliveryLine(order))}<br>Payment: ${esc(order.paymentLabel)}
+        </td></tr>
+        <tr><td style="padding:18px 32px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="padding:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1px;color:#3c2778;">ITEM</td>
+              <td style="padding:0 8px 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1px;color:#3c2778;text-align:center;">QTY</td>
+              <td style="padding:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1px;color:#3c2778;text-align:right;">PRICE</td>
+            </tr>
+            ${itemRows}
+          </table>
+        </td></tr>
+        <tr><td style="padding:8px 32px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#14120f;">
+            <tr><td style="padding:6px 0;color:#5c5348;">Print</td><td style="padding:6px 0;text-align:right;">${money(goods)}</td></tr>
+            <tr><td style="padding:6px 0;color:#5c5348;">Shipping</td><td style="padding:6px 0;text-align:right;">${money(order.shipping)}</td></tr>
+            <tr><td style="padding:12px 0 0;border-top:2px solid #14120f;font-size:18px;font-weight:700;">Total due</td><td style="padding:12px 0 0;border-top:2px solid #14120f;text-align:right;font-size:18px;font-weight:700;color:#3c2778;">${money(order.total)}</td></tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:22px 32px 8px;font-family:Arial,Helvetica,sans-serif;color:#14120f;">
+          <div style="font-size:13px;letter-spacing:1px;color:#3c2778;">${order.method === 'pickup' ? 'PICKUP' : 'SHIP TO'}</div>
+          <p style="margin:8px 0 0;font-size:15px;line-height:1.5;">${esc(who.name)}<br>${esc(who.street)}<br>${esc(who.city)}, ${esc(who.state)} ${esc(who.zip)}<br>${esc(who.email)} · ${esc(who.phone)}</p>
+        </td></tr>
+        <tr><td style="padding:8px 32px 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#14120f;">
+          Questions? Call <a href="tel:+16467968947" style="color:#3c2778;">(646) 796-8947</a> or email <a href="mailto:gstevdan@gmail.com" style="color:#3c2778;">gstevdan@gmail.com</a>. Have the order number ready.
+        </td></tr>
+        <tr><td bgcolor="#f4f0e6" style="background:#f4f0e6;padding:16px 32px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#5c5348;">
+          Stevdan Graphics, Inc. · 459 S Broadway, Hicksville, NY 11801<br>
+          <a href="https://stevdanprints.com" style="color:#3c2778;">stevdanprints.com</a>
         </td></tr>
       </table>
     </td></tr>
@@ -196,7 +204,7 @@ export function messageFor(order, audience) {
     'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801',
   ].join('\n')
   return {
-    subject: audience === 'shop' ? `New print order ${order.id}` : `Your Stevdan Graphics order ${order.id}`,
+    subject: audience === 'shop' ? `New order ${order.id}` : `Your Stevdan Graphics order is confirmed`,
     html,
     text: textBody,
   }
