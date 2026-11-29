@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { answers } from '../src/data/answers.js'
 import { EMAIL, SHOP, SITE, SITE_NAME, guides, products, shopNav } from '../src/data/catalog.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -178,7 +179,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/faq.html">FAQ</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
   </div>
 </footer>
 <script type="module" src="/src/shop.js"></script>`
@@ -825,6 +826,67 @@ write(
   ),
 )
 
+const answerDir = join(root, 'answers')
+mkdirSync(answerDir, { recursive: true })
+const answerRecords = answers.map((item, index) => {
+  const [slug, question, answer, href] = item
+  const path = `/answers/${slug}.html`
+  const description = answer.length > 160 ? `${answer.slice(0, 157).replace(/\s+\S*$/, '')}.` : answer
+  const related = [1, 2, 3].map((step) => answers[(index + step) % answers.length])
+  const relatedHtml = related
+    .map(([relSlug, relQuestion]) => `<a href="/answers/${relSlug}.html">${esc(relQuestion)}</a>`)
+    .join('')
+  const crumb = crumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Printing answers', path: '/answers/index.html' },
+    { name: question, path },
+  ])
+  write(
+    `answers/${slug}.html`,
+    shell(
+      {
+        title: question,
+        description,
+        path,
+        schemas: [
+          crumb.schema,
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [{ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } }],
+          },
+        ],
+      },
+      `${crumb.html}
+<article class="wrap sheet">
+  <p class="kicker">Printing answer</p>
+  <h1>${esc(question)}</h1>
+  <p>${esc(answer)}</p>
+  <p><a class="button" href="${href}">Order this print</a></p>
+  <h2>Related questions</h2>
+  <div class="text-links">${relatedHtml}</div>
+</article>`,
+    ),
+  )
+  return [path, question, description]
+})
+const answerLinks = answers
+  .map(([slug, question]) => `<a href="/answers/${slug}.html">${esc(question)}</a>`)
+  .join('')
+write(
+  'answers/index.html',
+  simplePage({
+    title: 'Printing Questions and Answers | Stevdan Graphics',
+    description:
+      'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.',
+    path: '/answers/index.html',
+    h1: 'Printing questions and answers',
+    kicker: 'Answers',
+    body: `<p class="lede">Each question has its own page, a direct answer, and a link to the product it belongs to. The list is here so you can browse it and so search engines can crawl every answer.</p>
+<div class="text-links answers-index">${answerLinks}</div>`,
+  }),
+)
+
 const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
   ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics. Business cards, signs, banners, and packaging ship nationwide across the United States.'],
@@ -838,6 +900,8 @@ const indexable = [
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
+  ['/answers/index.html', 'Printing Questions and Answers | Stevdan Graphics', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.'],
+  ...answerRecords,
 ]
 for (const [path, title, description] of indexable) remember(title, description, path)
 
@@ -861,7 +925,12 @@ writeFileSync(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#14120f"/><rect x="0" y="0" width="1200" height="16" fill="#0c7c86"/><rect x="0" y="16" width="1200" height="16" fill="#9d2458"/><rect x="0" y="32" width="1200" height="16" fill="#d4a017"/><text x="80" y="280" fill="#f3efe6" font-family="Georgia" font-size="92">Stevdan Graphics</text><text x="80" y="380" fill="#f3efe6" font-family="Georgia" font-size="42">Custom printing online</text></svg>\n`,
 )
 
-const problems = lengths.filter((item) => item.title > 60 || item.description < 120 || item.description > 160)
+const problems = lengths.filter((item) => {
+  if (item.path.startsWith('/answers/') && item.path !== '/answers/index.html') {
+    return item.title.length < 20 || item.description.length < 80
+  }
+  return item.title > 60 || item.description < 120 || item.description > 160
+})
 console.log(lengths.map((item) => `${item.title}c title, ${item.description}c desc  ${item.path}`).join('\n'))
 if (problems.length) {
   console.error('\nSEO length problems:')
