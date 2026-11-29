@@ -179,7 +179,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
   </div>
 </footer>
 <script type="module" src="/src/shop.js"></script>`
@@ -759,14 +759,16 @@ write(
     path: '/industries.html',
     h1: 'Industries we serve',
     kicker: 'Who the work is for',
-    body: `<ol class="steps">
-  <li><strong>Real estate and property</strong><span>Brochures, listing booklets, signs, and window graphics.</span></li>
-  <li><strong>Retail and hospitality</strong><span>Storefront graphics, menus, posters, decals, and displays.</span></li>
-  <li><strong>Construction and development</strong><span>Site banners, project boards, and construction signs.</span></li>
-  <li><strong>Corporate and professional</strong><span>Business cards, folders, company profiles, catalogs, and stationery.</span></li>
-  <li><strong>Education and organizations</strong><span>Programs, booklets, banners, and posters.</span></li>
-  <li><strong>Print and design partners</strong><span>Wholesale production and outsourced large-format graphics.</span></li>
-</ol>`,
+    body: `<p class="lede">These are the pieces each kind of business usually orders. They are product examples, not claims about a named client.</p>
+<ol class="steps">
+  <li><strong>Real estate and property</strong><span>Listing flyers, postcards, and window graphics. <a href="/flyers.html">Flyers</a>, <a href="/postcards.html">postcards</a>, <a href="/window-graphics.html">window graphics</a>.</span></li>
+  <li><strong>Retail and hospitality</strong><span>Menus on flyer stock, posters, stickers, and storefront film. <a href="/flyers.html">Flyers</a>, <a href="/posters.html">posters</a>, <a href="/stickers.html">stickers</a>.</span></li>
+  <li><strong>Construction and development</strong><span>Site banners and large posters. <a href="/banners.html">Banners</a>, <a href="/posters.html">posters</a>.</span></li>
+  <li><strong>Corporate and professional</strong><span>Business cards, letterhead, and folders. <a href="/business-cards.html">Cards</a>, <a href="/stationery.html">stationery</a>.</span></li>
+  <li><strong>Education and organizations</strong><span>Programs, booklets, and event banners. <a href="/flyers.html">Flyers</a>, <a href="/banners.html">banners</a>.</span></li>
+  <li><strong>Print and design partners</strong><span>Overflow large-format and die-cut work. <a href="/wholesale.html">Wholesale</a>, <a href="/die-cut-postcards.html">die-cut postcards</a>.</span></li>
+</ol>
+<p>The pictures on each product page are shop examples. A finished client project is not shown until the shop has permission to publish it. Read the <a href="/policies.html">proof and reprint policy</a> before you send a file.</p>`,
   }),
 )
 
@@ -911,6 +913,28 @@ write(
   }),
 )
 
+write(
+  'policies.html',
+  simplePage({
+    title: 'Proof and Reprint Policy | Stevdan Graphics',
+    description:
+      'Stevdan Graphics checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.',
+    path: '/policies.html',
+    h1: 'Proof, reprint, and payment',
+    kicker: 'Policies',
+    body: `<p class="lede">These are the rules for the file, a reprint, and payment.</p>
+<h2>File check</h2>
+<p>After you place the order, we check the file for size, bleed, and a cut path when the product needs one. If the file is not ready, we email you before it goes on press. This is not an online proof you approve in an account. The check is done by the shop.</p>
+<h2>Reprint</h2>
+<p>If the printed piece does not match the file because of a press error, we reprint it. If the file itself has the mistake, such as a wrong phone number, missing bleed, or type in the cut area, that reprint is a new order.</p>
+<h2>Who prints it</h2>
+<p>Stevdan Graphics, Inc. prints the work at 459 S Broadway, Hicksville, NY 11801, and ships it to U.S. addresses. The layouts on each product page are starting points. Your upload replaces them.</p>
+<h2>Payment and delivery</h2>
+<p>Pay cash on delivery, or cash at the shop for pickup. A card is not charged. We email you when a shipped order leaves, or when a pickup order is ready. The site does not show a delivery calendar date.</p>
+<p><a class="button" href="/shop.html">Order now</a></p>`,
+  }),
+)
+
 const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
   ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics. Business cards, signs, banners, and packaging ship nationwide across the United States.'],
@@ -923,6 +947,7 @@ const indexable = [
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
+  ['/policies.html', 'Proof and Reprint Policy | Stevdan Graphics', 'Stevdan Graphics checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Graphics', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.'],
   ...answerRecords,
