@@ -589,7 +589,7 @@ write(
   <li><strong>Choose a layout or upload</strong><span>Rule, Block, and Split are the three layouts. Upload replaces the layout with your file name.</span></li>
   <li><strong>Set size, stock, and quantity</strong><span>The price changes when those change. Notes are for names, colors, or a cut path.</span></li>
   <li><strong>Ship it nationwide</strong><span>Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
-  <li><strong>Pay cash on delivery</strong><span>Checkout takes the address, then cash on delivery. The job ticket shows the amount due. A card is not charged.</span></li>
+  <li><strong>Pay cash on delivery</strong><span>Checkout takes the address, then cash on delivery. A confirmation email goes to you and to the shop. A card is not charged.</span></li>
 </ol>
 ${faqHtml(howFaqs)}`,
   }),
@@ -786,7 +786,7 @@ write(
     },
     `<article class="wrap sheet">
   <h1>Checkout</h1>
-  <p class="lede">Review the print, enter where it goes, and pay cash on delivery. A card is not charged.</p>
+  <p class="lede">Review the print, enter where it goes, and pay cash on delivery. A confirmation email goes to you and to the shop. A card is not charged.</p>
   <form id="checkout" class="checkout">
     <div id="checkout-lines"></div>
     <fieldset>

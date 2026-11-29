@@ -277,7 +277,7 @@ if (checkout) {
   checkout.addEventListener('change', paintTotal)
   paintTotal()
 
-  checkout.addEventListener('submit', (event) => {
+  checkout.addEventListener('submit', async (event) => {
     event.preventDefault()
     const current = readCart()
     if (!current.length) {
@@ -330,12 +330,27 @@ if (checkout) {
       total: Math.round((goods + shipping) * 100) / 100,
       placedAt: new Date().toISOString(),
     }
+    const button = checkout.querySelector('button')
+    button.disabled = true
+    errorNode.textContent = 'Sending the confirmation…'
+    try {
+      const response = await fetch('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(order),
+      })
+      const payload = await response.json().catch(() => ({}))
+      order.email = response.ok
+        ? { ok: true, shop: payload.shop !== false }
+        : { ok: false, error: payload.error || 'The confirmation email was not sent.' }
+    } catch {
+      order.email = { ok: false, error: 'The confirmation email was not sent.' }
+    }
     const saved = JSON.stringify(order)
     sessionStorage.setItem(ORDER_KEY, saved)
     localStorage.setItem(ORDER_KEY, saved)
     localStorage.removeItem(CART_KEY)
     paintCount([])
-    errorNode.textContent = ''
     window.location.href = '/order.html'
   })
 }
@@ -367,6 +382,11 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
       <p>${esc(order.paymentLabel || 'Cash on delivery')}</p>
       <p>${esc(copy.ticket)}</p>
       <p class="price">${esc(copy.due)} ${money(order.total)}</p>
-      <p><a class="button" href="${ticketMail(order, copy)}">Send this ticket to the shop</a></p>`
+      <p>${
+        order.email?.ok
+          ? `Confirmation sent to ${esc(order.customer.email)}${order.email.shop === false ? '. The shop copy was not sent.' : ' and to the shop.'}`
+          : esc(order.email?.error || 'The confirmation email was not sent.')
+      }</p>
+      ${order.email?.ok ? '' : `<p><a class="button" href="${ticketMail(order, copy)}">Send this ticket to the shop</a></p>`}`
   }
 }
