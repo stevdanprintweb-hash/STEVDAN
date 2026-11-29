@@ -1,4 +1,5 @@
 const SHOP_EMAIL = 'gstevdan@gmail.com'
+const WEBSITE_EMAIL = 'stevdanprintweb@gmail.com'
 const DEFAULT_FROM = 'Stevdan Graphics <orders@stevdanprints.com>'
 
 const esc = (value) =>
@@ -59,6 +60,8 @@ export function readOrder(raw) {
       size: text(item?.size, 80),
       stock: text(item?.stock, 80),
       sides: text(item?.sides, 40) || 'Front only',
+      corners: text(item?.corners, 40) || '',
+      turn: text(item?.turn, 60) || '',
       qty,
       price,
     }
@@ -93,35 +96,102 @@ function dueLine(order) {
   return order.method === 'pickup' ? `Due at pickup ${money(order.total)}` : `Due on delivery ${money(order.total)}`
 }
 
+function specLine(item) {
+  return [item.size, item.stock, item.sides, item.corners, item.turn].filter(Boolean).join(' · ')
+}
+
 export function messageFor(order, audience) {
   const who = order.customer
-  const rows = order.items
-    .map((item) => {
-      const note = item.notes ? `<br>${esc(item.notes)}` : ''
-      return `<p><strong>${esc(item.name)}</strong><br>${esc(item.design)} · ${esc(item.size)} · ${esc(item.stock)} · ${esc(item.sides)} · Quantity ${esc(item.qty)}${note}<br>${money(item.price)}</p>`
-    })
-    .join('')
+  const goods = order.items.reduce((sum, item) => sum + item.price, 0)
+  const dueLabel = order.method === 'pickup' ? 'Due at pickup' : 'Due on delivery'
+  const headline = audience === 'shop' ? 'New order for the press' : 'Your print order is in'
   const intro =
     audience === 'shop'
-      ? `<p>New print order <strong>${esc(order.id)}</strong>.</p>`
-      : `<p>Your print order <strong>${esc(order.id)}</strong> is in. Pay cash. A card was not charged.</p>`
-  const html = `<div style="font-family:Georgia,serif;color:#1c1612;line-height:1.45">
-  ${intro}
-  ${rows}
-  <p>${esc(deliveryLine(order))}. Shipping ${money(order.shipping)}.<br><strong>${esc(dueLine(order))}</strong></p>
-  <p>${esc(who.name)}<br>${esc(who.street)}<br>${esc(who.city)}, ${esc(who.state)} ${esc(who.zip)}<br>${esc(who.email)} · ${esc(who.phone)}</p>
-  <p>Stevdan Graphics, Inc.<br>459 S Broadway, Hicksville, NY 11801<br>(646) 796-8947</p>
-</div>`
+      ? `${who.name} placed ${order.id}. Review the job below.`
+      : `Thank you, ${who.name}. Order ${order.id} is saved. Pay cash. A card was not charged.`
+  const itemRows = order.items
+    .map(
+      (item) => `<tr>
+        <td style="padding:14px 16px;border-bottom:1px solid #ddd4c4;font-family:Georgia,serif;font-size:18px;color:#14120f;">
+          <strong>${esc(item.name)}</strong><br>
+          <span style="font-family:Arial,sans-serif;font-size:13px;color:#5c5348;">${esc(item.design)}<br>${esc(specLine(item))}${item.notes ? `<br>${esc(item.notes)}` : ''}</span>
+        </td>
+        <td style="padding:14px 8px;border-bottom:1px solid #ddd4c4;font-family:Arial,sans-serif;font-size:14px;color:#14120f;text-align:center;">${esc(item.qty)}</td>
+        <td style="padding:14px 16px;border-bottom:1px solid #ddd4c4;font-family:Georgia,serif;font-size:18px;color:#3c2778;text-align:right;">${money(item.price)}</td>
+      </tr>`,
+    )
+    .join('')
+  const html = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f0e6;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f0e6;padding:24px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#fffaf2;">
+        <tr>
+          <td width="150" height="8" bgcolor="#0c7c86" style="background:#0c7c86;font-size:0;line-height:0;">&nbsp;</td>
+          <td width="150" height="8" bgcolor="#9d2458" style="background:#9d2458;font-size:0;line-height:0;">&nbsp;</td>
+          <td width="150" height="8" bgcolor="#d4a017" style="background:#d4a017;font-size:0;line-height:0;">&nbsp;</td>
+          <td width="150" height="8" bgcolor="#14120f" style="background:#14120f;font-size:0;line-height:0;">&nbsp;</td>
+        </tr>
+        <tr><td colspan="4" bgcolor="#3c2778" style="background:#3c2778;padding:28px 32px 24px;">
+          <p style="margin:0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;color:#d4a017;">STEVDAN GRAPHICS</p>
+          <p style="margin:8px 0 0;font-family:Georgia,serif;font-size:32px;line-height:1.05;color:#fffaf2;">${esc(headline)}</p>
+          <p style="margin:12px 0 0;font-family:Arial,sans-serif;font-size:16px;line-height:1.45;color:#e4dcf6;">${esc(intro)}</p>
+          <p style="margin:18px 0 0;display:inline-block;background:#d4a017;color:#14120f;font-family:Arial,sans-serif;font-size:14px;letter-spacing:1px;padding:8px 12px;"><strong>${esc(order.id)}</strong> · ${esc(order.paymentLabel)}</p>
+        </td></tr>
+        <tr><td colspan="4" style="padding:8px 24px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="padding:16px 16px 8px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;color:#9d2458;">PRINT JOB</td>
+              <td style="padding:16px 8px 8px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;color:#9d2458;text-align:center;">QTY</td>
+              <td style="padding:16px 16px 8px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;color:#9d2458;text-align:right;">PRICE</td>
+            </tr>
+            ${itemRows}
+          </table>
+        </td></tr>
+        <tr><td colspan="4" style="padding:8px 24px 20px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f0e6;">
+            <tr><td style="padding:14px 16px;font-family:Arial,sans-serif;font-size:14px;color:#5c5348;">Print</td><td style="padding:14px 16px;font-family:Arial,sans-serif;font-size:14px;color:#14120f;text-align:right;">${money(goods)}</td></tr>
+            <tr><td style="padding:0 16px 14px;font-family:Arial,sans-serif;font-size:14px;color:#5c5348;">${esc(deliveryLine(order))}</td><td style="padding:0 16px 14px;font-family:Arial,sans-serif;font-size:14px;color:#14120f;text-align:right;">${money(order.shipping)}</td></tr>
+            <tr><td bgcolor="#3c2778" style="background:#3c2778;padding:16px;font-family:Arial,sans-serif;font-size:14px;letter-spacing:1px;color:#fffaf2;">${esc(dueLabel).toUpperCase()}</td><td bgcolor="#3c2778" style="background:#3c2778;padding:16px;font-family:Georgia,serif;font-size:28px;color:#d4a017;text-align:right;">${money(order.total)}</td></tr>
+          </table>
+        </td></tr>
+        <tr><td colspan="4" style="padding:0 24px 24px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="50%" valign="top" style="background:#fff;border-top:4px solid #0c7c86;padding:16px;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#14120f;">
+                <strong style="color:#0c7c86;letter-spacing:1px;font-size:12px;">${order.method === 'pickup' ? 'PICKUP' : 'SHIP TO'}</strong><br>
+                ${esc(who.name)}<br>${esc(who.street)}<br>${esc(who.city)}, ${esc(who.state)} ${esc(who.zip)}<br>${esc(who.email)}<br>${esc(who.phone)}
+              </td>
+              <td width="16"></td>
+              <td width="50%" valign="top" style="background:#fff;border-top:4px solid #9d2458;padding:16px;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#14120f;">
+                <strong style="color:#9d2458;letter-spacing:1px;font-size:12px;">PAYMENT</strong><br>
+                ${esc(order.paymentLabel)}<br>No card was charged.<br>Questions: (646) 796-8947
+              </td>
+            </tr>
+          </table>
+        </td></tr>
+        <tr><td colspan="4" bgcolor="#14120f" style="background:#14120f;padding:20px 32px;font-family:Arial,sans-serif;font-size:13px;line-height:1.5;color:#f4f0e6;">
+          Stevdan Graphics, Inc.<br>459 S Broadway, Hicksville, NY 11801<br>
+          <a href="https://stevdanprints.com" style="color:#d4a017;">stevdanprints.com</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`
   const textBody = [
-    audience === 'shop' ? `New print order ${order.id}` : `Your print order ${order.id} is in. Pay cash. A card was not charged.`,
+    headline,
+    intro,
+    order.id,
+    order.paymentLabel,
     ...order.items.map(
       (item) =>
-        `${item.name} — ${item.design}, ${item.size}, ${item.stock}, ${item.sides}, quantity ${item.qty}, ${money(item.price)}${item.notes ? `, ${item.notes}` : ''}`,
+        `${item.name} — ${item.design}; ${specLine(item)}; quantity ${item.qty}; ${money(item.price)}${item.notes ? `; ${item.notes}` : ''}`,
     ),
-    `${deliveryLine(order)}. Shipping ${money(order.shipping)}.`,
-    dueLine(order),
+    `Print ${money(goods)}`,
+    `${deliveryLine(order)} ${money(order.shipping)}`,
+    `${dueLabel} ${money(order.total)}`,
     `${who.name}, ${who.street}, ${who.city}, ${who.state} ${who.zip}`,
     `${who.email} · ${who.phone}`,
+    'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801',
   ].join('\n')
   return {
     subject: audience === 'shop' ? `New print order ${order.id}` : `Your Stevdan Graphics order ${order.id}`,
@@ -163,6 +233,7 @@ export async function deliverOrder(raw, env, fetchImpl = fetch) {
   if (parsed.error) return { status: 400, body: { error: parsed.error } }
   const order = parsed.order
   const shop = env.ORDER_INBOX || SHOP_EMAIL
+  const website = env.WEBSITE_INBOX || WEBSITE_EMAIL
   const customerMail = messageFor(order, 'customer')
   const customer = await sendOne(fetchImpl, env, {
     to: order.customer.email,
@@ -172,19 +243,26 @@ export async function deliverOrder(raw, env, fetchImpl = fetch) {
     textBody: customerMail.text,
   })
   if (!customer.ok) return { status: 502, body: { error: customer.error } }
-  if (order.customer.email.toLowerCase() === shop.toLowerCase()) {
-    return { status: 200, body: { ok: true, customer: true, shop: true } }
-  }
   const shopMail = messageFor(order, 'shop')
-  const copy = await sendOne(fetchImpl, env, {
-    to: shop,
+  let shopOk = true
+  if (order.customer.email.toLowerCase() !== shop.toLowerCase()) {
+    const copy = await sendOne(fetchImpl, env, {
+      to: shop,
+      replyTo: order.customer.email,
+      subject: shopMail.subject,
+      html: shopMail.html,
+      textBody: shopMail.text,
+    })
+    shopOk = copy.ok
+  }
+  const site = await sendOne(fetchImpl, env, {
+    to: website,
     replyTo: order.customer.email,
-    subject: shopMail.subject,
+    subject: `Test copy: ${shopMail.subject}`,
     html: shopMail.html,
     textBody: shopMail.text,
   })
-  if (!copy.ok) return { status: 200, body: { ok: true, customer: true, shop: false, error: copy.error } }
-  return { status: 200, body: { ok: true, customer: true, shop: true } }
+  return { status: 200, body: { ok: true, customer: true, shop: shopOk, website: site.ok } }
 }
 
 export default async function handler(req, res) {
