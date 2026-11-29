@@ -55,10 +55,9 @@ function range(product) {
 function productScenes(slug) {
   const piece = (klass, inner, label) =>
     `<div class="piece ${klass}" role="img" aria-label="${label}">${inner}</div>`
-  const logo = (src, alt) => `<img src="${src}" alt="${alt}">`
-  const pet = logo('/brands/petshiwu-logo.png', 'Petshiwu')
-  const flower = logo('/brands/petalswift-icon.png', 'Petalswift')
-  const jet = logo('/brands/jetaeris-jet.png', 'JetAeris aircraft')
+  const pet = '<b>Petshiwu</b>'
+  const flower = '<b>Petalswift</b>'
+  const jet = '<b>JetAeris</b>'
   const scenes = {
     'business-cards': [
       ['JetAeris', 'Private charter · (917) 460-5550', piece('jet card', `<b>JetAeris</b><small>Private charter, precisely arranged</small><small>(917) 460-5550</small>`, 'JetAeris business card')],
