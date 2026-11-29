@@ -53,76 +53,69 @@ function range(product) {
 }
 
 function productScenes(slug) {
-  const tx = (x, y, size, fill, text, weight = 700) =>
-    `<text x="${x}" y="${y}" fill="${fill}" font-family="Arial, sans-serif" font-size="${size}" font-weight="${weight}">${String(text).replace(/&/g, '&amp;')}</text>`
-  const frame = (label, inner) =>
-    `<svg viewBox="0 0 320 200" role="img" aria-label="${label}"><rect width="320" height="200" fill="#efeae2"/>${inner}</svg>`
-  const card = (name, line, phone, color) =>
-    frame(
-      `${name} business card`,
-      `<rect x="52" y="44" width="216" height="118" rx="8" fill="#fff"/>
-       <rect x="52" y="44" width="14" height="118" fill="${color}"/>
-       ${tx(82, 90, 18, '#14120f', name)}
-       ${tx(82, 112, 12, '#5c5348', line, 500)}
-       ${tx(82, 140, 13, color, phone, 600)}`,
-    )
+  const piece = (klass, inner, label) =>
+    `<div class="piece ${klass}" role="img" aria-label="${label}">${inner}</div>`
+  const logo = (src, alt) => `<img src="${src}" alt="${alt}">`
+  const pet = logo('/brands/petshiwu-logo.png', 'Petshiwu')
+  const flower = logo('/brands/petalswift-icon.png', 'Petalswift')
+  const jet = logo('/brands/jetaeris-jet.png', 'JetAeris aircraft')
   const scenes = {
     'business-cards': [
-      ['JetAeris', 'Private charter · (917) 460-5550', card('JetAeris', 'Private charter', '(917) 460-5550', '#101820')],
-      ['Petshiwu', 'Pet supplies · Jackson Heights', card('Petshiwu', 'Ships nationwide', '(800) 259-2605', '#1f6f5b')],
-      ['Petalswift', 'NYC flower bouquets', card('Petalswift', 'Same-day NYC', '(917) 460-5550', '#8e3d56')],
+      ['JetAeris', 'Private charter · (917) 460-5550', piece('jet card', `<b>JetAeris</b><small>Private charter, precisely arranged</small><small>(917) 460-5550</small>`, 'JetAeris business card')],
+      ['Petshiwu', 'Pet supplies · (800) 259-2605', piece('paper card', `${pet}<small>Jackson Heights · (800) 259-2605</small>`, 'Petshiwu business card')],
+      ['Petalswift', 'NYC bouquets · (917) 460-5550', piece('flower card', `${flower}<b>Petalswift</b><small>Same-day NYC bouquets</small>`, 'Petalswift business card')],
     ],
     postcards: [
-      ['JetAeris', 'New York to Miami · 4 x 6', frame('JetAeris postcard', `<rect x="28" y="40" width="264" height="124" rx="4" fill="#101820"/>${tx(48, 96, 26, '#f4efe6', 'JetAeris')}${tx(48, 124, 14, '#c4a46a', 'New York to Miami', 500)}`)],
-      ['Petshiwu', 'Same-day in NYC', frame('Petshiwu postcard', `<rect x="28" y="40" width="264" height="124" rx="4" fill="#fff"/><rect x="28" y="40" width="96" height="124" fill="#1f6f5b"/>${tx(140, 96, 20, '#14120f', 'Petshiwu')}${tx(140, 122, 13, '#1f6f5b', 'Same-day in NYC', 600)}`)],
-      ['Petalswift', 'Birthday bouquet card', frame('Petalswift postcard', `<rect x="28" y="40" width="264" height="124" rx="4" fill="#8e3d56"/>${tx(48, 96, 24, '#fffaf2', 'Petalswift')}${tx(48, 124, 14, '#f7e7ea', 'Manhattan Morning', 500)}`)],
+      ['JetAeris', 'New York to Miami', piece('jet wide', `${jet}<small>New York to Miami</small>`, 'JetAeris postcard')],
+      ['Petshiwu', 'Same-day in NYC', piece('paper wide', `${pet}<small>Same-day in NYC · free at $49</small>`, 'Petshiwu postcard')],
+      ['Petalswift', 'Manhattan Morning · $78', piece('flower wide', `${flower}<b>Manhattan Morning</b><small>$78 · roses</small>`, 'Petalswift postcard')],
     ],
     'die-cut-postcards': [
-      ['Petalswift', 'Round hatbox tag', frame('Petalswift die-cut', `<circle cx="160" cy="104" r="70" fill="#8e3d56"/>${tx(112, 100, 16, '#fffaf2', 'Petalswift')}${tx(128, 122, 12, '#f7e7ea', 'Hatbox', 500)}`)],
-      ['JetAeris', 'Luggage tag card', frame('JetAeris die-cut', `<rect x="44" y="64" width="232" height="80" rx="18" fill="#101820"/><circle cx="44" cy="104" r="14" fill="#efeae2"/><circle cx="276" cy="104" r="14" fill="#efeae2"/>${tx(72, 98, 18, '#f4efe6', 'JetAeris')}${tx(72, 120, 12, '#c4a46a', 'TEB to OPF', 500)}`)],
-      ['Petshiwu', 'Pet tag card', frame('Petshiwu die-cut', `<circle cx="160" cy="104" r="68" fill="#1f6f5b"/>${tx(112, 100, 16, '#fffaf2', 'Petshiwu')}${tx(118, 122, 12, '#d4a017', 'Queens', 500)}`)],
+      ['Petalswift', 'Hatbox tag', piece('flower round', `${flower}<small>Hatbox</small>`, 'Petalswift die-cut')],
+      ['JetAeris', 'Luggage tag · TEB to OPF', piece('jet round', `<b>JetAeris</b><small>TEB to OPF</small>`, 'JetAeris die-cut')],
+      ['Petshiwu', 'Queens pet tag', piece('paper round', `${pet}<small>Queens</small>`, 'Petshiwu die-cut')],
     ],
     flyers: [
-      ['Petshiwu', 'Same-day menu of brands · 8.5 x 11', frame('Petshiwu flyer', `<rect x="104" y="16" width="112" height="168" fill="#fff"/><rect x="104" y="16" width="112" height="42" fill="#1f6f5b"/>${tx(114, 42, 12, '#fffaf2', 'Petshiwu')}${tx(114, 82, 13, '#14120f', 'Dogs & cats')}${tx(114, 104, 11, '#5c5348', 'Order by 3 PM', 500)}${tx(114, 122, 11, '#5c5348', 'Jackson Heights', 500)}`)],
-      ['Petalswift', 'Bouquet list · Classic to Grand', frame('Petalswift flyer', `<rect x="104" y="16" width="112" height="168" fill="#f7e7ea"/><rect x="104" y="16" width="112" height="36" fill="#8e3d56"/>${tx(114, 40, 11, '#fffaf2', 'Petalswift')}${tx(114, 78, 13, '#14120f', 'Classic $78')}${tx(114, 100, 13, '#14120f', 'Grand $138')}${tx(114, 140, 11, '#8e3d56', 'Order by 4 PM', 600)}`)],
-      ['JetAeris', 'Charter one-sheet', frame('JetAeris flyer', `<rect x="104" y="16" width="112" height="168" fill="#101820"/>${tx(114, 56, 13, '#c4a46a', 'JetAeris')}${tx(114, 88, 12, '#f4efe6', 'Light jet', 500)}${tx(114, 108, 11, '#f4efe6', 'From $12,000', 500)}${tx(114, 140, 11, '#c4a46a', 'Quotes open', 600)}`)],
+      ['Petshiwu', 'Dogs and cats · order by 3 PM', piece('paper tall', `${pet}<b>Dogs & cats</b><small>Order by 3 PM · Jackson Heights</small>`, 'Petshiwu flyer')],
+      ['Petalswift', 'Classic $78 · Grand $138', piece('flower tall', `${flower}<b>Classic $78</b><small>Grand from $138 · order by 4 PM</small>`, 'Petalswift flyer')],
+      ['JetAeris', 'Light jet from $12,000', piece('jet tall', `${jet}<small>Light jet from $12,000</small>`, 'JetAeris flyer')],
     ],
     posters: [
-      ['Petalswift', 'Manhattan Morning · 18 x 24', frame('Petalswift poster', `<rect x="96" y="12" width="128" height="176" fill="#8e3d56"/>${tx(108, 70, 16, '#fffaf2', 'Petalswift')}${tx(108, 98, 13, '#f7e7ea', 'Manhattan', 500)}${tx(108, 118, 13, '#f7e7ea', 'Morning', 500)}${tx(108, 158, 12, '#fffaf2', '$78 bouquet', 600)}`)],
-      ['JetAeris', 'Desk poster · precisely arranged', frame('JetAeris poster', `<rect x="96" y="12" width="128" height="176" fill="#101820"/>${tx(108, 72, 16, '#f4efe6', 'JetAeris')}${tx(108, 100, 12, '#c4a46a', 'Private', 500)}${tx(108, 118, 12, '#c4a46a', 'charter', 500)}${tx(108, 156, 11, '#f4efe6', '(917) 460-5550', 500)}`)],
-      ['Petshiwu', 'Shop poster · five boroughs', frame('Petshiwu poster', `<rect x="96" y="12" width="128" height="176" fill="#1f6f5b"/>${tx(108, 78, 16, '#fffaf2', 'Petshiwu')}${tx(108, 108, 13, '#d4a017', 'Same-day', 600)}${tx(108, 130, 13, '#fffaf2', 'NYC', 500)}${tx(108, 160, 11, '#fffaf2', 'Free at $49', 500)}`)],
+      ['Petalswift', 'Manhattan Morning · 18 x 24', piece('flower tall', `${flower}<b>Manhattan Morning</b><small>$78 bouquet</small>`, 'Petalswift poster')],
+      ['JetAeris', 'Private charter desk poster', piece('jet tall', `${jet}<b>JetAeris</b><small>(917) 460-5550</small>`, 'JetAeris poster')],
+      ['Petshiwu', 'Five boroughs · free at $49', piece('paper tall', `${pet}<b>Same-day NYC</b><small>Free at $49</small>`, 'Petshiwu poster')],
     ],
     stickers: [
-      ['Petshiwu', 'Jar and bag mark · 2 x 2', frame('Petshiwu sticker', `<circle cx="160" cy="104" r="62" fill="#1f6f5b"/>${tx(118, 100, 14, '#fffaf2', 'Petshiwu')}${tx(132, 122, 11, '#d4a017', 'NYC', 600)}`)],
-      ['Petalswift', 'Bouquet seal', frame('Petalswift sticker', `<circle cx="160" cy="104" r="62" fill="#8e3d56"/>${tx(112, 100, 13, '#fffaf2', 'Petalswift')}${tx(136, 122, 11, '#f7e7ea', 'NYC', 500)}`)],
-      ['JetAeris', 'Cabin sticker · 3 x 3', frame('JetAeris sticker', `<rect x="78" y="58" width="164" height="88" rx="8" fill="#101820"/>${tx(104, 100, 18, '#f4efe6', 'JetAeris')}${tx(104, 122, 12, '#c4a46a', 'Part 135', 500)}`)],
+      ['Petshiwu', 'Bag mark · 2 x 2 in', piece('paper round', `${pet}`, 'Petshiwu sticker')],
+      ['Petalswift', 'Bouquet seal', piece('flower round', `${flower}`, 'Petalswift sticker')],
+      ['JetAeris', 'Part 135 cabin mark', piece('jet round', `<b>JetAeris</b><small>Part 135</small>`, 'JetAeris sticker')],
     ],
     banners: [
-      ['Petshiwu', '2 x 4 ft · same-day NYC', frame('Petshiwu banner', `<rect x="16" y="66" width="288" height="72" fill="#1f6f5b"/><circle cx="32" cy="82" r="4" fill="#efeae2"/><circle cx="288" cy="82" r="4" fill="#efeae2"/><circle cx="32" cy="122" r="4" fill="#efeae2"/><circle cx="288" cy="122" r="4" fill="#efeae2"/>${tx(52, 100, 22, '#fffaf2', 'Petshiwu')}${tx(52, 122, 12, '#d4a017', 'Same-day in NYC', 500)}`)],
-      ['JetAeris', '3 x 6 ft · FBO desk', frame('JetAeris banner', `<rect x="16" y="62" width="288" height="80" fill="#101820"/>${tx(40, 100, 26, '#f4efe6', 'JetAeris')}${tx(40, 124, 13, '#c4a46a', 'Private charter', 500)}`)],
-      ['Petalswift', 'Shop window banner', frame('Petalswift banner', `<rect x="16" y="66" width="288" height="72" fill="#8e3d56"/>${tx(36, 100, 22, '#fffaf2', 'Petalswift')}${tx(36, 124, 13, '#f7e7ea', 'Order by 4 PM', 500)}`)],
+      ['Petshiwu', '2 x 4 ft · same-day NYC', piece('paper wide', `${pet}<small>Same-day in NYC</small>`, 'Petshiwu banner')],
+      ['JetAeris', '3 x 6 ft · private charter', piece('jet wide', `${jet}<small>Private charter</small>`, 'JetAeris banner')],
+      ['Petalswift', 'Order by 4 PM', piece('flower wide', `${flower}<b>Petalswift</b><small>Order by 4 PM</small>`, 'Petalswift banner')],
     ],
     stationery: [
-      ['JetAeris', 'Letterhead · Jackson Heights', frame('JetAeris letterhead', `<rect x="44" y="26" width="130" height="156" fill="#fff"/>${tx(58, 52, 14, '#101820', 'JetAeris')}${tx(58, 70, 9, '#5c5348', '37-68 74th St', 500)}<rect x="168" y="76" width="112" height="76" fill="#f4efe6" stroke="#101820"/>${tx(184, 118, 12, '#101820', 'JetAeris', 700)}`)],
-      ['Petalswift', 'Enclosure card', frame('Petalswift note', `<rect x="46" y="46" width="228" height="108" rx="4" fill="#fff"/>${tx(64, 92, 20, '#8e3d56', 'Petalswift')}${tx(64, 116, 13, '#5c5348', 'Manhattan Morning', 500)}`)],
-      ['Petshiwu', 'Packing slip', frame('Petshiwu letterhead', `<rect x="78" y="22" width="120" height="160" fill="#fff"/><rect x="78" y="22" width="120" height="24" fill="#1f6f5b"/>${tx(88, 40, 12, '#fffaf2', 'Petshiwu')}${tx(88, 72, 11, '#5c5348', 'Jackson Heights', 500)}`)],
+      ['JetAeris', 'Letterhead · 37-68 74th St', piece('jet card', `<b>JetAeris</b><small>37-68 74th Street</small><small>Jackson Heights, NY 11372</small>`, 'JetAeris letterhead')],
+      ['Petalswift', 'Enclosure · Manhattan Morning', piece('flower card', `${flower}<b>Petalswift</b><small>Manhattan Morning</small>`, 'Petalswift note')],
+      ['Petshiwu', 'Packing slip · Jackson Heights', piece('paper card', `${pet}<small>37-68 74th Street</small>`, 'Petshiwu packing slip')],
     ],
     'window-graphics': [
-      ['Petalswift', 'Clear film · five boroughs', frame('Petalswift window', `<rect x="86" y="20" width="148" height="164" fill="#d7e6ee"/><rect x="100" y="36" width="120" height="132" fill="#8e3d56"/>${tx(112, 96, 14, '#fffaf2', 'Petalswift')}${tx(112, 120, 12, '#f7e7ea', 'Same-day', 500)}${tx(112, 142, 11, '#fffaf2', 'By 4 PM', 500)}`)],
-      ['Petshiwu', 'White vinyl · Queens glass', frame('Petshiwu window', `<rect x="96" y="20" width="128" height="164" fill="#eef6f3"/><rect x="108" y="36" width="104" height="132" fill="#fff"/>${tx(118, 78, 13, '#1f6f5b', 'Petshiwu')}${tx(118, 104, 12, '#14120f', 'Same-day', 600)}${tx(118, 126, 12, '#5c5348', 'NYC', 500)}${tx(118, 150, 11, '#1f6f5b', '800-259-2605', 600)}`)],
-      ['JetAeris', 'Office glass · 24 x 36', frame('JetAeris window', `<rect x="100" y="18" width="120" height="168" fill="#d5dde4"/><rect x="112" y="32" width="96" height="140" fill="#101820"/>${tx(122, 96, 13, '#f4efe6', 'JetAeris')}${tx(122, 118, 11, '#c4a46a', 'Charter', 500)}${tx(122, 148, 10, '#f4efe6', '917-460-5550', 500)}`)],
+      ['Petalswift', 'Five boroughs · by 4 PM', piece('flower tall', `${flower}<b>Petalswift</b><small>Same-day by 4 PM</small>`, 'Petalswift window')],
+      ['Petshiwu', 'Queens glass · (800) 259-2605', piece('paper tall', `${pet}<small>(800) 259-2605</small>`, 'Petshiwu window')],
+      ['JetAeris', 'Office glass · 24 x 36', piece('jet tall', `<b>JetAeris</b><small>(917) 460-5550</small>`, 'JetAeris window')],
     ],
     packaging: [
-      ['Petshiwu', 'Mailer from Jackson Heights', frame('Petshiwu mailer', `<polygon points="70,90 160,48 250,90 160,130" fill="#1f6f5b"/><polygon points="70,90 160,130 160,170 70,130" fill="#185746"/><polygon points="250,90 160,130 160,170 250,130" fill="#123f33"/>${tx(122, 112, 14, '#fffaf2', 'Petshiwu')}`)],
-      ['Petalswift', 'Hatbox sleeve', frame('Petalswift sleeve', `<rect x="84" y="48" width="152" height="108" rx="8" fill="#8e3d56"/>${tx(108, 100, 16, '#fffaf2', 'Petalswift')}${tx(112, 124, 12, '#f7e7ea', 'Hatbox', 500)}`)],
-      ['JetAeris', 'Itinerary folio', frame('JetAeris folio', `<rect x="78" y="40" width="164" height="120" rx="6" fill="#101820"/>${tx(98, 96, 18, '#f4efe6', 'JetAeris')}${tx(98, 120, 12, '#c4a46a', 'Itinerary', 500)}`)],
+      ['Petshiwu', 'Mailer from Jackson Heights', piece('paper tall', `${pet}<small>Ships nationwide</small>`, 'Petshiwu mailer')],
+      ['Petalswift', 'Hatbox sleeve', piece('flower tall', `${flower}<b>Hatbox</b>`, 'Petalswift sleeve')],
+      ['JetAeris', 'Itinerary folio', piece('jet tall', `${jet}<small>Itinerary</small>`, 'JetAeris folio')],
     ],
   }
-  return (scenes[slug] || scenes['business-cards']).map(([name, note, svg]) => ({
-    id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  return (scenes[slug] || scenes['business-cards']).map(([name, note, art]) => ({
+    id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     name,
     note,
-    svg,
+    svg: art,
   }))
 }
 
