@@ -65,7 +65,12 @@ if (builder) {
   const preview = document.querySelector('#preview')
   const sizeNote = document.querySelector('#size-note')
 
-  const selectedPrice = () => prices[form.size.value][form.stock.value][form.qty.value]
+  const factorOf = (select) => Number(select?.selectedOptions?.[0]?.dataset.factor || 1)
+  const selectedPrice = () => {
+    const base = Number(prices[form.size.value][form.stock.value][form.qty.value])
+    const next = base * factorOf(form.sides) * factorOf(form.corners) * factorOf(form.turn)
+    return Math.round(next * 100) / 100
+  }
 
   const paintPrice = () => {
     priceNode.textContent = Number(selectedPrice()).toFixed(2)
@@ -75,8 +80,9 @@ if (builder) {
     sizeNote.textContent = form.size.selectedOptions[0].dataset.note || ''
     paintPrice()
   })
-  form.stock.addEventListener('change', paintPrice)
-  form.qty.addEventListener('change', paintPrice)
+  ;['stock', 'sides', 'corners', 'turn', 'qty'].forEach((name) => {
+    form[name]?.addEventListener('change', paintPrice)
+  })
 
   builder.querySelectorAll('.design').forEach((button) => {
     button.addEventListener('click', () => {
@@ -125,6 +131,9 @@ if (builder) {
       design: file ? `File: ${file.name}` : design.dataset.designName,
       size: form.size.selectedOptions[0].textContent,
       stock: form.stock.selectedOptions[0].textContent,
+      sides: form.sides?.selectedOptions?.[0]?.textContent || 'Front only',
+      corners: form.corners?.selectedOptions?.[0]?.textContent || '',
+      turn: form.turn?.selectedOptions?.[0]?.textContent || 'Standard',
       qty: form.qty.value,
       notes: form.notes.value.trim(),
       price: Number(selectedPrice()),
@@ -139,7 +148,7 @@ if (builder) {
 function lineMarkup(item, { removable = false } = {}) {
   return `<article class="line">
     <h2>${esc(item.name)}</h2>
-    <p>${esc(item.design)} · ${esc(item.size)} · ${esc(item.stock)} · Quantity ${esc(item.qty)}</p>
+    <p>${esc(item.design)} · ${esc(item.size)} · ${esc(item.stock)} · ${esc(item.sides || 'Front only')}${item.corners ? ` · ${esc(item.corners)}` : ''} · ${esc(item.turn || 'Standard')} · Quantity ${esc(item.qty)}</p>
     ${item.notes ? `<p>${esc(item.notes)}</p>` : ''}
     <p class="line-price">${money(item.price)}</p>
     ${removable ? `<button type="button" data-remove="${esc(item.id)}">Remove</button>` : ''}
@@ -158,9 +167,15 @@ if (cartRoot) {
     }
     empty.hidden = true
     const total = subtotal(items)
+    const shipping = total >= FREE_AT ? 0 : GROUND
+    const away = Math.max(0, FREE_AT - total)
     cartRoot.innerHTML = `${items.map((item) => lineMarkup(item, { removable: true })).join('')}
-      <p class="price">Print total ${money(total)}</p>
-      <a class="button" href="/checkout.html">Continue to shipping</a>`
+      <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
+      <p class="price">Print ${money(total)} + shipping ${money(shipping)} = ${money(total + shipping)}</p>
+      <div class="actions">
+        <a class="button" href="/checkout.html">Checkout</a>
+        <a class="button ghost" href="/shop.html">Keep shopping</a>
+      </div>`
   }
   cartRoot.addEventListener('click', (event) => {
     const button = event.target.closest('[data-remove]')
