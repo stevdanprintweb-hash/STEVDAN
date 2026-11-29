@@ -428,3 +428,49 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
       ${order.email?.ok ? '' : `<p><a class="button" href="${ticketMail(order, copy)}">Send this ticket to the shop</a></p>`}`
   }
 }
+
+const callDesk = document.querySelector('#call-desk')
+document.querySelectorAll('[data-open-call]').forEach((button) => {
+  button.addEventListener('click', () => callDesk?.showModal())
+})
+document.querySelector('[data-close-call]')?.addEventListener('click', () => callDesk?.close())
+
+async function sendDesk(form, status, payload) {
+  status.textContent = 'Sending…'
+  try {
+    const response = await fetch('/api/desk', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    const body = await response.json().catch(() => ({}))
+    status.textContent = body.message || body.error || 'The request was not sent. Call (646) 796-8947.'
+    if (response.ok) form.reset()
+  } catch {
+    status.textContent = 'The request was not sent. Call (646) 796-8947.'
+  }
+}
+
+document.querySelector('#call-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const data = new FormData(event.currentTarget)
+  sendDesk(event.currentTarget, document.querySelector('#call-status'), {
+    kind: 'call',
+    name: data.get('name'),
+    phone: data.get('phone'),
+    note: data.get('note'),
+  })
+})
+
+document.querySelector('#corporate-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const data = new FormData(event.currentTarget)
+  sendDesk(event.currentTarget, document.querySelector('#corporate-status'), {
+    kind: 'corporate',
+    company: data.get('company'),
+    name: data.get('name'),
+    email: data.get('email'),
+    phone: data.get('phone'),
+    note: data.get('note'),
+  })
+})

@@ -38,6 +38,19 @@
   </div>
   <nav id="site-nav" class="cats" aria-label="Products"><a href="/business-cards.html">Cards</a><a href="/postcards.html">Postcards</a><a href="/die-cut-postcards.html">Die-cut</a><a href="/flyers.html">Flyers</a><a href="/posters.html">Posters</a><a href="/stickers.html">Stickers</a><a href="/banners.html">Banners</a><a href="/window-graphics.html">Windows</a><a href="/packaging.html">Packaging</a><a href="/stationery.html">Stationery</a><a href="/about.html">About</a></nav>
 </header>
+<dialog id="call-desk">
+  <form id="call-form">
+    <h2>Get a call in minutes</h2>
+    <p>Leave your number. During shop hours we call you back within minutes.</p>
+    <label><span>Name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    <label><span>What do you need?</span><textarea name="note" rows="3"></textarea></label>
+    <p id="call-status" class="error" role="alert"></p>
+    <button class="button" type="submit">Request the call</button>
+    <p><a href="tel:+16467968947">Or call (646) 796-8947 now</a></p>
+    <button class="call-close" type="button" data-close-call>Close</button>
+  </form>
+</dialog>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Business card printing, shipped nationwide</span></nav>
 <article class="wrap product" style="--accent:#1d4e89">
@@ -116,9 +129,10 @@
       <p><a href="tel:+16467968947">(646) 796-8947</a><br><a href="mailto:gstevdan@gmail.com">gstevdan@gmail.com</a><br><a href="https://www.instagram.com/stevdanprints">Instagram @stevdanprints</a></p>
     </div>
     <nav aria-label="Shop"><a href="/business-cards.html">Cards</a><a href="/postcards.html">Postcards</a><a href="/die-cut-postcards.html">Die-cut</a><a href="/flyers.html">Flyers</a><a href="/posters.html">Posters</a><a href="/stickers.html">Stickers</a><a href="/banners.html">Banners</a><a href="/window-graphics.html">Windows</a><a href="/packaging.html">Packaging</a><a href="/stationery.html">Stationery</a></nav>
-    <nav aria-label="Guides"><a href="/guides/print-ready-pdf.html">How to make a print-ready PDF</a><a href="/guides/business-card-bleed.html">Business card size and bleed</a><a href="/guides/postcard-sizes.html">Postcard sizes for USPS card postage</a><a href="/guides/cmyk-vs-rgb.html">CMYK vs RGB for print files</a><a href="/guides/banner-sizes.html">Banner size guide</a><a href="/guides/window-graphic-install.html">How to install a window graphic</a><a href="/guides/matte-vs-gloss.html">Matte vs gloss paper</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
+    <nav aria-label="Guides"><a href="/guides/print-ready-pdf.html">How to make a print-ready PDF</a><a href="/guides/business-card-bleed.html">Business card size and bleed</a><a href="/guides/postcard-sizes.html">Postcard sizes for USPS card postage</a><a href="/guides/cmyk-vs-rgb.html">CMYK vs RGB for print files</a><a href="/guides/banner-sizes.html">Banner size guide</a><a href="/guides/window-graphic-install.html">How to install a window graphic</a><a href="/guides/matte-vs-gloss.html">Matte vs gloss paper</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
   </div>
 </footer>
+<button class="call-fab" type="button" data-open-call>Get a call in minutes</button>
 <script type="module" src="/src/shop.js"></script>
 </body>
 </html>

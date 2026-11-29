@@ -167,7 +167,20 @@ function header() {
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
   <nav id="site-nav" class="cats" aria-label="Products">${cats}<a href="/about.html">About</a></nav>
-</header>`
+</header>
+<dialog id="call-desk">
+  <form id="call-form">
+    <h2>Get a call in minutes</h2>
+    <p>Leave your number. During shop hours we call you back within minutes.</p>
+    <label><span>Name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    <label><span>What do you need?</span><textarea name="note" rows="3"></textarea></label>
+    <p id="call-status" class="error" role="alert"></p>
+    <button class="button" type="submit">Request the call</button>
+    <p><a href="tel:${SHOP.phoneTel}">Or call ${SHOP.phoneDisplay} now</a></p>
+    <button class="call-close" type="button" data-close-call>Close</button>
+  </form>
+</dialog>`
 }
 
 function footer() {
@@ -183,9 +196,10 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
   </div>
 </footer>
+<button class="call-fab" type="button" data-open-call>Get a call in minutes</button>
 <script type="module" src="/src/shop.js"></script>`
 }
 
@@ -393,6 +407,20 @@ function homePage() {
     <li><strong>Choose a design or upload a file</strong><span>Three press layouts, or a PDF, PNG, or JPG you already have.</span></li>
     <li><strong>Ship it nationwide</strong><span>Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
   </ol>
+</section>
+<section class="wrap band" id="corporate">
+  <p class="kicker">Corporate</p>
+  <h2>Hand the headache to a rep</h2>
+  <p class="lede">Repeat jobs, several products, or a file that is a mess. A Stevdan rep takes it and calls you.</p>
+  <form id="corporate-form" class="checkout">
+    <label><span>Company</span><input name="company" autocomplete="organization" required></label>
+    <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Work email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    <label><span>What should the rep handle?</span><textarea name="note" rows="4" required></textarea></label>
+    <p id="corporate-status" class="error" role="alert"></p>
+    <button class="button" type="submit">Ask for a rep</button>
+  </form>
 </section>
 <section class="visit" id="visit">
   <div class="wrap">
@@ -1155,6 +1183,28 @@ write(
 )
 
 write(
+  'corporate.html',
+  simplePage({
+    title: 'Corporate Print Rep | Stevdan Graphics',
+    description:
+      'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.',
+    path: '/corporate.html',
+    h1: 'Hand the headache to a rep',
+    kicker: 'Corporate',
+    body: `<p class="lede">Repeat jobs, several products, or a file that is a mess. A Stevdan rep takes it and calls you.</p>
+<form id="corporate-form" class="checkout">
+  <label><span>Company</span><input name="company" autocomplete="organization" required></label>
+  <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+  <label><span>Work email</span><input name="email" type="email" autocomplete="email" required></label>
+  <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+  <label><span>What should the rep handle?</span><textarea name="note" rows="4" required></textarea></label>
+  <p id="corporate-status" class="error" role="alert"></p>
+  <button class="button" type="submit">Ask for a rep</button>
+</form>`,
+  }),
+)
+
+write(
   'policies.html',
   simplePage({
     title: 'Proof and Reprint Policy | Stevdan Graphics',
@@ -1194,6 +1244,7 @@ const indexable = [
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
   ['/policies.html', 'Proof and Reprint Policy | Stevdan Graphics', 'Stevdan Graphics checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
+  ['/corporate.html', 'Corporate Print Rep | Stevdan Graphics', 'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Graphics', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.'],
   ...answerRecords,
