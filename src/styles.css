@@ -229,7 +229,9 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
 .store-card .shot { display: block; background: #f3f3f5; overflow: hidden; }
 .store-card .info { display: grid; gap: 0.25rem; padding: 0.85rem 0.95rem 1rem; align-content: start; }
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.8rem; margin: 0.6rem 0 1.2rem; }
-.cat-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.cat-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper); color: inherit; text-decoration: none; display: block; }
+.cat-card .buy { margin-top: 0.55rem; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; width: 100%; background: var(--press); color: #fff; border-radius: 8px; font-weight: 600; }
+.product-photo { width: 100%; max-height: 520px; object-fit: cover; background: #f3f3f5; margin: 0.4rem 0 1rem; }
 .cat-card img { width: 100%; height: 160px; object-fit: cover; display: block; background: #f3f3f5; }
 .cat-card div { padding: 0.7rem 0.8rem 0.9rem; }
 .cat-card strong { display: block; }

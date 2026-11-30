@@ -342,23 +342,73 @@ function digitalCard() {
       </a>`
 }
 
+function digitalItems() {
+  return digitalCatalog.flatMap((group) =>
+    group.items.map(([file, name, text]) => ({
+      file,
+      name,
+      text,
+      category: group.category,
+      slug: file.replace(/\.webp$/, ''),
+    })),
+  )
+}
+
+function digitalBlurb(item) {
+  let description = `Stevdan Graphics prints ${item.name.toLowerCase()}. ${item.text} Send your artwork. We ship nationwide in the United States.`
+  if (description.length < 120) description = `${description} Tell us the size and quantity with the file.`
+  if (description.length > 160) description = `${description.slice(0, 157).replace(/\s+\S*$/, '')}.`
+  return description
+}
+
+const digitalRecords = []
+function writeDigitalProducts() {
+  mkdirSync(join(root, 'digital'), { recursive: true })
+  for (const item of digitalItems()) {
+    const path = `/digital/${item.slug}.html`
+    const title = `${item.name} | Stevdan Graphics`
+    const description = digitalBlurb(item)
+    const crumb = crumbs([
+      { name: 'Home', path: '/' },
+      { name: 'Digital print', path: '/digital-print.html' },
+      { name: item.name, path },
+    ])
+    write(
+      `digital/${item.slug}.html`,
+      shell(
+        { title, description, path, schemas: [crumb.schema] },
+        `${crumb.html}
+<article class="wrap sheet">
+  <p class="kicker">${esc(item.category)}</p>
+  <h1>${esc(item.name)}</h1>
+  <img class="product-photo" src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics">
+  <p class="lede">${esc(item.text)}</p>
+  <p>Send the artwork, the size, and the quantity. Stevdan Graphics prints it and ships it nationwide in the United States.</p>
+  <p><a class="button" href="/corporate.html">Order</a></p>
+</article>`,
+      ),
+    )
+    digitalRecords.push([path, title, description])
+  }
+}
+
 function digitalPageBody() {
   const blocks = digitalCatalog
     .map((group) => {
       const cards = group.items
-        .map(
-          ([file, name, text]) => `<article class="cat-card">
+        .map(([file, name, text]) => {
+          const slug = file.replace(/\.webp$/, '')
+          return `<a class="cat-card" href="/digital/${slug}.html">
         <img src="/images/digital/${file}" alt="${esc(name)} from Stevdan Graphics">
-        <div><strong>${esc(name)}</strong><p>${esc(text)}</p></div>
-      </article>`,
-        )
+        <div><strong>${esc(name)}</strong><p>${esc(text)}</p><span class="buy">Order</span></div>
+      </a>`
+        })
         .join('')
       return `<h2>${esc(group.category)}</h2><p>${esc(group.note)}</p><div class="cat-grid">${cards}</div>`
     })
     .join('')
-  return `<p class="lede">Stevdan Graphics prints these stationery, sticker, book, and event pieces in-house. Digital printing fits a short run or a job that may change. Offset printing fits a large run that should match from the first piece to the last. Send the artwork and the quantity. We ship nationwide in the United States.</p>
-${blocks}
-<p><a class="button" href="/corporate.html">Request this print</a></p>`
+  return `<p class="lede">Each product has its own page and its own photo. Digital printing fits a short run or a job that may change. Offset printing fits a large run that should match from the first piece to the last. Send the artwork and the quantity. We ship nationwide in the United States.</p>
+${blocks}`
 }
 
 function scarfCard() {
@@ -782,6 +832,8 @@ write(
 <p><a href="/guides/print-ready-pdf.html">How to make a print-ready PDF</a></p>`,
   }),
 )
+
+writeDigitalProducts()
 
 write(
   'digital-print.html',
@@ -1615,6 +1667,7 @@ const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
   ['/scarves.html', 'Custom Scarf Printing | Stevdan Graphics', 'Stevdan Graphics prints head scarves, neck scarves, and twill scarves on stretch crepe, silk sensation, or poly cotton. Send your artwork. We ship nationwide.'],
   ['/digital-print.html', 'Digital Print and Stationery | Stevdan Graphics', 'Stevdan Graphics prints business stationery, stickers, books, tags, brochures, and event pieces. Send the artwork. We ship nationwide in the United States.'],
+  ...digitalRecords,
   ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics and ship it in the United States. Cards, banners, stickers, and packaging. Ground shipping is free at $75.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
