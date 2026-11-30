@@ -699,7 +699,7 @@ function productPage(product) {
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
     <div>
       ${photos.length ? photoSet(photos, `${product.name} printed by Stevdan Graphics`) : `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`}
-      <p class="note">${photos.length ? 'These photos show the product. Upload your file. That file is what we print.' : 'Upload a PDF, PNG, or JPG. That file is what we print.'}</p>
+      <p class="note">${photos.length ? 'These photos show the product. Upload your file, up to 40 MB. A picture of your art shows large here and again at checkout.' : 'Upload a PDF, PNG, or JPG up to 40 MB. A picture shows large here and again at checkout.'}</p>
       <label class="upload">
         <span>Upload a PDF, PNG, or JPG</span>
         <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
@@ -1081,13 +1081,33 @@ write(
 write(
   'account.html',
   simplePage({
-    title: 'Sign In | Stevdan Graphics',
+    title: 'Create an Account | Stevdan Graphics',
     description:
-      'A password sign-in is not open yet. Orders placed in this browser stay here. A Stevdan Graphics business account is a rep for repeat jobs shipped nationwide.',
+      'Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.',
     path: '/account.html',
-    h1: 'Sign in',
+    h1: 'Your account',
     kicker: 'Account',
-    body: `<p class="lede">A password account is not open yet. Saved designs and orders stay in this browser. A business account is a rep for repeat jobs, several products, or a file that needs a person.</p>
+    body: `<p class="lede">Create an account to upload artwork and check out. The welcome email goes only to the address you enter. This account stays on this browser until a shared sign-in is connected.</p>
+<div id="account-gate">
+  <form id="create-account" class="checkout">
+    <h2>Create account</h2>
+    <label><span>Name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Password</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button class="button" type="submit">Create account</button>
+  </form>
+  <form id="sign-in" class="checkout">
+    <h2>Sign in</h2>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="button" type="submit">Sign in</button>
+  </form>
+</div>
+<p id="account-status" class="note" role="status"></p>
+<div id="account-home" hidden>
+  <p id="account-hello"></p>
+  <button class="button ghost" id="sign-out" type="button">Sign out</button>
+</div>
 <div id="saved-designs"></div>
 <div id="account-orders"></div>
 <div class="actions">
@@ -1249,8 +1269,10 @@ write(
     },
     `<article class="wrap sheet">
   <h1>Checkout</h1>
-  <p class="lede">Review the print and enter where it goes. Cash on delivery is the test payment. Card, Apple Pay, and Google Pay are next. Cash comes off when those are live.</p>
+  <p class="lede">Sign in, look at the artwork, then place the order. Card billing is not connected. This test order is paid in cash on delivery or at pickup.</p>
+  <div id="checkout-account"></div>
   <form id="checkout" class="checkout">
+    <h2>Your artwork</h2>
     <div id="checkout-lines"></div>
     <fieldset>
       <legend>Contact</legend>
@@ -2023,7 +2045,7 @@ const indexable = [
   ['/', 'Print for Your Business | Stevdan Graphics', 'Shop business cards, brochures, signs, stickers, and packaging from Stevdan Graphics. See the piece, upload a file, and ship it in the United States.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
-  ['/account.html', 'Sign In | Stevdan Graphics', 'A password sign-in is not open yet. Orders placed in this browser stay here. A Stevdan Graphics business account is a rep for repeat jobs shipped nationwide.'],
+  ['/account.html', 'Create an Account | Stevdan Graphics', 'Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.'],
   ['/order-status.html', 'Print Order Status | Stevdan Graphics', 'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the shop confirms the job. Orders ship nationwide.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],

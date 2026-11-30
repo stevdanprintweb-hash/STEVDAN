@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign In | Stevdan Graphics</title>
-  <meta name="description" content="A password sign-in is not open yet. Orders placed in this browser stay here. A Stevdan Graphics business account is a rep for repeat jobs shipped nationwide.">
+  <title>Create an Account | Stevdan Graphics</title>
+  <meta name="description" content="Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://stevdanprints.com/account.html">
-  <meta property="og:title" content="Sign In | Stevdan Graphics">
-  <meta property="og:description" content="A password sign-in is not open yet. Orders placed in this browser stay here. A Stevdan Graphics business account is a rep for repeat jobs shipped nationwide.">
+  <meta property="og:title" content="Create an Account | Stevdan Graphics">
+  <meta property="og:description" content="Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.">
   <meta property="og:url" content="https://stevdanprints.com/account.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://stevdanprints.com/og/mark.svg">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stevdanprints.com/"},{"@type":"ListItem","position":2,"name":"Sign in","item":"https://stevdanprints.com/account.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stevdanprints.com/"},{"@type":"ListItem","position":2,"name":"Your account","item":"https://stevdanprints.com/account.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,11 +60,31 @@
   </form>
 </dialog>
 <main id="main">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Sign in</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Your account</span></nav>
 <article class="wrap sheet">
   <p class="kicker">Account</p>
-  <h1>Sign in</h1>
-  <p class="lede">A password account is not open yet. Saved designs and orders stay in this browser. A business account is a rep for repeat jobs, several products, or a file that needs a person.</p>
+  <h1>Your account</h1>
+  <p class="lede">Create an account to upload artwork and check out. The welcome email goes only to the address you enter. This account stays on this browser until a shared sign-in is connected.</p>
+<div id="account-gate">
+  <form id="create-account" class="checkout">
+    <h2>Create account</h2>
+    <label><span>Name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Password</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button class="button" type="submit">Create account</button>
+  </form>
+  <form id="sign-in" class="checkout">
+    <h2>Sign in</h2>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="button" type="submit">Sign in</button>
+  </form>
+</div>
+<p id="account-status" class="note" role="status"></p>
+<div id="account-home" hidden>
+  <p id="account-hello"></p>
+  <button class="button ghost" id="sign-out" type="button">Sign out</button>
+</div>
 <div id="saved-designs"></div>
 <div id="account-orders"></div>
 <div class="actions">
