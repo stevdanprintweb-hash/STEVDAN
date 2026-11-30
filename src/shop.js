@@ -681,18 +681,65 @@ document.querySelector('#sign-out')?.addEventListener('click', () => {
   paintAccountHome()
 })
 
-document.querySelector('#create-account')?.addEventListener('submit', async (event) => {
+const accountStatus = () => document.querySelector('#account-status')
+
+function setAccountNote(message) {
+  const status = accountStatus()
+  const note = document.querySelector('#account-note')
+  if (status) status.textContent = message
+  if (note) note.textContent = message
+}
+
+async function finishAccount({ name, email, welcome }) {
+  writeSession({ name, email })
+  paintAccountHome()
+  if (!welcome) {
+    setAccountNote(`Signed in as ${name}.`)
+    return
+  }
+  setAccountNote('Sending your welcome email…')
+  try {
+    const response = await fetch('/api/welcome', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ name, email }),
+    })
+    const result = await response.json()
+    setAccountNote(
+      result.sent
+        ? `Welcome email sent to ${email}.`
+        : `Account saved. ${result.reason || 'The welcome email did not send.'}`,
+    )
+  } catch {
+    setAccountNote('Account saved. The welcome email did not send.')
+  }
+}
+
+function saveAccount(account) {
+  const accounts = readAccounts().filter((item) => item.email !== account.email)
+  accounts.push(account)
+  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts))
+}
+
+const accountForm = document.querySelector('#account-form')
+document.querySelector('#account-mode')?.addEventListener('click', () => {
+  const creating = accountForm.dataset.mode !== 'create'
+  accountForm.dataset.mode = creating ? 'create' : 'signin'
+  accountForm.querySelector('.name-field').hidden = !creating
+  document.querySelector('#account-title').textContent = creating ? 'Create account' : 'Sign in'
+  document.querySelector('#account-submit').textContent = creating ? 'Create account' : 'Continue'
+  document.querySelector('#account-mode').textContent = creating ? 'Already have an account? Sign in' : 'Create an account'
+  accountForm.querySelector('[name="password"]').autocomplete = creating ? 'new-password' : 'current-password'
+})
+
+accountForm?.addEventListener('submit', async (event) => {
   event.preventDefault()
-  const form = event.currentTarget
-  const status = document.querySelector('#account-status')
-  const data = new FormData(form)
+  const status = accountStatus()
+  const data = new FormData(accountForm)
   const name = String(data.get('name') || '').trim()
   const email = String(data.get('email') || '').trim().toLowerCase()
   const password = String(data.get('password') || '')
-  if (name.length < 2) {
-    status.textContent = 'Add your name.'
-    return
-  }
+  const creating = accountForm.dataset.mode === 'create'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     status.textContent = 'Add a real email address.'
     return
@@ -701,41 +748,25 @@ document.querySelector('#create-account')?.addEventListener('submit', async (eve
     status.textContent = 'Use a password of at least 8 characters.'
     return
   }
-  const accounts = readAccounts()
-  if (accounts.some((account) => account.email === email)) {
-    status.textContent = 'That email already has an account on this browser. Sign in.'
+  if (creating) {
+    if (name.length < 2) {
+      status.textContent = 'Add your name.'
+      return
+    }
+    if (readAccounts().some((account) => account.email === email)) {
+      status.textContent = 'That email already has an account on this browser. Sign in.'
+      return
+    }
+    const secret = await hashPassword(password)
+    saveAccount({ name, email, salt: secret.salt, hash: secret.hash })
+    await finishAccount({ name, email, welcome: true })
     return
   }
-  const secret = await hashPassword(password)
-  accounts.push({ name, email, salt: secret.salt, hash: secret.hash })
-  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts))
-  writeSession({ name, email })
-  paintAccountHome()
-  status.textContent = 'Creating the account…'
-  try {
-    const response = await fetch('/api/welcome', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ name, email }),
-    })
-    const result = await response.json()
-    status.textContent = result.sent
-      ? `Welcome email sent to ${email}.`
-      : `Account saved. ${result.reason || 'The welcome email did not send.'}`
-  } catch {
-    status.textContent = 'Account saved. The welcome email did not send.'
-  }
-})
-
-document.querySelector('#sign-in')?.addEventListener('submit', async (event) => {
-  event.preventDefault()
-  const status = document.querySelector('#account-status')
-  const data = new FormData(event.currentTarget)
-  const email = String(data.get('email') || '').trim().toLowerCase()
-  const password = String(data.get('password') || '')
   const account = readAccounts().find((item) => item.email === email)
-  if (!account) {
-    status.textContent = 'No account on this browser uses that email.'
+  if (!account || account.provider === 'google') {
+    status.textContent = account
+      ? 'That email uses Google. Continue with Google.'
+      : 'No account on this browser uses that email.'
     return
   }
   const secret = await hashPassword(password, account.salt)
@@ -743,10 +774,61 @@ document.querySelector('#sign-in')?.addEventListener('submit', async (event) => 
     status.textContent = 'That password does not match.'
     return
   }
-  writeSession({ name: account.name, email: account.email })
-  paintAccountHome()
-  status.textContent = `Signed in as ${account.name}.`
+  await finishAccount({ name: account.name, email, welcome: false })
 })
+
+function acceptGoogle(profile) {
+  const email = String(profile.email || '').trim().toLowerCase()
+  const name = String(profile.name || email.split('@')[0] || 'Guest').trim()
+  if (!email) {
+    accountStatus().textContent = 'Google did not share an email address.'
+    return
+  }
+  const existing = readAccounts().find((account) => account.email === email)
+  if (!existing) {
+    saveAccount({ name, email, provider: 'google' })
+    finishAccount({ name, email, welcome: true })
+    return
+  }
+  finishAccount({ name: existing.name || name, email, welcome: false })
+}
+
+const googleHost = document.querySelector('#google-button')
+const googleFallback = document.querySelector('#google-fallback')
+const googleClientId = googleHost?.dataset.clientId || ''
+function decodeGoogleCredential(credential) {
+  const part = credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+  const json = atob(part.padEnd(part.length + ((4 - (part.length % 4)) % 4), '='))
+  return JSON.parse(json)
+}
+if (googleClientId && googleHost) {
+  const start = () => {
+    if (!window.google?.accounts?.id) return
+    window.google.accounts.id.initialize({
+      client_id: googleClientId,
+      callback: (response) => {
+        try {
+          acceptGoogle(decodeGoogleCredential(response.credential))
+        } catch {
+          accountStatus().textContent = 'Google sign-in did not complete.'
+        }
+      },
+    })
+    window.google.accounts.id.renderButton(googleHost, {
+      theme: 'outline',
+      size: 'large',
+      width: 360,
+      text: 'continue_with',
+      shape: 'pill',
+    })
+  }
+  if (window.google?.accounts?.id) start()
+  else document.querySelector('script[src*="accounts.google.com"]')?.addEventListener('load', start)
+} else {
+  googleFallback?.addEventListener('click', () => {
+    accountStatus().textContent = 'Google sign-in needs a client ID on this site. Use email for now.'
+  })
+}
 
 const accountOrders = document.querySelector('#account-orders')
 if (accountOrders) {
