@@ -82,8 +82,13 @@ function writeSession(session) {
 
 function paintSession() {
   const session = readSession()
-  document.querySelectorAll('a[href="/account.html"]').forEach((link) => {
-    if (link.closest('.account-links')) link.textContent = session ? session.name.split(' ')[0] : 'Sign in'
+  const label = session ? session.name.split(' ')[0] : 'Sign in'
+  document.querySelectorAll('[data-account-link]').forEach((link) => {
+    link.textContent = label
+    link.setAttribute('aria-label', session ? `Account for ${session.name}` : 'Sign in')
+  })
+  document.querySelectorAll('[data-sign-out]').forEach((button) => {
+    button.hidden = !session
   })
 }
 
@@ -676,9 +681,11 @@ function paintAccountHome() {
 
 paintAccountHome()
 
-document.querySelector('#sign-out')?.addEventListener('click', () => {
-  writeSession(null)
-  paintAccountHome()
+document.querySelectorAll('[data-sign-out]').forEach((button) => {
+  button.addEventListener('click', () => {
+    writeSession(null)
+    paintAccountHome()
+  })
 })
 
 const accountStatus = () => document.querySelector('#account-status')

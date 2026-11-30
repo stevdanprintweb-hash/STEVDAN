@@ -200,7 +200,8 @@ function header() {
       <input id="q" name="q" type="search" placeholder="Search products">
     </form>
     <nav class="account-links" aria-label="Account">
-      <a href="/account.html">Sign in</a>
+      <a href="/account.html" data-account-link>Sign in</a>
+      <button class="sign-out" type="button" data-sign-out hidden>Log out</button>
       <a href="/order-status.html">Track order</a>
       <a class="order-link" href="/cart.html">Cart <span data-cart-count>0</span></a>
     </nav>
@@ -1119,7 +1120,7 @@ write(
 <section class="wrap band" id="account-home" hidden>
   <p id="account-hello"></p>
   <p id="account-note" class="note" role="status"></p>
-  <button class="button ghost" id="sign-out" type="button">Sign out</button>
+  <button class="button buy" id="sign-out" type="button" data-sign-out>Log out</button>
   <div id="saved-designs"></div>
   <div id="account-orders"></div>
 </section>`,
