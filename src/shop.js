@@ -2,6 +2,8 @@ import { EMAIL } from './data/catalog.js'
 
 const CART_KEY = 'stevdan-cart'
 const ORDER_KEY = 'stevdan-order'
+const ACCOUNTS_KEY = 'stevdan-accounts'
+const SESSION_KEY = 'stevdan-session'
 const GROUND = 8.95
 const FASTER = 18.95
 const FREE_AT = 75
@@ -35,6 +37,66 @@ function paintCount(items = readCart()) {
   document.querySelectorAll('[data-cart-count]').forEach((node) => {
     node.textContent = String(items.length)
   })
+}
+
+function hex(buffer) {
+  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer)
+  return [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('')
+}
+
+function bytesFromHex(value) {
+  const out = new Uint8Array(value.length / 2)
+  for (let i = 0; i < out.length; i += 1) out[i] = Number.parseInt(value.slice(i * 2, i * 2 + 2), 16)
+  return out
+}
+
+async function hashPassword(password, saltHex) {
+  const salt = saltHex ? bytesFromHex(saltHex) : crypto.getRandomValues(new Uint8Array(16))
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, key, 256)
+  return { salt: saltHex || hex(salt), hash: hex(bits) }
+}
+
+function readAccounts() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]')
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+function readSession() {
+  try {
+    return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')
+  } catch {
+    return null
+  }
+}
+
+function writeSession(session) {
+  if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session))
+  else localStorage.removeItem(SESSION_KEY)
+  paintSession()
+}
+
+function paintSession() {
+  const session = readSession()
+  document.querySelectorAll('a[href="/account.html"]').forEach((link) => {
+    if (link.closest('.account-links')) link.textContent = session ? session.name.split(' ')[0] : 'Sign in'
+  })
+}
+
+async function artworkPreview(file) {
+  if (!file.type.startsWith('image/')) return ''
+  const bitmap = await createImageBitmap(file)
+  const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+  bitmap.close?.()
+  return canvas.toDataURL('image/jpeg', 0.82)
 }
 
 function shipCost(subtotal, method) {
@@ -74,6 +136,7 @@ document.addEventListener('keydown', (event) => {
 })
 
 paintCount()
+paintSession()
 
 document.querySelectorAll('[data-photo-set]').forEach((set) => {
   const main = set.querySelector('.photo-main')
@@ -198,9 +261,9 @@ if (builder) {
     const file = fileInput.files?.[0]
     preview.replaceChildren()
     if (!file) return
-    if (file.size > 25 * 1024 * 1024) {
+    if (file.size > 40 * 1024 * 1024) {
       fileInput.value = ''
-      fileNote.textContent = 'That file is over 25 MB. Export a smaller PDF and try again.'
+      fileNote.textContent = 'That file is over 40 MB. Export a smaller PDF and try again.'
       return
     }
     builder.querySelectorAll('.design').forEach((button) => button.setAttribute('aria-pressed', 'false'))
@@ -208,14 +271,16 @@ if (builder) {
     errorNode.textContent = ''
     if (file.type.startsWith('image/')) {
       const image = document.createElement('img')
-      image.alt = `Preview of ${file.name}`
+      image.alt = `Your artwork, ${file.name}`
       image.src = URL.createObjectURL(file)
       preview.append(image)
       showStage(image.cloneNode(true))
+    } else {
+      fileNote.textContent = `${file.name} is attached. A PDF is not shown as a picture. It is still the file for this order.`
     }
   })
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault()
     const design = builder.querySelector('.design[aria-pressed="true"]')
     const file = fileInput.files?.[0]
@@ -224,9 +289,15 @@ if (builder) {
       return
     }
     const item = currentItem(file ? `File: ${file.name}` : design.dataset.designName)
+    if (file?.type.startsWith('image/')) item.preview = await artworkPreview(file)
     const items = readCart()
     items.push(item)
-    writeCart(items)
+    try {
+      writeCart(items)
+    } catch {
+      delete item.preview
+      writeCart(items)
+    }
     window.location.href = '/cart.html'
   })
 
@@ -273,7 +344,12 @@ function writeDesigns(items) {
 }
 
 function lineMarkup(item, { removable = false } = {}) {
+  const art =
+    typeof item.preview === 'string' && item.preview.startsWith('data:image/jpeg')
+      ? `<img class="art-preview" src="${item.preview}" alt="Uploaded artwork for ${esc(item.name)}">`
+      : ''
   return `<article class="line">
+    ${art}
     <h2>${esc(item.name)}</h2>
     <p>${esc(item.design)} · ${esc(item.size)} · ${esc(item.stock)} · ${esc(item.sides || 'Front only')}${item.corners ? ` · ${esc(item.corners)}` : ''} · ${esc(item.turn || 'Standard')}${item.proof ? ` · ${esc(item.proof)}` : ''} · Quantity ${esc(item.qty)}</p>
     ${item.notes ? `<p>${esc(item.notes)}</p>` : ''}
@@ -390,8 +466,27 @@ if (checkout) {
   checkout.addEventListener('change', paintTotal)
   paintTotal()
 
+  const session = readSession()
+  const gate = document.querySelector('#checkout-account')
+  if (gate) {
+    gate.innerHTML = session
+      ? `<p>Signed in as ${esc(session.name)}. <a href="/account.html">Account</a></p>`
+      : `<p>Create an account or <a href="/account.html">sign in</a> before checkout. The welcome email goes to the address you enter.</p>`
+  }
+  if (session) {
+    const nameInput = checkout.querySelector('[name="name"]')
+    const emailInput = checkout.querySelector('[name="email"]')
+    if (nameInput && !nameInput.value) nameInput.value = session.name
+    if (emailInput && !emailInput.value) emailInput.value = session.email
+  }
+
   checkout.addEventListener('submit', async (event) => {
     event.preventDefault()
+    if (!readSession()) {
+      errorNode.textContent = 'Create an account or sign in before you place the order.'
+      document.querySelector('#checkout-account')?.scrollIntoView({ block: 'center' })
+      return
+    }
     const current = readCart()
     if (!current.length) {
       errorNode.textContent = 'Add a product before you place the order.'
@@ -567,6 +662,91 @@ if (statusRoot) {
     ? orders.map(statusCard).join('')
     : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a>.</p>'
 }
+
+function paintAccountHome() {
+  const session = readSession()
+  const gate = document.querySelector('#account-gate')
+  const home = document.querySelector('#account-home')
+  const hello = document.querySelector('#account-hello')
+  if (!gate || !home) return
+  gate.hidden = Boolean(session)
+  home.hidden = !session
+  if (hello && session) hello.textContent = `Signed in as ${session.name} · ${session.email}`
+}
+
+paintAccountHome()
+
+document.querySelector('#sign-out')?.addEventListener('click', () => {
+  writeSession(null)
+  paintAccountHome()
+})
+
+document.querySelector('#create-account')?.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  const form = event.currentTarget
+  const status = document.querySelector('#account-status')
+  const data = new FormData(form)
+  const name = String(data.get('name') || '').trim()
+  const email = String(data.get('email') || '').trim().toLowerCase()
+  const password = String(data.get('password') || '')
+  if (name.length < 2) {
+    status.textContent = 'Add your name.'
+    return
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    status.textContent = 'Add a real email address.'
+    return
+  }
+  if (password.length < 8) {
+    status.textContent = 'Use a password of at least 8 characters.'
+    return
+  }
+  const accounts = readAccounts()
+  if (accounts.some((account) => account.email === email)) {
+    status.textContent = 'That email already has an account on this browser. Sign in.'
+    return
+  }
+  const secret = await hashPassword(password)
+  accounts.push({ name, email, salt: secret.salt, hash: secret.hash })
+  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts))
+  writeSession({ name, email })
+  paintAccountHome()
+  status.textContent = 'Creating the account…'
+  try {
+    const response = await fetch('/api/welcome', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ name, email }),
+    })
+    const result = await response.json()
+    status.textContent = result.sent
+      ? `Welcome email sent to ${email}.`
+      : `Account saved. ${result.reason || 'The welcome email did not send.'}`
+  } catch {
+    status.textContent = 'Account saved. The welcome email did not send.'
+  }
+})
+
+document.querySelector('#sign-in')?.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  const status = document.querySelector('#account-status')
+  const data = new FormData(event.currentTarget)
+  const email = String(data.get('email') || '').trim().toLowerCase()
+  const password = String(data.get('password') || '')
+  const account = readAccounts().find((item) => item.email === email)
+  if (!account) {
+    status.textContent = 'No account on this browser uses that email.'
+    return
+  }
+  const secret = await hashPassword(password, account.salt)
+  if (secret.hash !== account.hash) {
+    status.textContent = 'That password does not match.'
+    return
+  }
+  writeSession({ name: account.name, email: account.email })
+  paintAccountHome()
+  status.textContent = `Signed in as ${account.name}.`
+})
 
 const accountOrders = document.querySelector('#account-orders')
 if (accountOrders) {
