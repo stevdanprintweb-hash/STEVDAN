@@ -319,10 +319,12 @@ function storeCards() {
       const scene = productScenes(product.slug)[0]
       return `<a class="store-card" href="/${product.slug}.html">
         <span class="shot">${scene.svg}</span>
-        <strong>${esc(product.name)}</strong>
-        <p>${esc(scene.name)}</p>
-        <span>${esc(scene.note)}</span>
-        <em>From $${money(low)}</em>
+        <span class="info">
+          <strong>${esc(product.name)}</strong>
+          <span>${esc(product.blurb)}</span>
+          <em>From $${money(low)}</em>
+          <span class="buy">Order</span>
+        </span>
       </a>`
     })
     .join('')
@@ -338,9 +340,20 @@ function homePage() {
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
-    `<section class="wrap band" aria-labelledby="shop-heading">
-  <h2 id="shop-heading">Shop print</h2>
-  <p>Layouts for Petshiwu, JetAeris, and Petalswift. Your file replaces them.</p>
+    `<section class="wrap shop-top">
+  <h1>Order print. We ship it.</h1>
+  <p>Choose the product, pick a design or upload your file, and see the price before you add it.</p>
+</section>
+<section class="trust" aria-label="How ordering works">
+  <div class="wrap trust-row">
+    <p><strong>Design or upload</strong><span>Three layouts, or your PDF, PNG, or JPG.</span></p>
+    <p><strong>Price on the page</strong><span>Size, stock, sides, and quantity.</span></p>
+    <p><strong>Free shipping at $75</strong><span>Ground is $8.95 under that. All 50 states.</span></p>
+    <p><strong>Reprint if we err</strong><span><a href="/policies.html">A press mistake is reprinted.</a></span></p>
+  </div>
+</section>
+<section class="wrap band" aria-labelledby="shop-heading">
+  <h2 id="shop-heading">Shop</h2>
   <div class="store-grid">${storeCards()}</div>
 </section>
 <section class="wrap band" aria-labelledby="edu-heading">
@@ -379,14 +392,6 @@ function homePage() {
       <button type="button" data-slider-dot aria-selected="false">Banners</button>
     </div>
     <button type="button" data-slider-next>Next</button>
-  </div>
-</section>
-<section class="trust" aria-label="How ordering works">
-  <div class="wrap trust-row">
-    <p><strong>Design or upload</strong><span>Three layouts, or your PDF, PNG, or JPG.</span></p>
-    <p><strong>Live price</strong><span>Size, stock, sides, corners, and quantity.</span></p>
-    <p><strong>All 50 states</strong><span>Free ground shipping at $75.</span></p>
-    <p><strong>Reprint if we err</strong><span><a href="/policies.html">A press mistake is reprinted.</a></span></p>
   </div>
 </section>
 <section class="wrap band" aria-labelledby="ny-heading">

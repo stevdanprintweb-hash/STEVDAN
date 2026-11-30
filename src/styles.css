@@ -208,19 +208,35 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
 .press-sheet:nth-child(3) { --sheet: #241b45; }
 .press-sheet:nth-child(4) { --sheet: #6d5caf; }
 .press-sheet:hover { filter: saturate(1.08) brightness(1.06); }
-.store-grid { display: grid; gap: 0.8rem; }
+.shop-top { padding: 1.4rem 0 0.2rem; }
+.shop-top h1 { margin-bottom: 0.35rem; }
+.shop-top p { margin: 0; color: var(--muted); max-width: 40rem; }
+.store-grid { display: grid; gap: 1rem; }
 .store-card {
   display: grid;
-  gap: 0.35rem;
+  grid-template-rows: 180px auto;
   text-decoration: none;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 0.85rem;
-  min-height: 11rem;
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
 }
-.store-card .shot { display: block; background: #fff; overflow: hidden; border-radius: 6px; }
-.store-card .shot svg, .store-card .piece { width: 100%; height: 150px; display: flex; }
+.store-card .shot { display: block; background: #f3f3f5; overflow: hidden; }
+.store-card .info { display: grid; gap: 0.25rem; padding: 0.85rem 0.95rem 1rem; align-content: start; }
+.store-card .buy {
+  margin-top: 0.45rem;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--press);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.store-card .shot .piece { width: 100%; height: 180px; display: flex; }
 .piece {
   box-sizing: border-box;
   height: 150px;
