@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout, Cash on Delivery | Stevdan Graphics</title>
-  <meta name="description" content="Enter a U.S. address and pay cash on delivery. Stevdan Graphics does not charge a card on this order.">
+  <meta name="description" content="Enter a U.S. address. Cash on delivery is the test payment. Card billing is not on this order yet.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://stevdanprints.com/checkout.html">
   <meta property="og:title" content="Checkout, Cash on Delivery | Stevdan Graphics">
-  <meta property="og:description" content="Enter a U.S. address and pay cash on delivery. Stevdan Graphics does not charge a card on this order.">
+  <meta property="og:description" content="Enter a U.S. address. Cash on delivery is the test payment. Card billing is not on this order yet.">
   <meta property="og:url" content="https://stevdanprints.com/checkout.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://stevdanprints.com/og/mark.svg">
@@ -52,7 +52,7 @@
 <main id="main">
 <article class="wrap sheet">
   <h1>Checkout</h1>
-  <p class="lede">Review the print, enter where it goes, and pay cash on delivery. A confirmation email goes to you and to the shop. A card is not charged.</p>
+  <p class="lede">Review the print and enter where it goes. Cash on delivery is the test payment. Card, Apple Pay, and Google Pay are next. Cash comes off when those are live.</p>
   <form id="checkout" class="checkout">
     <div id="checkout-lines"></div>
     <fieldset>
@@ -75,9 +75,12 @@
       <label><span>ZIP code</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
     </fieldset>
     <fieldset>
-      <legend>Payment</legend>
-      <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery. Pay when the order arrives.</span></label>
-      <label class="choice"><input type="radio" name="pay" value="card" disabled> Card. Closed for this test.</label>
+      <legend>Payment, test phase</legend>
+      <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery. Testing only. Pay when the order arrives.</span></label>
+      <label class="choice"><input type="radio" name="pay" value="card" disabled> Card. Next billing method.</label>
+      <label class="choice"><input type="radio" name="pay" value="apple" disabled> Apple Pay. Next billing method.</label>
+      <label class="choice"><input type="radio" name="pay" value="google" disabled> Google Pay. Next billing method.</label>
+      <p>Cash is removed when card, Apple Pay, and Google Pay are on.</p>
     </fieldset>
     <p id="checkout-total" class="price" aria-live="polite"></p>
     <p id="checkout-due" class="note"></p>

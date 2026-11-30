@@ -229,15 +229,15 @@ function ticketMail(order, copy) {
 function paymentCopy(method) {
   if (method === 'pickup') {
     return {
-      label: 'Cash at pickup. Pay when you collect the order at the shop.',
+      label: 'Cash at pickup. Testing only. Pay when you collect the order.',
       due: 'Due at pickup',
-      ticket: 'Pay this amount in cash when you pick up the order at 459 S Broadway, Hicksville. No card was charged.',
+      ticket: 'This is the test payment. Pay this amount in cash when you pick up the order. Cash is removed when card billing is on.',
     }
   }
   return {
-    label: 'Cash on delivery. Pay when the order arrives.',
+    label: 'Cash on delivery. Testing only. Pay when the order arrives.',
     due: 'Due on delivery',
-    ticket: 'Pay this amount in cash when the order is delivered. No card was charged.',
+    ticket: 'This is the test payment. Pay this amount in cash when the order is delivered. Cash is removed when card billing is on.',
   }
 }
 
@@ -258,7 +258,7 @@ if (cartRoot) {
     cartRoot.innerHTML = `${items.map((item) => lineMarkup(item, { removable: true })).join('')}
       <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
       <p class="price">Print ${money(total)} + shipping ${money(shipping)} = ${money(total + shipping)}</p>
-      <p>Payment at checkout is cash on delivery.</p>
+      <p>Checkout uses cash on delivery while billing is in test.</p>
       <div class="actions">
         <a class="button" href="/checkout.html">Checkout</a>
         <a class="button ghost" href="/shop.html">Keep shopping</a>
@@ -324,7 +324,7 @@ if (checkout) {
     }
     const data = new FormData(checkout)
     if (data.get('pay') !== 'cod') {
-      errorNode.textContent = 'Choose cash on delivery. Card payment is closed for this test.'
+      errorNode.textContent = 'Cash on delivery is the test payment. Card billing is not on yet.'
       return
     }
     const customer = {
