@@ -165,18 +165,22 @@ function header() {
     .map(([href, label]) => `<a href="${href}">${label}</a>`)
     .join('')
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="promise">Ships nationwide · Free ground shipping at $75 · Design on the page or upload a file</div>
+<div class="promise">Nationwide printing · Free ground shipping at $75 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></div>
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Your vision. Our print.</small></span></a>
     <form class="find" action="/shop.html" role="search">
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search cards, banners, stickers">
+      <input id="q" name="q" type="search" placeholder="Search cards, menus, banners, stickers">
     </form>
-    <a class="order-link" href="/cart.html">Cart <span data-cart-count>0</span></a>
+    <nav class="account-links" aria-label="Account">
+      <a href="/account.html">Sign in</a>
+      <a href="/order-status.html">Order status</a>
+      <a class="order-link" href="/cart.html">Cart <span data-cart-count>0</span></a>
+    </nav>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
-  <nav id="site-nav" class="cats" aria-label="Products">${cats}<a href="/education/index.html">Education</a><a href="/about.html">About</a></nav>
+  <nav id="site-nav" class="cats" aria-label="Products"><a href="/shop.html">Products</a><a href="/design.html">Design services</a><a href="/samples.html">Samples</a><a href="/wholesale.html">Business accounts</a>${cats}<a href="/education/index.html">Education</a></nav>
 </header>
 <dialog id="call-desk">
   <form id="call-form">
@@ -206,7 +210,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/education/index.html">Education library</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/education/index.html">Education library</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call>Get a call in minutes</button>
@@ -283,6 +287,11 @@ function websiteSchema() {
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE}/shop.html?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
   }
 }
 
@@ -300,10 +309,10 @@ function faqSchema(faqs) {
 
 function homeFaqs() {
   return [
-    ['Can I upload my own design?', 'Yes. Every product page accepts a PDF, PNG, or JPG. You can also start from one of three layouts on the page.'],
+    ['Can I upload my own design?', 'Yes. A priced product page accepts a PDF, PNG, or JPG. You can also start from an example layout on the page.'],
     ['Do you ship?', 'Yes. Orders ship nationwide in the United States. Ground shipping is $8.95, and it is free when the print total is $75 or more.'],
     ['Where is the shop?', 'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Instagram is @stevdanprints. Current hours are on the Google listing.'],
-    ['Will I be charged when I place an order on this site?', 'Cash on delivery is the test payment. Card, Apple Pay, and Google Pay are the billing methods coming next. Cash is removed when those are on. This test order does not charge a card.'],
+    ['How is an order paid?', 'Card, Apple Pay, and Google Pay are not connected yet. Until they are, a test order is paid in cash when it is delivered, or in cash at pickup in Hicksville. Cash is removed when card billing is on. The site does not take a card number.'],
   ]
 }
 
@@ -381,10 +390,14 @@ function writeDigitalProducts() {
 <article class="wrap sheet">
   <p class="kicker">${esc(item.category)}</p>
   <h1>${esc(item.name)}</h1>
-  <img class="product-photo" src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics">
-  <p class="lede">${esc(item.text)}</p>
-  <p>Send the artwork, the size, and the quantity. Stevdan Graphics prints it and ships it nationwide in the United States.</p>
-  <p><a class="button" href="/corporate.html">Order</a></p>
+  <div class="builder">
+    <div>
+      <img class="product-photo" src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics">
+      <p class="lede">${esc(item.text)}</p>
+      <p>The photo shows the product. Your file replaces it. Stevdan Graphics prints it and ships it nationwide in the United States.</p>
+    </div>
+    ${quoteForm(item.name)}
+  </div>
 </article>`,
       ),
     )
@@ -426,130 +439,197 @@ function scarfShots(files, alt) {
   return `<div class="gallery">${files.map((file) => `<img src="/images/scarves/${file}" alt="${esc(alt)}">`).join('')}</div>`
 }
 
+function quoteForm(name) {
+  return `<form class="options quote-form" id="quote-form" data-product="${esc(name)}">
+    <h2>What should arrive</h2>
+    <label><span>Size</span><input name="size" required placeholder="Finished size"></label>
+    <label><span>Paper or material</span><input name="material" placeholder="Stock, fabric, or vinyl"></label>
+    <label><span>Color sides</span><select name="sides"><option>Front only</option><option>Front and back</option></select></label>
+    <label><span>Finish</span><input name="finish" placeholder="Matte, gloss, or none"></label>
+    <label><span>Quantity</span><input name="qty" inputmode="numeric" required placeholder="100"></label>
+    <label><span>Production time</span><select name="turn"><option>Standard production</option><option>Faster production</option></select></label>
+    <p class="note">Faster production shortens the press schedule. Shipping speed is chosen later. The shop confirms the in-hand date before printing.</p>
+    <label><span>Proof</span><select name="proof"><option>Print after you confirm the file</option><option>Hold for a proof before the run</option></select></label>
+    <label><span>Artwork notes</span><textarea name="notes" maxlength="500" placeholder="File name, colors, or a cut path called Cut"></textarea></label>
+    <p class="assume">This product is quoted. The price is confirmed before printing and is not invented on this page. Ground shipping is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected. A confirmed test order is paid in cash on delivery or at pickup until card billing is on.</p>
+    <p><a href="/design.html">Get design help</a></p>
+    <button class="button" type="submit">Request a quote</button>
+  </form>`
+}
+
+function caseStudy({ title, business, product, job, visual, options, href }) {
+  return `<article class="case">
+    <div class="case-visual">${visual}</div>
+    <div>
+      <p class="kicker">Featured example</p>
+      <h3>${esc(title)}</h3>
+      <dl class="case-facts">
+        <div><dt>Business type</dt><dd>${esc(business)}</dd></div>
+        <div><dt>Product</dt><dd>${esc(product)}</dd></div>
+        <div><dt>What the piece does</dt><dd>${esc(job)}</dd></div>
+        <div><dt>Available options</dt><dd>${esc(options)}</dd></div>
+      </dl>
+      <a class="button" href="${href}">Build something like this</a>
+    </div>
+  </article>`
+}
+
 function homePage() {
   const faqs = homeFaqs()
+  const categories = [
+    ['/c/cards.html', 'Cards', 'Business cards, postcards, and die-cut cards.', '/images/digital/business-cards.webp'],
+    ['/c/stationery.html', 'Stationery', 'Letterhead, envelopes, folders, and notepads.', '/images/digital/letterheads.webp'],
+    ['/c/marketing.html', 'Marketing', 'Flyers, brochures, catalogues, and menus.', '/images/digital/brochures.webp'],
+    ['/c/signs.html', 'Signs', 'Posters, banners, and window graphics.', '/images/digital/door-hanger.webp'],
+    ['/c/stickers.html', 'Stickers', 'Die-cut, vinyl, foil, and roll labels.', '/images/digital/sticker-diecut.webp'],
+    ['/c/tags.html', 'Tags', 'Shape-cut, folded, kraft, and translucent tags.', '/images/digital/tag-shape.webp'],
+    ['/c/books.html', 'Books', 'Invoices, receipts, and delivery books.', '/images/digital/book-invoice.webp'],
+    ['/c/scarves.html', 'Scarves', 'Head, neck, and twill scarves.', '/images/scarves/head-main.webp'],
+    ['/c/more.html', 'More', 'Stamps, mats, door hangers, and discs.', '/images/digital/stamp-self-ink.webp'],
+  ]
+  const kits = [
+    ['/restaurants.html', 'Restaurant kit', 'Menus, cards, and a door hanger.', '/images/digital/menus.webp'],
+    ['/real-estate.html', 'Real estate kit', 'Listing flyers, postcards, and window graphics.', '/images/digital/flyers.webp'],
+    ['/contractors.html', 'Contractor kit', 'Brochures, site banners, and cards.', '/images/digital/brochures.webp'],
+    ['/salons.html', 'Salon kit', 'Cards, window film, and posters.', '/images/digital/business-cards.webp'],
+    ['/events.html', 'Event kit', 'Flyers, tent cards, and banners.', '/images/digital/tent-card.webp'],
+    ['/packaging-brands.html', 'Packaging kit', 'A mailer, a label, and a matching card.', '/images/digital/folders.webp'],
+  ]
+  const tile = ([href, name, text, src]) => `<a class="photo-tile" href="${href}">
+      <img src="${src}" alt="${esc(name)} printed by Stevdan Graphics">
+      <strong>${esc(name)}</strong>
+      <span>${esc(text)}</span>
+    </a>`
+  const studies = [
+    caseStudy({
+      title: 'Business card example',
+      business: 'Private charter service',
+      product: 'Business cards',
+      job: 'Put a name and a phone number in a client’s hand after a meeting.',
+      visual: productScenes('business-cards')[0].svg,
+      options: '3.5 × 2 in, 16 pt matte or gloss, 32 pt, spot UV, one or both sides.',
+      href: '/business-cards.html',
+    }),
+    caseStudy({
+      title: 'Roofing brochure example',
+      business: 'Roofing contractor',
+      product: 'Brochure',
+      job: 'Leave a job estimate the homeowner can keep after the visit.',
+      visual: '<img src="/images/digital/brochures.webp" alt="Printed brochure example">',
+      options: 'Folded brochure, one or both sides. The price is confirmed before printing.',
+      href: '/digital/brochures.html',
+    }),
+    caseStudy({
+      title: 'Restaurant menu example',
+      business: 'Restaurant',
+      product: 'Menu card or flyer',
+      job: 'Put a special and a phone number where a customer can act on it.',
+      visual: '<img src="/images/digital/flyers.webp" alt="Printed restaurant flyer example">',
+      options: 'Menu card or flyer stock, one or both sides.',
+      href: '/flyers.html',
+    }),
+    caseStudy({
+      title: 'Real estate marketing kit',
+      business: 'Real estate',
+      product: 'Postcards and flyers',
+      job: 'Put a listing in front of a neighbor and leave a sheet at the showing.',
+      visual: '<div class="piece paper wide" role="img" aria-label="Listing postcard example"><b>Open house</b><small>4 × 6 postcard</small><small>Saturday, 1 to 3</small></div>',
+      options: '4 × 6 or 5 × 7 postcards, half-letter or letter flyers.',
+      href: '/real-estate.html',
+    }),
+    caseStudy({
+      title: 'Pet brand packaging example',
+      business: 'Pet brand',
+      product: 'Mailer and label',
+      job: 'Carry the product and match the name on the box to the card.',
+      visual: productScenes('packaging')[0].svg,
+      options: 'Mailer or sleeve, kiss-cut label, and a 16 pt or 32 pt card.',
+      href: '/packaging.html',
+    }),
+  ].join('')
   return shell(
     {
-      title: 'Commercial Printing, Ships Nationwide | Stevdan Graphics',
+      title: 'Nationwide Commercial Printing | Stevdan Graphics',
       description:
-        'Order commercial printing from Stevdan Graphics and ship it in the United States. Cards, banners, stickers, and packaging. Ground shipping is free at $75.',
+        'Order commercial printing from Stevdan Graphics and ship it in the United States. Search cards, signs, stickers, and packaging. Ground shipping is free at $75.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
-    `<section class="wrap shop-top">
-  <p class="kicker">Printed in Hicksville, New York · Ships nationwide</p>
-  <h1>Print that makes the next step obvious.</h1>
-  <p>Choose the piece, upload a file or start from a layout, and see the starting price before you add it. Card payment is not connected yet. This launch saves the order and collects cash on delivery.</p>
+    `<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Stevdan Graphics · Ships to every U.S. state</p>
+    <h1>Commercial printing for every business in the United States.</h1>
+    <p class="lede">Search the catalog, set the size and material, and upload the file. A proof is available before the run. Ground shipping is free at $75.</p>
+    <form class="hero-search" action="/shop.html" role="search">
+      <label class="sr" for="home-q">Search products</label>
+      <input id="home-q" name="q" type="search" placeholder="Search business cards, menus, banners, stickers">
+      <button class="button" type="submit">Search</button>
+    </form>
+    <div class="actions">
+      <a class="button" href="/shop.html">Shop products</a>
+      <a class="button ghost" href="/design.html">Get design help</a>
+    </div>
+  </div>
+</section>
+<section class="wrap band" aria-labelledby="cat-heading">
+  <h2 id="cat-heading">Product categories</h2>
+  <div class="photo-grid">${categories.map(tile).join('')}</div>
+</section>
+<section class="wrap band" aria-labelledby="kit-heading">
+  <h2 id="kit-heading">Industry starter kits</h2>
+  <p>Each kit is the set of pieces that business usually orders. Open it, then choose the product.</p>
+  <div class="photo-grid">${kits.map(tile).join('')}</div>
+</section>
+<section class="wrap band" aria-labelledby="work-heading">
+  <h2 id="work-heading">Featured customer work</h2>
+  <p>These are print examples. They show the business type, the product, and the job the piece is meant to do. A named customer story is published only when that customer gives permission.</p>
+  <div class="cases">${studies}</div>
+</section>
+<section class="wrap band" aria-labelledby="review-heading">
+  <h2 id="review-heading">Customer reviews</h2>
+  <p>Google lists Stevdan Graphics at ${SHOP.googleRating} from ${SHOP.googleReviewCount} reviews. Those reviews are not copied onto this page. A written project story is added when the customer gives permission to show the finished piece.</p>
+  <p><a href="${SHOP.maps}">Read the Google listing</a></p>
+</section>
+<section class="wrap band" aria-labelledby="proof-heading">
+  <h2 id="proof-heading">Proof and quality</h2>
+  <p>The file is checked for size, bleed, and type before a full run. If you ask for a proof, printing waits. If the press makes an error, the job is reprinted. A mistake in the file is not a press error.</p>
+  <p><a class="button ghost" href="/policies.html">Read the proof and reprint policy</a></p>
+</section>
+<section class="wrap band" aria-labelledby="ship-heading">
+  <h2 id="ship-heading">Shipping and delivery</h2>
+  <p>Orders ship to U.S. street addresses. Pickup is free at the Hicksville shop. The same products go to every state.</p>
+  <dl class="specs">
+    <div><dt>Ground</dt><dd>$8.95, free when the print total is $75 or more.</dd></div>
+    <div><dt>Faster</dt><dd>$18.95. This is shipping speed, separate from production speed.</dd></div>
+    <div><dt>Pickup</dt><dd>Free at ${SHOP.street}, ${SHOP.city}, ${SHOP.region} ${SHOP.postal}.</dd></div>
+  </dl>
+  <p><a href="/shipping.html">Shipping details</a></p>
+</section>
+<section class="wrap band" aria-labelledby="account-heading">
+  <h2 id="account-heading">Account, cart, and order status</h2>
+  <div class="entry-grid">
+    <a href="/account.html"><strong>Sign in</strong><span>A password account is not open yet. Orders placed in this browser stay on this browser.</span></a>
+    <a href="/cart.html"><strong>Cart</strong><span>Review the size, material, quantity, and print price before checkout.</span></a>
+    <a href="/order-status.html"><strong>Order status</strong><span>Open the ticket saved in this browser. Press updates appear when the shop confirms the job.</span></a>
+  </div>
+</section>
+<section class="wrap band" id="support" aria-labelledby="support-heading">
+  <h2 id="support-heading">Support for a nationwide order</h2>
+  <p>Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a>. The same desk answers a question about a file, a proof, or an order already placed. Use the order number on the ticket so the note stays with that job.</p>
   <div class="actions">
-    <a class="button" href="/shop.html">Shop products</a>
-    <a class="button ghost" href="/corporate.html">Request design help</a>
+    <a class="button" href="tel:${SHOP.phoneTel}">Call the shop</a>
+    <button class="button ghost" type="button" data-open-call>Request a call</button>
   </div>
 </section>
-<section class="trust" aria-label="How ordering works">
-  <div class="wrap trust-row">
-    <p><strong>Design or upload</strong><span>Three layouts, or your PDF, PNG, or JPG.</span></p>
-    <p><strong>Price on the page</strong><span>Size, stock, sides, and quantity.</span></p>
-    <p><strong>Free shipping at $75</strong><span>Ground is $8.95 under that. All 50 states.</span></p>
-    <p><strong>Reprint if we err</strong><span><a href="/policies.html">A press mistake is reprinted.</a></span></p>
-  </div>
-</section>
-<section class="wrap band" aria-labelledby="shop-heading">
-  <h2 id="shop-heading">Shop</h2>
-  <div class="store-grid">${storeCards()}${scarfCard()}${digitalCard()}</div>
+<section class="wrap band" id="payment" aria-labelledby="pay-heading">
+  <h2 id="pay-heading">Payment</h2>
+  <p>Card, Apple Pay, and Google Pay are the billing methods being connected. They are not available on an order today, and this site does not take a card number. Until card billing is on, a test order is paid in cash when it is delivered, or in cash when you pick it up in Hicksville. Cash is removed when card billing is on.</p>
 </section>
 <section class="wrap band" aria-labelledby="edu-heading">
   <h2 id="edu-heading">Print education</h2>
-  <p>One hundred twenty-five guides on cards, paper, banners, packaging, color, and files. Each guide has its own page so it can be crawled.</p>
+  <p>One hundred twenty-five guides on cards, paper, banners, packaging, color, and files.</p>
   <div class="text-links">${educationPosts().slice(0, 8).map((post) => `<a href="/education/${post.slug}.html">${esc(post.title)}</a>`).join('')}</div>
-  <p><a class="button" href="/education/index.html">All 125 guides</a></p>
-</section>
-<section class="slider" data-slider aria-roledescription="carousel" aria-label="Start an order">
-  <div class="cmyk" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-  <div class="slider-viewport">
-    <article class="slide is-on" data-slide style="--slide:#3c2778">
-      <p class="kicker">February 1, 2027</p>
-      <h1>Start your print order</h1>
-      <p>Orders open February 1, 2027. Pick the product and upload the file. Card payment is not on yet, so this test collects cash on delivery.</p>
-      <a class="button" href="/shop.html">Start an order</a>
-    </article>
-    <article class="slide" data-slide hidden style="--slide:#0c7c86">
-      <p class="kicker">Business cards</p>
-      <h2>Cards on the press</h2>
-      <p>Spot UV, both sides, and rounded corners. A card file with bleed is 3.75 by 2.25 inches.</p>
-      <a class="button" href="/business-cards.html">Order cards</a>
-    </article>
-    <article class="slide" data-slide hidden style="--slide:#9d2458">
-      <p class="kicker">Large format</p>
-      <h2>Banners and signs</h2>
-      <p>Vinyl banners, window graphics, and posters. Ground shipping is free when the print total reaches $75.</p>
-      <a class="button" href="/banners.html">Order banners</a>
-    </article>
-  </div>
-  <div class="slider-controls">
-    <button type="button" data-slider-prev>Previous</button>
-    <div class="slider-dots">
-      <button type="button" data-slider-dot aria-selected="true">February 1, 2027</button>
-      <button type="button" data-slider-dot aria-selected="false">Business cards</button>
-      <button type="button" data-slider-dot aria-selected="false">Banners</button>
-    </div>
-    <button type="button" data-slider-next>Next</button>
-  </div>
-</section>
-<section class="wrap band" aria-labelledby="ny-heading">
-  <h2 id="ny-heading">Ships to every state</h2>
-  <p>The order form takes a U.S. address. Ground shipping is $8.95 and free at $75. The same products go to New York and to the rest of the country. Pickup is available at the shop if you want it.</p>
-  <div class="text-links">
-    <a href="/hicksville.html">Hicksville</a>
-    <a href="/nassau-county.html">Nassau</a>
-    <a href="/suffolk-county.html">Suffolk</a>
-    <a href="/long-island.html">Long Island</a>
-    <a href="/new-york-city.html">New York City</a>
-    <a href="/new-york.html">New York State</a>
-    <a href="/new-york-places.html">All New York places</a>
-  </div>
-</section>
-<section class="wrap band" aria-labelledby="trades-heading">
-  <h2 id="trades-heading">Print for your business</h2>
-  <div class="text-links">${[
-    ['/restaurants.html', 'Restaurants'],
-    ['/real-estate.html', 'Real estate'],
-    ['/contractors.html', 'Contractors'],
-    ['/salons.html', 'Salons'],
-    ['/events.html', 'Events'],
-    ['/packaging-brands.html', 'Packaging'],
-    ['/long-island.html', 'Long Island'],
-  ].map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</div>
-</section>
-<section class="wrap band">
-  <h2>How an order moves</h2>
-  <ol class="steps">
-    <li><strong>Choose the product</strong><span>Cards with spot UV, window graphics, signage, banners, posters, packaging, flyers, and more.</span></li>
-    <li><strong>Choose a design or upload a file</strong><span>Three press layouts, or a PDF, PNG, or JPG you already have.</span></li>
-    <li><strong>Ship it nationwide</strong><span>Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
-  </ol>
-</section>
-<section class="wrap band" id="corporate">
-  <p class="kicker">Corporate</p>
-  <h2>Hand the headache to a rep</h2>
-  <p class="lede">Repeat jobs, several products, or a file that is a mess. A Stevdan rep takes it and calls you.</p>
-  <form id="corporate-form" class="checkout">
-    <label><span>Company</span><input name="company" autocomplete="organization" required></label>
-    <label><span>Your name</span><input name="name" autocomplete="name" required></label>
-    <label><span>Work email</span><input name="email" type="email" autocomplete="email" required></label>
-    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
-    <label><span>What should the rep handle?</span><textarea name="note" rows="4" required></textarea></label>
-    <p id="corporate-status" class="error" role="alert"></p>
-    <button class="button" type="submit">Ask for a rep</button>
-  </form>
-</section>
-<section class="visit" id="visit">
-  <div class="wrap">
-    <p class="kicker">Contact</p>
-    <h2>Ships nationwide</h2>
-    <p class="visit-place">${SHOP.city}, ${SHOP.region} ${SHOP.postal} · ${SHOP.legalName}</p>
-    <p class="visit-links"><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> <a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a> <a href="${SHOP.maps}">${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews</a></p>
-    <p>Window graphics, signage, banners, posters, spot UV business cards, brochures, and custom packaging. Hours change, so check the Google listing before you drive over.</p>
-  </div>
+  <p><a class="button ghost" href="/education/index.html">All 125 guides</a></p>
 </section>
 <section class="wrap band">
   <h2>Questions before you order</h2>
@@ -586,12 +666,13 @@ function productPage(product) {
   const qtyOptions = Object.keys(product.base)
     .map((qty, index) => `<option value="${qty}"${index === 0 ? ' selected' : ''}>${qty}</option>`)
     .join('')
-  const designButtons = productScenes(product.slug)
+  const scenes = productScenes(product.slug)
+  const designButtons = scenes
     .map(
-      (scene) => `<button class="design" type="button" data-design="${scene.id}" data-design-name="${esc(scene.name)}" aria-pressed="false">
+      (scene) => `<button class="design" type="button" data-design="${scene.id}" data-design-name="Example: ${esc(scene.note)}" aria-pressed="false">
         ${scene.svg}
-        <span>${esc(scene.name)}</span>
-        <small>${esc(scene.note)}</small>
+        <span>${esc(scene.note)}</span>
+        <small>Example layout</small>
       </button>`,
     )
     .join('')
@@ -635,12 +716,11 @@ function productPage(product) {
 <article class="wrap product" style="--accent:${product.color}">
   <p class="kicker">Custom printing</p>
   <h1>${esc(product.h1)}</h1>
-  ${copy}
-  <dl class="specs">${specs}</dl>
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
     <div>
-      <h2 id="examples">Choose an example or upload your file</h2>
-      <p class="note">These pictures show the product. They are examples, not your name. Upload a file to replace them.</p>
+      <div class="stage" id="stage">${scenes[0].svg}</div>
+      <p class="note">Example preview. Choose a layout below or upload a file. The example is not your name.</p>
+      <h2 id="examples">Real-use examples</h2>
       <div class="designs">${designButtons}</div>
       <label class="upload">
         <span>Upload a PDF, PNG, or JPG</span>
@@ -648,31 +728,41 @@ function productPage(product) {
       </label>
       <p id="file-note" class="note" aria-live="polite"></p>
       <div id="preview"></div>
+      <p><a href="/design.html">Get design help</a> if the file is not ready.</p>
     </div>
     <form class="options" id="options">
-      <h2>Size, stock, and quantity</h2>
+      <h2>Build this order</h2>
       <label><span>Size</span><select name="size">${sizeOptions}</select></label>
       <p id="size-note" class="note">${esc(product.sizes[0].note)}</p>
-      <label><span>Stock</span><select name="stock">${stockOptions}</select></label>
-      <label><span>Sides</span><select name="sides">
+      <label><span>Paper or material</span><select name="stock">${stockOptions}</select></label>
+      <label><span>Color sides</span><select name="sides">
         <option value="front" data-factor="1" selected>Front only</option>
         <option value="both" data-factor="1.6">Front and back</option>
       </select></label>
-      ${['banners', 'posters', 'window-graphics', 'packaging'].includes(product.slug) ? '' : `<label><span>Corners</span><select name="corners">
-        <option value="square" data-factor="1" selected>Square</option>
-        <option value="rounded" data-factor="1.08">Rounded</option>
+      ${['banners', 'posters', 'window-graphics', 'packaging'].includes(product.slug) ? '' : `<label><span>Finish</span><select name="corners">
+        <option value="square" data-factor="1" selected>Square corners</option>
+        <option value="rounded" data-factor="1.08">Rounded corners</option>
       </select></label>`}
-      <label><span>Production</span><select name="turn">
-        <option value="standard" data-factor="1" selected>Standard, ships nationwide</option>
+      <label><span>Quantity</span><select name="qty">${qtyOptions}</select></label>
+      <label><span>Production time</span><select name="turn">
+        <option value="standard" data-factor="1" selected>Standard production</option>
         <option value="faster" data-factor="1.25">Faster production</option>
       </select></label>
-      <label><span>Quantity</span><select name="qty">${qtyOptions}</select></label>
+      <p class="note">Faster production shortens the press schedule and raises the print price. It does not change the shipping method. The shop confirms the in-hand date before printing.</p>
+      <p id="ship-estimate" class="note"></p>
+      <label><span>Proof</span><select name="proof">
+        <option value="page" data-factor="1" selected>Check the file on this page, then print</option>
+        <option value="hold" data-factor="1">Hold for a proof before the run</option>
+      </select></label>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
+      <p class="assume">This is the print price for the size, material, sides, finish, production speed, and quantity selected. Shipping is added at checkout. Ground is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected. A test order is paid in cash on delivery or at pickup until card billing is on.</p>
       <p id="form-error" class="error" role="alert"></p>
-      <button class="button" id="add-to-order" type="submit">Add to order</button>
+      <button class="button" id="add-to-order" type="submit">Add to cart</button>
     </form>
   </div>
+  ${copy}
+  <dl class="specs">${specs}</dl>
   <h2>Questions about ${esc(product.name.toLowerCase())}</h2>
   ${faqHtml(product.faqs)}
   <h2>File guides</h2>
@@ -867,7 +957,10 @@ write(
       ]),
     ],
     body: `<p class="lede">Stevdan Graphics prints scarves for fashion labels, boutiques, events, and companies. Choose a head scarf, neck scarf, or twill scarf, in a set size or a size you specify. We print by digital and sublimation on stretch crepe, silk sensation, or poly cotton.</p>
-${scarfShots(['scarf-satin.webp'], 'Custom printed scarf by Stevdan Graphics')}
+<div class="builder">
+  <div>${scarfShots(['scarf-satin.webp'], 'Custom printed scarf by Stevdan Graphics')}</div>
+  ${quoteForm('Custom scarf')}
+</div>
 <h2 id="head">Head scarf</h2>
 <p>A head scarf is worn over the head and shoulders. Set sizes are 90 by 90 cm square, 180 by 30 cm, 180 by 70 cm, and 190 by 65 cm. Any other size can be made. The square suits a folded head covering. The longer sizes drape over the shoulders. Modest fashion labels and boutiques order it when they need a printed headscarf in their own pattern.</p>
 ${scarfShots(['head-main.webp', 'head-chiffon.webp', 'head-viscose.webp', 'head-silk.webp', 'head-crepe.webp', 'head-georgette.webp'], 'Printed head scarf')}
@@ -940,8 +1033,92 @@ write(
     path: '/shop.html',
     h1: 'Print products, shipped nationwide',
     kicker: 'Shop',
-    body: `<p class="lede">Layouts for Petshiwu, JetAeris, and Petalswift. Your file replaces them. Set the size, stock, sides, corners, quantity, and production speed. The price updates before the item goes in the cart.</p>
-<div class="store-grid">${storeCards()}${scarfCard()}${digitalCard()}</div>`,
+    body: `<p class="lede">Search the catalog, open a product, and set the size, material, and quantity. Priced products show the print price before they go in the cart. Quoted products confirm the price before printing.</p>
+<div class="store-grid">${storeCards()}${scarfCard()}${digitalItems()
+      .map(
+        (item) => `<a class="store-card" href="/digital/${item.slug}.html">
+        <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics"></span>
+        <span class="info">
+          <strong>${esc(item.name)}</strong>
+          <span>${esc(item.category)}. ${esc(item.text)}</span>
+          <span class="buy">Request a quote</span>
+        </span>
+      </a>`,
+      )
+      .join('')}</div>`,
+  }),
+)
+
+write(
+  'design.html',
+  simplePage({
+    title: 'Design Help for Print Files | Stevdan Graphics',
+    description:
+      'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.',
+    path: '/design.html',
+    h1: 'Get design help',
+    kicker: 'Design services',
+    body: `<p class="lede">Send a file that is not ready, or describe the piece you need. A person reviews size, bleed, and type before it is printed. This form opens an email to the shop. It does not charge a card.</p>
+<form id="design-form" class="checkout">
+  <label><span>Name</span><input name="name" autocomplete="name" required></label>
+  <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+  <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+  <label><span>What should the piece do?</span><textarea name="note" rows="4" required></textarea></label>
+  <button class="button" type="submit">Email design help</button>
+</form>
+<p>Or call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>.</p>`,
+  }),
+)
+
+write(
+  'samples.html',
+  simplePage({
+    title: 'Material Samples for Print | Stevdan Graphics',
+    description:
+      'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.',
+    path: '/samples.html',
+    h1: 'Material samples',
+    kicker: 'Samples',
+    body: `<p class="lede">Sample kits are requested. They are not sold from a stock list on this page. Tell us the paper, vinyl, or fabric you want to feel before a run. This form opens an email to the shop.</p>
+<form id="sample-form" class="checkout">
+  <label><span>Name</span><input name="name" autocomplete="name" required></label>
+  <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+  <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+  <label><span>What should we send?</span><textarea name="note" rows="4" required placeholder="16 pt matte, 13 oz vinyl, stretch crepe"></textarea></label>
+  <button class="button" type="submit">Email a sample request</button>
+</form>`,
+  }),
+)
+
+write(
+  'account.html',
+  simplePage({
+    title: 'Sign In | Stevdan Graphics',
+    description:
+      'A password sign-in is not open yet. Orders placed in this browser stay here. A Stevdan Graphics business account is a rep for repeat jobs shipped nationwide.',
+    path: '/account.html',
+    h1: 'Sign in',
+    kicker: 'Account',
+    body: `<p class="lede">A password account is not open yet. An order placed in this browser stays in this browser. A business account is a rep for repeat jobs, several products, or a file that needs a person.</p>
+<div id="account-orders"></div>
+<div class="actions">
+  <a class="button" href="/order-status.html">Order status</a>
+  <a class="button ghost" href="/wholesale.html">Open a business account</a>
+</div>`,
+  }),
+)
+
+write(
+  'order-status.html',
+  simplePage({
+    title: 'Print Order Status | Stevdan Graphics',
+    description:
+      'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the shop confirms the job. Orders ship nationwide.',
+    path: '/order-status.html',
+    h1: 'Order status',
+    kicker: 'Orders',
+    body: `<p class="lede">This page shows orders saved in this browser. It does not yet follow an order across phones or computers. Press, proof, and carrier steps stay unmarked until the shop confirms them.</p>
+<div id="status-root"></div>`,
   }),
 )
 
@@ -1855,7 +2032,11 @@ const indexable = [
   ['/digital-print.html', 'Digital Print and Stationery | Stevdan Graphics', 'Stevdan Graphics prints business stationery, stickers, books, tags, brochures, and event pieces. Send the artwork. We ship nationwide in the United States.'],
   ...digitalRecords,
   ...categoryRecords,
-  ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics and ship it in the United States. Cards, banners, stickers, and packaging. Ground shipping is free at $75.'],
+  ['/', 'Nationwide Commercial Printing | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics and ship it in the United States. Search cards, signs, stickers, and packaging. Ground shipping is free at $75.'],
+  ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
+  ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
+  ['/account.html', 'Sign In | Stevdan Graphics', 'A password sign-in is not open yet. Orders placed in this browser stay here. A Stevdan Graphics business account is a rep for repeat jobs shipped nationwide.'],
+  ['/order-status.html', 'Print Order Status | Stevdan Graphics', 'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the shop confirms the job. Orders ship nationwide.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.'],

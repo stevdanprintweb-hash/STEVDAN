@@ -120,21 +120,34 @@ if (builder) {
   const factorOf = (select) => Number(select?.selectedOptions?.[0]?.dataset.factor || 1)
   const selectedPrice = () => {
     const base = Number(prices[form.size.value][form.stock.value][form.qty.value])
-    const next = base * factorOf(form.sides) * factorOf(form.corners) * factorOf(form.turn)
+    const next = base * factorOf(form.sides) * factorOf(form.corners) * factorOf(form.turn) * factorOf(form.proof)
     return Math.round(next * 100) / 100
   }
 
+  const shipEstimate = document.querySelector('#ship-estimate')
+  const stage = document.querySelector('#stage')
   const paintPrice = () => {
-    priceNode.textContent = Number(selectedPrice()).toFixed(2)
+    const price = Number(selectedPrice())
+    priceNode.textContent = price.toFixed(2)
+    if (shipEstimate) {
+      const ground = price >= 75 ? 'Ground shipping is free on this item.' : 'Ground shipping is $8.95 on this item, and free when the print total reaches $75.'
+      shipEstimate.textContent = `${ground} Faster shipping is $18.95. Pickup in Hicksville is free.`
+    }
   }
 
   form.size.addEventListener('change', () => {
     sizeNote.textContent = form.size.selectedOptions[0].dataset.note || ''
     paintPrice()
   })
-  ;['stock', 'sides', 'corners', 'turn', 'qty'].forEach((name) => {
+  ;['stock', 'sides', 'corners', 'turn', 'qty', 'proof'].forEach((name) => {
     form[name]?.addEventListener('change', paintPrice)
   })
+  paintPrice()
+
+  const showStage = (node) => {
+    if (!stage || !node) return
+    stage.replaceChildren(node)
+  }
 
   builder.querySelectorAll('.design').forEach((button) => {
     button.addEventListener('click', () => {
@@ -145,6 +158,8 @@ if (builder) {
       fileNote.textContent = ''
       preview.replaceChildren()
       errorNode.textContent = ''
+      const piece = button.querySelector('.piece')
+      if (piece) showStage(piece.cloneNode(true))
     })
   })
 
@@ -165,6 +180,7 @@ if (builder) {
       image.alt = `Preview of ${file.name}`
       image.src = URL.createObjectURL(file)
       preview.append(image)
+      showStage(image.cloneNode(true))
     }
   })
 
@@ -186,6 +202,7 @@ if (builder) {
       sides: form.sides?.selectedOptions?.[0]?.textContent || 'Front only',
       corners: form.corners?.selectedOptions?.[0]?.textContent || '',
       turn: form.turn?.selectedOptions?.[0]?.textContent || 'Standard',
+      proof: form.proof?.selectedOptions?.[0]?.textContent || '',
       qty: form.qty.value,
       notes: form.notes.value.trim(),
       price: Number(selectedPrice()),
@@ -200,7 +217,7 @@ if (builder) {
 function lineMarkup(item, { removable = false } = {}) {
   return `<article class="line">
     <h2>${esc(item.name)}</h2>
-    <p>${esc(item.design)} · ${esc(item.size)} · ${esc(item.stock)} · ${esc(item.sides || 'Front only')}${item.corners ? ` · ${esc(item.corners)}` : ''} · ${esc(item.turn || 'Standard')} · Quantity ${esc(item.qty)}</p>
+    <p>${esc(item.design)} · ${esc(item.size)} · ${esc(item.stock)} · ${esc(item.sides || 'Front only')}${item.corners ? ` · ${esc(item.corners)}` : ''} · ${esc(item.turn || 'Standard')}${item.proof ? ` · ${esc(item.proof)}` : ''} · Quantity ${esc(item.qty)}</p>
     ${item.notes ? `<p>${esc(item.notes)}</p>` : ''}
     <p class="line-price">${money(item.price)}</p>
     ${removable ? `<button type="button" data-remove="${esc(item.id)}">Remove</button>` : ''}
@@ -258,7 +275,7 @@ if (cartRoot) {
     cartRoot.innerHTML = `${items.map((item) => lineMarkup(item, { removable: true })).join('')}
       <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
       <p class="price">Print ${money(total)} + shipping ${money(shipping)} = ${money(total + shipping)}</p>
-      <p>Checkout uses cash on delivery while billing is in test.</p>
+      <p>Payment on this test order is cash when it arrives, or cash at pickup. Card billing is not connected yet.</p>
       <div class="actions">
         <a class="button" href="/checkout.html">Checkout</a>
         <a class="button ghost" href="/shop.html">Keep shopping</a>
@@ -375,6 +392,15 @@ if (checkout) {
     const saved = JSON.stringify(order)
     sessionStorage.setItem(ORDER_KEY, saved)
     localStorage.setItem(ORDER_KEY, saved)
+    let history = []
+    try {
+      const prior = JSON.parse(localStorage.getItem('stevdan-orders') || '[]')
+      history = Array.isArray(prior) ? prior : []
+    } catch {
+      history = []
+    }
+    history.unshift(order)
+    localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
     localStorage.removeItem(CART_KEY)
     paintCount([])
     window.location.href = '/order.html'
@@ -436,4 +462,77 @@ document.querySelector('#call-form')?.addEventListener('submit', (event) => {
 document.querySelector('#corporate-form')?.addEventListener('submit', (event) => {
   event.preventDefault()
   sendDesk(event.currentTarget, document.querySelector('#corporate-status'))
+})
+
+function savedOrders() {
+  try {
+    const list = JSON.parse(localStorage.getItem('stevdan-orders') || '[]')
+    if (Array.isArray(list) && list.length) return list
+  } catch {
+    /* keep the single ticket below */
+  }
+  try {
+    const one = JSON.parse(localStorage.getItem(ORDER_KEY) || 'null')
+    return one?.id ? [one] : []
+  } catch {
+    return []
+  }
+}
+
+function statusCard(order) {
+  const when = new Intl.DateTimeFormat('en-US', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'America/New_York',
+  }).format(new Date(order.placedAt))
+  return `<article class="line">
+    <p class="kicker">${esc(order.id)}</p>
+    <p>Saved ${esc(when)} Eastern. Support: <a href="mailto:${EMAIL}?subject=${encodeURIComponent(`Order ${order.id}`)}">email this order number</a> or call (646) 796-8947.</p>
+    <ol class="status-rail">
+      <li class="is-done"><strong>Order saved</strong><span>The ticket is in this browser.</span></li>
+      <li><strong>Proof</strong><span>Unmarked until the shop confirms the file.</span></li>
+      <li><strong>Printing</strong><span>Unmarked until the shop starts the run.</span></li>
+      <li><strong>Shipped</strong><span>Unmarked until a carrier update exists.</span></li>
+    </ol>
+    ${order.items.map(lineMarkup).join('')}
+    <p class="price">${money(order.total)}</p>
+  </article>`
+}
+
+const statusRoot = document.querySelector('#status-root')
+if (statusRoot) {
+  const orders = savedOrders()
+  statusRoot.innerHTML = orders.length
+    ? orders.map(statusCard).join('')
+    : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a>.</p>'
+}
+
+const accountOrders = document.querySelector('#account-orders')
+if (accountOrders) {
+  const orders = savedOrders()
+  accountOrders.innerHTML = orders.length
+    ? `<h2>Orders on this browser</h2>${orders.map((order) => `<p><a href="/order-status.html">${esc(order.id)}</a></p>`).join('')}`
+    : '<p>No order is saved in this browser yet.</p>'
+}
+
+function mailDesk(form, subject) {
+  const data = new FormData(form)
+  const lines = [...data.entries()].map(([key, value]) => `${key}: ${String(value).trim()}`)
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
+}
+
+document.querySelector('#design-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  mailDesk(event.currentTarget, 'Design help')
+})
+
+document.querySelector('#sample-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  mailDesk(event.currentTarget, 'Material samples')
+})
+
+document.querySelector('#quote-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const form = event.currentTarget
+  mailDesk(form, `Quote: ${form.dataset.product || 'Print'}`)
 })
