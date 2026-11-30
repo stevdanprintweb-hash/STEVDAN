@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { answers } from '../src/data/answers.js'
 import { nyPlaces } from '../src/data/ny-places.js'
 import { EMAIL, SHOP, SITE, SITE_NAME, guides, products, shopNav } from '../src/data/catalog.js'
+import { digitalCatalog } from '../src/data/digital.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 let educationCache
@@ -330,6 +331,36 @@ function storeCards() {
     .join('')
 }
 
+function digitalCard() {
+  return `<a class="store-card" href="/digital-print.html">
+        <span class="shot"><img src="/images/digital/business-cards.webp" alt="Business cards printed by Stevdan Graphics"></span>
+        <span class="info">
+          <strong>Digital print</strong>
+          <span>Stationery, stickers, books, tags, brochures, and event pieces.</span>
+          <span class="buy">Order</span>
+        </span>
+      </a>`
+}
+
+function digitalPageBody() {
+  const blocks = digitalCatalog
+    .map((group) => {
+      const cards = group.items
+        .map(
+          ([file, name, text]) => `<article class="cat-card">
+        <img src="/images/digital/${file}" alt="${esc(name)} from Stevdan Graphics">
+        <div><strong>${esc(name)}</strong><p>${esc(text)}</p></div>
+      </article>`,
+        )
+        .join('')
+      return `<h2>${esc(group.category)}</h2><p>${esc(group.note)}</p><div class="cat-grid">${cards}</div>`
+    })
+    .join('')
+  return `<p class="lede">Stevdan Graphics prints these stationery, sticker, book, and event pieces in-house. Digital printing fits a short run or a job that may change. Offset printing fits a large run that should match from the first piece to the last. Send the artwork and the quantity. We ship nationwide in the United States.</p>
+${blocks}
+<p><a class="button" href="/corporate.html">Request this print</a></p>`
+}
+
 function scarfCard() {
   return `<a class="store-card" href="/scarves.html">
         <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf from Stevdan Graphics"></span>
@@ -369,7 +400,7 @@ function homePage() {
 </section>
 <section class="wrap band" aria-labelledby="shop-heading">
   <h2 id="shop-heading">Shop</h2>
-  <div class="store-grid">${storeCards()}${scarfCard()}</div>
+  <div class="store-grid">${storeCards()}${scarfCard()}${digitalCard()}</div>
 </section>
 <section class="wrap band" aria-labelledby="edu-heading">
   <h2 id="edu-heading">Print education</h2>
@@ -748,6 +779,19 @@ write(
 )
 
 write(
+  'digital-print.html',
+  simplePage({
+    title: 'Digital Print and Stationery | Stevdan Graphics',
+    description:
+      'Stevdan Graphics prints business stationery, stickers, books, tags, brochures, and event pieces. Send the artwork. We ship nationwide in the United States.',
+    path: '/digital-print.html',
+    h1: 'Digital print and stationery',
+    kicker: 'Digital',
+    body: digitalPageBody(),
+  }),
+)
+
+write(
   'scarves.html',
   simplePage({
     title: 'Custom Scarf Printing | Stevdan Graphics',
@@ -766,13 +810,13 @@ write(
       ]),
     ],
     body: `<p class="lede">Stevdan Graphics prints scarves for fashion labels, boutiques, events, and companies. Choose a head scarf, neck scarf, or twill scarf, in a set size or a size you specify. We print by digital and sublimation on stretch crepe, silk sensation, or poly cotton.</p>
-${scarfShots(['scarf-hero.webp', 'scarf-print.webp', 'scarf-satin.webp'], 'Custom printed scarf by Stevdan Graphics')}
+${scarfShots(['scarf-satin.webp'], 'Custom printed scarf by Stevdan Graphics')}
 <h2>Head scarf</h2>
 <p>A head scarf is worn over the head and shoulders. Set sizes are 90 by 90 cm square, 180 by 30 cm, 180 by 70 cm, and 190 by 65 cm. Any other size can be made. The square suits a folded head covering. The longer sizes drape over the shoulders. Modest fashion labels and boutiques order it when they need a printed headscarf in their own pattern.</p>
 ${scarfShots(['head-main.webp', 'head-chiffon.webp', 'head-viscose.webp', 'head-silk.webp', 'head-crepe.webp', 'head-georgette.webp'], 'Printed head scarf')}
 <h2>Neck scarf</h2>
 <p>A neck scarf is smaller, tied at the collar or worn as a headband. Set sizes are 70 by 70 cm square, 95 by 5 cm, and 138 by 13 cm, or a custom size. The square suits a folded neck scarf. The slim sizes suit a necktie or headband. Fashion lines, uniforms, and gift sets order it.</p>
-${scarfShots(['neck-main.webp', 'neck-silk.webp', 'neck-rayon.webp', 'neck-chiffon.webp', 'neck-georgette.webp', 'neck-crepe.webp'], 'Printed neck scarf')}
+${scarfShots(['neck-silk.webp', 'neck-rayon.webp', 'neck-chiffon.webp', 'neck-georgette.webp', 'neck-crepe.webp'], 'Printed neck scarf')}
 <h2>Twill scarf</h2>
 <p>A twill scarf is a long, narrow scarf tied on a handbag, wrist, ponytail, or shoe strap. Set sizes are 85 by 10 cm, 110 by 8 cm, and 160 by 8 cm, or a custom size. The 8 to 10 cm width is narrower than a head scarf or a neck scarf. It suits accessory ties and small printed gifts.</p>
 ${scarfShots(['twill-1.webp', 'twill-2.webp', 'twill-headband.webp', 'twill-wrist.webp', 'twill-ankle.webp', 'twill-tie.webp'], 'Printed twill scarf')}
@@ -805,7 +849,7 @@ ${scarfShots(['fabric-polycotton.webp'], 'Poly cotton fabric')}
 <h2>Packaging</h2>
 <p>Six packing styles. Use them for gifts, retail, or event giveaways. Thread with tag suits stock that will be resold.</p>
 <h3>Fully packed</h3>
-${scarfShots(['pack-full-1.webp', 'pack-full-2.webp', 'pack-full-3.webp'], 'Fully packed scarf')}
+${scarfShots(['pack-full-3.webp'], 'Fully packed scarf')}
 <h3>Wrap around</h3>
 ${scarfShots(['pack-wrap-1.webp', 'pack-wrap-2.webp'], 'Wrap around scarf packaging')}
 <h3>Packing box</h3>
@@ -840,7 +884,7 @@ write(
     h1: 'Print products, shipped nationwide',
     kicker: 'Shop',
     body: `<p class="lede">Layouts for Petshiwu, JetAeris, and Petalswift. Your file replaces them. Set the size, stock, sides, corners, quantity, and production speed. The price updates before the item goes in the cart.</p>
-<div class="store-grid">${storeCards()}${scarfCard()}</div>`,
+<div class="store-grid">${storeCards()}${scarfCard()}${digitalCard()}</div>`,
   }),
 )
 
@@ -1565,6 +1609,7 @@ ${educationIndex}`,
 const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
   ['/scarves.html', 'Custom Scarf Printing | Stevdan Graphics', 'Stevdan Graphics prints head scarves, neck scarves, and twill scarves on stretch crepe, silk sensation, or poly cotton. Send your artwork. We ship nationwide.'],
+  ['/digital-print.html', 'Digital Print and Stationery | Stevdan Graphics', 'Stevdan Graphics prints business stationery, stickers, books, tags, brochures, and event pieces. Send the artwork. We ship nationwide in the United States.'],
   ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics and ship it in the United States. Cards, banners, stickers, and packaging. Ground shipping is free at $75.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],

@@ -477,4 +477,5 @@ export const shopNav = [
   ['/packaging.html', 'Packaging'],
   ['/stationery.html', 'Stationery'],
   ['/scarves.html', 'Scarves'],
+  ['/digital-print.html', 'Digital'],
 ]
