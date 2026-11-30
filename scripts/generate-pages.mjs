@@ -235,7 +235,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/education/index.html">Education library</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/education/index.html">Education library</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call>Get a call in minutes</button>
@@ -561,10 +561,10 @@ function homePage() {
     <h1>Make your business impossible to ignore.</h1>
     <p class="lede">Business cards, brochures, packaging, signs, labels, and direct mail. Designed, printed, approved, and shipped nationwide.</p>
     <div class="actions">
-      <a class="button buy" href="/shop.html">Shop all products</a>
+      <a class="button buy" href="/shop.html">Shop products</a>
       <a class="button ghost" href="/design.html">Get design help</a>
     </div>
-    <p class="trust-line">Real examples · Clear pricing · Proof before production</p>
+    <p class="trust-line">Real examples · Clear options · Proof before production</p>
   </div>
   <div class="hero-stage" aria-label="Printed products">
     <img class="float f1" src="/images/digital/business-cards.webp" alt="Business cards">
@@ -616,7 +616,7 @@ function homePage() {
       <p><strong>Proof before the run</strong><span>Ask to hold for a proof. A press error is reprinted. <a href="/policies.html">Read the policy</a>.</span></p>
       <p><strong>Google listing</strong><span>${SHOP.googleRating} from ${SHOP.googleReviewCount} reviews. The review text stays on Google. <a href="${SHOP.maps}">Open the listing</a>.</span></p>
       <p><strong>Support on the order</strong><span>Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> and use the order number on the ticket.</span></p>
-      <p><strong>Checkout</strong><span>Card, Apple Pay, and Google Pay are not connected yet. A test order is paid in cash on delivery or at pickup until they are.</span></p>
+      <p><strong>Checkout</strong><span>Card, Apple Pay, and Google Pay are not connected yet. A test order is paid in cash on delivery or at pickup until they are. <a href="/launch.html">What is available now</a>.</span></p>
     </div>
   </div>
 </section>
@@ -1137,6 +1137,38 @@ write(
     kicker: 'Orders',
     body: `<p class="lede">This page shows orders saved in this browser. It does not yet follow an order across phones or computers. Press, proof, and carrier steps stay unmarked until the shop confirms them.</p>
 <div id="status-root"></div>`,
+  }),
+)
+
+write(
+  'launch.html',
+  simplePage({
+    title: 'What Is Available Now | Stevdan Graphics',
+    description:
+      'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, and ship nationwide. Card billing is not connected yet.',
+    path: '/launch.html',
+    h1: 'What is available now',
+    kicker: 'Launch status',
+    body: `<p class="lede">Stevdan Graphics prints in New York and ships nationwide. This page says what the site can do today, and what is still being connected.</p>
+<h2>Available now</h2>
+<ol class="steps">
+  <li><strong>Shop the catalog</strong><span>Cards, brochures, flyers, signs, stickers, packaging, menus, and direct mail each have a page and a photo.</span></li>
+  <li><strong>See the options</strong><span>Priced products show size, material, sides, quantity, production speed, and a price before the cart. Other products are quoted before printing.</span></li>
+  <li><strong>Upload artwork</strong><span>A picture up to 40 MB shows large on the product page, in the cart, and at checkout. A PDF is accepted and named on the order.</span></li>
+  <li><strong>Ask for a proof</strong><span>You can ask the shop to hold for a proof, or print after you confirm the file. A proof file with a version number is not sent automatically yet.</span></li>
+  <li><strong>Account on this browser</strong><span>Create an account, sign in, save a design, and reorder. The account and the file do not follow you to another computer.</span></li>
+  <li><strong>Welcome email</strong><span>A welcome note is sent to the address on a new account when email delivery is connected.</span></li>
+  <li><strong>Shipping and support</strong><span>Ground is $8.95 and free at $75. Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>. A press error is reprinted. <a href="/policies.html">Read the policy</a>.</span></li>
+</ol>
+<h2>Coming next</h2>
+<ol class="steps">
+  <li><strong>Card billing</strong><span>Card, Apple Pay, and Google Pay are shown at checkout and are not connected. Today’s test order is paid in cash on delivery or at pickup.</span></li>
+  <li><strong>Google sign-in</strong><span>The button is on the sign-in page. It completes when a Google client ID is connected.</span></li>
+  <li><strong>An account on every device</strong><span>Saved designs and orders stay in this browser for now.</span></li>
+  <li><strong>A proof you can approve</strong><span>The next proof step is a file with a version number, and a way to approve it or request a change.</span></li>
+  <li><strong>Carrier tracking</strong><span>Order status shows the ticket saved here. Press and shipping steps stay unmarked until the shop confirms them.</span></li>
+</ol>
+<p><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/design.html">Get design help</a></p>`,
   }),
 )
 
@@ -2056,6 +2088,7 @@ const indexable = [
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
   ['/account.html', 'Create an Account | Stevdan Graphics', 'Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.'],
   ['/order-status.html', 'Print Order Status | Stevdan Graphics', 'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the shop confirms the job. Orders ship nationwide.'],
+  ['/launch.html', 'What Is Available Now | Stevdan Graphics', 'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, and ship nationwide. Card billing is not connected yet.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.'],
