@@ -337,7 +337,12 @@ function homePage() {
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
-    `<section class="slider" data-slider aria-roledescription="carousel" aria-label="Start an order">
+    `<section class="wrap band" aria-labelledby="shop-heading">
+  <h2 id="shop-heading">Shop print</h2>
+  <p>Layouts for Petshiwu, JetAeris, and Petalswift. Your file replaces them.</p>
+  <div class="store-grid">${storeCards()}</div>
+</section>
+<section class="slider" data-slider aria-roledescription="carousel" aria-label="Start an order">
   <div class="cmyk" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="slider-viewport">
     <article class="slide is-on" data-slide style="--slide:#3c2778">
@@ -401,11 +406,6 @@ function homePage() {
     ['/packaging-brands.html', 'Packaging'],
     ['/long-island.html', 'Long Island'],
   ].map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</div>
-</section>
-<section class="wrap band" aria-labelledby="shop-heading">
-  <h2 id="shop-heading">Shop print</h2>
-  <p>Layouts for Petshiwu, JetAeris, and Petalswift. Your file replaces them.</p>
-  <div class="store-grid">${storeCards()}</div>
 </section>
 <section class="wrap band">
   <h2>How an order moves</h2>
