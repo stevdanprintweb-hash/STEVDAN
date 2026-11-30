@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { answers } from '../src/data/answers.js'
@@ -6,6 +6,7 @@ import { nyPlaces } from '../src/data/ny-places.js'
 import { EMAIL, SHOP, SITE, SITE_NAME, guides, products, shopNav } from '../src/data/catalog.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+let educationCache
 const guideDir = join(root, 'guides')
 const publicDir = join(root, 'public')
 
@@ -174,7 +175,7 @@ function header() {
     <a class="order-link" href="/cart.html">Cart <span data-cart-count>0</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
-  <nav id="site-nav" class="cats" aria-label="Products">${cats}<a href="/about.html">About</a></nav>
+  <nav id="site-nav" class="cats" aria-label="Products">${cats}<a href="/education/index.html">Education</a><a href="/about.html">About</a></nav>
 </header>
 <dialog id="call-desk">
   <form id="call-form">
@@ -204,7 +205,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/education/index.html">Education library</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call>Get a call in minutes</button>
@@ -341,6 +342,12 @@ function homePage() {
   <h2 id="shop-heading">Shop print</h2>
   <p>Layouts for Petshiwu, JetAeris, and Petalswift. Your file replaces them.</p>
   <div class="store-grid">${storeCards()}</div>
+</section>
+<section class="wrap band" aria-labelledby="edu-heading">
+  <h2 id="edu-heading">Print education</h2>
+  <p>One hundred twenty-five guides on cards, paper, banners, packaging, color, and files. Each guide has its own page so it can be crawled.</p>
+  <div class="text-links">${educationPosts().slice(0, 8).map((post) => `<a href="/education/${post.slug}.html">${esc(post.title)}</a>`).join('')}</div>
+  <p><a class="button" href="/education/index.html">All 125 guides</a></p>
 </section>
 <section class="slider" data-slider aria-roledescription="carousel" aria-label="Start an order">
   <div class="cmyk" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -1236,6 +1243,222 @@ write(
   }),
 )
 
+function parseFrontmatter(raw) {
+  if (!raw.startsWith('---')) return { data: {}, body: raw }
+  const end = raw.indexOf('\n---', 3)
+  const block = raw.slice(3, end)
+  const body = raw.slice(end + 4).replace(/^\n/, '')
+  const data = {}
+  let list = null
+  for (const line of block.split('\n')) {
+    if (line.startsWith('  - ')) {
+      if (list) list.push(line.slice(4).trim().replace(/^"|"$/g, ''))
+      continue
+    }
+    const match = line.match(/^([A-Za-z]+):\s*(.*)$/)
+    if (!match) continue
+    const value = match[2].trim()
+    if (!value) {
+      data[match[1]] = []
+      list = data[match[1]]
+      continue
+    }
+    list = null
+    data[match[1]] = value.replace(/^"|"$/g, '')
+  }
+  return { data, body }
+}
+
+function inlineMd(text) {
+  const tokens = []
+  const stash = (html) => {
+    tokens.push(html)
+    return `\u0000${tokens.length - 1}\u0000`
+  }
+  let source = text
+  source = source.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
+    if (!/^https?:\/\//.test(url) && !url.startsWith('/')) return esc(alt)
+    return stash(`<img src="${esc(url)}" alt="${esc(alt)}">`)
+  })
+  source = source.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+    if (!/^https?:\/\//.test(url) && !url.startsWith('/')) return esc(label)
+    return stash(`<a href="${esc(url)}">${esc(label)}</a>`)
+  })
+  let safe = esc(source)
+  safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  return safe.replace(/\u0000(\d+)\u0000/g, (_, index) => tokens[Number(index)])
+}
+
+function markdownToHtml(markdown) {
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n')
+  let index = 0
+  while (index < lines.length && !lines[index].trim()) index += 1
+  if (lines[index]?.startsWith('# ')) index += 1
+  const out = []
+  let list = null
+  const closeList = () => {
+    if (!list) return
+    out.push(list === 'ul' ? '</ul>' : '</ol>')
+    list = null
+  }
+  for (; index < lines.length; index += 1) {
+    const line = lines[index].trim()
+    if (!line) {
+      closeList()
+      continue
+    }
+    if (line.startsWith('### ')) {
+      closeList()
+      out.push(`<h3>${inlineMd(line.slice(4))}</h3>`)
+      continue
+    }
+    if (line.startsWith('## ')) {
+      closeList()
+      out.push(`<h2>${inlineMd(line.slice(3))}</h2>`)
+      continue
+    }
+    if (line.startsWith('# ')) {
+      closeList()
+      out.push(`<h2>${inlineMd(line.slice(2))}</h2>`)
+      continue
+    }
+    if (line.startsWith('- ') || line.startsWith('* ')) {
+      if (list !== 'ul') {
+        closeList()
+        out.push('<ul>')
+        list = 'ul'
+      }
+      out.push(`<li>${inlineMd(line.slice(2))}</li>`)
+      continue
+    }
+    if (/^\d+\. /.test(line)) {
+      if (list !== 'ol') {
+        closeList()
+        out.push('<ol>')
+        list = 'ol'
+      }
+      out.push(`<li>${inlineMd(line.replace(/^\d+\. /, ''))}</li>`)
+      continue
+    }
+    closeList()
+    out.push(`<p>${inlineMd(line)}</p>`)
+  }
+  closeList()
+  return out.join('\n')
+}
+
+function orderHref(text) {
+  const value = text.toLowerCase()
+  const pairs = [
+    ['business card', '/business-cards.html'],
+    ['postcard', '/postcards.html'],
+    ['flyer', '/flyers.html'],
+    ['poster', '/posters.html'],
+    ['sticker', '/stickers.html'],
+    ['banner', '/banners.html'],
+    ['window', '/window-graphics.html'],
+    ['packag', '/packaging.html'],
+    ['letterhead', '/stationery.html'],
+    ['stationery', '/stationery.html'],
+  ]
+  return pairs.find(([word]) => value.includes(word))?.[1] || '/shop.html'
+}
+
+function educationPosts() {
+  if (educationCache) return educationCache
+  const dir = join(root, 'content', 'education')
+  educationCache = readdirSync(dir)
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => {
+      const slug = name.replace(/\.md$/, '')
+      const { data, body } = parseFrontmatter(readFileSync(join(dir, name), 'utf8'))
+      return {
+        slug,
+        title: data.title || slug,
+        description: data.description || '',
+        category: data.categoryName || 'Print education',
+        date: data.date || '2024-01-01',
+        html: markdownToHtml(body),
+      }
+    })
+    .sort((a, b) => a.title.localeCompare(b.title))
+  return educationCache
+}
+
+const educationDir = join(root, 'education')
+mkdirSync(educationDir, { recursive: true })
+const educationRecords = educationPosts().map((post, index, posts) => {
+  const path = `/education/${post.slug}.html`
+  const related = posts.filter((item) => item.category === post.category && item.slug !== post.slug).slice(0, 3)
+  const relatedHtml = related.map((item) => `<a href="/education/${item.slug}.html">${esc(item.title)}</a>`).join('')
+  const crumb = crumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Education', path: '/education/index.html' },
+    { name: post.title, path },
+  ])
+  write(
+    `education/${post.slug}.html`,
+    shell(
+      {
+        title: post.title,
+        description: post.description,
+        path,
+        schemas: [
+          crumb.schema,
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: post.title,
+            description: post.description,
+            datePublished: post.date,
+            author: { '@type': 'Organization', name: SITE_NAME },
+            publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE },
+            mainEntityOfPage: `${SITE}${path}`,
+          },
+        ],
+      },
+      `${crumb.html}
+<article class="wrap sheet lesson">
+  <p class="kicker">${esc(post.category)}</p>
+  <h1>${esc(post.title)}</h1>
+  ${post.html}
+  <p><a class="button" href="${orderHref(`${post.title} ${post.description}`)}">Order this print</a></p>
+  <h2>More in ${esc(post.category)}</h2>
+  <div class="text-links">${relatedHtml}</div>
+</article>`,
+    ),
+  )
+  return [path, post.title, post.description]
+})
+const educationGroups = new Map()
+for (const post of educationPosts()) {
+  if (!educationGroups.has(post.category)) educationGroups.set(post.category, [])
+  educationGroups.get(post.category).push(post)
+}
+const educationIndex = [...educationGroups.entries()]
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .map(
+    ([category, posts]) =>
+      `<h2>${esc(category)}</h2><div class="text-links answers-index">${posts
+        .map((post) => `<a href="/education/${post.slug}.html">${esc(post.title)}</a>`)
+        .join('')}</div>`,
+  )
+  .join('')
+write(
+  'education/index.html',
+  simplePage({
+    title: 'Print Education Library | Stevdan Graphics',
+    description:
+      '125 print guides on business cards, paper, banners, packaging, color, and files. Each Stevdan Graphics guide has its own page.',
+    path: '/education/index.html',
+    h1: 'Print education library',
+    kicker: 'Education',
+    body: `<p class="lede">These guides explain paper, files, color, and finishing. Each one is its own page, linked here and listed in the sitemap.</p>
+${educationIndex}`,
+  }),
+)
+
 const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
   ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics and ship it in the United States. Cards, banners, stickers, and packaging. Ground shipping is free at $75.'],
@@ -1258,6 +1481,8 @@ const indexable = [
   ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Graphics', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.'],
   ...answerRecords,
+  ['/education/index.html', 'Print Education Library | Stevdan Graphics', '125 print guides on business cards, paper, banners, packaging, color, and files. Each Stevdan Graphics guide has its own page.'],
+  ...educationRecords,
 ]
 for (const [path, title, description] of indexable) remember(title, description, path)
 
@@ -1282,8 +1507,11 @@ writeFileSync(
 )
 
 const problems = lengths.filter((item) => {
-  if (item.path.startsWith('/answers/') && item.path !== '/answers/index.html') {
-    return item.title.length < 20 || item.description.length < 80
+  if (
+    (item.path.startsWith('/answers/') && item.path !== '/answers/index.html') ||
+    (item.path.startsWith('/education/') && item.path !== '/education/index.html')
+  ) {
+    return item.title.length < 20 || item.description.length < 80 || item.description.length > 160
   }
   return item.title > 60 || item.description < 120 || item.description > 160
 })
