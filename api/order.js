@@ -109,7 +109,7 @@ export function messageFor(order, audience) {
   const intro =
     audience === 'shop'
       ? `${who.name} placed ${order.id}. Review the job below.`
-      : `Thank you, ${who.name}. Order ${order.id} is saved. Pay cash. A card was not charged.`
+      : `Thank you, ${who.name}. Order ${order.id} is saved. Cash on delivery is the test payment. A card was not charged.`
   const when = order.placedAt
     ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/New_York' }).format(new Date(order.placedAt)) + ' Eastern'
     : ''
@@ -136,7 +136,7 @@ export function messageFor(order, audience) {
         <tr><td style="padding:28px 32px 8px;font-family:Arial,Helvetica,sans-serif;color:#14120f;">
           <div style="font-size:22px;font-weight:700;">Thank you for your order</div>
           <p style="margin:14px 0 0;font-size:16px;line-height:1.5;">Hi ${esc(who.name)},</p>
-          <p style="margin:10px 0 0;font-size:16px;line-height:1.5;">${audience === 'shop' ? `We received job ${esc(order.id)} from this customer.` : `We received your order and started the file check. Pay cash. A card was not charged.`}</p>
+          <p style="margin:10px 0 0;font-size:16px;line-height:1.5;">${audience === 'shop' ? `We received job ${esc(order.id)} from this customer.` : `We received your order and started the file check. Cash on delivery is the test payment. A card was not charged.`}</p>
         </td></tr>
         <tr><td style="padding:8px 32px 0;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f4ff;border:1px solid #e4dcf6;">

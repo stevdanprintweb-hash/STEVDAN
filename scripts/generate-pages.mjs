@@ -293,7 +293,7 @@ function homeFaqs() {
     ['Can I upload my own design?', 'Yes. Every product page accepts a PDF, PNG, or JPG. You can also start from one of three layouts on the page.'],
     ['Do you ship?', 'Yes. Orders ship nationwide in the United States. Ground shipping is $8.95, and it is free when the print total is $75 or more.'],
     ['Where is the shop?', 'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Instagram is @stevdanprints. Current hours are on the Google listing.'],
-    ['Will I be charged when I place an order on this site?', 'You pay cash on delivery, or cash at the shop if you pick the order up. Checkout saves the job ticket and does not charge a card.'],
+    ['Will I be charged when I place an order on this site?', 'Cash on delivery is the test payment. Card, Apple Pay, and Google Pay are the billing methods coming next. Cash is removed when those are on. This test order does not charge a card.'],
   ]
 }
 
@@ -665,7 +665,7 @@ write(
   <li><strong>Choose a layout or upload</strong><span>Rule, Block, and Split are the three layouts. Upload replaces the layout with your file name.</span></li>
   <li><strong>Set size, stock, and quantity</strong><span>The price changes when those change. Notes are for names, colors, or a cut path.</span></li>
   <li><strong>Ship it nationwide</strong><span>Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
-  <li><strong>Pay cash on delivery</strong><span>Checkout takes the address, then cash on delivery. A confirmation email goes to you and to the shop. A card is not charged.</span></li>
+  <li><strong>Pay cash on delivery for this test</strong><span>Cash is the only billing method that works today. Card, Apple Pay, and Google Pay come next, and cash is removed when they are on.</span></li>
 </ol>
 ${faqHtml(howFaqs)}`,
   }),
@@ -687,7 +687,7 @@ write(
   <div><dt>Faster</dt><dd>$18.95. Not free at $75.</dd></div>
   <div><dt>Hours</dt><dd><a href="${SHOP.maps}">Current hours are on the Google listing.</a></dd></div>
 </dl>
-<p>Pay cash on delivery, or cash at the shop for pickup. Production starts after the job ticket is reviewed. If the file is missing bleed or the cut path, we need a new file before printing. A card is not charged.</p>`,
+<p>Cash on delivery is the test payment, including cash at pickup. Card, Apple Pay, and Google Pay are the billing methods coming next. Cash is removed when those are on. Production starts after the job ticket is reviewed.</p>`,
   }),
 )
 
@@ -858,13 +858,13 @@ write(
   shell(
     {
       title: 'Checkout, Cash on Delivery | Stevdan Graphics',
-      description: 'Enter a U.S. address and pay cash on delivery. Stevdan Graphics does not charge a card on this order.',
+      description: 'Enter a U.S. address. Cash on delivery is the test payment. Card billing is not on this order yet.',
       path: '/checkout.html',
       robots: 'noindex, follow',
     },
     `<article class="wrap sheet">
   <h1>Checkout</h1>
-  <p class="lede">Review the print, enter where it goes, and pay cash on delivery. A confirmation email goes to you and to the shop. A card is not charged.</p>
+  <p class="lede">Review the print and enter where it goes. Cash on delivery is the test payment. Card, Apple Pay, and Google Pay are next. Cash comes off when those are live.</p>
   <form id="checkout" class="checkout">
     <div id="checkout-lines"></div>
     <fieldset>
@@ -887,9 +887,12 @@ write(
       <label><span>ZIP code</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
     </fieldset>
     <fieldset>
-      <legend>Payment</legend>
-      <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery. Pay when the order arrives.</span></label>
-      <label class="choice"><input type="radio" name="pay" value="card" disabled> Card. Closed for this test.</label>
+      <legend>Payment, test phase</legend>
+      <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery. Testing only. Pay when the order arrives.</span></label>
+      <label class="choice"><input type="radio" name="pay" value="card" disabled> Card. Next billing method.</label>
+      <label class="choice"><input type="radio" name="pay" value="apple" disabled> Apple Pay. Next billing method.</label>
+      <label class="choice"><input type="radio" name="pay" value="google" disabled> Google Pay. Next billing method.</label>
+      <p>Cash is removed when card, Apple Pay, and Google Pay are on.</p>
     </fieldset>
     <p id="checkout-total" class="price" aria-live="polite"></p>
     <p id="checkout-due" class="note"></p>
@@ -1220,7 +1223,7 @@ write(
 <h2>Who prints it</h2>
 <p>Stevdan Graphics, Inc. prints the work at 459 S Broadway, Hicksville, NY 11801, and ships it to U.S. addresses. The layouts on each product page are starting points. Your upload replaces them.</p>
 <h2>Payment and delivery</h2>
-<p>Pay cash on delivery, or cash at the shop for pickup. A card is not charged. We email you when a shipped order leaves, or when a pickup order is ready. The site does not show a delivery calendar date.</p>
+<p>Cash on delivery, including cash at pickup, is the test payment. Card, Apple Pay, and Google Pay are next. Cash is removed when those billing methods are on. We email you when a shipped order leaves, or when a pickup order is ready.</p>
 <p><a class="button" href="/shop.html">Order now</a></p>`,
   }),
 )
