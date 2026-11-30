@@ -12,9 +12,11 @@ function htmlInputs(dir) {
   }
   const guides = join(dir, 'guides')
   const answers = join(dir, 'answers')
+  const education = join(dir, 'education')
   for (const [folder, prefix] of [
     [guides, 'guide'],
     [answers, 'answer'],
+    [education, 'education'],
   ]) {
     try {
       for (const name of readdirSync(folder)) {
