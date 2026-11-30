@@ -1078,43 +1078,52 @@ write(
   }),
 )
 
+const googleClientId = process.env.GOOGLE_CLIENT_ID || ''
 write(
   'account.html',
-  simplePage({
-    title: 'Create an Account | Stevdan Graphics',
-    description:
-      'Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.',
-    path: '/account.html',
-    h1: 'Your account',
-    kicker: 'Account',
-    body: `<p class="lede">Create an account to upload artwork and check out. The welcome email goes only to the address you enter. This account stays on this browser until a shared sign-in is connected.</p>
-<div id="account-gate">
-  <form id="create-account" class="checkout">
-    <h2>Create account</h2>
-    <label><span>Name</span><input name="name" autocomplete="name" required></label>
-    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-    <label><span>Password</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
-    <button class="button" type="submit">Create account</button>
-  </form>
-  <form id="sign-in" class="checkout">
-    <h2>Sign in</h2>
-    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-    <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
-    <button class="button" type="submit">Sign in</button>
-  </form>
-</div>
-<p id="account-status" class="note" role="status"></p>
-<div id="account-home" hidden>
+  shell(
+    {
+      title: 'Create an Account | Stevdan Graphics',
+      description:
+        'Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.',
+      path: '/account.html',
+    },
+    `<section class="login-stage" id="account-gate">
+  <div class="login-visual" aria-hidden="true">
+    <img src="/images/digital/business-cards.webp" alt="">
+    <img src="/images/digital/brochures.webp" alt="">
+    <img src="/images/digital/flyers.webp" alt="">
+    <img src="/images/digital/sticker-diecut.webp" alt="">
+  </div>
+  <div class="login-panel">
+    <form id="account-form" class="login-card" data-mode="signin">
+      <p class="kicker">Stevdan Graphics</p>
+      <h1 id="account-title">Sign in</h1>
+      <p class="lede" id="account-lede">Upload the artwork, see it, then check out.</p>
+      <div id="google-button" data-client-id="${esc(googleClientId)}"></div>
+      <button class="google-btn" id="google-fallback" type="button">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.8H9v3.4h4.8c-.2 1.1-.8 2-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.6-1.9.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3C2.4 16 5.5 18 9 18z"/><path fill="#FBBC05" d="M3.9 10.7c-.2-.6-.3-1.2-.3-1.7s.1-1.2.3-1.7V5H.9C.3 6.2 0 7.6 0 9s.3 2.8.9 4l3-2.3z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6C13.5.9 11.4 0 9 0 5.5 0 2.4 2 1 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6z"/></svg>
+        Continue with Google
+      </button>
+      <p class="login-or">or use email</p>
+      <label class="name-field" hidden><span>Name</span><input name="name" autocomplete="name"></label>
+      <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label><span>Password</span><input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+      <button class="button buy" id="account-submit" type="submit">Continue</button>
+      <button class="text-btn" id="account-mode" type="button">Create an account</button>
+      <p id="account-status" class="note" role="status"></p>
+    </form>
+  </div>
+</section>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<section class="wrap band" id="account-home" hidden>
   <p id="account-hello"></p>
+  <p id="account-note" class="note" role="status"></p>
   <button class="button ghost" id="sign-out" type="button">Sign out</button>
-</div>
-<div id="saved-designs"></div>
-<div id="account-orders"></div>
-<div class="actions">
-  <a class="button" href="/order-status.html">Order status</a>
-  <a class="button ghost" href="/wholesale.html">Open a business account</a>
-</div>`,
-  }),
+  <div id="saved-designs"></div>
+  <div id="account-orders"></div>
+</section>`,
+  ),
 )
 
 write(
