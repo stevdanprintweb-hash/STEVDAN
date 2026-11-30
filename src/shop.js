@@ -223,26 +223,53 @@ if (builder) {
       errorNode.textContent = 'Upload a PDF, PNG, or JPG.'
       return
     }
-    const item = {
-      id: crypto.randomUUID(),
-      slug: builder.dataset.slug,
-      name: builder.dataset.name,
-      design: file ? `File: ${file.name}` : design.dataset.designName,
-      size: form.size.selectedOptions[0].textContent,
-      stock: form.stock.selectedOptions[0].textContent,
-      sides: form.sides?.selectedOptions?.[0]?.textContent || 'Front only',
-      corners: form.corners?.selectedOptions?.[0]?.textContent || '',
-      turn: form.turn?.selectedOptions?.[0]?.textContent || 'Standard',
-      proof: form.proof?.selectedOptions?.[0]?.textContent || '',
-      qty: form.qty.value,
-      notes: form.notes.value.trim(),
-      price: Number(selectedPrice()),
-    }
+    const item = currentItem(file ? `File: ${file.name}` : design.dataset.designName)
     const items = readCart()
     items.push(item)
     writeCart(items)
     window.location.href = '/cart.html'
   })
+
+  const currentItem = (designName) => ({
+    id: crypto.randomUUID(),
+    slug: builder.dataset.slug,
+    name: builder.dataset.name,
+    design: designName,
+    size: form.size.selectedOptions[0].textContent,
+    stock: form.stock.selectedOptions[0].textContent,
+    sides: form.sides?.selectedOptions?.[0]?.textContent || 'Front only',
+    corners: form.corners?.selectedOptions?.[0]?.textContent || '',
+    turn: form.turn?.selectedOptions?.[0]?.textContent || 'Standard',
+    proof: form.proof?.selectedOptions?.[0]?.textContent || '',
+    qty: form.qty.value,
+    notes: form.notes.value.trim(),
+    price: Number(selectedPrice()),
+  })
+
+  document.querySelector('#save-design')?.addEventListener('click', () => {
+    const saved = currentItem('Saved design. Upload the file again.')
+    saved.savedAt = new Date().toISOString()
+    const list = readDesigns()
+    list.unshift(saved)
+    writeDesigns(list.slice(0, 30))
+    const note = document.querySelector('#save-note')
+    if (note) note.textContent = 'Saved in this browser. Open Sign in to order it again. The file is not stored.'
+  })
+}
+
+const DESIGNS_KEY = 'stevdan-designs'
+
+function readDesigns() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(DESIGNS_KEY) || '[]')
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+function writeDesigns(items) {
+  localStorage.setItem(DESIGNS_KEY, JSON.stringify(items))
 }
 
 function lineMarkup(item, { removable = false } = {}) {
@@ -470,7 +497,9 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
           ? `Confirmation sent to ${esc(order.customer.email)}${order.email.shop === false ? '. The shop copy was not sent.' : ' and to the shop.'}`
           : esc(order.email?.error || 'The confirmation email was not sent.')
       }</p>
-      ${order.email?.ok ? '' : `<p><a class="button" href="${ticketMail(order, copy)}">Send this ticket to the shop</a></p>`}`
+      ${order.email?.ok ? '' : `<p><a class="button" href="${ticketMail(order, copy)}">Send this ticket to the shop</a></p>`}
+      <p><button class="button ghost" type="button" data-reorder="${esc(order.id)}">Reorder this job</button></p>
+      <p class="note">Reorder puts the same products and options in the cart. Upload the file again. The file is not stored in this browser.</p>`
   }
 }
 
@@ -527,6 +556,7 @@ function statusCard(order) {
     </ol>
     ${order.items.map(lineMarkup).join('')}
     <p class="price">${money(order.total)}</p>
+    <p><button class="button ghost" type="button" data-reorder="${esc(order.id)}">Reorder this job</button></p>
   </article>`
 }
 
@@ -542,9 +572,53 @@ const accountOrders = document.querySelector('#account-orders')
 if (accountOrders) {
   const orders = savedOrders()
   accountOrders.innerHTML = orders.length
-    ? `<h2>Orders on this browser</h2>${orders.map((order) => `<p><a href="/order-status.html">${esc(order.id)}</a></p>`).join('')}`
+    ? `<h2>Orders on this browser</h2>${orders.map((order) => `<p><a href="/order-status.html">${esc(order.id)}</a> <button class="button ghost" type="button" data-reorder="${esc(order.id)}">Reorder this job</button></p>`).join('')}`
     : '<p>No order is saved in this browser yet.</p>'
 }
+
+const savedDesigns = document.querySelector('#saved-designs')
+if (savedDesigns) {
+  const designs = readDesigns()
+  savedDesigns.innerHTML = designs.length
+    ? `<h2>Saved designs</h2>${designs
+        .map(
+          (item) => `<article class="line">
+            <h2>${esc(item.name)}</h2>
+            <p>${esc(item.size)} · ${esc(item.stock)} · ${esc(item.sides || 'Front only')} · Quantity ${esc(item.qty)} · ${money(item.price)}</p>
+            <p class="note">The file is not stored. Upload it again when you order.</p>
+            <button class="button" type="button" data-use-design="${esc(item.id)}">Order this again</button>
+          </article>`,
+        )
+        .join('')}`
+    : '<p>No design is saved in this browser yet. Save one from a product page.</p>'
+}
+
+function cartFromItems(items) {
+  const cart = readCart()
+  for (const item of items) cart.push({ ...item, id: crypto.randomUUID() })
+  writeCart(cart)
+  window.location.href = '/cart.html'
+}
+
+document.addEventListener('click', (event) => {
+  const reorder = event.target.closest('[data-reorder]')
+  if (reorder) {
+    const order = savedOrders().find((item) => item.id === reorder.dataset.reorder)
+    if (!order) return
+    cartFromItems(
+      order.items.map((item) => ({
+        ...item,
+        design: `${item.design} · Reorder. Upload the file again.`,
+      })),
+    )
+    return
+  }
+  const useDesign = event.target.closest('[data-use-design]')
+  if (!useDesign) return
+  const design = readDesigns().find((item) => item.id === useDesign.dataset.useDesign)
+  if (!design) return
+  cartFromItems([design])
+})
 
 function mailDesk(form, subject) {
   const data = new FormData(form)

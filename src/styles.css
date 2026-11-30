@@ -480,6 +480,7 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
 .shop-card img, .kit-card img { width: 100%; height: 210px; object-fit: cover; background: var(--lavender); }
 .shop-card strong, .kit-card strong { padding: 0.75rem 0.9rem 0; font-family: var(--serif); font-size: 1.45rem; }
 .shop-card span, .kit-card span { padding: 0.2rem 0.9rem 0.9rem; color: var(--muted); }
+.kit-card .kicker { margin: 0; padding: 0.75rem 0.9rem 0; }
 .kit-card em { font-style: normal; margin: 0 0.9rem 0.95rem; justify-self: start; background: var(--yellow); color: var(--ink); font-weight: 700; border-radius: 8px; padding: 0.35rem 0.7rem; }
 .goal-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .goal { display: grid; gap: 0.3rem; align-content: end; min-height: 140px; padding: 1rem; text-decoration: none; color: var(--ink); background: var(--lavender); border-radius: 16px; }
