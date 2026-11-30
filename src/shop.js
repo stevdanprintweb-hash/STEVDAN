@@ -370,20 +370,8 @@ if (checkout) {
     }
     const button = checkout.querySelector('button')
     button.disabled = true
-    errorNode.textContent = 'Sending the confirmation…'
-    try {
-      const response = await fetch('/api/order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(order),
-      })
-      const payload = await response.json().catch(() => ({}))
-      order.email = response.ok
-        ? { ok: true, shop: payload.shop !== false }
-        : { ok: false, error: payload.error || 'The confirmation email was not sent.' }
-    } catch {
-      order.email = { ok: false, error: 'The confirmation email was not sent.' }
-    }
+    errorNode.textContent = 'Saving the order…'
+    order.email = { ok: false, error: 'No confirmation email is sent. Keep this ticket.' }
     const saved = JSON.stringify(order)
     sessionStorage.setItem(ORDER_KEY, saved)
     localStorage.setItem(ORDER_KEY, saved)
@@ -435,42 +423,17 @@ document.querySelectorAll('[data-open-call]').forEach((button) => {
 })
 document.querySelector('[data-close-call]')?.addEventListener('click', () => callDesk?.close())
 
-async function sendDesk(form, status, payload) {
-  status.textContent = 'Sending…'
-  try {
-    const response = await fetch('/api/desk', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
-    const body = await response.json().catch(() => ({}))
-    status.textContent = body.message || body.error || 'The request was not sent. Call (646) 796-8947.'
-    if (response.ok) form.reset()
-  } catch {
-    status.textContent = 'The request was not sent. Call (646) 796-8947.'
-  }
+function sendDesk(form, status) {
+  status.textContent = 'Call (646) 796-8947. This form does not send email.'
+  form.reset()
 }
 
 document.querySelector('#call-form')?.addEventListener('submit', (event) => {
   event.preventDefault()
-  const data = new FormData(event.currentTarget)
-  sendDesk(event.currentTarget, document.querySelector('#call-status'), {
-    kind: 'call',
-    name: data.get('name'),
-    phone: data.get('phone'),
-    note: data.get('note'),
-  })
+  sendDesk(event.currentTarget, document.querySelector('#call-status'))
 })
 
 document.querySelector('#corporate-form')?.addEventListener('submit', (event) => {
   event.preventDefault()
-  const data = new FormData(event.currentTarget)
-  sendDesk(event.currentTarget, document.querySelector('#corporate-status'), {
-    kind: 'corporate',
-    company: data.get('company'),
-    name: data.get('name'),
-    email: data.get('email'),
-    phone: data.get('phone'),
-    note: data.get('note'),
-  })
+  sendDesk(event.currentTarget, document.querySelector('#corporate-status'))
 })
