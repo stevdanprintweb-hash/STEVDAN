@@ -56,6 +56,18 @@ toggle?.addEventListener('click', () => {
 
 paintCount()
 
+document.querySelectorAll('[data-photo-set]').forEach((set) => {
+  const main = set.querySelector('.photo-main')
+  set.querySelectorAll('.photo-thumbs button').forEach((button) => {
+    button.addEventListener('click', () => {
+      main.src = button.dataset.src
+      set.querySelectorAll('.photo-thumbs button').forEach((other) => {
+        other.setAttribute('aria-pressed', String(other === button))
+      })
+    })
+  })
+})
+
 const slider = document.querySelector('[data-slider]')
 if (slider) {
   const slides = [...slider.querySelectorAll('[data-slide]')]
@@ -189,7 +201,7 @@ if (builder) {
     const design = builder.querySelector('.design[aria-pressed="true"]')
     const file = fileInput.files?.[0]
     if (!design && !file) {
-      errorNode.textContent = 'Choose a design or upload a file.'
+      errorNode.textContent = 'Upload a PDF, PNG, or JPG.'
       return
     }
     const item = {

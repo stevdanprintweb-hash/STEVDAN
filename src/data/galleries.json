@@ -1,0 +1,481 @@
+{
+  "business-cards": [
+    "/images/digital/gallery/business-cards-1.webp",
+    "/images/digital/gallery/business-cards-2.webp",
+    "/images/digital/gallery/business-cards-3.webp",
+    "/images/digital/gallery/business-cards-4.webp",
+    "/images/digital/gallery/business-cards-5.webp",
+    "/images/digital/gallery/business-cards-6.webp",
+    "/images/digital/gallery/business-cards-7.webp",
+    "/images/digital/gallery/business-cards-8.webp",
+    "/images/digital/gallery/business-cards-9.webp",
+    "/images/digital/gallery/business-cards-10.webp",
+    "/images/digital/gallery/business-cards-11.webp",
+    "/images/digital/gallery/business-cards-12.webp"
+  ],
+  "letterheads": [
+    "/images/digital/gallery/letterheads-1.webp",
+    "/images/digital/gallery/letterheads-2.webp"
+  ],
+  "envelopes": [
+    "/images/digital/gallery/envelopes-1.webp",
+    "/images/digital/gallery/envelopes-2.webp",
+    "/images/digital/gallery/envelopes-3.webp",
+    "/images/digital/gallery/envelopes-4.webp",
+    "/images/digital/gallery/envelopes-5.webp",
+    "/images/digital/gallery/envelopes-6.webp",
+    "/images/digital/gallery/envelopes-7.webp",
+    "/images/digital/gallery/envelopes-8.webp",
+    "/images/digital/gallery/envelopes-9.webp",
+    "/images/digital/gallery/envelopes-10.webp",
+    "/images/digital/gallery/envelopes-11.webp",
+    "/images/digital/gallery/envelopes-12.webp"
+  ],
+  "folders": [
+    "/images/digital/gallery/folders-1.webp",
+    "/images/digital/gallery/folders-2.webp",
+    "/images/digital/gallery/folders-3.webp",
+    "/images/digital/gallery/folders-4.webp",
+    "/images/digital/gallery/folders-5.webp",
+    "/images/digital/gallery/folders-6.webp",
+    "/images/digital/gallery/folders-7.webp"
+  ],
+  "notepads": [
+    "/images/digital/gallery/notepads-1.webp",
+    "/images/digital/gallery/notepads-2.webp",
+    "/images/digital/gallery/notepads-3.webp",
+    "/images/digital/gallery/notepads-4.webp",
+    "/images/digital/gallery/notepads-5.webp",
+    "/images/digital/gallery/notepads-6.webp"
+  ],
+  "notebooks": [
+    "/images/digital/gallery/notebooks-1.webp",
+    "/images/digital/gallery/notebooks-2.webp",
+    "/images/digital/gallery/notebooks-3.webp",
+    "/images/digital/gallery/notebooks-4.webp",
+    "/images/digital/gallery/notebooks-5.webp",
+    "/images/digital/gallery/notebooks-6.webp",
+    "/images/digital/gallery/notebooks-7.webp",
+    "/images/digital/gallery/notebooks-8.webp",
+    "/images/digital/gallery/notebooks-9.webp",
+    "/images/digital/gallery/notebooks-10.webp",
+    "/images/digital/gallery/notebooks-11.webp",
+    "/images/digital/gallery/notebooks-12.webp"
+  ],
+  "binding": [
+    "/images/digital/gallery/binding-1.webp",
+    "/images/digital/gallery/binding-2.webp",
+    "/images/digital/gallery/binding-3.webp",
+    "/images/digital/gallery/binding-4.webp",
+    "/images/digital/gallery/binding-5.webp",
+    "/images/digital/gallery/binding-6.webp",
+    "/images/digital/gallery/binding-7.webp",
+    "/images/digital/gallery/binding-8.webp",
+    "/images/digital/gallery/binding-9.webp",
+    "/images/digital/gallery/binding-10.webp",
+    "/images/digital/gallery/binding-11.webp",
+    "/images/digital/gallery/binding-12.webp"
+  ],
+  "thank-you": [
+    "/images/digital/gallery/thank-you-1.webp",
+    "/images/digital/gallery/thank-you-2.webp",
+    "/images/digital/gallery/thank-you-3.webp",
+    "/images/digital/gallery/thank-you-4.webp",
+    "/images/digital/gallery/thank-you-5.webp",
+    "/images/digital/gallery/thank-you-6.webp",
+    "/images/digital/gallery/thank-you-7.webp"
+  ],
+  "certificates": [
+    "/images/digital/gallery/certificates-1.webp",
+    "/images/digital/gallery/certificates-2.webp"
+  ],
+  "calendars": [
+    "/images/digital/gallery/calendars-1.webp",
+    "/images/digital/gallery/calendars-2.webp",
+    "/images/digital/gallery/calendars-3.webp",
+    "/images/digital/gallery/calendars-4.webp",
+    "/images/digital/gallery/calendars-5.webp",
+    "/images/digital/gallery/calendars-6.webp",
+    "/images/digital/gallery/calendars-7.webp",
+    "/images/digital/gallery/calendars-8.webp",
+    "/images/digital/gallery/calendars-9.webp",
+    "/images/digital/gallery/calendars-10.webp",
+    "/images/digital/gallery/calendars-11.webp",
+    "/images/digital/gallery/calendars-12.webp"
+  ],
+  "flyers": [
+    "/images/digital/gallery/flyers-1.webp",
+    "/images/digital/gallery/flyers-2.webp",
+    "/images/digital/gallery/flyers-3.webp",
+    "/images/digital/gallery/flyers-4.webp",
+    "/images/digital/gallery/flyers-5.webp"
+  ],
+  "brochures": [
+    "/images/digital/gallery/brochures-1.webp",
+    "/images/digital/gallery/brochures-2.webp",
+    "/images/digital/gallery/brochures-3.webp",
+    "/images/digital/gallery/brochures-4.webp",
+    "/images/digital/gallery/brochures-5.webp",
+    "/images/digital/gallery/brochures-6.webp",
+    "/images/digital/gallery/brochures-7.webp"
+  ],
+  "catalogues": [
+    "/images/digital/gallery/catalogues-1.webp",
+    "/images/digital/gallery/catalogues-2.webp",
+    "/images/digital/gallery/catalogues-3.webp",
+    "/images/digital/gallery/catalogues-4.webp"
+  ],
+  "menus": [
+    "/images/digital/gallery/menus-1.webp"
+  ],
+  "stamp-self-ink": [
+    "/images/digital/gallery/stamp-self-ink-1.webp",
+    "/images/digital/gallery/stamp-self-ink-2.webp",
+    "/images/digital/gallery/stamp-self-ink-3.webp",
+    "/images/digital/gallery/stamp-self-ink-4.webp",
+    "/images/digital/gallery/stamp-self-ink-5.webp",
+    "/images/digital/gallery/stamp-self-ink-6.webp",
+    "/images/digital/gallery/stamp-self-ink-7.webp",
+    "/images/digital/gallery/stamp-self-ink-8.webp"
+  ],
+  "seal-wax": [
+    "/images/digital/gallery/seal-wax-1.webp",
+    "/images/digital/gallery/seal-wax-2.webp",
+    "/images/digital/gallery/seal-wax-3.webp",
+    "/images/digital/gallery/seal-wax-4.webp",
+    "/images/digital/gallery/seal-wax-5.webp",
+    "/images/digital/gallery/seal-wax-6.webp",
+    "/images/digital/gallery/seal-wax-7.webp",
+    "/images/digital/gallery/seal-wax-8.webp",
+    "/images/digital/gallery/seal-wax-9.webp",
+    "/images/digital/gallery/seal-wax-10.webp",
+    "/images/digital/gallery/seal-wax-11.webp",
+    "/images/digital/gallery/seal-wax-12.webp"
+  ],
+  "seal-emboss": [
+    "/images/digital/gallery/seal-emboss-1.webp",
+    "/images/digital/gallery/seal-emboss-2.webp",
+    "/images/digital/gallery/seal-emboss-3.webp",
+    "/images/digital/gallery/seal-emboss-4.webp",
+    "/images/digital/gallery/seal-emboss-5.webp",
+    "/images/digital/gallery/seal-emboss-6.webp"
+  ],
+  "book-invoice": [
+    "/images/digital/gallery/book-invoice-1.webp",
+    "/images/digital/gallery/book-invoice-2.webp",
+    "/images/digital/gallery/book-invoice-3.webp",
+    "/images/digital/gallery/book-invoice-4.webp",
+    "/images/digital/gallery/book-invoice-5.webp",
+    "/images/digital/gallery/book-invoice-6.webp",
+    "/images/digital/gallery/book-invoice-7.webp",
+    "/images/digital/gallery/book-invoice-8.webp",
+    "/images/digital/gallery/book-invoice-9.webp",
+    "/images/digital/gallery/book-invoice-10.webp",
+    "/images/digital/gallery/book-invoice-11.webp"
+  ],
+  "book-payment": [
+    "/images/digital/gallery/book-payment-1.webp",
+    "/images/digital/gallery/book-payment-2.webp",
+    "/images/digital/gallery/book-payment-3.webp",
+    "/images/digital/gallery/book-payment-4.webp",
+    "/images/digital/gallery/book-payment-5.webp",
+    "/images/digital/gallery/book-payment-6.webp",
+    "/images/digital/gallery/book-payment-7.webp",
+    "/images/digital/gallery/book-payment-8.webp",
+    "/images/digital/gallery/book-payment-9.webp",
+    "/images/digital/gallery/book-payment-10.webp",
+    "/images/digital/gallery/book-payment-11.webp"
+  ],
+  "book-receipt": [
+    "/images/digital/gallery/book-receipt-1.webp",
+    "/images/digital/gallery/book-receipt-2.webp",
+    "/images/digital/gallery/book-receipt-3.webp",
+    "/images/digital/gallery/book-receipt-4.webp",
+    "/images/digital/gallery/book-receipt-5.webp",
+    "/images/digital/gallery/book-receipt-6.webp",
+    "/images/digital/gallery/book-receipt-7.webp",
+    "/images/digital/gallery/book-receipt-8.webp",
+    "/images/digital/gallery/book-receipt-9.webp",
+    "/images/digital/gallery/book-receipt-10.webp",
+    "/images/digital/gallery/book-receipt-11.webp",
+    "/images/digital/gallery/book-receipt-12.webp"
+  ],
+  "book-petty": [
+    "/images/digital/gallery/book-petty-1.webp",
+    "/images/digital/gallery/book-petty-2.webp",
+    "/images/digital/gallery/book-petty-3.webp",
+    "/images/digital/gallery/book-petty-4.webp",
+    "/images/digital/gallery/book-petty-5.webp",
+    "/images/digital/gallery/book-petty-6.webp",
+    "/images/digital/gallery/book-petty-7.webp"
+  ],
+  "book-lpo": [
+    "/images/digital/gallery/book-lpo-1.webp",
+    "/images/digital/gallery/book-lpo-2.webp",
+    "/images/digital/gallery/book-lpo-3.webp",
+    "/images/digital/gallery/book-lpo-4.webp",
+    "/images/digital/gallery/book-lpo-5.webp"
+  ],
+  "book-delivery": [
+    "/images/digital/gallery/book-delivery-1.webp",
+    "/images/digital/gallery/book-delivery-2.webp",
+    "/images/digital/gallery/book-delivery-3.webp",
+    "/images/digital/gallery/book-delivery-4.webp",
+    "/images/digital/gallery/book-delivery-5.webp",
+    "/images/digital/gallery/book-delivery-6.webp",
+    "/images/digital/gallery/book-delivery-7.webp"
+  ],
+  "sticker-diecut": [
+    "/images/digital/gallery/sticker-diecut-1.webp",
+    "/images/digital/gallery/sticker-diecut-2.webp",
+    "/images/digital/gallery/sticker-diecut-3.webp",
+    "/images/digital/gallery/sticker-diecut-4.webp",
+    "/images/digital/gallery/sticker-diecut-5.webp",
+    "/images/digital/gallery/sticker-diecut-6.webp",
+    "/images/digital/gallery/sticker-diecut-7.webp",
+    "/images/digital/gallery/sticker-diecut-8.webp",
+    "/images/digital/gallery/sticker-diecut-9.webp",
+    "/images/digital/gallery/sticker-diecut-10.webp",
+    "/images/digital/gallery/sticker-diecut-11.webp",
+    "/images/digital/gallery/sticker-diecut-12.webp"
+  ],
+  "sticker-print-cut": [
+    "/images/digital/gallery/sticker-print-cut-1.webp",
+    "/images/digital/gallery/sticker-print-cut-2.webp",
+    "/images/digital/gallery/sticker-print-cut-3.webp",
+    "/images/digital/gallery/sticker-print-cut-4.webp",
+    "/images/digital/gallery/sticker-print-cut-5.webp",
+    "/images/digital/gallery/sticker-print-cut-6.webp",
+    "/images/digital/gallery/sticker-print-cut-7.webp",
+    "/images/digital/gallery/sticker-print-cut-8.webp",
+    "/images/digital/gallery/sticker-print-cut-9.webp",
+    "/images/digital/gallery/sticker-print-cut-10.webp",
+    "/images/digital/gallery/sticker-print-cut-11.webp",
+    "/images/digital/gallery/sticker-print-cut-12.webp"
+  ],
+  "sticker-uv-dtf": [
+    "/images/digital/gallery/sticker-uv-dtf-1.webp",
+    "/images/digital/gallery/sticker-uv-dtf-2.webp",
+    "/images/digital/gallery/sticker-uv-dtf-3.webp",
+    "/images/digital/gallery/sticker-uv-dtf-4.webp",
+    "/images/digital/gallery/sticker-uv-dtf-5.webp",
+    "/images/digital/gallery/sticker-uv-dtf-6.webp",
+    "/images/digital/gallery/sticker-uv-dtf-7.webp"
+  ],
+  "sticker-paper": [
+    "/images/digital/gallery/sticker-paper-1.webp",
+    "/images/digital/gallery/sticker-paper-2.webp",
+    "/images/digital/gallery/sticker-paper-3.webp",
+    "/images/digital/gallery/sticker-paper-4.webp",
+    "/images/digital/gallery/sticker-paper-5.webp",
+    "/images/digital/gallery/sticker-paper-6.webp"
+  ],
+  "sticker-clear": [
+    "/images/digital/gallery/sticker-clear-1.webp",
+    "/images/digital/gallery/sticker-clear-2.webp",
+    "/images/digital/gallery/sticker-clear-3.webp",
+    "/images/digital/gallery/sticker-clear-4.webp",
+    "/images/digital/gallery/sticker-clear-5.webp",
+    "/images/digital/gallery/sticker-clear-6.webp",
+    "/images/digital/gallery/sticker-clear-7.webp",
+    "/images/digital/gallery/sticker-clear-8.webp",
+    "/images/digital/gallery/sticker-clear-9.webp",
+    "/images/digital/gallery/sticker-clear-10.webp",
+    "/images/digital/gallery/sticker-clear-11.webp",
+    "/images/digital/gallery/sticker-clear-12.webp"
+  ],
+  "sticker-white-pvc": [
+    "/images/digital/gallery/sticker-white-pvc-1.webp",
+    "/images/digital/gallery/sticker-white-pvc-2.webp",
+    "/images/digital/gallery/sticker-white-pvc-3.webp",
+    "/images/digital/gallery/sticker-white-pvc-4.webp",
+    "/images/digital/gallery/sticker-white-pvc-5.webp",
+    "/images/digital/gallery/sticker-white-pvc-6.webp"
+  ],
+  "sticker-white-ink": [
+    "/images/digital/gallery/sticker-white-ink-1.webp",
+    "/images/digital/gallery/sticker-white-ink-2.webp",
+    "/images/digital/gallery/sticker-white-ink-3.webp",
+    "/images/digital/gallery/sticker-white-ink-4.webp",
+    "/images/digital/gallery/sticker-white-ink-5.webp"
+  ],
+  "sticker-epoxy": [
+    "/images/digital/gallery/sticker-epoxy-1.webp",
+    "/images/digital/gallery/sticker-epoxy-2.webp",
+    "/images/digital/gallery/sticker-epoxy-3.webp",
+    "/images/digital/gallery/sticker-epoxy-4.webp",
+    "/images/digital/gallery/sticker-epoxy-5.webp",
+    "/images/digital/gallery/sticker-epoxy-6.webp",
+    "/images/digital/gallery/sticker-epoxy-7.webp",
+    "/images/digital/gallery/sticker-epoxy-8.webp",
+    "/images/digital/gallery/sticker-epoxy-9.webp"
+  ],
+  "sticker-windshield": [
+    "/images/digital/gallery/sticker-windshield-1.webp",
+    "/images/digital/gallery/sticker-windshield-2.webp",
+    "/images/digital/gallery/sticker-windshield-3.webp",
+    "/images/digital/gallery/sticker-windshield-4.webp",
+    "/images/digital/gallery/sticker-windshield-5.webp"
+  ],
+  "sticker-stencil": [
+    "/images/digital/gallery/sticker-stencil-1.webp",
+    "/images/digital/gallery/sticker-stencil-2.webp",
+    "/images/digital/gallery/sticker-stencil-3.webp",
+    "/images/digital/gallery/sticker-stencil-4.webp",
+    "/images/digital/gallery/sticker-stencil-5.webp",
+    "/images/digital/gallery/sticker-stencil-6.webp"
+  ],
+  "sticker-foil": [
+    "/images/digital/gallery/sticker-foil-1.webp",
+    "/images/digital/gallery/sticker-foil-2.webp",
+    "/images/digital/gallery/sticker-foil-3.webp",
+    "/images/digital/gallery/sticker-foil-4.webp",
+    "/images/digital/gallery/sticker-foil-5.webp",
+    "/images/digital/gallery/sticker-foil-6.webp",
+    "/images/digital/gallery/sticker-foil-7.webp",
+    "/images/digital/gallery/sticker-foil-8.webp",
+    "/images/digital/gallery/sticker-foil-9.webp"
+  ],
+  "sticker-metal": [
+    "/images/digital/gallery/sticker-metal-1.webp",
+    "/images/digital/gallery/sticker-metal-2.webp",
+    "/images/digital/gallery/sticker-metal-3.webp",
+    "/images/digital/gallery/sticker-metal-4.webp",
+    "/images/digital/gallery/sticker-metal-5.webp",
+    "/images/digital/gallery/sticker-metal-6.webp",
+    "/images/digital/gallery/sticker-metal-7.webp",
+    "/images/digital/gallery/sticker-metal-8.webp",
+    "/images/digital/gallery/sticker-metal-9.webp",
+    "/images/digital/gallery/sticker-metal-10.webp"
+  ],
+  "sticker-helmet": [
+    "/images/digital/gallery/sticker-helmet-1.webp",
+    "/images/digital/gallery/sticker-helmet-2.webp",
+    "/images/digital/gallery/sticker-helmet-3.webp",
+    "/images/digital/gallery/sticker-helmet-4.webp",
+    "/images/digital/gallery/sticker-helmet-5.webp",
+    "/images/digital/gallery/sticker-helmet-6.webp",
+    "/images/digital/gallery/sticker-helmet-7.webp",
+    "/images/digital/gallery/sticker-helmet-8.webp",
+    "/images/digital/gallery/sticker-helmet-9.webp"
+  ],
+  "sticker-hologram": [
+    "/images/digital/gallery/sticker-hologram-1.webp",
+    "/images/digital/gallery/sticker-hologram-2.webp",
+    "/images/digital/gallery/sticker-hologram-3.webp",
+    "/images/digital/gallery/sticker-hologram-4.webp",
+    "/images/digital/gallery/sticker-hologram-5.webp",
+    "/images/digital/gallery/sticker-hologram-6.webp",
+    "/images/digital/gallery/sticker-hologram-7.webp",
+    "/images/digital/gallery/sticker-hologram-8.webp"
+  ],
+  "sticker-kraft": [
+    "/images/digital/gallery/sticker-kraft-1.webp",
+    "/images/digital/gallery/sticker-kraft-2.webp",
+    "/images/digital/gallery/sticker-kraft-3.webp",
+    "/images/digital/gallery/sticker-kraft-4.webp",
+    "/images/digital/gallery/sticker-kraft-5.webp",
+    "/images/digital/gallery/sticker-kraft-6.webp",
+    "/images/digital/gallery/sticker-kraft-7.webp",
+    "/images/digital/gallery/sticker-kraft-8.webp"
+  ],
+  "sticker-roll": [
+    "/images/digital/gallery/sticker-roll-1.webp",
+    "/images/digital/gallery/sticker-roll-2.webp",
+    "/images/digital/gallery/sticker-roll-3.webp",
+    "/images/digital/gallery/sticker-roll-4.webp",
+    "/images/digital/gallery/sticker-roll-5.webp"
+  ],
+  "car-mat": [
+    "/images/digital/gallery/car-mat-1.webp",
+    "/images/digital/gallery/car-mat-2.webp",
+    "/images/digital/gallery/car-mat-3.webp"
+  ],
+  "table-mat": [
+    "/images/digital/gallery/table-mat-1.webp",
+    "/images/digital/gallery/table-mat-2.webp",
+    "/images/digital/gallery/table-mat-3.webp"
+  ],
+  "compliment": [
+    "/images/digital/gallery/compliment-1.webp",
+    "/images/digital/gallery/compliment-2.webp",
+    "/images/digital/gallery/compliment-3.webp",
+    "/images/digital/gallery/compliment-4.webp",
+    "/images/digital/gallery/compliment-5.webp",
+    "/images/digital/gallery/compliment-6.webp",
+    "/images/digital/gallery/compliment-7.webp",
+    "/images/digital/gallery/compliment-8.webp",
+    "/images/digital/gallery/compliment-9.webp"
+  ],
+  "coupons": [
+    "/images/digital/gallery/coupons-1.webp",
+    "/images/digital/gallery/coupons-2.webp"
+  ],
+  "scratch": [
+    "/images/digital/gallery/scratch-1.webp",
+    "/images/digital/gallery/scratch-2.webp",
+    "/images/digital/gallery/scratch-3.webp",
+    "/images/digital/gallery/scratch-4.webp",
+    "/images/digital/gallery/scratch-5.webp",
+    "/images/digital/gallery/scratch-6.webp"
+  ],
+  "door-hanger": [
+    "/images/digital/gallery/door-hanger-1.webp",
+    "/images/digital/gallery/door-hanger-2.webp",
+    "/images/digital/gallery/door-hanger-3.webp",
+    "/images/digital/gallery/door-hanger-4.webp",
+    "/images/digital/gallery/door-hanger-5.webp",
+    "/images/digital/gallery/door-hanger-6.webp"
+  ],
+  "tent-card": [
+    "/images/digital/gallery/tent-card-1.webp",
+    "/images/digital/gallery/tent-card-2.webp",
+    "/images/digital/gallery/tent-card-3.webp",
+    "/images/digital/gallery/tent-card-4.webp",
+    "/images/digital/gallery/tent-card-5.webp",
+    "/images/digital/gallery/tent-card-6.webp",
+    "/images/digital/gallery/tent-card-7.webp",
+    "/images/digital/gallery/tent-card-8.webp"
+  ],
+  "cd": [
+    "/images/digital/gallery/cd-1.webp",
+    "/images/digital/gallery/cd-2.webp",
+    "/images/digital/gallery/cd-3.webp"
+  ],
+  "cd-cover": [
+    "/images/digital/gallery/cd-cover-1.webp",
+    "/images/digital/gallery/cd-cover-2.webp",
+    "/images/digital/gallery/cd-cover-3.webp",
+    "/images/digital/gallery/cd-cover-4.webp",
+    "/images/digital/gallery/cd-cover-5.webp"
+  ],
+  "tag-shape": [
+    "/images/digital/gallery/tag-shape-1.webp",
+    "/images/digital/gallery/tag-shape-2.webp",
+    "/images/digital/gallery/tag-shape-3.webp",
+    "/images/digital/gallery/tag-shape-4.webp",
+    "/images/digital/gallery/tag-shape-5.webp",
+    "/images/digital/gallery/tag-shape-6.webp",
+    "/images/digital/gallery/tag-shape-7.webp",
+    "/images/digital/gallery/tag-shape-8.webp",
+    "/images/digital/gallery/tag-shape-9.webp",
+    "/images/digital/gallery/tag-shape-10.webp",
+    "/images/digital/gallery/tag-shape-11.webp",
+    "/images/digital/gallery/tag-shape-12.webp"
+  ],
+  "tag-folded": [
+    "/images/digital/gallery/tag-folded-1.webp",
+    "/images/digital/gallery/tag-folded-2.webp",
+    "/images/digital/gallery/tag-folded-3.webp"
+  ],
+  "tag-kraft": [
+    "/images/digital/gallery/tag-kraft-1.webp",
+    "/images/digital/gallery/tag-kraft-2.webp",
+    "/images/digital/gallery/tag-kraft-3.webp"
+  ],
+  "tag-translucent": [
+    "/images/digital/gallery/tag-translucent-1.webp",
+    "/images/digital/gallery/tag-translucent-2.webp",
+    "/images/digital/gallery/tag-translucent-3.webp"
+  ]
+}

@@ -7,6 +7,7 @@ import { EMAIL, SHOP, SITE, SITE_NAME, guides, products, shopNav } from '../src/
 import { digitalCatalog } from '../src/data/digital.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const galleries = JSON.parse(readFileSync(join(root, 'src/data/galleries.json'), 'utf8'))
 let educationCache
 const guideDir = join(root, 'guides')
 const publicDir = join(root, 'public')
@@ -54,70 +55,44 @@ function range(product) {
   return { low: Math.min(...values), high: Math.max(...values) }
 }
 
-function productScenes(slug) {
-  const piece = (klass, inner, label) =>
-    `<div class="piece ${klass}" role="img" aria-label="${label}">${inner}</div>`
-  const pet = '<b>Petshiwu</b>'
-  const flower = '<b>Petalswift</b>'
-  const jet = '<b>JetAeris</b>'
-  const scenes = {
-    'business-cards': [
-      ['JetAeris', 'Private charter · (917) 460-5550', piece('jet card', `<b>JetAeris</b><small>Private charter, precisely arranged</small><small>(917) 460-5550</small>`, 'JetAeris business card')],
-      ['Petshiwu', 'Pet supplies · (800) 259-2605', piece('paper card', `${pet}<small>Jackson Heights · (800) 259-2605</small>`, 'Petshiwu business card')],
-      ['Petalswift', 'NYC bouquets · (917) 460-5550', piece('flower card', `${flower}<b>Petalswift</b><small>Same-day NYC bouquets</small>`, 'Petalswift business card')],
-    ],
-    postcards: [
-      ['JetAeris', 'New York to Miami', piece('jet wide', `${jet}<small>New York to Miami</small>`, 'JetAeris postcard')],
-      ['Petshiwu', 'Same-day in NYC', piece('paper wide', `${pet}<small>Same-day in NYC · free at $49</small>`, 'Petshiwu postcard')],
-      ['Petalswift', 'Manhattan Morning · $78', piece('flower wide', `${flower}<b>Manhattan Morning</b><small>$78 · roses</small>`, 'Petalswift postcard')],
-    ],
-    'die-cut-postcards': [
-      ['Petalswift', 'Hatbox tag', piece('flower round', `${flower}<small>Hatbox</small>`, 'Petalswift die-cut')],
-      ['JetAeris', 'Luggage tag · TEB to OPF', piece('jet round', `<b>JetAeris</b><small>TEB to OPF</small>`, 'JetAeris die-cut')],
-      ['Petshiwu', 'Queens pet tag', piece('paper round', `${pet}<small>Queens</small>`, 'Petshiwu die-cut')],
-    ],
-    flyers: [
-      ['Petshiwu', 'Dogs and cats · order by 3 PM', piece('paper tall', `${pet}<b>Dogs & cats</b><small>Order by 3 PM · Jackson Heights</small>`, 'Petshiwu flyer')],
-      ['Petalswift', 'Classic $78 · Grand $138', piece('flower tall', `${flower}<b>Classic $78</b><small>Grand from $138 · order by 4 PM</small>`, 'Petalswift flyer')],
-      ['JetAeris', 'Light jet from $12,000', piece('jet tall', `${jet}<small>Light jet from $12,000</small>`, 'JetAeris flyer')],
-    ],
-    posters: [
-      ['Petalswift', 'Manhattan Morning · 18 x 24', piece('flower tall', `${flower}<b>Manhattan Morning</b><small>$78 bouquet</small>`, 'Petalswift poster')],
-      ['JetAeris', 'Private charter desk poster', piece('jet tall', `${jet}<b>JetAeris</b><small>(917) 460-5550</small>`, 'JetAeris poster')],
-      ['Petshiwu', 'Five boroughs · free at $49', piece('paper tall', `${pet}<b>Same-day NYC</b><small>Free at $49</small>`, 'Petshiwu poster')],
-    ],
-    stickers: [
-      ['Petshiwu', 'Bag mark · 2 x 2 in', piece('paper round', `${pet}`, 'Petshiwu sticker')],
-      ['Petalswift', 'Bouquet seal', piece('flower round', `${flower}`, 'Petalswift sticker')],
-      ['JetAeris', 'Part 135 cabin mark', piece('jet round', `<b>JetAeris</b><small>Part 135</small>`, 'JetAeris sticker')],
-    ],
-    banners: [
-      ['Petshiwu', '2 x 4 ft · same-day NYC', piece('paper wide', `${pet}<small>Same-day in NYC</small>`, 'Petshiwu banner')],
-      ['JetAeris', '3 x 6 ft · private charter', piece('jet wide', `${jet}<small>Private charter</small>`, 'JetAeris banner')],
-      ['Petalswift', 'Order by 4 PM', piece('flower wide', `${flower}<b>Petalswift</b><small>Order by 4 PM</small>`, 'Petalswift banner')],
-    ],
-    stationery: [
-      ['JetAeris', 'Letterhead · 37-68 74th St', piece('jet card', `<b>JetAeris</b><small>37-68 74th Street</small><small>Jackson Heights, NY 11372</small>`, 'JetAeris letterhead')],
-      ['Petalswift', 'Enclosure · Manhattan Morning', piece('flower card', `${flower}<b>Petalswift</b><small>Manhattan Morning</small>`, 'Petalswift note')],
-      ['Petshiwu', 'Packing slip · Jackson Heights', piece('paper card', `${pet}<small>37-68 74th Street</small>`, 'Petshiwu packing slip')],
-    ],
-    'window-graphics': [
-      ['Petalswift', 'Five boroughs · by 4 PM', piece('flower tall', `${flower}<b>Petalswift</b><small>Same-day by 4 PM</small>`, 'Petalswift window')],
-      ['Petshiwu', 'Queens glass · (800) 259-2605', piece('paper tall', `${pet}<small>(800) 259-2605</small>`, 'Petshiwu window')],
-      ['JetAeris', 'Office glass · 24 x 36', piece('jet tall', `<b>JetAeris</b><small>(917) 460-5550</small>`, 'JetAeris window')],
-    ],
-    packaging: [
-      ['Petshiwu', 'Mailer from Jackson Heights', piece('paper tall', `${pet}<small>Ships nationwide</small>`, 'Petshiwu mailer')],
-      ['Petalswift', 'Hatbox sleeve', piece('flower tall', `${flower}<b>Hatbox</b>`, 'Petalswift sleeve')],
-      ['JetAeris', 'Itinerary folio', piece('jet tall', `${jet}<small>Itinerary</small>`, 'JetAeris folio')],
-    ],
-  }
-  return (scenes[slug] || scenes['business-cards']).map(([name, note, art]) => ({
-    id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    name,
-    note,
-    svg: art,
-  }))
+function photoSet(srcs, alt) {
+  const unique = [...new Set(srcs.filter(Boolean))]
+  if (!unique.length) return ''
+  const thumbs =
+    unique.length < 2
+      ? ''
+      : `<div class="photo-thumbs">${unique
+          .map(
+            (src, index) =>
+              `<button type="button" data-src="${src}" aria-pressed="${index === 0 ? 'true' : 'false'}" aria-label="Photo ${index + 1} of ${unique.length}"><img src="${src}" alt=""></button>`,
+          )
+          .join('')}</div>`
+  return `<div class="photo-set" data-photo-set>
+    <img class="photo-main" src="${unique[0]}" alt="${esc(alt)}">
+    ${thumbs}
+  </div>`
+}
+
+function galleryPhotos(slug, primary) {
+  return [...new Set([primary, ...(galleries[slug] || [])].filter(Boolean))]
+}
+
+const pricedCovers = {
+  'business-cards': ['business-cards', '/images/digital/business-cards.webp'],
+  flyers: ['flyers', '/images/digital/flyers.webp'],
+  stickers: ['sticker-diecut', '/images/digital/sticker-diecut.webp'],
+  stationery: ['letterheads', '/images/digital/letterheads.webp'],
+}
+
+function productPhotos(slug) {
+  const cover = pricedCovers[slug]
+  return cover ? galleryPhotos(cover[0], cover[1]) : []
+}
+
+function productShot(product) {
+  const photos = productPhotos(product.slug)
+  if (photos.length) return `<img src="${photos[0]}" alt="${esc(product.name)} printed by Stevdan Graphics">`
+  return `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`
 }
 
 function jsonLd(data) {
@@ -309,7 +284,7 @@ function faqSchema(faqs) {
 
 function homeFaqs() {
   return [
-    ['Can I upload my own design?', 'Yes. A priced product page accepts a PDF, PNG, or JPG. You can also start from an example layout on the page.'],
+    ['Can I upload my own design?', 'Yes. A priced product page accepts a PDF, PNG, or JPG. The photos on the page show the product. Your file is what we print.'],
     ['Do you ship?', 'Yes. Orders ship nationwide in the United States. Ground shipping is $8.95, and it is free when the print total is $75 or more.'],
     ['Where is the shop?', 'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Instagram is @stevdanprints. Current hours are on the Google listing.'],
     ['How is an order paid?', 'Card, Apple Pay, and Google Pay are not connected yet. Until they are, a test order is paid in cash when it is delivered, or in cash at pickup in Hicksville. Cash is removed when card billing is on. The site does not take a card number.'],
@@ -326,9 +301,8 @@ function storeCards() {
   return products
     .map((product) => {
       const { low } = range(product)
-      const scene = productScenes(product.slug)[0]
       return `<a class="store-card" href="/${product.slug}.html">
-        <span class="shot">${scene.svg}</span>
+        <span class="shot">${productShot(product)}</span>
         <span class="info">
           <strong>${esc(product.name)}</strong>
           <span>${esc(product.blurb)}</span>
@@ -392,7 +366,7 @@ function writeDigitalProducts() {
   <h1>${esc(item.name)}</h1>
   <div class="builder">
     <div>
-      <img class="product-photo" src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics">
+      ${photoSet(galleryPhotos(item.slug, `/images/digital/${item.file}`), `${item.name} printed by Stevdan Graphics`)}
       <p class="lede">${esc(item.text)}</p>
       <p>The photo shows the product. Your file replaces it. Stevdan Graphics prints it and ships it nationwide in the United States.</p>
     </div>
@@ -436,7 +410,7 @@ function scarfCard() {
 }
 
 function scarfShots(files, alt) {
-  return `<div class="gallery">${files.map((file) => `<img src="/images/scarves/${file}" alt="${esc(alt)}">`).join('')}</div>`
+  return photoSet(files.map((file) => `/images/scarves/${file}`), alt)
 }
 
 function quoteForm(name) {
@@ -506,7 +480,7 @@ function homePage() {
       business: 'Private charter service',
       product: 'Business cards',
       job: 'Put a name and a phone number in a client’s hand after a meeting.',
-      visual: productScenes('business-cards')[0].svg,
+      visual: '<img src="/images/digital/business-cards.webp" alt="Printed business card example">',
       options: '3.5 × 2 in, 16 pt matte or gloss, 32 pt, spot UV, one or both sides.',
       href: '/business-cards.html',
     }),
@@ -542,7 +516,7 @@ function homePage() {
       business: 'Pet brand',
       product: 'Mailer and label',
       job: 'Carry the product and match the name on the box to the card.',
-      visual: productScenes('packaging')[0].svg,
+      visual: '<img src="/images/digital/folders.webp" alt="Printed packaging example">',
       options: 'Mailer or sleeve, kiss-cut label, and a 16 pt or 32 pt card.',
       href: '/packaging.html',
     }),
@@ -666,16 +640,7 @@ function productPage(product) {
   const qtyOptions = Object.keys(product.base)
     .map((qty, index) => `<option value="${qty}"${index === 0 ? ' selected' : ''}>${qty}</option>`)
     .join('')
-  const scenes = productScenes(product.slug)
-  const designButtons = scenes
-    .map(
-      (scene) => `<button class="design" type="button" data-design="${scene.id}" data-design-name="Example: ${esc(scene.note)}" aria-pressed="false">
-        ${scene.svg}
-        <span>${esc(scene.note)}</span>
-        <small>Example layout</small>
-      </button>`,
-    )
-    .join('')
+  const photos = productPhotos(product.slug)
   const specs = product.specs
     .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
     .join('')
@@ -718,10 +683,8 @@ function productPage(product) {
   <h1>${esc(product.h1)}</h1>
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
     <div>
-      <div class="stage" id="stage">${scenes[0].svg}</div>
-      <p class="note">Example preview. Choose a layout below or upload a file. The example is not your name.</p>
-      <h2 id="examples">Real-use examples</h2>
-      <div class="designs">${designButtons}</div>
+      ${photos.length ? photoSet(photos, `${product.name} printed by Stevdan Graphics`) : `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`}
+      <p class="note">${photos.length ? 'These photos show the product. Upload your file. That file is what we print.' : 'Upload a PDF, PNG, or JPG. That file is what we print.'}</p>
       <label class="upload">
         <span>Upload a PDF, PNG, or JPG</span>
         <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
@@ -858,7 +821,7 @@ for (const guide of guides) write(`guides/${guide.slug}.html`, guidePage(guide))
 
 const howFaqs = [
   ['What can I order?', 'Business cards, postcards, die-cut postcards, flyers, posters, stickers, banners, and letterhead.'],
-  ['Do I need my own design?', 'No. Each product page has three layouts. You can also upload a PDF, PNG, or JPG.'],
+  ['Do I need my own design?', 'You can upload a PDF, PNG, or JPG. If the file is not ready, ask for design help and a person reviews it before printing.'],
 ]
 write(
   'how-it-works.html',
@@ -873,7 +836,7 @@ write(
     body: `<p class="lede">An order is a product, a design or a file, a quantity, and a U.S. address. The price is on the product page before you add it.</p>
 <ol class="steps">
   <li><strong>Open a product</strong><span>Each product page is one kind of print, with the sizes and stocks that page can price.</span></li>
-  <li><strong>Choose a layout or upload</strong><span>Rule, Block, and Split are the three layouts. Upload replaces the layout with your file name.</span></li>
+  <li><strong>Upload the file</strong><span>Send a PDF, PNG, or JPG. The photos on the page show the product. Your file is what we print.</span></li>
   <li><strong>Set size, stock, and quantity</strong><span>The price changes when those change. Notes are for names, colors, or a cut path.</span></li>
   <li><strong>Ship it nationwide</strong><span>Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
   <li><strong>Pay cash on delivery for this test</strong><span>Cash is the only billing method that works today. Card, Apple Pay, and Google Pay come next, and cash is removed when they are on.</span></li>
@@ -1854,13 +1817,12 @@ function categoryCard(item) {
 
 function fromProduct(slug, photo) {
   const product = products.find((item) => item.slug === slug)
-  const scene = productScenes(slug)[0]
   const { low } = range(product)
   return {
     href: `/${slug}.html`,
     name: product.name,
     text: product.blurb,
-    shot: photo ? `<img src="${photo}" alt="${esc(product.name)}">` : scene.svg,
+    shot: photo ? `<img src="${photo}" alt="${esc(product.name)}">` : productShot(product),
     price: `From $${money(low)}`,
   }
 }
