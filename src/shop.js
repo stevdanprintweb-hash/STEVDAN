@@ -54,6 +54,25 @@ toggle?.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', String(open))
 })
 
+const megaButton = document.querySelector('[data-mega]')
+const megaPanel = document.querySelector('#product-menu')
+megaButton?.addEventListener('click', () => {
+  const open = megaButton.getAttribute('aria-expanded') === 'true'
+  megaButton.setAttribute('aria-expanded', String(!open))
+  if (megaPanel) megaPanel.hidden = open
+})
+const closeMega = () => {
+  megaButton?.setAttribute('aria-expanded', 'false')
+  if (megaPanel) megaPanel.hidden = true
+}
+document.addEventListener('click', (event) => {
+  if (event.target.closest('.mega')) return
+  closeMega()
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeMega()
+})
+
 paintCount()
 
 document.querySelectorAll('[data-photo-set]').forEach((set) => {
