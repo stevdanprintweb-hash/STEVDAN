@@ -542,9 +542,10 @@ function homePage() {
     </a>`
   const kitCard = ([href, name, pieces, src]) => `<a class="kit-card" href="${href}">
       <img src="${src}" alt="${esc(name)}">
+      <p class="kicker">Design example</p>
       <strong>${esc(name)}</strong>
       <span>${esc(pieces)}</span>
-      <em>Build this kit</em>
+      <em>Create something similar</em>
     </a>`
   return shell(
     {
@@ -585,8 +586,8 @@ function homePage() {
   <div class="goal-grid">${goals.map(([href, name, text]) => `<a class="goal" href="${href}"><strong>${esc(name)}</strong><span>${esc(text)}</span></a>`).join('')}</div>
 </section>
 <section class="wrap band" aria-labelledby="kit-heading">
-  <h2 id="kit-heading">Real business examples</h2>
-  <p>These are the pieces that kind of business usually orders. They are product examples, not a claim about a named client.</p>
+  <h2 id="kit-heading">Design examples</h2>
+  <p>These are design examples, not finished client projects. A customer story is published only when that customer gives permission.</p>
   <div class="kit-grid">${kits.map(kitCard).join('')}</div>
 </section>
 <section class="process" aria-labelledby="see-heading">
@@ -735,11 +736,21 @@ function productPage(product) {
       <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
       <p class="assume">This is the print price for the size, material, sides, finish, production speed, and quantity selected. Shipping is added at checkout. Ground is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected. A test order is paid in cash on delivery or at pickup until card billing is on.</p>
       <p id="form-error" class="error" role="alert"></p>
-      <button class="button" id="add-to-order" type="submit">Add to cart</button>
+      <div class="actions">
+        <button class="button" id="add-to-order" type="submit">Add to cart</button>
+        <button class="button ghost" id="save-design" type="button">Save this design</button>
+      </div>
+      <p id="save-note" class="note" aria-live="polite"></p>
     </form>
   </div>
   ${copy}
   <dl class="specs">${specs}</dl>
+  <h2>Related products</h2>
+  <div class="text-links">${products
+    .filter((item) => item.slug !== product.slug)
+    .slice(0, 4)
+    .map((item) => `<a href="/${item.slug}.html">${esc(item.name)}</a>`)
+    .join('')}</div>
   <h2>Questions about ${esc(product.name.toLowerCase())}</h2>
   ${faqHtml(product.faqs)}
   <h2>File guides</h2>
@@ -1076,7 +1087,8 @@ write(
     path: '/account.html',
     h1: 'Sign in',
     kicker: 'Account',
-    body: `<p class="lede">A password account is not open yet. An order placed in this browser stays in this browser. A business account is a rep for repeat jobs, several products, or a file that needs a person.</p>
+    body: `<p class="lede">A password account is not open yet. Saved designs and orders stay in this browser. A business account is a rep for repeat jobs, several products, or a file that needs a person.</p>
+<div id="saved-designs"></div>
 <div id="account-orders"></div>
 <div class="actions">
   <a class="button" href="/order-status.html">Order status</a>
