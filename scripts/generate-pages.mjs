@@ -146,7 +146,7 @@ function head({ title, description, path, robots = 'index, follow', schemas = []
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
   ${schemas.map((schema) => jsonLd(schema)).join('\n  ')}
 </head>`
@@ -154,7 +154,7 @@ function head({ title, description, path, robots = 'index, follow', schemas = []
 
 function brandMark() {
   const sheet = (turn) =>
-    `<g transform="rotate(${turn})"><rect x="-8" y="-30" width="16" height="22" rx="1.4" fill="#3c2778"/><rect x="-5.5" y="-26.5" width="9" height="1.4" fill="#f4f0e6"/><rect x="-5.5" y="-23.4" width="7" height="1.2" fill="#c8bddf"/></g>`
+    `<g transform="rotate(${turn})"><rect x="-8" y="-30" width="16" height="22" rx="1.4" fill="#402075"/><rect x="-5.5" y="-26.5" width="9" height="1.4" fill="#fffdf9"/><rect x="-5.5" y="-23.4" width="7" height="1.2" fill="#d7cbe8"/></g>`
   const inner = (turn) =>
     `<g transform="rotate(${turn})"><rect x="-5" y="-16" width="10" height="12" rx="1" fill="#7a68b5"/></g>`
   return `<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><g class="mark-spin"><g transform="translate(32 32)">${[0, 60, 120, 180, 240, 300].map(sheet).join('')}${[30, 90, 150, 210, 270, 330].map(inner).join('')}<circle r="9.2" fill="#fffaf2"/><rect x="-3.1" y="-7.4" width="6.2" height="3.4" fill="#f4f0e6" stroke="#3c2778" stroke-width="0.6"/><rect x="-6.2" y="-4.6" width="12.4" height="8.6" rx="1" fill="#14120f"/><rect x="-4.6" y="-3.2" width="9.2" height="1.1" fill="#f4f0e6"/><rect x="-4.4" y="1.1" width="1.7" height="1.7" fill="#0c7c86"/><rect x="-1.9" y="1.1" width="1.7" height="1.7" fill="#9d2458"/><rect x="0.6" y="1.1" width="1.7" height="1.7" fill="#d4a017"/><rect x="3.1" y="1.1" width="1.7" height="1.7" fill="#f4f0e6"/></g></g></svg>`
@@ -387,8 +387,13 @@ function homePage() {
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
     `<section class="wrap shop-top">
-  <h1>Order print. We ship it.</h1>
-  <p>Choose the product, pick a design or upload your file, and see the price before you add it.</p>
+  <p class="kicker">Printed in Hicksville, New York · Ships nationwide</p>
+  <h1>Print that makes the next step obvious.</h1>
+  <p>Choose the piece, upload a file or start from a layout, and see the starting price before you add it. Card payment is not connected yet. This launch saves the order and collects cash on delivery.</p>
+  <div class="actions">
+    <a class="button" href="/shop.html">Shop products</a>
+    <a class="button ghost" href="/corporate.html">Request design help</a>
+  </div>
 </section>
 <section class="trust" aria-label="How ordering works">
   <div class="wrap trust-row">
@@ -414,7 +419,7 @@ function homePage() {
     <article class="slide is-on" data-slide style="--slide:#3c2778">
       <p class="kicker">February 1, 2027</p>
       <h1>Start your print order</h1>
-      <p>Pick the product, upload the file, and ship it anywhere in the United States. Pay cash on delivery.</p>
+      <p>Orders open February 1, 2027. Pick the product and upload the file. Card payment is not on yet, so this test collects cash on delivery.</p>
       <a class="button" href="/shop.html">Start an order</a>
     </article>
     <article class="slide" data-slide hidden style="--slide:#0c7c86">

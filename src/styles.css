@@ -1,18 +1,21 @@
 :root {
-  --ink: #1a1a1a;
-  --paper: #ffffff;
-  --paper-2: #ffffff;
-  --soft: #f6f6f8;
-  --line: #e6e6e6;
-  --muted: #5c5c5c;
-  --press: #3c2778;
+  --ink: #17131d;
+  --paper: #fffdf9;
+  --paper-2: #fffdf9;
+  --soft: #f6f1e9;
+  --line: #e6dfd4;
+  --muted: #5c5348;
+  --press: #402075;
+  --mint: #d7f1e8;
+  --coral: #d65b4b;
+  --ink-blue: #25334b;
   --cyan: #0c7c86;
   --magenta: #9d2458;
-  --yellow: #d4a017;
-  --serif: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  --yellow: #f4d76b;
+  --serif: Fraunces, Georgia, serif;
   --sans: Outfit, "Avenir Next", "Segoe UI", sans-serif;
   color: var(--ink);
-  background: #fff;
+  background: var(--soft);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.5;
@@ -23,7 +26,8 @@ body { margin: 0; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
-h1, h2, h3 { font-family: var(--sans); letter-spacing: -0.03em; line-height: 1.15; font-weight: 600; }
+h1, h2 { font-family: var(--serif); letter-spacing: -0.03em; line-height: 1.12; font-weight: 560; }
+h3 { font-family: var(--sans); letter-spacing: -0.02em; line-height: 1.2; font-weight: 600; }
 h1 { font-size: clamp(2rem, 4vw, 3.1rem); margin: 0.2rem 0 0.8rem; }
 h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
 
@@ -55,7 +59,7 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
   position: sticky;
   top: 0;
   z-index: 4;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   border-bottom: 1px solid var(--line);
 }
@@ -110,7 +114,7 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
   padding: 0.35rem 0.85rem;
   cursor: pointer;
 }
-.button, .order-link { background: #3c2778; border-color: #3c2778; color: #fff; }
+.button, .order-link { background: var(--press); border-color: var(--press); color: #fff; }
 .button.ghost, .nav-toggle { background: transparent; color: inherit; border-color: currentColor; }
 .button:hover, .order-link:hover, .line button:hover, .nav-toggle:hover {
   background: var(--press);
@@ -216,7 +220,7 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
   display: grid;
   grid-template-rows: 180px auto;
   text-decoration: none;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 0;
@@ -269,7 +273,7 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
 .store-card span { font-size: 0.85rem; color: var(--muted); }
 .store-card strong { font-size: 1.05rem; letter-spacing: -0.02em; }
 .store-card p { margin: 0; color: var(--ink); }
-.store-card em { font-style: normal; color: var(--press); font-weight: 600; }
+.store-card em { font-style: normal; color: var(--ink); font-weight: 600; background: var(--yellow); display: inline-block; width: fit-content; padding: 0.12rem 0.45rem; border-radius: 6px; }
 .store-card:hover { border-color: #c8c8c8; }
 .catalog-list { display: grid; }
 .catalog-row {
