@@ -240,6 +240,12 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
 .cat-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper); color: inherit; text-decoration: none; display: block; }
 .cat-card .buy { margin-top: 0.55rem; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; width: 100%; background: var(--yellow); color: var(--ink); border-radius: 8px; font-weight: 700; }
 .product-photo { width: 100%; max-height: 520px; object-fit: cover; background: #f3f3f5; margin: 0.4rem 0 1rem; }
+.photo-set { display: grid; gap: 0.55rem; margin: 0.4rem 0 1rem; }
+.photo-main { width: 100%; height: min(520px, 70vw); object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.photo-thumbs { display: flex; gap: 0.45rem; overflow-x: auto; padding-bottom: 0.2rem; }
+.photo-thumbs button { flex: none; width: 76px; height: 76px; padding: 0; border: 2px solid transparent; border-radius: 8px; background: #fff; cursor: pointer; }
+.photo-thumbs button[aria-pressed="true"] { border-color: var(--press); }
+.photo-thumbs img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; }
 .cat-card img { width: 100%; height: 160px; object-fit: cover; display: block; background: #f3f3f5; }
 .cat-card div { padding: 0.7rem 0.8rem 0.9rem; }
 .cat-card strong { display: block; }
