@@ -476,4 +476,5 @@ export const shopNav = [
   ['/window-graphics.html', 'Windows'],
   ['/packaging.html', 'Packaging'],
   ['/stationery.html', 'Stationery'],
+  ['/scarves.html', 'Scarves'],
 ]

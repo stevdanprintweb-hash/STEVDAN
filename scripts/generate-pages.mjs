@@ -330,6 +330,21 @@ function storeCards() {
     .join('')
 }
 
+function scarfCard() {
+  return `<a class="store-card" href="/scarves.html">
+        <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf from Stevdan Graphics"></span>
+        <span class="info">
+          <strong>Scarves</strong>
+          <span>Head, neck, and twill scarves printed with your artwork.</span>
+          <span class="buy">Order</span>
+        </span>
+      </a>`
+}
+
+function scarfShots(files, alt) {
+  return `<div class="gallery">${files.map((file) => `<img src="/images/scarves/${file}" alt="${esc(alt)}">`).join('')}</div>`
+}
+
 function homePage() {
   const faqs = homeFaqs()
   return shell(
@@ -354,7 +369,7 @@ function homePage() {
 </section>
 <section class="wrap band" aria-labelledby="shop-heading">
   <h2 id="shop-heading">Shop</h2>
-  <div class="store-grid">${storeCards()}</div>
+  <div class="store-grid">${storeCards()}${scarfCard()}</div>
 </section>
 <section class="wrap band" aria-labelledby="edu-heading">
   <h2 id="edu-heading">Print education</h2>
@@ -733,6 +748,89 @@ write(
 )
 
 write(
+  'scarves.html',
+  simplePage({
+    title: 'Custom Scarf Printing | Stevdan Graphics',
+    description:
+      'Stevdan Graphics prints head scarves, neck scarves, and twill scarves on stretch crepe, silk sensation, or poly cotton. Send your artwork. We ship nationwide.',
+    path: '/scarves.html',
+    h1: 'Custom head, neck, and twill scarves',
+    kicker: 'Scarves',
+    schemas: [
+      faqSchema([
+        ['What is the difference between a head scarf, neck scarf, and twill scarf?', 'A head scarf is the largest and is worn over the head and shoulders. A neck scarf is smaller and is worn at the neck or as a headband. A twill scarf is a narrow band tied to a bag, wrist, or shoe. All three can be made in a custom size.'],
+        ['What fabrics can scarves be printed on?', 'Stretch crepe, silk sensation, or poly cotton. Stretch crepe is flexible. Silk sensation is soft with a sheen and is a substitute for silk, not silk itself. Poly cotton is a sturdy cotton-polyester blend.'],
+        ['Can I print my own design?', 'Yes. Send your logo, artwork, or pattern. Stevdan Graphics reviews it before printing and you choose the scarf type, fabric, size, and where the print sits.'],
+        ['What packaging is available?', 'Six styles: fully packed, wrap around, packing box, top and bottom, micro wrap around, and thread with tag.'],
+        ['Do you ship scarves?', 'Yes. Stevdan Graphics ships scarf orders nationwide in the United States.'],
+      ]),
+    ],
+    body: `<p class="lede">Stevdan Graphics prints scarves for fashion labels, boutiques, events, and companies. Choose a head scarf, neck scarf, or twill scarf, in a set size or a size you specify. We print by digital and sublimation on stretch crepe, silk sensation, or poly cotton.</p>
+${scarfShots(['scarf-hero.webp', 'scarf-print.webp', 'scarf-satin.webp'], 'Custom printed scarf by Stevdan Graphics')}
+<h2>Head scarf</h2>
+<p>A head scarf is worn over the head and shoulders. Set sizes are 90 by 90 cm square, 180 by 30 cm, 180 by 70 cm, and 190 by 65 cm. Any other size can be made. The square suits a folded head covering. The longer sizes drape over the shoulders. Modest fashion labels and boutiques order it when they need a printed headscarf in their own pattern.</p>
+${scarfShots(['head-main.webp', 'head-chiffon.webp', 'head-viscose.webp', 'head-silk.webp', 'head-crepe.webp', 'head-georgette.webp'], 'Printed head scarf')}
+<h2>Neck scarf</h2>
+<p>A neck scarf is smaller, tied at the collar or worn as a headband. Set sizes are 70 by 70 cm square, 95 by 5 cm, and 138 by 13 cm, or a custom size. The square suits a folded neck scarf. The slim sizes suit a necktie or headband. Fashion lines, uniforms, and gift sets order it.</p>
+${scarfShots(['neck-main.webp', 'neck-silk.webp', 'neck-rayon.webp', 'neck-chiffon.webp', 'neck-georgette.webp', 'neck-crepe.webp'], 'Printed neck scarf')}
+<h2>Twill scarf</h2>
+<p>A twill scarf is a long, narrow scarf tied on a handbag, wrist, ponytail, or shoe strap. Set sizes are 85 by 10 cm, 110 by 8 cm, and 160 by 8 cm, or a custom size. The 8 to 10 cm width is narrower than a head scarf or a neck scarf. It suits accessory ties and small printed gifts.</p>
+${scarfShots(['twill-1.webp', 'twill-2.webp', 'twill-headband.webp', 'twill-wrist.webp', 'twill-ankle.webp', 'twill-tie.webp'], 'Printed twill scarf')}
+<h2>Personalized scarf</h2>
+<p>Send your own artwork instead of a set layout. Stevdan Graphics can also help with the design. You choose the scarf type, fabric, size, and print placement. A logo can repeat across the scarf, sit in a border, or print once. We review the file before the run so placement and color are agreed.</p>
+${scarfShots(['personalized.webp'], 'Personalized scarf printed with a customer design')}
+<h2>Fabrics</h2>
+<h3>Stretch crepe</h3>
+<ul>
+<li>Flexible, for stretch and comfort</li>
+<li>Light, flowing, and soft, and still strong</li>
+<li>Used for scarves and garments</li>
+</ul>
+${scarfShots(['fabric-crepe.webp'], 'Stretch crepe fabric')}
+<h3>Silk sensation</h3>
+<ul>
+<li>Soft and smooth, with a sheen</li>
+<li>Slightly translucent, with a slinky drape</li>
+<li>A substitute for silk, not silk itself</li>
+<li>Strong enough for everyday use</li>
+</ul>
+${scarfShots(['fabric-silk.webp'], 'Silk sensation fabric')}
+<h3>Poly cotton</h3>
+<ul>
+<li>A blend of cotton and polyester</li>
+<li>A natural look with a traditional texture</li>
+<li>Sturdy and structured</li>
+</ul>
+${scarfShots(['fabric-polycotton.webp'], 'Poly cotton fabric')}
+<h2>Packaging</h2>
+<p>Six packing styles. Use them for gifts, retail, or event giveaways. Thread with tag suits stock that will be resold.</p>
+<h3>Fully packed</h3>
+${scarfShots(['pack-full-1.webp', 'pack-full-2.webp', 'pack-full-3.webp'], 'Fully packed scarf')}
+<h3>Wrap around</h3>
+${scarfShots(['pack-wrap-1.webp', 'pack-wrap-2.webp'], 'Wrap around scarf packaging')}
+<h3>Packing box</h3>
+${scarfShots(['pack-box-1.webp', 'pack-box-2.webp', 'pack-box-3.webp'], 'Scarf in a packing box')}
+<h3>Top and bottom</h3>
+${scarfShots(['pack-top-1.webp', 'pack-top-2.webp'], 'Top and bottom scarf packaging')}
+<h3>Micro wrap around</h3>
+${scarfShots(['pack-micro-1.webp', 'pack-micro-2.webp'], 'Micro wrap around scarf packaging')}
+<h3>Thread with tag</h3>
+${scarfShots(['pack-tag.webp'], 'Scarf finished with thread and a tag')}
+<h2>How an order moves</h2>
+<p>Send the artwork, logo, or pattern. Stevdan Graphics confirms the print method, fabric, and packaging, then prints, packs, and ships. Ground shipping is nationwide in the United States. Tell us the scarf type, size, and fabric when you request the order.</p>
+<p><a class="button" href="/corporate.html">Request this scarf</a></p>
+<h2>Questions</h2>
+${faqHtml([
+  ['What is the difference between a head scarf, neck scarf, and twill scarf?', 'A head scarf is the largest and is worn over the head and shoulders. A neck scarf is smaller and is worn at the neck or as a headband. A twill scarf is a narrow band tied to a bag, wrist, or shoe. All three can be made in a custom size.'],
+  ['What fabrics can scarves be printed on?', 'Stretch crepe, silk sensation, or poly cotton. Stretch crepe is flexible. Silk sensation is soft with a sheen and is a substitute for silk, not silk itself. Poly cotton is a sturdy cotton-polyester blend.'],
+  ['Can I print my own design?', 'Yes. Send your logo, artwork, or pattern. Stevdan Graphics reviews it before printing and you choose the scarf type, fabric, size, and where the print sits.'],
+  ['What packaging is available?', 'Six styles: fully packed, wrap around, packing box, top and bottom, micro wrap around, and thread with tag.'],
+  ['Do you ship scarves?', 'Yes. Stevdan Graphics ships scarf orders nationwide in the United States.'],
+])}`,
+  }),
+)
+
+write(
   'shop.html',
   simplePage({
     title: 'Print Products, Ships Nationwide | Stevdan Graphics',
@@ -742,7 +840,7 @@ write(
     h1: 'Print products, shipped nationwide',
     kicker: 'Shop',
     body: `<p class="lede">Layouts for Petshiwu, JetAeris, and Petalswift. Your file replaces them. Set the size, stock, sides, corners, quantity, and production speed. The price updates before the item goes in the cart.</p>
-<div class="store-grid">${storeCards()}</div>`,
+<div class="store-grid">${storeCards()}${scarfCard()}</div>`,
   }),
 )
 
@@ -1466,6 +1564,7 @@ ${educationIndex}`,
 
 const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
+  ['/scarves.html', 'Custom Scarf Printing | Stevdan Graphics', 'Stevdan Graphics prints head scarves, neck scarves, and twill scarves on stretch crepe, silk sensation, or poly cotton. Send your artwork. We ship nationwide.'],
   ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics and ship it in the United States. Cards, banners, stickers, and packaging. Ground shipping is free at $75.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
