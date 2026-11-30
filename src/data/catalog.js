@@ -466,16 +466,13 @@ export const guides = [
 ]
 
 export const shopNav = [
-  ['/business-cards.html', 'Cards'],
-  ['/postcards.html', 'Postcards'],
-  ['/die-cut-postcards.html', 'Die-cut'],
-  ['/flyers.html', 'Flyers'],
-  ['/posters.html', 'Posters'],
-  ['/stickers.html', 'Stickers'],
-  ['/banners.html', 'Banners'],
-  ['/window-graphics.html', 'Windows'],
-  ['/packaging.html', 'Packaging'],
-  ['/stationery.html', 'Stationery'],
-  ['/scarves.html', 'Scarves'],
-  ['/digital-print.html', 'Digital'],
+  ['/c/cards.html', 'Cards'],
+  ['/c/stationery.html', 'Stationery'],
+  ['/c/marketing.html', 'Marketing'],
+  ['/c/signs.html', 'Signs'],
+  ['/c/stickers.html', 'Stickers'],
+  ['/c/tags.html', 'Tags'],
+  ['/c/books.html', 'Books'],
+  ['/c/scarves.html', 'Scarves'],
+  ['/c/more.html', 'More'],
 ]

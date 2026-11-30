@@ -342,23 +342,73 @@ function digitalCard() {
       </a>`
 }
 
+function digitalItems() {
+  return digitalCatalog.flatMap((group) =>
+    group.items.map(([file, name, text]) => ({
+      file,
+      name,
+      text,
+      category: group.category,
+      slug: file.replace(/\.webp$/, ''),
+    })),
+  )
+}
+
+function digitalBlurb(item) {
+  let description = `Stevdan Graphics prints ${item.name.toLowerCase()}. ${item.text} Send your artwork. We ship nationwide in the United States.`
+  if (description.length < 120) description = `${description} Tell us the size and quantity with the file.`
+  if (description.length > 160) description = `${description.slice(0, 157).replace(/\s+\S*$/, '')}.`
+  return description
+}
+
+const digitalRecords = []
+function writeDigitalProducts() {
+  mkdirSync(join(root, 'digital'), { recursive: true })
+  for (const item of digitalItems()) {
+    const path = `/digital/${item.slug}.html`
+    const title = `${item.name} | Stevdan Graphics`
+    const description = digitalBlurb(item)
+    const crumb = crumbs([
+      { name: 'Home', path: '/' },
+      { name: 'Digital print', path: '/digital-print.html' },
+      { name: item.name, path },
+    ])
+    write(
+      `digital/${item.slug}.html`,
+      shell(
+        { title, description, path, schemas: [crumb.schema] },
+        `${crumb.html}
+<article class="wrap sheet">
+  <p class="kicker">${esc(item.category)}</p>
+  <h1>${esc(item.name)}</h1>
+  <img class="product-photo" src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics">
+  <p class="lede">${esc(item.text)}</p>
+  <p>Send the artwork, the size, and the quantity. Stevdan Graphics prints it and ships it nationwide in the United States.</p>
+  <p><a class="button" href="/corporate.html">Order</a></p>
+</article>`,
+      ),
+    )
+    digitalRecords.push([path, title, description])
+  }
+}
+
 function digitalPageBody() {
   const blocks = digitalCatalog
     .map((group) => {
       const cards = group.items
-        .map(
-          ([file, name, text]) => `<article class="cat-card">
+        .map(([file, name, text]) => {
+          const slug = file.replace(/\.webp$/, '')
+          return `<a class="cat-card" href="/digital/${slug}.html">
         <img src="/images/digital/${file}" alt="${esc(name)} from Stevdan Graphics">
-        <div><strong>${esc(name)}</strong><p>${esc(text)}</p></div>
-      </article>`,
-        )
+        <div><strong>${esc(name)}</strong><p>${esc(text)}</p><span class="buy">Order</span></div>
+      </a>`
+        })
         .join('')
       return `<h2>${esc(group.category)}</h2><p>${esc(group.note)}</p><div class="cat-grid">${cards}</div>`
     })
     .join('')
-  return `<p class="lede">Stevdan Graphics prints these stationery, sticker, book, and event pieces in-house. Digital printing fits a short run or a job that may change. Offset printing fits a large run that should match from the first piece to the last. Send the artwork and the quantity. We ship nationwide in the United States.</p>
-${blocks}
-<p><a class="button" href="/corporate.html">Request this print</a></p>`
+  return `<p class="lede">Each product has its own page and its own photo. Digital printing fits a short run or a job that may change. Offset printing fits a large run that should match from the first piece to the last. Send the artwork and the quantity. We ship nationwide in the United States.</p>
+${blocks}`
 }
 
 function scarfCard() {
@@ -783,6 +833,8 @@ write(
   }),
 )
 
+writeDigitalProducts()
+
 write(
   'digital-print.html',
   simplePage({
@@ -816,16 +868,16 @@ write(
     ],
     body: `<p class="lede">Stevdan Graphics prints scarves for fashion labels, boutiques, events, and companies. Choose a head scarf, neck scarf, or twill scarf, in a set size or a size you specify. We print by digital and sublimation on stretch crepe, silk sensation, or poly cotton.</p>
 ${scarfShots(['scarf-satin.webp'], 'Custom printed scarf by Stevdan Graphics')}
-<h2>Head scarf</h2>
+<h2 id="head">Head scarf</h2>
 <p>A head scarf is worn over the head and shoulders. Set sizes are 90 by 90 cm square, 180 by 30 cm, 180 by 70 cm, and 190 by 65 cm. Any other size can be made. The square suits a folded head covering. The longer sizes drape over the shoulders. Modest fashion labels and boutiques order it when they need a printed headscarf in their own pattern.</p>
 ${scarfShots(['head-main.webp', 'head-chiffon.webp', 'head-viscose.webp', 'head-silk.webp', 'head-crepe.webp', 'head-georgette.webp'], 'Printed head scarf')}
-<h2>Neck scarf</h2>
+<h2 id="neck">Neck scarf</h2>
 <p>A neck scarf is smaller, tied at the collar or worn as a headband. Set sizes are 70 by 70 cm square, 95 by 5 cm, and 138 by 13 cm, or a custom size. The square suits a folded neck scarf. The slim sizes suit a necktie or headband. Fashion lines, uniforms, and gift sets order it.</p>
 ${scarfShots(['neck-silk.webp', 'neck-rayon.webp', 'neck-chiffon.webp', 'neck-georgette.webp', 'neck-crepe.webp'], 'Printed neck scarf')}
-<h2>Twill scarf</h2>
+<h2 id="twill">Twill scarf</h2>
 <p>A twill scarf is a long, narrow scarf tied on a handbag, wrist, ponytail, or shoe strap. Set sizes are 85 by 10 cm, 110 by 8 cm, and 160 by 8 cm, or a custom size. The 8 to 10 cm width is narrower than a head scarf or a neck scarf. It suits accessory ties and small printed gifts.</p>
 ${scarfShots(['twill-1.webp', 'twill-2.webp', 'twill-headband.webp', 'twill-wrist.webp', 'twill-ankle.webp', 'twill-tie.webp'], 'Printed twill scarf')}
-<h2>Personalized scarf</h2>
+<h2 id="personalized">Personalized scarf</h2>
 <p>Send your own artwork instead of a set layout. Stevdan Graphics can also help with the design. You choose the scarf type, fabric, size, and print placement. A logo can repeat across the scarf, sit in a border, or print once. We review the file before the run so placement and color are agreed.</p>
 ${scarfShots(['personalized.webp'], 'Personalized scarf printed with a customer design')}
 <h2>Fabrics</h2>
@@ -1611,10 +1663,198 @@ ${educationIndex}`,
   }),
 )
 
+function categoryCard(item) {
+  return `<a class="store-card" href="${item.href}">
+        <span class="shot">${item.shot}</span>
+        <span class="info">
+          <strong>${esc(item.name)}</strong>
+          <span>${esc(item.text)}</span>
+          ${item.price ? `<em>${item.price}</em>` : ''}
+          <span class="buy">Order</span>
+        </span>
+      </a>`
+}
+
+function fromProduct(slug, photo) {
+  const product = products.find((item) => item.slug === slug)
+  const scene = productScenes(slug)[0]
+  const { low } = range(product)
+  return {
+    href: `/${slug}.html`,
+    name: product.name,
+    text: product.blurb,
+    shot: photo ? `<img src="${photo}" alt="${esc(product.name)}">` : scene.svg,
+    price: `From $${money(low)}`,
+  }
+}
+
+function fromDigital(file) {
+  const item = digitalItems().find((entry) => entry.file === file)
+  return {
+    href: `/digital/${item.slug}.html`,
+    name: item.name,
+    text: item.text,
+    shot: `<img src="/images/digital/${file}" alt="${esc(item.name)}">`,
+    price: '',
+  }
+}
+
+function fromScarf(id, name, file, text) {
+  return {
+    href: `/scarves.html#${id}`,
+    name,
+    text,
+    shot: `<img src="/images/scarves/${file}" alt="${esc(name)}">`,
+    price: '',
+  }
+}
+
+const menuCategories = [
+  {
+    slug: 'cards',
+    h1: 'Business cards',
+    title: 'Business Cards | Stevdan Graphics',
+    description: 'Choose a business card, postcard, die-cut card, or thank-you card. Each card has its own page. Stevdan Graphics ships nationwide.',
+    note: 'Choose the card, then order that one.',
+    items: [
+      fromProduct('business-cards', '/images/digital/business-cards.webp'),
+      fromProduct('postcards'),
+      fromProduct('die-cut-postcards'),
+      fromDigital('thank-you.webp'),
+    ],
+  },
+  {
+    slug: 'stationery',
+    h1: 'Stationery',
+    title: 'Business Stationery | Stevdan Graphics',
+    description: 'Letterheads, envelopes, folders, notepads, notebooks, certificates, and calendars. Pick one, then order it. Stevdan Graphics ships nationwide.',
+    note: 'Choose the stationery piece, then order that one.',
+    items: [
+      fromDigital('letterheads.webp'),
+      fromDigital('envelopes.webp'),
+      fromDigital('folders.webp'),
+      fromDigital('notepads.webp'),
+      fromDigital('notebooks.webp'),
+      fromDigital('binding.webp'),
+      fromDigital('certificates.webp'),
+      fromDigital('calendars.webp'),
+      fromProduct('stationery'),
+    ],
+  },
+  {
+    slug: 'marketing',
+    h1: 'Marketing print',
+    title: 'Flyers and Brochures | Stevdan Graphics',
+    description: 'Flyers, brochures, booklets, catalogues, and menu cards. Choose one product, then order it. Stevdan Graphics ships nationwide.',
+    note: 'Choose the piece, then order that one.',
+    items: [
+      fromProduct('flyers', '/images/digital/flyers.webp'),
+      fromDigital('brochures.webp'),
+      fromDigital('catalogues.webp'),
+      fromDigital('menus.webp'),
+    ],
+  },
+  {
+    slug: 'signs',
+    h1: 'Signs and displays',
+    title: 'Signs and Displays | Stevdan Graphics',
+    description: 'Posters, banners, and window graphics. Choose the sign, then order that one. Stevdan Graphics ships nationwide in the United States.',
+    note: 'Choose the sign, then order that one.',
+    items: [fromProduct('posters'), fromProduct('banners'), fromProduct('window-graphics')],
+  },
+  {
+    slug: 'stickers',
+    h1: 'Stickers and labels',
+    title: 'Stickers and Labels | Stevdan Graphics',
+    description: 'Die-cut, paper, vinyl, foil, metal, hologram, and roll labels. Choose the sticker, then order it. Stevdan Graphics ships nationwide.',
+    note: 'Choose the sticker, then order that one.',
+    items: [
+      fromProduct('stickers', '/images/digital/sticker-diecut.webp'),
+      ...['sticker-print-cut.webp', 'sticker-uv-dtf.webp', 'sticker-paper.webp', 'sticker-clear.webp', 'sticker-white-pvc.webp', 'sticker-white-ink.webp', 'sticker-epoxy.webp', 'sticker-windshield.webp', 'sticker-stencil.webp', 'sticker-foil.webp', 'sticker-metal.webp', 'sticker-emboss.webp', 'sticker-helmet.webp', 'sticker-hologram.webp', 'sticker-kraft.webp', 'sticker-roll.webp'].map(fromDigital),
+    ],
+  },
+  {
+    slug: 'tags',
+    h1: 'Hang tags',
+    title: 'Hang Tags | Stevdan Graphics',
+    description: 'Shape-cut, folded, kraft, and translucent hang tags. Choose the tag, then order that one. Stevdan Graphics ships nationwide.',
+    note: 'Choose the tag, then order that one.',
+    items: ['tag-shape.webp', 'tag-folded.webp', 'tag-kraft.webp', 'tag-translucent.webp'].map(fromDigital),
+  },
+  {
+    slug: 'books',
+    h1: 'Vouchers and books',
+    title: 'Vouchers and Books | Stevdan Graphics',
+    description: 'Invoice books, vouchers, petty cash books, purchase orders, and delivery books. Choose one, then order it. Stevdan ships nationwide.',
+    note: 'Choose the book, then order that one.',
+    items: ['book-invoice.webp', 'book-payment.webp', 'book-receipt.webp', 'book-petty.webp', 'book-lpo.webp', 'book-delivery.webp'].map(fromDigital),
+  },
+  {
+    slug: 'scarves',
+    h1: 'Scarves',
+    title: 'Custom Scarves | Stevdan Graphics',
+    description: 'Head scarves, neck scarves, twill scarves, and a personalized scarf. Choose one, then order it. Stevdan Graphics ships nationwide.',
+    note: 'Choose the scarf, then order that one.',
+    items: [
+      fromScarf('head', 'Head scarf', 'head-main.webp', 'Worn over the head and shoulders. Set sizes or a size you specify.'),
+      fromScarf('neck', 'Neck scarf', 'neck-silk.webp', 'Worn at the neck or as a headband. Set sizes or a custom size.'),
+      fromScarf('twill', 'Twill scarf', 'twill-1.webp', 'A narrow scarf for a bag, wrist, ponytail, or shoe.'),
+      fromScarf('personalized', 'Personalized scarf', 'personalized.webp', 'Your artwork, on the scarf type, fabric, and size you choose.'),
+    ],
+  },
+  {
+    slug: 'more',
+    h1: 'More print',
+    title: 'Seals, Mats, and Promotions | Stevdan Graphics',
+    description: 'Stamps, seals, car mats, table mats, door hangers, tent cards, and disc printing. Choose one, then order it. We ship nationwide.',
+    note: 'Choose the piece, then order that one.',
+    items: [
+      fromDigital('stamp-self-ink.webp'),
+      fromDigital('seal-wax.webp'),
+      fromDigital('seal-emboss.webp'),
+      fromDigital('car-mat.webp'),
+      fromDigital('table-mat.webp'),
+      fromDigital('compliment.webp'),
+      fromDigital('coupons.webp'),
+      fromDigital('scratch.webp'),
+      fromDigital('door-hanger.webp'),
+      fromDigital('tent-card.webp'),
+      fromDigital('cd.webp'),
+      fromDigital('cd-cover.webp'),
+      fromProduct('packaging'),
+    ],
+  },
+]
+
+mkdirSync(join(root, 'c'), { recursive: true })
+const categoryRecords = menuCategories.map((category) => {
+  const path = `/c/${category.slug}.html`
+  const crumb = crumbs([
+    { name: 'Home', path: '/' },
+    { name: category.h1, path },
+  ])
+  write(
+    `c/${category.slug}.html`,
+    shell(
+      { title: category.title, description: category.description, path, schemas: [crumb.schema] },
+      `${crumb.html}
+<article class="wrap sheet">
+  <p class="kicker">Category</p>
+  <h1>${esc(category.h1)}</h1>
+  <p class="lede">${esc(category.note)}</p>
+  <div class="store-grid">${category.items.map(categoryCard).join('')}</div>
+</article>`,
+    ),
+  )
+  return [path, category.title, category.description]
+})
+
 const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
   ['/scarves.html', 'Custom Scarf Printing | Stevdan Graphics', 'Stevdan Graphics prints head scarves, neck scarves, and twill scarves on stretch crepe, silk sensation, or poly cotton. Send your artwork. We ship nationwide.'],
   ['/digital-print.html', 'Digital Print and Stationery | Stevdan Graphics', 'Stevdan Graphics prints business stationery, stickers, books, tags, brochures, and event pieces. Send the artwork. We ship nationwide in the United States.'],
+  ...digitalRecords,
+  ...categoryRecords,
   ['/', 'Commercial Printing, Ships Nationwide | Stevdan Graphics', 'Order commercial printing from Stevdan Graphics and ship it in the United States. Cards, banners, stickers, and packaging. Ground shipping is free at $75.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
