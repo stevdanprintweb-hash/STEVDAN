@@ -38,9 +38,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -95,7 +97,7 @@
   <p class="kicker">Category</p>
   <h1>Hang tags</h1>
   <p class="lede">Choose the tag, then order that one.</p>
-  <div class="store-grid"><a class="store-card" href="/digital/tag-shape.html">
+  <div class="store-grid"><a class="store-card" href="/digital/tag-shape.html" data-search="shape-cut tags tags cut to a shape instead of a plain rectangle.">
         <span class="shot"><img src="/images/digital/tag-shape.webp" alt="Shape-cut tags"></span>
         <span class="info">
           <strong>Shape-cut tags</strong>
@@ -103,7 +105,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/tag-folded.html">
+      </a><a class="store-card" href="/digital/tag-folded.html" data-search="folded tags a tag that folds, so the back can carry more copy.">
         <span class="shot"><img src="/images/digital/tag-folded.webp" alt="Folded tags"></span>
         <span class="info">
           <strong>Folded tags</strong>
@@ -111,7 +113,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/tag-kraft.html">
+      </a><a class="store-card" href="/digital/tag-kraft.html" data-search="kraft tags uncoated kraft board with a natural paper look.">
         <span class="shot"><img src="/images/digital/tag-kraft.webp" alt="Kraft tags"></span>
         <span class="info">
           <strong>Kraft tags</strong>
@@ -119,7 +121,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/tag-translucent.html">
+      </a><a class="store-card" href="/digital/tag-translucent.html" data-search="translucent tags a lighter, see-through sheet for a finer tag.">
         <span class="shot"><img src="/images/digital/tag-translucent.webp" alt="Translucent tags"></span>
         <span class="info">
           <strong>Translucent tags</strong>

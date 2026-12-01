@@ -38,9 +38,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -95,7 +97,7 @@
   <p class="kicker">Category</p>
   <h1>Stickers and labels</h1>
   <p class="lede">Choose the sticker, then order that one.</p>
-  <div class="store-grid"><a class="store-card" href="/stickers.html">
+  <div class="store-grid"><a class="store-card" href="/stickers.html" data-search="stickers kiss-cut stickers at 2 × 2 or 3 × 3 in.">
         <span class="shot"><img src="/images/digital/sticker-diecut.webp" alt="Stickers"></span>
         <span class="info">
           <strong>Stickers</strong>
@@ -103,7 +105,7 @@
           <em>From $24.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-print-cut.html">
+      </a><a class="store-card" href="/digital/sticker-print-cut.html" data-search="print and cut stickers printed and then cut to the shape in the file.">
         <span class="shot"><img src="/images/digital/sticker-print-cut.webp" alt="Print and cut stickers"></span>
         <span class="info">
           <strong>Print and cut stickers</strong>
@@ -111,7 +113,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-uv-dtf.html">
+      </a><a class="store-card" href="/digital/sticker-uv-dtf.html" data-search="uv dtf stickers a transfer sticker for hard surfaces that a normal vinyl film does not suit.">
         <span class="shot"><img src="/images/digital/sticker-uv-dtf.webp" alt="UV DTF stickers"></span>
         <span class="info">
           <strong>UV DTF stickers</strong>
@@ -119,7 +121,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-paper.html">
+      </a><a class="store-card" href="/digital/sticker-paper.html" data-search="paper stickers gloss or matte paper labels for packaging and indoor use.">
         <span class="shot"><img src="/images/digital/sticker-paper.webp" alt="Paper stickers"></span>
         <span class="info">
           <strong>Paper stickers</strong>
@@ -127,7 +129,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-clear.html">
+      </a><a class="store-card" href="/digital/sticker-clear.html" data-search="transparent pvc stickers a clear film so the surface shows around the print.">
         <span class="shot"><img src="/images/digital/sticker-clear.webp" alt="Transparent PVC stickers"></span>
         <span class="info">
           <strong>Transparent PVC stickers</strong>
@@ -135,7 +137,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-white-pvc.html">
+      </a><a class="store-card" href="/digital/sticker-white-pvc.html" data-search="white pvc stickers an opaque white vinyl for a solid label.">
         <span class="shot"><img src="/images/digital/sticker-white-pvc.webp" alt="White PVC stickers"></span>
         <span class="info">
           <strong>White PVC stickers</strong>
@@ -143,7 +145,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-white-ink.html">
+      </a><a class="store-card" href="/digital/sticker-white-ink.html" data-search="white ink stickers white ink under or over the color, for dark or clear films.">
         <span class="shot"><img src="/images/digital/sticker-white-ink.webp" alt="White ink stickers"></span>
         <span class="info">
           <strong>White ink stickers</strong>
@@ -151,7 +153,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-epoxy.html">
+      </a><a class="store-card" href="/digital/sticker-epoxy.html" data-search="epoxy stickers a raised, domed resin over the print.">
         <span class="shot"><img src="/images/digital/sticker-epoxy.webp" alt="Epoxy stickers"></span>
         <span class="info">
           <strong>Epoxy stickers</strong>
@@ -159,7 +161,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-windshield.html">
+      </a><a class="store-card" href="/digital/sticker-windshield.html" data-search="windshield stickers a sticker made to sit on glass.">
         <span class="shot"><img src="/images/digital/sticker-windshield.webp" alt="Windshield stickers"></span>
         <span class="info">
           <strong>Windshield stickers</strong>
@@ -167,7 +169,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-stencil.html">
+      </a><a class="store-card" href="/digital/sticker-stencil.html" data-search="stencil stickers a sticker used as a paint or mark stencil.">
         <span class="shot"><img src="/images/digital/sticker-stencil.webp" alt="Stencil stickers"></span>
         <span class="info">
           <strong>Stencil stickers</strong>
@@ -175,7 +177,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-foil.html">
+      </a><a class="store-card" href="/digital/sticker-foil.html" data-search="foil stickers a metallic foil finish on the label.">
         <span class="shot"><img src="/images/digital/sticker-foil.webp" alt="Foil stickers"></span>
         <span class="info">
           <strong>Foil stickers</strong>
@@ -183,7 +185,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-metal.html">
+      </a><a class="store-card" href="/digital/sticker-metal.html" data-search="metal stickers a thin metal label for a harder, longer-lasting mark.">
         <span class="shot"><img src="/images/digital/sticker-metal.webp" alt="Metal stickers"></span>
         <span class="info">
           <strong>Metal stickers</strong>
@@ -191,7 +193,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-emboss.html">
+      </a><a class="store-card" href="/digital/sticker-emboss.html" data-search="embossing seal stickers a sticker that reads like a pressed seal.">
         <span class="shot"><img src="/images/digital/sticker-emboss.webp" alt="Embossing seal stickers"></span>
         <span class="info">
           <strong>Embossing seal stickers</strong>
@@ -199,7 +201,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-helmet.html">
+      </a><a class="store-card" href="/digital/sticker-helmet.html" data-search="helmet stickers a sticker sized and stuck for a helmet or hard hat.">
         <span class="shot"><img src="/images/digital/sticker-helmet.webp" alt="Helmet stickers"></span>
         <span class="info">
           <strong>Helmet stickers</strong>
@@ -207,7 +209,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-hologram.html">
+      </a><a class="store-card" href="/digital/sticker-hologram.html" data-search="hologram stickers a shifting foil used as a security or brand mark.">
         <span class="shot"><img src="/images/digital/sticker-hologram.webp" alt="Hologram stickers"></span>
         <span class="info">
           <strong>Hologram stickers</strong>
@@ -215,7 +217,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-kraft.html">
+      </a><a class="store-card" href="/digital/sticker-kraft.html" data-search="kraft paper stickers a brown paper label for a natural pack.">
         <span class="shot"><img src="/images/digital/sticker-kraft.webp" alt="Kraft paper stickers"></span>
         <span class="info">
           <strong>Kraft paper stickers</strong>
@@ -223,7 +225,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-roll.html">
+      </a><a class="store-card" href="/digital/sticker-roll.html" data-search="roll label stickers labels wound on a roll for packing and product lines.">
         <span class="shot"><img src="/images/digital/sticker-roll.webp" alt="Roll label stickers"></span>
         <span class="info">
           <strong>Roll label stickers</strong>

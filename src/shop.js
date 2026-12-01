@@ -1,4 +1,5 @@
-import { EMAIL } from './data/catalog.js'
+import { EMAIL, products } from './data/catalog.js'
+import { digitalCatalog } from './data/digital.js'
 
 const CART_KEY = 'stevdan-cart'
 const ORDER_KEY = 'stevdan-order'
@@ -193,17 +194,201 @@ if (slider) {
   queue()
 }
 
-const query = new URLSearchParams(window.location.search).get('q')?.trim().toLowerCase()
-const searchBox = document.querySelector('#q')
-if (searchBox && query) searchBox.value = query
-function filterCards(term) {
-  const needle = term.trim().toLowerCase()
-  document.querySelectorAll('.store-card').forEach((card) => {
-    card.hidden = needle.length > 0 && !card.textContent.toLowerCase().includes(needle)
-  })
+const searchAliases = {
+  banner: ['banners'],
+  banners: ['banner'],
+  card: ['cards', 'business'],
+  cards: ['card', 'business'],
+  flyer: ['flyers'],
+  flyers: ['flyer'],
+  poster: ['posters'],
+  posters: ['poster'],
+  sticker: ['stickers', 'label', 'labels'],
+  stickers: ['sticker', 'label', 'labels'],
+  label: ['labels', 'sticker', 'stickers'],
+  labels: ['label', 'sticker', 'stickers'],
+  window: ['windows', 'cling', 'graphics'],
+  scarf: ['scarves'],
+  scarves: ['scarf'],
+  brochure: ['brochures'],
+  brochures: ['brochure'],
+  menu: ['menus'],
+  menus: ['menu'],
+  package: ['packaging', 'mailer', 'mailers', 'box', 'boxes'],
+  packaging: ['package', 'mailer', 'mailers', 'box', 'boxes'],
+  letterhead: ['letterheads', 'stationery'],
+  letterheads: ['letterhead', 'stationery'],
+  stationery: ['letterhead', 'letterheads', 'envelope', 'envelopes'],
 }
-if (query) filterCards(query)
-searchBox?.addEventListener('input', () => filterCards(searchBox.value))
+
+const searchIndex = [
+  ...products.map((product) => ({
+    name: product.name,
+    href: `/${product.slug}.html`,
+    blurb: product.blurb,
+    haystack: `${product.name} ${product.blurb} ${product.slug.replace(/-/g, ' ')} ${product.h1}`.toLowerCase(),
+  })),
+  {
+    name: 'Scarves',
+    href: '/scarves.html',
+    blurb: 'Head, neck, and twill scarves printed with your artwork.',
+    haystack: 'scarves scarf head neck twill printed fabric apparel',
+  },
+  ...digitalCatalog.flatMap((group) =>
+    group.items.map(([file, name, text]) => {
+      const slug = file.replace(/\.webp$/, '')
+      return {
+        name,
+        href: `/digital/${slug}.html`,
+        blurb: `${group.category}. ${text}`,
+        haystack: `${name} ${group.category} ${text} ${slug.replace(/-/g, ' ')}`.toLowerCase(),
+      }
+    }),
+  ),
+]
+
+function tokenize(text) {
+  return String(text || '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+}
+
+function wordHit(words, token) {
+  return words.some((word) => word === token || (token.length >= 4 && word.startsWith(token)))
+}
+
+function alternativesFor(word) {
+  return [word, ...(searchAliases[word] || [])]
+}
+
+function scoreItem(item, term) {
+  const needle = term.trim().toLowerCase()
+  if (!needle) return 1
+  const queryWords = tokenize(needle)
+  if (!queryWords.length) return 1
+  const nameWords = tokenize(item.name)
+  const hayWords = tokenize(item.haystack)
+  const name = item.name.toLowerCase()
+  let score = 0
+  if (name === needle) score += 100
+  if (name.startsWith(needle)) score += 40
+  if (name.includes(needle)) score += 20
+  for (const word of queryWords) {
+    const alts = alternativesFor(word)
+    const nameMatch = alts.some((alt) => wordHit(nameWords, alt))
+    const hayMatch = alts.some((alt) => wordHit(hayWords, alt))
+    if (!nameMatch && !hayMatch) return 0
+    score += nameMatch ? 25 : 6
+  }
+  return score
+}
+
+function matches(haystack, term, name = '') {
+  return scoreItem({ name, haystack }, term) > 0
+}
+
+const searchForm = document.querySelector('[data-product-search]')
+const searchBox = document.querySelector('#q')
+const searchResults = document.querySelector('#search-results')
+const searchEmpty = document.querySelector('#search-empty')
+const query = new URLSearchParams(window.location.search).get('q')?.trim() || ''
+if (searchBox && query) searchBox.value = query
+
+function filterCards(term) {
+  const cards = [...document.querySelectorAll('.store-card')]
+  if (!cards.length) return 0
+  let visible = 0
+  for (const card of cards) {
+    const name = card.querySelector('strong')?.textContent || ''
+    const haystack = (card.dataset.search || card.textContent || '').toLowerCase()
+    const show = !term.trim() || matches(haystack, term, name)
+    card.hidden = !show
+    if (show) visible += 1
+  }
+  if (searchEmpty) searchEmpty.hidden = !term.trim() || visible > 0
+  return visible
+}
+
+function paintSuggestions(term) {
+  if (!searchResults || !searchBox) return
+  const needle = term.trim()
+  if (needle.length < 2) {
+    searchResults.hidden = true
+    searchResults.innerHTML = ''
+    return
+  }
+  const ranked = searchIndex
+    .map((item) => ({ ...item, score: scoreItem(item, needle) }))
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
+    .slice(0, 8)
+  if (!ranked.length) {
+    searchResults.innerHTML = `<a class="find-all" href="/shop.html?q=${encodeURIComponent(needle)}" role="option">No exact match — search the shop for “${esc(needle)}”</a>`
+    searchResults.hidden = false
+    return
+  }
+  searchResults.innerHTML = `${ranked
+    .map(
+      (item) =>
+        `<a href="${item.href}" role="option"><strong>${esc(item.name)}</strong><span>${esc(item.blurb)}</span></a>`,
+    )
+    .join('')}<a class="find-all" href="/shop.html?q=${encodeURIComponent(needle)}" role="option">See all shop results for “${esc(needle)}”</a>`
+  searchResults.hidden = false
+}
+
+function syncSearch(term, { suggest = true } = {}) {
+  filterCards(term)
+  if (suggest) paintSuggestions(term)
+}
+
+if (query) syncSearch(query, { suggest: false })
+
+searchBox?.addEventListener('input', () => {
+  const term = searchBox.value
+  const onShop = Boolean(document.querySelector('.store-grid .store-card'))
+  if (onShop) {
+    filterCards(term)
+    const url = new URL(window.location.href)
+    if (term.trim()) url.searchParams.set('q', term.trim())
+    else url.searchParams.delete('q')
+    history.replaceState(null, '', `${url.pathname}${url.search}`)
+  }
+  paintSuggestions(term)
+})
+
+searchBox?.addEventListener('focus', () => paintSuggestions(searchBox.value))
+
+searchForm?.addEventListener('submit', (event) => {
+  const term = searchBox?.value?.trim() || ''
+  const onShop = Boolean(document.querySelector('.store-grid .store-card'))
+  if (onShop) {
+    event.preventDefault()
+    syncSearch(term, { suggest: false })
+    searchResults && (searchResults.hidden = true)
+    const url = new URL(window.location.href)
+    if (term) url.searchParams.set('q', term)
+    else url.searchParams.delete('q')
+    history.replaceState(null, '', `${url.pathname}${url.search}`)
+  }
+})
+
+document.querySelector('[data-clear-search]')?.addEventListener('click', () => {
+  if (searchBox) searchBox.value = ''
+  syncSearch('', { suggest: false })
+  history.replaceState(null, '', window.location.pathname)
+  searchBox?.focus()
+})
+
+document.addEventListener('click', (event) => {
+  if (!searchForm?.contains(event.target)) {
+    if (searchResults) searchResults.hidden = true
+  }
+})
+
+searchBox?.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && searchResults) searchResults.hidden = true
+})
 
 const builder = document.querySelector('#builder')
 if (builder) {

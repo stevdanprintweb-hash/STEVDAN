@@ -38,9 +38,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -95,7 +97,7 @@
   <p class="kicker">Category</p>
   <h1>Business cards</h1>
   <p class="lede">Choose the card, then order that one.</p>
-  <div class="store-grid"><a class="store-card" href="/business-cards.html">
+  <div class="store-grid"><a class="store-card" href="/business-cards.html" data-search="business cards 3.5 × 2 in cards with a design on the page or your own file.">
         <span class="shot"><img src="/images/digital/business-cards.webp" alt="Business cards"></span>
         <span class="info">
           <strong>Business cards</strong>
@@ -103,7 +105,7 @@
           <em>From $22.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/postcards.html">
+      </a><a class="store-card" href="/postcards.html" data-search="postcards 4 × 6 and 5 × 7 postcards, including a size that can qualify for usps card postage.">
         <span class="shot"><img src="/images/digital/flyers.webp" alt="Postcards printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>Postcards</strong>
@@ -111,7 +113,7 @@
           <em>From $32.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/die-cut-postcards.html">
+      </a><a class="store-card" href="/die-cut-postcards.html" data-search="die-cut postcards a custom outline. put the cut on its own path named cut.">
         <span class="shot"><img src="/images/digital/sticker-diecut.webp" alt="Die-cut postcards printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>Die-cut postcards</strong>
@@ -119,7 +121,7 @@
           <em>From $58.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/thank-you.html">
+      </a><a class="store-card" href="/digital/thank-you.html" data-search="thank-you cards a short card after a purchase, an event, or a meeting.">
         <span class="shot"><img src="/images/digital/thank-you.webp" alt="Thank-you cards"></span>
         <span class="info">
           <strong>Thank-you cards</strong>

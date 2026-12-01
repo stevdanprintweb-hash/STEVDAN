@@ -38,9 +38,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -95,7 +97,7 @@
   <p class="kicker">Category</p>
   <h1>Vouchers and books</h1>
   <p class="lede">Choose the book, then order that one.</p>
-  <div class="store-grid"><a class="store-card" href="/digital/book-invoice.html">
+  <div class="store-grid"><a class="store-card" href="/digital/book-invoice.html" data-search="invoice books duplicate or triplicate invoice books.">
         <span class="shot"><img src="/images/digital/book-invoice.webp" alt="Invoice books"></span>
         <span class="info">
           <strong>Invoice books</strong>
@@ -103,7 +105,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/book-payment.html">
+      </a><a class="store-card" href="/digital/book-payment.html" data-search="payment vouchers a book for recording money paid out.">
         <span class="shot"><img src="/images/digital/book-payment.webp" alt="Payment vouchers"></span>
         <span class="info">
           <strong>Payment vouchers</strong>
@@ -111,7 +113,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/book-receipt.html">
+      </a><a class="store-card" href="/digital/book-receipt.html" data-search="receipt vouchers a book for recording money received.">
         <span class="shot"><img src="/images/digital/book-receipt.webp" alt="Receipt vouchers"></span>
         <span class="info">
           <strong>Receipt vouchers</strong>
@@ -119,7 +121,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/book-petty.html">
+      </a><a class="store-card" href="/digital/book-petty.html" data-search="petty cash vouchers a small-cash book for day-to-day spending.">
         <span class="shot"><img src="/images/digital/book-petty.webp" alt="Petty cash vouchers"></span>
         <span class="info">
           <strong>Petty cash vouchers</strong>
@@ -127,7 +129,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/book-lpo.html">
+      </a><a class="store-card" href="/digital/book-lpo.html" data-search="purchase order books a book for local purchase orders.">
         <span class="shot"><img src="/images/digital/book-lpo.webp" alt="Purchase order books"></span>
         <span class="info">
           <strong>Purchase order books</strong>
@@ -135,7 +137,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/book-delivery.html">
+      </a><a class="store-card" href="/digital/book-delivery.html" data-search="delivery order books a book that travels with a delivery.">
         <span class="shot"><img src="/images/digital/book-delivery.webp" alt="Delivery order books"></span>
         <span class="info">
           <strong>Delivery order books</strong>
