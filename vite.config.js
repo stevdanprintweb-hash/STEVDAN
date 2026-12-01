@@ -64,6 +64,7 @@ function htmlInputs(dir) {
     [education, 'education'],
     [digital, 'piece'],
     [join(dir, 'c'), 'cat'],
+    [join(dir, 'hicksville'), 'hicksville'],
   ]) {
     try {
       for (const name of readdirSync(folder)) {
