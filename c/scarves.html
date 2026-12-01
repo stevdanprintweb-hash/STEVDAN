@@ -38,9 +38,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -95,7 +97,7 @@
   <p class="kicker">Category</p>
   <h1>Scarves</h1>
   <p class="lede">Choose the scarf, then order that one.</p>
-  <div class="store-grid"><a class="store-card" href="/scarves.html#head">
+  <div class="store-grid"><a class="store-card" href="/scarves.html#head" data-search="head scarf worn over the head and shoulders. set sizes or a size you specify.">
         <span class="shot"><img src="/images/scarves/head-main.webp" alt="Head scarf"></span>
         <span class="info">
           <strong>Head scarf</strong>
@@ -103,7 +105,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/scarves.html#neck">
+      </a><a class="store-card" href="/scarves.html#neck" data-search="neck scarf worn at the neck or as a headband. set sizes or a custom size.">
         <span class="shot"><img src="/images/scarves/neck-silk.webp" alt="Neck scarf"></span>
         <span class="info">
           <strong>Neck scarf</strong>
@@ -111,7 +113,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/scarves.html#twill">
+      </a><a class="store-card" href="/scarves.html#twill" data-search="twill scarf a narrow scarf for a bag, wrist, ponytail, or shoe.">
         <span class="shot"><img src="/images/scarves/twill-1.webp" alt="Twill scarf"></span>
         <span class="info">
           <strong>Twill scarf</strong>
@@ -119,7 +121,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/scarves.html#personalized">
+      </a><a class="store-card" href="/scarves.html#personalized" data-search="personalized scarf your artwork, on the scarf type, fabric, and size you choose.">
         <span class="shot"><img src="/images/scarves/personalized.webp" alt="Personalized scarf"></span>
         <span class="info">
           <strong>Personalized scarf</strong>

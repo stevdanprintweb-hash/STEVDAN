@@ -40,9 +40,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>

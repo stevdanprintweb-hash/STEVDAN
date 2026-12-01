@@ -38,9 +38,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -95,7 +97,7 @@
   <p class="kicker">Category</p>
   <h1>Marketing print</h1>
   <p class="lede">Choose the piece, then order that one.</p>
-  <div class="store-grid"><a class="store-card" href="/flyers.html">
+  <div class="store-grid"><a class="store-card" href="/flyers.html" data-search="flyers half-letter and letter flyers for an event, a menu, or a sale.">
         <span class="shot"><img src="/images/digital/flyers.webp" alt="Flyers"></span>
         <span class="info">
           <strong>Flyers</strong>
@@ -103,7 +105,7 @@
           <em>From $22.96</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/brochures.html">
+      </a><a class="store-card" href="/digital/brochures.html" data-search="brochures a folded piece for a service, a product line, or a company overview.">
         <span class="shot"><img src="/images/digital/brochures.webp" alt="Brochures"></span>
         <span class="info">
           <strong>Brochures</strong>
@@ -111,7 +113,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/catalogues.html">
+      </a><a class="store-card" href="/digital/catalogues.html" data-search="booklets and catalogues a multi-page book of products, a lookbook, or a company catalogue.">
         <span class="shot"><img src="/images/digital/catalogues.webp" alt="Booklets and catalogues"></span>
         <span class="info">
           <strong>Booklets and catalogues</strong>
@@ -119,7 +121,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/menus.html">
+      </a><a class="store-card" href="/digital/menus.html" data-search="menu cards restaurant and cafe menus, including a folded or a single card.">
         <span class="shot"><img src="/images/digital/menus.webp" alt="Menu cards"></span>
         <span class="info">
           <strong>Menu cards</strong>

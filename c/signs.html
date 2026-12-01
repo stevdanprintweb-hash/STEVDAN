@@ -38,9 +38,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -95,7 +97,7 @@
   <p class="kicker">Category</p>
   <h1>Signs and displays</h1>
   <p class="lede">Choose the sign, then order that one.</p>
-  <div class="store-grid"><a class="store-card" href="/posters.html">
+  <div class="store-grid"><a class="store-card" href="/posters.html" data-search="posters 18 × 24 and 24 × 36 in posters, priced by size and quantity.">
         <span class="shot"><img src="/images/digital/tent-card.webp" alt="Posters printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>Posters</strong>
@@ -103,7 +105,7 @@
           <em>From $24.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/banners.html">
+      </a><a class="store-card" href="/banners.html" data-search="banners 2 × 4 ft and 3 × 6 ft vinyl banners with hems and grommets.">
         <span class="shot"><img src="/images/digital/door-hanger.webp" alt="Banners printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>Banners</strong>
@@ -111,7 +113,7 @@
           <em>From $32.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/window-graphics.html">
+      </a><a class="store-card" href="/window-graphics.html" data-search="window graphics storefront and window graphics, printed for the glass.">
         <span class="shot"><img src="/images/digital/door-hanger.webp" alt="Window graphics printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>Window graphics</strong>

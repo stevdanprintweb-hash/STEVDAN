@@ -225,9 +225,11 @@ function header() {
   <div class="bar">
     <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Your vision. Our print.</small></span></a>
     <nav id="site-nav" aria-label="Shop">${productMenu()}<a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -416,7 +418,8 @@ function storeCards() {
   return products
     .map((product) => {
       const { low } = range(product)
-      return `<a class="store-card" href="/${product.slug}.html">
+      const haystack = `${product.name} ${product.blurb} ${product.slug} ${product.h1}`.toLowerCase()
+      return `<a class="store-card" href="/${product.slug}.html" data-search="${esc(haystack)}">
         <span class="shot">${productShot(product)}</span>
         <span class="info">
           <strong>${esc(product.name)}</strong>
@@ -514,7 +517,7 @@ ${blocks}`
 }
 
 function scarfCard() {
-  return `<a class="store-card" href="/scarves.html">
+  return `<a class="store-card" href="/scarves.html" data-search="scarves scarf head neck twill printed fabric apparel">
         <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf from Stevdan Graphics"></span>
         <span class="info">
           <strong>Scarves</strong>
@@ -1097,16 +1100,20 @@ write(
     h1: 'Print products, shipped nationwide',
     kicker: 'Shop',
     body: `<p class="lede">Search the catalog, open a product, and set the size, material, and quantity. Priced products show the print price before they go in the cart. Quoted products confirm the price before printing.</p>
+<p class="search-empty" id="search-empty" hidden>No products match that search. Try <button type="button" data-clear-search>clearing the search</button>, or browse cards, flyers, banners, and stickers below.</p>
 <div class="store-grid">${storeCards()}${scarfCard()}${digitalItems()
       .map(
-        (item) => `<a class="store-card" href="/digital/${item.slug}.html">
+        (item) => {
+          const haystack = `${item.name} ${item.category} ${item.text} ${item.slug}`.toLowerCase()
+          return `<a class="store-card" href="/digital/${item.slug}.html" data-search="${esc(haystack)}">
         <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>${esc(item.name)}</strong>
           <span>${esc(item.category)}. ${esc(item.text)}</span>
           <span class="buy">Request a quote</span>
         </span>
-      </a>`,
+      </a>`
+        },
       )
       .join('')}</div>`,
   }),
@@ -2299,7 +2306,8 @@ write(
 )
 
 function categoryCard(item) {
-  return `<a class="store-card" href="${item.href}">
+  const haystack = `${item.name} ${item.text}`.toLowerCase()
+  return `<a class="store-card" href="${item.href}" data-search="${esc(haystack)}">
         <span class="shot">${item.shot}</span>
         <span class="info">
           <strong>${esc(item.name)}</strong>
