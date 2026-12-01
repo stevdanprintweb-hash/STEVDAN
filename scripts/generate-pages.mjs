@@ -14,6 +14,14 @@ import {
   shopNav,
 } from '../src/data/catalog.js'
 import { digitalCatalog } from '../src/data/digital.js'
+import {
+  LOCAL_GEO,
+  hicksvilleHub,
+  hicksvilleProducts,
+  localPromise,
+  longIslandHubExtra,
+  nassauHub,
+} from '../src/data/local-seo.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const galleries = JSON.parse(readFileSync(join(root, 'src/data/galleries.json'), 'utf8'))
@@ -245,7 +253,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/hicksville.html">Hicksville</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/education/index.html">Education library</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/hicksville.html">Commercial printing in Hicksville</a><a href="/hicksville/business-cards.html">Hicksville business cards</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/education/index.html">Education library</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call>Get a call in minutes</button>
@@ -298,6 +306,7 @@ function orgSchema() {
     image: `${SITE}/og/mark.svg`,
     logo: `${SITE}/favicon.svg`,
     sameAs: [SHOP.instagram],
+    priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
       streetAddress: SHOP.street,
@@ -306,13 +315,21 @@ function orgSchema() {
       postalCode: SHOP.postal,
       addressCountry: 'US',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: LOCAL_GEO.latitude,
+      longitude: LOCAL_GEO.longitude,
+    },
     hasMap: SHOP.maps,
     areaServed: [
       { '@type': 'Country', name: 'United States' },
       { '@type': 'State', name: 'New York' },
+      { '@type': 'AdministrativeArea', name: 'Nassau County' },
+      { '@type': 'AdministrativeArea', name: 'Suffolk County' },
+      { '@type': 'City', name: 'New York' },
     ],
     description:
-      'Stevdan Graphics prints commercial work and ships it nationwide across the United States.',
+      'Stevdan Graphics is a Hicksville commercial printer for Long Island, New York City, and nationwide shipping. Design or upload, approve the file, then pick up or ship.',
   }
 }
 
@@ -561,7 +578,7 @@ function homePage() {
     {
       title: 'Print for Your Business | Stevdan Graphics',
       description:
-        'Shop business cards, brochures, signs, stickers, and packaging from Stevdan Graphics. See the piece, upload a file, and ship it in the United States.',
+        'Shop business cards, brochures, signs, stickers, and packaging from Stevdan Graphics in Hicksville. Design or upload, then pick up on Long Island or ship nationwide.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
@@ -569,12 +586,12 @@ function homePage() {
   <div class="hero-copy">
     <p class="kicker">Stevdan Graphics</p>
     <h1>Make your business impossible to ignore.</h1>
-    <p class="lede">Business cards, brochures, packaging, signs, labels, and direct mail. Designed, printed, approved, and shipped nationwide.</p>
+    <p class="lede">${esc(localPromise.support)}</p>
     <div class="actions">
       <a class="button buy" href="/shop.html">Shop products</a>
-      <a class="button ghost" href="/design.html">Get design help</a>
+      <a class="button ghost" href="/hicksville.html">Hicksville print shop</a>
     </div>
-    <p class="trust-line">Real examples · Clear options · Proof before production</p>
+    <p class="trust-line">Real examples · Clear options · Proof before production · Pickup in Hicksville</p>
   </div>
   <div class="hero-stage" aria-label="Printed products">
     <img class="float f1" src="/images/digital/business-cards.webp" alt="Business cards">
@@ -616,6 +633,16 @@ function homePage() {
   <h2 id="finish-heading">Materials and finishes</h2>
   <p>These are finishes you can order now. Each one opens the product page.</p>
   <div class="shop-cards finish-grid">${finishes.map(shopTile).join('')}</div>
+</section>
+<section class="wrap band" aria-labelledby="local-heading">
+  <h2 id="local-heading">Printed in Hicksville for Long Island and New York</h2>
+  <p>${esc(localPromise.headline)}</p>
+  <div class="goal-grid">
+    <a class="goal" href="/hicksville.html"><strong>Hicksville commercial printing</strong><span>The only Stevdan counter. Design, approve, pick up, or ship.</span></a>
+    <a class="goal" href="/nassau-county.html"><strong>Nassau County</strong><span>Local pickup at 459 S Broadway or ground shipping.</span></a>
+    <a class="goal" href="/long-island.html"><strong>Long Island</strong><span>Nassau and Suffolk businesses from one press.</span></a>
+    <a class="goal" href="/new-york-city.html"><strong>New York City</strong><span>No city storefront. Printed in Hicksville, then shipped.</span></a>
+  </div>
 </section>
 <section class="nation" aria-labelledby="nation-heading">
   <div class="wrap">
@@ -1527,11 +1554,11 @@ const trades = [
   },
   {
     slug: 'long-island',
-    title: 'Long Island Printing | Stevdan Graphics',
-    description: 'Printing for Long Island restaurants, agents, contractors, and salons. The shop is in Hicksville. Pickup is free. Orders also ship in the U.S.',
-    h1: 'Printing for Long Island businesses',
-    kicker: 'Long Island',
-    lede: 'The press is at 459 S Broadway, Hicksville, NY 11801. A Long Island business can pick the job up there, or ship it anywhere in the United States.',
+    title: longIslandHubExtra.title,
+    description: longIslandHubExtra.description,
+    h1: longIslandHubExtra.h1,
+    kicker: longIslandHubExtra.kicker,
+    lede: longIslandHubExtra.lede,
     pieces: [
       ['business-cards', 'Cards', 'The usual first order: 100 cards at the starting price, then a larger run when the names stay the same.'],
       ['flyers', 'Menus and listings', 'Restaurant menus and real-estate flyers use the same flyer page. The art is what changes.'],
@@ -1555,17 +1582,32 @@ function tradePage(trade) {
     .slice(0, 4)
     .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
     .join('')
+  const localExtra =
+    trade.slug === 'long-island'
+      ? `<h2>Hicksville product pages for Long Island</h2>
+<div class="goal-grid">${hicksvilleHub.products
+          .map((item) => `<a class="goal" href="${item.href}"><strong>${esc(item.name)}</strong><span>${esc(item.text)}</span></a>`)
+          .join('')}</div>
+<h2>Nassau pickup and Suffolk shipping</h2>
+<ul class="steps">
+  <li><strong>Nassau</strong><span>Drive to 459 S Broadway, Hicksville for free pickup when the job is ready. <a href="/nassau-county.html">Nassau County hub</a>.</span></li>
+  <li><strong>Suffolk</strong><span>Most eastern jobs ship ground. Pickup means driving west to Hicksville. <a href="/suffolk-county.html">Suffolk County</a>.</span></li>
+  <li><strong>Design support</strong><span>A person can review a file that is not ready. <a href="/design.html">Get design help</a>.</span></li>
+</ul>`
+      : ''
   return simplePage({
     title: trade.title,
     description: trade.description,
     path: `/${trade.slug}.html`,
     h1: trade.h1,
     kicker: trade.kicker,
+    schemas: trade.slug === 'long-island' ? [orgSchema()] : [],
     body: `<p class="lede">${esc(trade.lede)}</p>
 <ol class="steps">${rows}</ol>
+${localExtra}
 ${guideLinks ? `<h2>Useful guides</h2><div class="text-links">${guideLinks}</div>` : ''}
 <p>Standard production is the base schedule. Faster production shortens the time on the press and raises the print price. Shipping is chosen at checkout: ground is $8.95 and free at $75, faster shipping is $18.95, and pickup at the Hicksville shop is free. The <a href="/policies.html">proof and reprint policy</a> says what happens if the file or the press is wrong.</p>
-<p><a class="button" href="/shop.html">See all products</a></p>`,
+<p><a class="button" href="/hicksville.html">Hicksville commercial printing</a> <a class="button ghost" href="/shop.html">See all products</a></p>`,
   })
 }
 
@@ -1574,23 +1616,35 @@ for (const trade of trades) write(`${trade.slug}.html`, tradePage(trade))
 write(
   'new-york-city.html',
   simplePage({
-    title: 'Printing for New York City | Stevdan Graphics',
+    title: 'Commercial Printing for New York City | Stevdan Graphics',
     description:
-      'New York City print jobs are made in Hicksville and shipped to the five boroughs. There is no borough shop. Pickup is on Long Island.',
+      'New York City commercial printing from Hicksville. No borough storefront. Cards, signs, menus, and packaging ship to all five boroughs.',
     path: '/new-york-city.html',
-    h1: 'Printing for New York City',
+    h1: 'Commercial printing for New York City',
     kicker: 'New York City',
-    body: `<p class="lede">There is no Stevdan shop in Manhattan, Brooklyn, Queens, the Bronx, or Staten Island. The press is in Hicksville. A city order is shipped there, or you pick it up on Long Island.</p>
+    schemas: [orgSchema()],
+    body: `<p class="lede">There is no Stevdan shop in Manhattan, Brooklyn, Queens, the Bronx, or Staten Island. Production is based in Hicksville. A city order ships to the address, or you pick it up on Long Island.</p>
+<p>${esc(localPromise.support)}</p>
 <h2>The five boroughs</h2>
 <ul class="steps">
-  <li><strong>Manhattan</strong><span>Cards, menus, and window film ship to the address. A banner ships in a tube or flat. Nobody delivers it the same day from a Manhattan store.</span></li>
-  <li><strong>Brooklyn</strong><span>Same rule as Manhattan. Ground shipping is $8.95 and free when the print total is $75.</span></li>
-  <li><strong>Queens</strong><span>Queens is the closest borough to the Hicksville shop. It is still a shipment unless you drive to 459 S Broadway for pickup.</span></li>
+  <li><strong>Queens</strong><span>Closest borough to the Hicksville press. Still a shipment unless you drive to 459 S Broadway. <a href="/queens.html">Queens details</a>.</span></li>
+  <li><strong>Brooklyn</strong><span>Cards, menus, banners, and window film ship across the borough line. <a href="/brooklyn.html">Brooklyn details</a>.</span></li>
+  <li><strong>Manhattan</strong><span>Office and restaurant jobs ship to the suite or storefront. No same-day courier from a city loft. <a href="/manhattan.html">Manhattan details</a>.</span></li>
   <li><strong>The Bronx</strong><span>Ground shipping from Hicksville. Pickup is not in the Bronx.</span></li>
   <li><strong>Staten Island</strong><span>Ground shipping from Hicksville. The ferry is not a delivery route we run.</span></li>
 </ul>
-<p>Restaurants, agents, contractors, and salons in the city use the same products as everywhere else. Start with <a href="/restaurants.html">restaurants</a>, <a href="/real-estate.html">real estate</a>, <a href="/contractors.html">contractors</a>, or <a href="/salons.html">salons</a>.</p>
-<p><a href="/long-island.html">Long Island pickup</a> is the other choice. <a href="/new-york.html">The rest of New York State</a> ships the same way.</p>`,
+<h2>Products city businesses order</h2>
+<div class="goal-grid">${hicksvilleHub.products
+      .map((item) => `<a class="goal" href="${item.href}"><strong>${esc(item.name)}</strong><span>${esc(item.text)}</span></a>`)
+      .join('')}</div>
+<h2>Industries</h2>
+<ul class="steps">
+  <li><strong><a href="/restaurants.html">Restaurants</a></strong><span>Menus, window film, and table pieces.</span></li>
+  <li><strong><a href="/real-estate.html">Real estate</a></strong><span>Listing flyers, postcards, and office window graphics.</span></li>
+  <li><strong><a href="/contractors.html">Contractors</a></strong><span>Site banners, crew cards, and posters.</span></li>
+  <li><strong><a href="/salons.html">Salons</a></strong><span>Appointment cards and front-window film.</span></li>
+</ul>
+<p><a class="button" href="/hicksville.html">Hicksville print shop</a> <a class="button ghost" href="/long-island.html">Long Island hub</a></p>`,
   }),
 )
 
@@ -1618,6 +1672,7 @@ write(
 
 const placeLinks = nyPlaces.map((place) => `<a href="/${place.slug}.html">${esc(place.h1)}</a>`).join('')
 for (const place of nyPlaces) {
+  if (place.slug === 'hicksville' || place.slug === 'nassau-county') continue
   const points = place.points
     .map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`)
     .join('')
@@ -1637,6 +1692,132 @@ for (const place of nyPlaces) {
     }),
   )
 }
+
+function hicksvilleHubPage() {
+  const hub = hicksvilleHub
+  const productCards = hub.products
+    .map(
+      (item) =>
+        `<a class="goal" href="${item.href}"><strong>${esc(item.name)}</strong><span>${esc(item.text)}</span></a>`,
+    )
+    .join('')
+  const industries = hub.industries
+    .map(([href, name, text]) => `<li><strong><a href="${href}">${esc(name)}</a></strong><span>${esc(text)}</span></li>`)
+    .join('')
+  const process = hub.process
+    .map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`)
+    .join('')
+  const nearby = hub.nearby.map(([href, name]) => `<a href="${href}">${esc(name)}</a>`).join(' · ')
+  return simplePage({
+    title: hub.title,
+    description: hub.description,
+    path: hub.path,
+    h1: hub.h1,
+    kicker: hub.kicker,
+    schemas: [orgSchema(), faqSchema(hub.faqs)],
+    body: `<p class="lede">${esc(hub.lede)}</p>
+<p>${esc(localPromise.support)}</p>
+<div class="photo-set" data-photo-set>
+  <img class="photo-main" src="${hub.image}" alt="${esc(hub.imageAlt)}">
+</div>
+<p class="trust-line">Address: ${SHOP.street}, ${SHOP.city}, ${SHOP.region} ${SHOP.postal} · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> · Free pickup when the job is ready · Ground shipping nationwide</p>
+<div class="actions">
+  <a class="button buy" href="/shop.html">Shop products</a>
+  <a class="button ghost" href="/design.html">Get design help</a>
+</div>
+<h2>What we print in Hicksville</h2>
+<div class="goal-grid">${productCards}</div>
+<h2>Local industries</h2>
+<ul class="steps">${industries}</ul>
+<h2>How a Hicksville order works</h2>
+<ol class="steps">${process}</ol>
+<h2>Artwork and proofing</h2>
+<p>Upload a print-ready PDF, PNG, or JPG on the product page. Ask to hold for a proof, or print after the shop checks the file. A press error is reprinted. A mistake in the file is a new order. Read the <a href="/policies.html">proof and reprint policy</a>.</p>
+<p>Useful guides: <a href="/guides/print-ready-pdf.html">print-ready PDF</a>, <a href="/guides/business-card-bleed.html">business card bleed</a>, <a href="/guides/brochure-folds.html">brochure folds</a>, <a href="/guides/banner-sizes.html">banner sizes</a>.</p>
+<h2>Nearby areas</h2>
+<p>${nearby}</p>
+<h2>Questions about Hicksville printing</h2>
+${faqHtml(hub.faqs)}
+<p><a class="button" href="/shop.html">Start a print order</a> <a class="button ghost" href="${SHOP.maps}">Open the Google listing</a></p>`,
+  })
+}
+
+function hicksvilleProductPage(page) {
+  const guideLinks = page.guides
+    .map((slug) => guides.find((guide) => guide.slug === slug))
+    .filter(Boolean)
+    .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
+    .join('')
+  const secondary = page.secondaryHref
+    ? `<a class="button ghost" href="${page.secondaryHref}">Related product</a>`
+    : ''
+  return simplePage({
+    title: page.title,
+    description: page.description,
+    path: page.path,
+    h1: page.h1,
+    kicker: page.kicker,
+    schemas: [orgSchema(), faqSchema(page.faqs)],
+    body: `<p class="lede">${esc(page.lede)}</p>
+<div class="photo-set" data-photo-set>
+  <img class="photo-main" src="${page.image}" alt="${esc(page.imageAlt)}">
+</div>
+<p class="trust-line">Printed at ${SHOP.street}, ${SHOP.city}, ${SHOP.region} ${SHOP.postal}. Pickup is free when ready. Shipping is nationwide.</p>
+<div class="actions">
+  <a class="button buy" href="${page.productHref}">Order this product</a>
+  ${secondary}
+  <a class="button ghost" href="/hicksville.html">Hicksville hub</a>
+</div>
+<h2>Who this page is for</h2>
+<p>${esc(page.forWho)}</p>
+<h2>Options and pricing</h2>
+<p>${esc(page.options)}</p>
+<h2>Production and delivery</h2>
+<p>${esc(page.process)}</p>
+<h2>${esc(page.example.label)}</h2>
+<p><strong>${esc(page.example.title)}</strong> ${esc(page.example.text)} <a href="${page.example.href}">See related industry page</a>.</p>
+<h2>Guides</h2>
+<div class="text-links">${guideLinks}</div>
+<h2>Questions</h2>
+${faqHtml(page.faqs)}
+<p>Also see <a href="/nassau-county.html">Nassau County</a>, <a href="/long-island.html">Long Island</a>, and <a href="/new-york-city.html">New York City</a>.</p>`,
+  })
+}
+
+function nassauHubPage() {
+  const hub = nassauHub
+  return simplePage({
+    title: hub.title,
+    description: hub.description,
+    path: hub.path,
+    h1: hub.h1,
+    kicker: hub.kicker,
+    schemas: [orgSchema()],
+    body: `<p class="lede">${esc(hub.lede)}</p>
+<p>Business cards, brochures, flyers, signs, window graphics, packaging, labels, menus, and direct-mail pieces are printed at the Hicksville counter and available for Nassau pickup.</p>
+<h2>Start with a Hicksville product page</h2>
+<div class="goal-grid">${hicksvilleHub.products
+      .map((item) => `<a class="goal" href="${item.href}"><strong>${esc(item.name)}</strong><span>${esc(item.text)}</span></a>`)
+      .join('')}</div>
+<h2>Pickup versus shipping</h2>
+<ul class="steps">
+  <li><strong>Drive to the shop</strong><span>Mineola, Garden City, Westbury, Bethpage, Hicksville, and nearby towns can collect at 459 S Broadway when the ticket is ready.</span></li>
+  <li><strong>Ship inside Nassau</strong><span>Ground is $8.95 and free at a $75 print total. Faster shipping is $18.95.</span></li>
+  <li><strong>No town-by-town shop</strong><span>There is one press. A separate thin page for every Nassau village would repeat the same service. Use this hub and the Hicksville product pages.</span></li>
+</ul>
+<h2>Industries we print for in Nassau</h2>
+<ul class="steps">${hicksvilleHub.industries
+      .map(([href, name, text]) => `<li><strong><a href="${href}">${esc(name)}</a></strong><span>${esc(text)}</span></li>`)
+      .join('')}</ul>
+<p><a class="button" href="/hicksville.html">Hicksville commercial printing</a> <a class="button ghost" href="/shop.html">Full catalog</a></p>
+<p><a href="/long-island.html">Long Island hub</a> · <a href="/queens.html">Queens</a> · <a href="/new-york-city.html">New York City</a></p>`,
+  })
+}
+
+write('hicksville.html', hicksvilleHubPage())
+for (const page of hicksvilleProducts) write(`hicksville/${page.slug}.html`, hicksvilleProductPage(page))
+write('nassau-county.html', nassauHubPage())
+
 write(
   'new-york-places.html',
   simplePage({
@@ -1647,6 +1828,7 @@ write(
     h1: 'New York places we print for',
     kicker: 'New York',
     body: `<p class="lede">These pages are different because the service is different. Hicksville is the counter. Nassau can drive there. Everywhere else in New York is a shipment from that shop.</p>
+<p><a href="/hicksville.html">Commercial printing in Hicksville</a> is the main local landing page. Product pages for Hicksville cards, brochures, signs, packaging, and direct mail live under that hub.</p>
 <div class="text-links answers-index">${placeLinks}<a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a></div>`,
   }),
 )
@@ -2113,11 +2295,14 @@ const indexable = [
   ['/wholesale.html', 'Wholesale Printing Partnerships | Stevdan Graphics', 'Wholesale print production, print-shop partnerships, and recurring commercial accounts. Stevdan Graphics ships nationwide.'],
   ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.'],
   ...trades.map((trade) => [`/${trade.slug}.html`, trade.title, trade.description]),
-  ['/new-york-city.html', 'Printing for New York City | Stevdan Graphics', 'New York City print jobs are made in Hicksville and shipped to the five boroughs. There is no borough shop. Pickup is on Long Island.'],
+  ['/new-york-city.html', 'Commercial Printing for New York City | Stevdan Graphics', 'New York City commercial printing from Hicksville. No borough storefront. Cards, signs, menus, and packaging ship to all five boroughs.'],
   ['/new-york.html', 'Printing for New York State | Stevdan Graphics', 'New York State print orders ship from Hicksville on Long Island. Pickup is only at that shop. Ground shipping is $8.95 and free at $75.'],
   ['/new-york-places.html', 'New York Print Places | Stevdan Graphics', 'Hicksville is the shop. Nassau can pick up. Suffolk, New York City, and the rest of New York State are shipped from that press.'],
+  [hicksvilleHub.path, hicksvilleHub.title, hicksvilleHub.description],
+  [nassauHub.path, nassauHub.title, nassauHub.description],
+  ...hicksvilleProducts.map((page) => [page.path, page.title, page.description]),
   ...nyPlaces
-    .filter((place) => place.seoIndex !== false)
+    .filter((place) => place.seoIndex !== false && place.slug !== 'hicksville' && place.slug !== 'nassau-county')
     .map((place) => [`/${place.slug}.html`, place.title, place.description]),
   ...products.map((product) => [`/${product.slug}.html`, product.title, product.description]),
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
