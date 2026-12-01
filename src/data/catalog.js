@@ -463,7 +463,65 @@ export const guides = [
       ['The file', 'The same PDF prints on either surface. You do not rebuild the file when you change the stock.'],
     ],
   },
+  {
+    slug: 'brochure-folds',
+    title: 'Brochure Folds and Panel Layout',
+    h1: 'Brochure folds and panel layout',
+    description:
+      'Choose half-fold, tri-fold, or Z-fold for a brochure, set panel sizes correctly, and keep type out of the fold and trim before you upload.',
+    lede: 'A brochure is a flat sheet that folds into panels. The fold you pick changes how the panels stack, and that changes the file layout.',
+    steps: [
+      ['Half-fold', 'One fold down the middle. Four panels total: front, inside left, inside right, and back. Good for a menu card or a short offer.'],
+      ['Tri-fold', 'Two parallel folds. Six panels. The right panel usually tucks in first, so that panel is a hair narrower than the others.'],
+      ['Z-fold', 'Two parallel folds that accordion. All panels can share the same width. Easy to open on a counter.'],
+      ['Safe zones', 'Keep type at least 0.125 in from the trim and about 0.125 in away from each fold line so words are not crushed.'],
+      ['Order path', 'Start on the brochure or flyer product page. Put the fold name in the notes so the press knows how to finish it.'],
+    ],
+  },
+  {
+    slug: 'print-quantity-planning',
+    title: 'How Many Prints to Order',
+    h1: 'How many prints to order',
+    description:
+      'Plan print quantity by use case, reorder speed, and unit price. See when 100, 250, 500, or 1,000 pieces makes sense for a business.',
+    lede: 'Quantity is a business decision, not a design decision. Order enough for the campaign, then reorder the same job when the stack runs low.',
+    steps: [
+      ['Cards', '100 is a first run for a new name. 250 or 500 fits a team that hands cards out weekly. 1,000 is for a trade show or a large staff.'],
+      ['Flyers and menus', 'Count the seats, the handouts, or the weeks the offer lasts. A restaurant often reprints menus when prices change.'],
+      ['Mailers', 'Match the list size. A 500-piece postcard run is wasted if the mailing list is 120 addresses.'],
+      ['Unit price', 'Larger quantities drop the price per piece on this site. That only helps if you will actually use the extras.'],
+      ['Reorder', 'Save the design on the product page, then order again later. Upload the file again; the browser does not store the PDF.'],
+    ],
+  },
+  {
+    slug: 'eddm-direct-mail',
+    title: 'EDDM and Direct Mail Print Sizes',
+    h1: 'EDDM and direct mail print sizes',
+    description:
+      'See which postcard and flyer sizes work for USPS Every Door Direct Mail and First-Class mailings before you print a neighborhood drop.',
+    lede: 'Direct mail fails when the piece is the wrong size for the postage class. Print the piece that matches the mailing plan, then hand it to USPS or your mailer.',
+    steps: [
+      ['EDDM basics', 'Every Door Direct Mail goes to every address on a carrier route. You do not need a named list. USPS has its own size and weight rules for EDDM flats.'],
+      ['Common EDDM sizes', 'Many shops use oversized cards such as 6.25 × 9 in or 8.5 × 11 in flats. Confirm the current USPS EDDM size chart before you lock art.'],
+      ['First-Class postcards', 'A 4 × 6 in card can qualify for postcard postage when thickness stays in range. A 5 × 7 usually mails as a letter.'],
+      ['What Stevdan prints', 'Order postcards or flyers on this site. Write EDDM or First-Class in the notes if postage class matters to the layout.'],
+      ['Mailing is separate', 'We print and ship the stack to you or your mail house. Postage, addressing, and USPS drop are not included in the print price.'],
+    ],
+  },
 ]
+
+export const productGuideMap = {
+  'business-cards': ['business-card-bleed', 'print-ready-pdf', 'matte-vs-gloss', 'print-quantity-planning'],
+  postcards: ['postcard-sizes', 'eddm-direct-mail', 'print-ready-pdf', 'print-quantity-planning'],
+  'die-cut-postcards': ['postcard-sizes', 'print-ready-pdf', 'matte-vs-gloss'],
+  flyers: ['print-ready-pdf', 'brochure-folds', 'matte-vs-gloss', 'print-quantity-planning'],
+  posters: ['print-ready-pdf', 'matte-vs-gloss', 'print-quantity-planning'],
+  stickers: ['print-ready-pdf', 'print-quantity-planning'],
+  banners: ['banner-sizes', 'print-ready-pdf', 'print-quantity-planning'],
+  stationery: ['print-ready-pdf', 'cmyk-vs-rgb', 'matte-vs-gloss'],
+  'window-graphics': ['window-graphic-install', 'print-ready-pdf', 'banner-sizes'],
+  packaging: ['print-ready-pdf', 'print-quantity-planning', 'matte-vs-gloss'],
+}
 
 export const shopNav = [
   ['/c/cards.html', 'Cards'],

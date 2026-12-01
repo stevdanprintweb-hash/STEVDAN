@@ -1,6 +1,9 @@
+// seoIndex: keep only distinctive local pages in Google. Thin far-region
+// pages stay live for links and humans, but are noindex and off the sitemap.
 export const nyPlaces = [
   {
     slug: 'hicksville',
+    seoIndex: true,
     title: 'Hicksville Print Shop | Stevdan Graphics',
     description:
       'The Stevdan Graphics press is at 459 S Broadway, Hicksville, NY 11801. Pickup is free when the job is ready. Cards, banners, and signs are printed here.',
@@ -16,6 +19,7 @@ export const nyPlaces = [
   },
   {
     slug: 'nassau-county',
+    seoIndex: true,
     title: 'Nassau County Printing | Stevdan Graphics',
     description:
       'Nassau County printing is done at the Hicksville shop. Garden City, Mineola, Hempstead, and Levittown can pick up there or have the job shipped.',
@@ -31,6 +35,7 @@ export const nyPlaces = [
   },
   {
     slug: 'suffolk-county',
+    seoIndex: true,
     title: 'Suffolk County Printing | Stevdan Graphics',
     description:
       'Suffolk County orders are printed in Hicksville and shipped east. Pickup means driving to Nassau. There is no Suffolk counter.',
@@ -46,6 +51,7 @@ export const nyPlaces = [
   },
   {
     slug: 'queens',
+    seoIndex: true,
     title: 'Queens Printing from Hicksville | Stevdan Graphics',
     description:
       'Queens is the closest New York City borough to the Hicksville press. Orders still ship unless you drive to 459 S Broadway for pickup.',
@@ -61,6 +67,7 @@ export const nyPlaces = [
   },
   {
     slug: 'brooklyn',
+    seoIndex: true,
     title: 'Brooklyn Printing from Hicksville | Stevdan Graphics',
     description:
       'Brooklyn print jobs are made in Hicksville and shipped to Brooklyn. There is no Brooklyn shop. Ground shipping is $8.95 and free at $75.',
@@ -76,6 +83,7 @@ export const nyPlaces = [
   },
   {
     slug: 'manhattan',
+    seoIndex: true,
     title: 'Manhattan Printing from Hicksville | Stevdan Graphics',
     description:
       'Manhattan print jobs ship from the Hicksville shop. There is no Manhattan store and no same-day courier. Cards, menus, and banners go by carrier.',
@@ -91,6 +99,7 @@ export const nyPlaces = [
   },
   {
     slug: 'bronx',
+    seoIndex: false,
     title: 'Bronx Printing from Hicksville | Stevdan Graphics',
     description:
       'Bronx print jobs are printed in Hicksville and shipped to the Bronx. There is no Bronx counter. Ground shipping is $8.95 and free at $75.',
@@ -106,6 +115,7 @@ export const nyPlaces = [
   },
   {
     slug: 'staten-island',
+    seoIndex: false,
     title: 'Staten Island Printing | Stevdan Graphics',
     description:
       'Staten Island print jobs ship from Hicksville. The ferry is not a delivery route. There is no Staten Island shop. Ground shipping is $8.95.',
@@ -121,6 +131,7 @@ export const nyPlaces = [
   },
   {
     slug: 'hudson-valley',
+    seoIndex: false,
     title: 'Hudson Valley Printing | Stevdan Graphics',
     description:
       'Hudson Valley print orders ship from Hicksville. Westchester, Rockland, and Poughkeepsie do not have a Stevdan counter. Ground shipping is $8.95.',
@@ -136,6 +147,7 @@ export const nyPlaces = [
   },
   {
     slug: 'albany',
+    seoIndex: false,
     title: 'Albany Printing from Hicksville | Stevdan Graphics',
     description:
       'Albany and Capital Region print jobs ship from Hicksville on Long Island. There is no Albany plant. Ground shipping is $8.95 and free at $75.',
@@ -151,6 +163,7 @@ export const nyPlaces = [
   },
   {
     slug: 'syracuse',
+    seoIndex: false,
     title: 'Syracuse Printing from Hicksville | Stevdan Graphics',
     description:
       'Syracuse and Central New York print jobs ship from Hicksville. There is no Syracuse plant. Ground shipping is $8.95 and free at $75.',
@@ -166,6 +179,7 @@ export const nyPlaces = [
   },
   {
     slug: 'rochester',
+    seoIndex: false,
     title: 'Rochester Printing from Hicksville | Stevdan Graphics',
     description:
       'Rochester and Finger Lakes print jobs ship from Hicksville on Long Island. There is no Rochester shop. Ground shipping is $8.95 and free at $75.',
@@ -181,6 +195,7 @@ export const nyPlaces = [
   },
   {
     slug: 'buffalo',
+    seoIndex: false,
     title: 'Buffalo Printing from Hicksville | Stevdan Graphics',
     description:
       'Buffalo and Western New York print jobs ship from Hicksville. There is no Buffalo plant. Ground shipping is $8.95 and free at a $75 print total.',
@@ -196,6 +211,7 @@ export const nyPlaces = [
   },
   {
     slug: 'southern-tier',
+    seoIndex: false,
     title: 'Southern Tier Printing | Stevdan Graphics',
     description:
       'Binghamton and Elmira print jobs ship from Hicksville. There is no Southern Tier shop. Ground shipping is $8.95 and free when the print total is $75.',
@@ -211,6 +227,7 @@ export const nyPlaces = [
   },
   {
     slug: 'north-country',
+    seoIndex: false,
     title: 'North Country Printing | Stevdan Graphics',
     description:
       'Plattsburgh and Watertown print jobs ship from Hicksville. There is no North Country shop. Ground shipping is $8.95 and free at a $75 print total.',

@@ -3,7 +3,16 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { answers } from '../src/data/answers.js'
 import { nyPlaces } from '../src/data/ny-places.js'
-import { EMAIL, SHOP, SITE, SITE_NAME, guides, products, shopNav } from '../src/data/catalog.js'
+import {
+  EMAIL,
+  SHOP,
+  SITE,
+  SITE_NAME,
+  guides,
+  productGuideMap,
+  products,
+  shopNav,
+} from '../src/data/catalog.js'
 import { digitalCatalog } from '../src/data/digital.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -661,12 +670,12 @@ function productPage(product) {
     .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
     .join('')
   const copy = product.copy.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')
-  const related = product.faqs.length
-    ? guides
-        .slice(0, 3)
-        .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
-        .join('')
-    : ''
+  const relatedSlugs = productGuideMap[product.slug] || guides.slice(0, 3).map((guide) => guide.slug)
+  const related = relatedSlugs
+    .map((slug) => guides.find((guide) => guide.slug === slug))
+    .filter(Boolean)
+    .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
+    .join('')
   const offer = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -815,13 +824,13 @@ function guidePage(guide) {
   )
 }
 
-function simplePage({ title, description, path, h1, kicker, body, schemas = [] }) {
+function simplePage({ title, description, path, h1, kicker, body, schemas = [], robots = 'index, follow' }) {
   const crumb = crumbs([
     { name: 'Home', path: '/' },
     { name: h1, path },
   ])
   return shell(
-    { title, description, path, schemas: [crumb.schema, ...schemas] },
+    { title, description, path, robots, schemas: [crumb.schema, ...schemas] },
     `${crumb.html}
 <article class="wrap sheet">
   <p class="kicker">${kicker}</p>
@@ -1088,6 +1097,7 @@ write(
       description:
         'Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.',
       path: '/account.html',
+      robots: 'noindex, follow',
     },
     `<section class="login-stage" id="account-gate">
   <div class="login-visual" aria-hidden="true">
@@ -1539,6 +1549,12 @@ function tradePage(trade) {
       return `<li><strong>${esc(name)}</strong><span>${esc(text)} Starts at $${money(low)}. <a href="/${slug}.html">Order ${esc(product.name.toLowerCase())}</a>.</span></li>`
     })
     .join('')
+  const guideLinks = [...new Set(trade.pieces.flatMap(([slug]) => productGuideMap[slug] || []))]
+    .map((slug) => guides.find((guide) => guide.slug === slug))
+    .filter(Boolean)
+    .slice(0, 4)
+    .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
+    .join('')
   return simplePage({
     title: trade.title,
     description: trade.description,
@@ -1547,6 +1563,7 @@ function tradePage(trade) {
     kicker: trade.kicker,
     body: `<p class="lede">${esc(trade.lede)}</p>
 <ol class="steps">${rows}</ol>
+${guideLinks ? `<h2>Useful guides</h2><div class="text-links">${guideLinks}</div>` : ''}
 <p>Standard production is the base schedule. Faster production shortens the time on the press and raises the print price. Shipping is chosen at checkout: ground is $8.95 and free at $75, faster shipping is $18.95, and pickup at the Hicksville shop is free. The <a href="/policies.html">proof and reprint policy</a> says what happens if the file or the press is wrong.</p>
 <p><a class="button" href="/shop.html">See all products</a></p>`,
   })
@@ -1612,6 +1629,7 @@ for (const place of nyPlaces) {
       path: `/${place.slug}.html`,
       h1: place.h1,
       kicker: place.kicker,
+      robots: place.seoIndex === false ? 'noindex, follow' : 'index, follow',
       body: `<p class="lede">${esc(place.lede)}</p>
 <ul class="steps">${points}</ul>
 <p>Order from the <a href="/shop.html">product list</a>. Read the <a href="/policies.html">proof and reprint policy</a>. The shop phone is <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>.</p>
@@ -2087,7 +2105,6 @@ const indexable = [
   ['/', 'Print for Your Business | Stevdan Graphics', 'Shop business cards, brochures, signs, stickers, and packaging from Stevdan Graphics. See the piece, upload a file, and ship it in the United States.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
-  ['/account.html', 'Create an Account | Stevdan Graphics', 'Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.'],
   ['/order-status.html', 'Print Order Status | Stevdan Graphics', 'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the shop confirms the job. Orders ship nationwide.'],
   ['/launch.html', 'What Is Available Now | Stevdan Graphics', 'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, and ship nationwide. Card billing is not connected yet.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
@@ -2099,7 +2116,9 @@ const indexable = [
   ['/new-york-city.html', 'Printing for New York City | Stevdan Graphics', 'New York City print jobs are made in Hicksville and shipped to the five boroughs. There is no borough shop. Pickup is on Long Island.'],
   ['/new-york.html', 'Printing for New York State | Stevdan Graphics', 'New York State print orders ship from Hicksville on Long Island. Pickup is only at that shop. Ground shipping is $8.95 and free at $75.'],
   ['/new-york-places.html', 'New York Print Places | Stevdan Graphics', 'Hicksville is the shop. Nassau can pick up. Suffolk, New York City, and the rest of New York State are shipped from that press.'],
-  ...nyPlaces.map((place) => [`/${place.slug}.html`, place.title, place.description]),
+  ...nyPlaces
+    .filter((place) => place.seoIndex !== false)
+    .map((place) => [`/${place.slug}.html`, place.title, place.description]),
   ...products.map((product) => [`/${product.slug}.html`, product.title, product.description]),
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
@@ -2114,14 +2133,15 @@ const indexable = [
 ]
 for (const [path, title, description] of indexable) remember(title, description, path)
 
+const sitemapDay = new Date().toISOString().slice(0, 10)
 writeFileSync(
   join(publicDir, 'robots.txt'),
-  `User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /order.html\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /order.html\nDisallow: /account.html\n\nSitemap: ${SITE}/sitemap.xml\n`,
 )
 writeFileSync(
   join(publicDir, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable
-    .map(([path]) => `  <url><loc>${SITE}${path === '/' ? '/' : path}</loc><lastmod>2026-11-28</lastmod></url>`)
+    .map(([path]) => `  <url><loc>${SITE}${path === '/' ? '/' : path}</loc><lastmod>${sitemapDay}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`,
 )
 writeFileSync(

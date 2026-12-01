@@ -3,5 +3,6 @@ Allow: /
 Disallow: /cart.html
 Disallow: /checkout.html
 Disallow: /order.html
+Disallow: /account.html
 
 Sitemap: https://stevdanprints.com/sitemap.xml
