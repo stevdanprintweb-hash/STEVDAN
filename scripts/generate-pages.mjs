@@ -122,9 +122,18 @@ function jsonLd(data) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
 }
 
-function head({ title, description, path, robots = 'index, follow', schemas = [] }) {
+function head({
+  title,
+  description,
+  path,
+  robots = 'index, follow',
+  schemas = [],
+  image = `${SITE}/og/mark.svg`,
+  ogType = 'website',
+  imageAlt = SITE_NAME,
+}) {
   const url = `${SITE}${path}`
-  const image = `${SITE}/og/mark.svg`
+  const imageUrl = image.startsWith('http') ? image : `${SITE}${image}`
   return `<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -137,8 +146,12 @@ function head({ title, description, path, robots = 'index, follow', schemas = []
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="${image}">
+  <meta property="og:type" content="${esc(ogType)}">
+  <meta property="og:image" content="${esc(imageUrl)}">
+  <meta property="og:image:alt" content="${esc(imageAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${esc(imageUrl)}">
+  <meta name="twitter:image:alt" content="${esc(imageAlt)}">
   <meta property="og:locale" content="en_US">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg">
@@ -211,7 +224,7 @@ function header() {
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Your vision. Our print.</small></span></a>
-    <nav id="site-nav" aria-label="Shop">${productMenu()}<a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/education/index.html">Resources</a></nav>
+    <nav id="site-nav" aria-label="Shop">${productMenu()}<a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
     <form class="find" action="/shop.html" role="search">
       <label class="sr" for="q">Search products</label>
       <input id="q" name="q" type="search" placeholder="Search products">
@@ -253,7 +266,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/hicksville.html">Commercial printing in Hicksville</a><a href="/hicksville/business-cards.html">Hicksville business cards</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/education/index.html">Education library</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/hicksville.html">Commercial printing in Hicksville</a><a href="/hicksville/business-cards.html">Hicksville business cards</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call>Get a call in minutes</button>
@@ -1987,16 +2000,48 @@ function orderHref(text) {
   const pairs = [
     ['business card', '/business-cards.html'],
     ['postcard', '/postcards.html'],
+    ['brochure', '/digital/brochures.html'],
     ['flyer', '/flyers.html'],
     ['poster', '/posters.html'],
     ['sticker', '/stickers.html'],
+    ['label', '/stickers.html'],
     ['banner', '/banners.html'],
+    ['yard sign', '/banners.html'],
     ['window', '/window-graphics.html'],
+    ['signage', '/banners.html'],
     ['packag', '/packaging.html'],
+    ['box', '/packaging.html'],
     ['letterhead', '/stationery.html'],
     ['stationery', '/stationery.html'],
+    ['menu', '/digital/menus.html'],
+    ['invitation', '/digital/thank-you.html'],
+    ['wedding', '/digital/thank-you.html'],
   ]
   return pairs.find(([word]) => value.includes(word))?.[1] || '/shop.html'
+}
+
+function educationCoverPath(slug, image) {
+  if (image && image.startsWith('/images/blog/')) return image
+  return `/images/blog/${slug}.svg`
+}
+
+function stripHotlinkedImages(markdown) {
+  return markdown
+    .replace(/!\[[^\]]*\]\(https?:\/\/[^)]+\)\s*/g, '')
+    .replace(/^\*[^*\n]+education[^*\n]*\*\s*$/gim, '')
+}
+
+function productFigure(post) {
+  const href = orderHref(`${post.title} ${post.description} ${post.category}`)
+  const slug = href.replace(/^\//, '').replace(/\.html$/, '').split('/').pop()
+  const product = products.find((item) => item.slug === slug)
+  const photos = product ? productPhotos(product.slug) : []
+  if (!photos.length) return ''
+  const alt = `${product.name} printed by Stevdan Graphics — related to ${post.title}`
+  return `<figure class="lesson-product">
+  <img src="${photos[0]}" alt="${esc(alt)}" width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption><a href="${href}">Shop ${esc(product.name)}</a> related to this guide.</figcaption>
+</figure>`
 }
 
 function educationPosts() {
@@ -2007,13 +2052,21 @@ function educationPosts() {
     .map((name) => {
       const slug = name.replace(/\.md$/, '')
       const { data, body } = parseFrontmatter(readFileSync(join(dir, name), 'utf8'))
+      const image = educationCoverPath(slug, data.image)
+      const imageAlt =
+        data.imageAlt || `${data.title || slug} — Stevdan Graphics print education guide`
+      const keywords = Array.isArray(data.keywords) ? data.keywords.filter(Boolean) : []
       return {
         slug,
         title: data.title || slug,
         description: data.description || '',
         category: data.categoryName || 'Print education',
         date: data.date || '2024-01-01',
-        html: markdownToHtml(body),
+        author: data.author || 'Stevdan Graphics Education Team',
+        keywords,
+        image,
+        imageAlt,
+        html: markdownToHtml(stripHotlinkedImages(body)),
       }
     })
     .sort((a, b) => a.title.localeCompare(b.title))
@@ -2025,12 +2078,19 @@ mkdirSync(educationDir, { recursive: true })
 const educationRecords = educationPosts().map((post, index, posts) => {
   const path = `/education/${post.slug}.html`
   const related = posts.filter((item) => item.category === post.category && item.slug !== post.slug).slice(0, 3)
-  const relatedHtml = related.map((item) => `<a href="/education/${item.slug}.html">${esc(item.title)}</a>`).join('')
+  const relatedHtml = related
+    .map(
+      (item) =>
+        `<a class="edu-card" href="/education/${item.slug}.html"><img src="${item.image}" alt="${esc(item.imageAlt)}" width="1200" height="630" loading="lazy" decoding="async"><span>${esc(item.title)}</span></a>`,
+    )
+    .join('')
   const crumb = crumbs([
     { name: 'Home', path: '/' },
-    { name: 'Education', path: '/education/index.html' },
+    { name: 'Blog', path: '/blog/index.html' },
     { name: post.title, path },
   ])
+  const imageUrl = `${SITE}${post.image}`
+  const orderPath = orderHref(`${post.title} ${post.description} ${post.category}`)
   write(
     `education/${post.slug}.html`,
     shell(
@@ -2038,32 +2098,61 @@ const educationRecords = educationPosts().map((post, index, posts) => {
         title: post.title,
         description: post.description,
         path,
+        image: post.image,
+        imageAlt: post.imageAlt,
+        ogType: 'article',
         schemas: [
           crumb.schema,
           {
             '@context': 'https://schema.org',
-            '@type': 'Article',
+            '@type': 'BlogPosting',
             headline: post.title,
             description: post.description,
+            image: {
+              '@type': 'ImageObject',
+              url: imageUrl,
+              contentUrl: imageUrl,
+              caption: post.imageAlt,
+              width: 1200,
+              height: 630,
+            },
             datePublished: post.date,
-            author: { '@type': 'Organization', name: SITE_NAME },
-            publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE },
-            mainEntityOfPage: `${SITE}${path}`,
+            dateModified: post.date,
+            author: { '@type': 'Organization', name: post.author },
+            publisher: {
+              '@type': 'Organization',
+              name: SITE_NAME,
+              url: SITE,
+              logo: { '@type': 'ImageObject', url: `${SITE}/favicon.svg` },
+            },
+            mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${path}` },
+            keywords: post.keywords.join(', '),
+            articleSection: post.category,
+            inLanguage: 'en-US',
+            isPartOf: { '@type': 'Blog', name: 'Stevdan Graphics Print Education', url: `${SITE}/blog/index.html` },
           },
         ],
       },
       `${crumb.html}
-<article class="wrap sheet lesson">
+<article class="wrap sheet lesson" itemscope itemtype="https://schema.org/BlogPosting">
   <p class="kicker">${esc(post.category)}</p>
-  <h1>${esc(post.title)}</h1>
+  <h1 itemprop="headline">${esc(post.title)}</h1>
+  <p class="lesson-meta"><time datetime="${esc(post.date)}" itemprop="datePublished">${esc(post.date)}</time> · ${esc(post.author)}</p>
+  <figure class="lesson-cover">
+    <img src="${post.image}" alt="${esc(post.imageAlt)}" width="1200" height="630" itemprop="image" fetchpriority="high" decoding="async">
+    <figcaption>${esc(post.imageAlt)}</figcaption>
+  </figure>
+  <div class="lesson-body" itemprop="articleBody">
   ${post.html}
-  <p><a class="button" href="${orderHref(`${post.title} ${post.description}`)}">Order this print</a></p>
+  </div>
+  ${productFigure(post)}
+  <p class="lesson-cta"><a class="button" href="${orderPath}">Order this print</a> <a class="text-link" href="/blog/index.html">More print guides</a></p>
   <h2>More in ${esc(post.category)}</h2>
-  <div class="text-links">${relatedHtml}</div>
+  <div class="edu-grid">${relatedHtml}</div>
 </article>`,
     ),
   )
-  return [path, post.title, post.description]
+  return [path, post.title, post.description, post.image, post.imageAlt]
 })
 const educationGroups = new Map()
 for (const post of educationPosts()) {
@@ -2074,11 +2163,16 @@ const educationIndex = [...educationGroups.entries()]
   .sort((a, b) => a[0].localeCompare(b[0]))
   .map(
     ([category, posts]) =>
-      `<h2>${esc(category)}</h2><div class="text-links answers-index">${posts
-        .map((post) => `<a href="/education/${post.slug}.html">${esc(post.title)}</a>`)
+      `<h2>${esc(category)}</h2><div class="edu-grid">${posts
+        .map(
+          (post) =>
+            `<a class="edu-card" href="/education/${post.slug}.html"><img src="${post.image}" alt="${esc(post.imageAlt)}" width="1200" height="630" loading="lazy" decoding="async"><span>${esc(post.title)}</span></a>`,
+        )
         .join('')}</div>`,
   )
   .join('')
+const educationLibraryBody = `<p class="lede">125 long-form print guides with unique cover images, product links, and practical specs for business cards, banners, packaging, paper, and files. Built for searchers who need clear answers—and for Google’s helpful-content and image guidelines.</p>
+${educationIndex}`
 write(
   'education/index.html',
   simplePage({
@@ -2088,8 +2182,38 @@ write(
     path: '/education/index.html',
     h1: 'Print education library',
     kicker: 'Education',
-    body: `<p class="lede">These guides explain paper, files, color, and finishing. Each one is its own page, linked here and listed in the sitemap.</p>
-${educationIndex}`,
+    body: educationLibraryBody,
+  }),
+)
+mkdirSync(join(root, 'blog'), { recursive: true })
+write(
+  'blog/index.html',
+  simplePage({
+    title: 'Print Blog and Education Guides | Stevdan Graphics',
+    description:
+      'Stevdan Graphics print blog: 125 education guides with unique images on cards, signs, packaging, paper, color, and file setup.',
+    path: '/blog/index.html',
+    h1: 'Print blog and education guides',
+    kicker: 'Blog',
+    body: educationLibraryBody,
+    schemas: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Blog',
+        name: 'Stevdan Graphics Print Education',
+        description:
+          'Education-first print guides from Stevdan Graphics covering business printing, large format, packaging, and file setup.',
+        url: `${SITE}/blog/index.html`,
+        publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE },
+        blogPost: educationPosts().map((post) => ({
+          '@type': 'BlogPosting',
+          headline: post.title,
+          url: `${SITE}/education/${post.slug}.html`,
+          image: `${SITE}${post.image}`,
+          datePublished: post.date,
+        })),
+      },
+    ],
   }),
 )
 
@@ -2314,19 +2438,35 @@ const indexable = [
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Graphics', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.'],
   ...answerRecords,
   ['/education/index.html', 'Print Education Library | Stevdan Graphics', '125 print guides on business cards, paper, banners, packaging, color, and files. Each Stevdan Graphics guide has its own page.'],
-  ...educationRecords,
+  ['/blog/index.html', 'Print Blog and Education Guides | Stevdan Graphics', 'Stevdan Graphics print blog: 125 education guides with unique images on cards, signs, packaging, paper, color, and file setup.'],
+  ...educationRecords.map(([path, title, description]) => [path, title, description]),
 ]
 for (const [path, title, description] of indexable) remember(title, description, path)
 
 const sitemapDay = new Date().toISOString().slice(0, 10)
 writeFileSync(
   join(publicDir, 'robots.txt'),
-  `User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /order.html\nDisallow: /account.html\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /order.html\nDisallow: /account.html\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-images.xml\n`,
 )
 writeFileSync(
   join(publicDir, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable
-    .map(([path]) => `  <url><loc>${SITE}${path === '/' ? '/' : path}</loc><lastmod>${sitemapDay}</lastmod></url>`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable
+    .map(([path]) => {
+      const edu = educationRecords.find((item) => item[0] === path)
+      const imageXml = edu
+        ? `\n    <image:image><image:loc>${SITE}${edu[3]}</image:loc><image:title>${esc(edu[1])}</image:title><image:caption>${esc(edu[4])}</image:caption></image:image>`
+        : ''
+      return `  <url><loc>${SITE}${path === '/' ? '/' : path}</loc><lastmod>${sitemapDay}</lastmod>${imageXml}</url>`
+    })
+    .join('\n')}\n</urlset>\n`,
+)
+writeFileSync(
+  join(publicDir, 'sitemap-images.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${educationRecords
+    .map(
+      ([path, title, , image, imageAlt]) =>
+        `  <url><loc>${SITE}${path}</loc><image:image><image:loc>${SITE}${image}</image:loc><image:title>${esc(title)}</image:title><image:caption>${esc(imageAlt)}</image:caption></image:image></url>`,
+    )
     .join('\n')}\n</urlset>\n`,
 )
 writeFileSync(
