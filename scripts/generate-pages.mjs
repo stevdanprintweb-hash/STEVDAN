@@ -238,18 +238,43 @@ function header() {
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
 </header>
-<dialog id="call-desk">
-  <form id="call-form">
-    <h2>Get a call in minutes</h2>
-    <p>Leave your number. During shop hours we call you back within minutes.</p>
-    <label><span>Name</span><input name="name" autocomplete="name" required></label>
-    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
-    <label><span>What do you need?</span><textarea name="note" rows="3"></textarea></label>
-    <p id="call-status" class="error" role="alert"></p>
-    <button class="button" type="submit">Request the call</button>
-    <p><a href="tel:${SHOP.phoneTel}">Or call ${SHOP.phoneDisplay} now</a></p>
-    <button class="call-close" type="button" data-close-call>Close</button>
-  </form>
+<dialog id="call-desk" class="call-desk" aria-labelledby="call-desk-title">
+  <div class="call-desk-panel">
+    <header class="call-desk-hero">
+      <button class="call-desk-x" type="button" data-close-call aria-label="Close">×</button>
+      <span class="call-desk-icon" aria-hidden="true">☎</span>
+      <p class="call-desk-eyebrow">A person · not a bot</p>
+      <h2 id="call-desk-title">Why wait? We'll call you.</h2>
+      <p class="call-desk-lead">Need something cleared up? Leave your number. We ring you within a minute during shop hours.</p>
+      <div class="call-desk-pills">
+        <span>No hold</span>
+        <span>Phone or email</span>
+        <span>Ships nationwide</span>
+      </div>
+    </header>
+    <div class="call-desk-body">
+      <div class="call-desk-bubble">
+        <p>Why wait? We'll call you. Need a paper stock, a rush, a file check, or what's on press tonight? Leave your number. A person at Stevdan Graphics rings you in a minute.</p>
+      </div>
+      <div class="call-desk-modes" role="tablist" aria-label="How to reach us">
+        <a class="call-desk-mode" href="tel:${SHOP.phoneTel}">Call us now</a>
+        <button class="call-desk-mode is-active" type="button" data-call-mode="callback" aria-pressed="true">We'll call you</button>
+      </div>
+      <form id="call-form" class="call-desk-form">
+        <label class="sr" for="call-name">Name</label>
+        <input id="call-name" name="name" autocomplete="name" placeholder="Your name" required>
+        <div class="call-desk-row">
+          <label class="sr" for="call-phone">Phone</label>
+          <input id="call-phone" name="phone" type="tel" autocomplete="tel" placeholder="Drop your number" required>
+          <button class="call-desk-send" type="submit">Send</button>
+        </div>
+        <label class="sr" for="call-note">What do you need?</label>
+        <textarea id="call-note" name="note" rows="3" placeholder="What should we call about? (optional)"></textarea>
+        <p id="call-status" class="call-desk-status" role="status"></p>
+      </form>
+      <p class="call-desk-direct">Prefer to dial? <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a></p>
+    </div>
+  </div>
 </dialog>`
 }
 
@@ -266,10 +291,10 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/hicksville.html">Commercial printing in Hicksville</a><a href="/hicksville/business-cards.html">Hicksville business cards</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a></nav>
+    <nav aria-label="Guides">${guideLinks}<a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/call.html">We'll call you</a><a href="/hicksville.html">Commercial printing in Hicksville</a><a href="/hicksville/business-cards.html">Hicksville business cards</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a></nav>
   </div>
 </footer>
-<button class="call-fab" type="button" data-open-call>Get a call in minutes</button>
+<button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
 <script type="module" src="/src/shop.js"></script>`
 }
 
@@ -1864,8 +1889,58 @@ write(
   <label><span>What should the rep handle?</span><textarea name="note" rows="4" required></textarea></label>
   <p id="corporate-status" class="error" role="alert"></p>
   <button class="button" type="submit">Ask for a rep</button>
-</form>`,
+</form>
+<p><a class="button ghost" href="/call.html">Or request a callback</a></p>`,
   }),
+)
+
+write(
+  'call.html',
+  shell(
+    {
+      title: "We'll Call You | Stevdan Graphics",
+      description:
+        'Leave your number and Stevdan Graphics calls you back. A person rings you about paper, files, rush jobs, or orders. Or dial the shop now.',
+      path: '/call.html',
+    },
+    `<section class="call-page wrap">
+  <article class="call-desk-panel call-page-panel">
+    <header class="call-desk-hero">
+      <span class="call-desk-icon" aria-hidden="true">☎</span>
+      <p class="call-desk-eyebrow">A person · not a bot</p>
+      <h1>Why wait? We'll call you.</h1>
+      <p class="call-desk-lead">Need something cleared up? Leave your number. We ring you within a minute during shop hours.</p>
+      <div class="call-desk-pills">
+        <span>No hold</span>
+        <span>Phone or email</span>
+        <span>Ships nationwide</span>
+      </div>
+    </header>
+    <div class="call-desk-body">
+      <div class="call-desk-bubble">
+        <p>Why wait? We'll call you. Need a paper stock, a rush, a file check, or what's on press tonight? Leave your number. A person at Stevdan Graphics rings you in a minute. Send opens your email to the shop with your details.</p>
+      </div>
+      <div class="call-desk-modes" role="group" aria-label="How to reach us">
+        <a class="call-desk-mode" href="tel:${SHOP.phoneTel}">Call us now</a>
+        <span class="call-desk-mode is-active" aria-current="page">We'll call you</span>
+      </div>
+      <form id="call-page-form" class="call-desk-form">
+        <label class="sr" for="call-page-name">Name</label>
+        <input id="call-page-name" name="name" autocomplete="name" placeholder="Your name" required>
+        <div class="call-desk-row">
+          <label class="sr" for="call-page-phone">Phone</label>
+          <input id="call-page-phone" name="phone" type="tel" autocomplete="tel" placeholder="Drop your number" required>
+          <button class="call-desk-send" type="submit">Send</button>
+        </div>
+        <label class="sr" for="call-page-note">What do you need?</label>
+        <textarea id="call-page-note" name="note" rows="3" placeholder="What should we call about? (optional)"></textarea>
+        <p id="call-page-status" class="call-desk-status" role="status"></p>
+      </form>
+      <p class="call-desk-direct">Prefer to dial? <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a></p>
+    </div>
+  </article>
+</section>`,
+  ),
 )
 
 write(
@@ -2440,6 +2515,7 @@ const indexable = [
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
   ['/policies.html', 'Proof and Reprint Policy | Stevdan Graphics', 'Stevdan Graphics checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
   ['/corporate.html', 'Corporate Print Rep | Stevdan Graphics', 'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.'],
+  ['/call.html', "We'll Call You | Stevdan Graphics", 'Leave your number and Stevdan Graphics calls you back. A person rings you about paper, files, rush jobs, or orders. Or dial the shop now.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Graphics', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.'],
   ...answerRecords,

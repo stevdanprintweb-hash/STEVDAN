@@ -604,24 +604,52 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
 }
 
 const callDesk = document.querySelector('#call-desk')
+const callFab = document.querySelector('[data-call-fab]')
+if (callFab && !document.querySelector('#call-page-form')) callFab.hidden = false
 document.querySelectorAll('[data-open-call]').forEach((button) => {
   button.addEventListener('click', () => callDesk?.showModal())
 })
-document.querySelector('[data-close-call]')?.addEventListener('click', () => callDesk?.close())
+document.querySelectorAll('[data-close-call]').forEach((button) => {
+  button.addEventListener('click', () => callDesk?.close())
+})
 
-function sendDesk(form, status) {
-  status.textContent = 'Call (646) 796-8947. This form does not send email.'
-  form.reset()
+function armCallSend(form) {
+  const phone = form?.querySelector('input[name="phone"]')
+  const send = form?.querySelector('.call-desk-send')
+  if (!phone || !send) return
+  const sync = () => {
+    send.disabled = !String(phone.value || '').trim()
+  }
+  phone.addEventListener('input', sync)
+  sync()
+}
+
+function submitCallForm(form, status) {
+  const phone = String(new FormData(form).get('phone') || '').trim()
+  if (!phone) {
+    if (status) status.textContent = 'Add a phone number so we can call you.'
+    return
+  }
+  if (status) status.textContent = 'Opening your email to the shop…'
+  mailDesk(form, "We'll call you — callback request")
 }
 
 document.querySelector('#call-form')?.addEventListener('submit', (event) => {
   event.preventDefault()
-  sendDesk(event.currentTarget, document.querySelector('#call-status'))
+  submitCallForm(event.currentTarget, document.querySelector('#call-status'))
 })
+
+document.querySelector('#call-page-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  submitCallForm(event.currentTarget, document.querySelector('#call-page-status'))
+})
+
+armCallSend(document.querySelector('#call-form'))
+armCallSend(document.querySelector('#call-page-form'))
 
 document.querySelector('#corporate-form')?.addEventListener('submit', (event) => {
   event.preventDefault()
-  sendDesk(event.currentTarget, document.querySelector('#corporate-status'))
+  mailDesk(event.currentTarget, 'Corporate print rep request')
 })
 
 function savedOrders() {

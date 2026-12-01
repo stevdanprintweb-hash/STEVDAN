@@ -52,18 +52,43 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
 </header>
-<dialog id="call-desk">
-  <form id="call-form">
-    <h2>Get a call in minutes</h2>
-    <p>Leave your number. During shop hours we call you back within minutes.</p>
-    <label><span>Name</span><input name="name" autocomplete="name" required></label>
-    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
-    <label><span>What do you need?</span><textarea name="note" rows="3"></textarea></label>
-    <p id="call-status" class="error" role="alert"></p>
-    <button class="button" type="submit">Request the call</button>
-    <p><a href="tel:+16467968947">Or call (646) 796-8947 now</a></p>
-    <button class="call-close" type="button" data-close-call>Close</button>
-  </form>
+<dialog id="call-desk" class="call-desk" aria-labelledby="call-desk-title">
+  <div class="call-desk-panel">
+    <header class="call-desk-hero">
+      <button class="call-desk-x" type="button" data-close-call aria-label="Close">×</button>
+      <span class="call-desk-icon" aria-hidden="true">☎</span>
+      <p class="call-desk-eyebrow">A person · not a bot</p>
+      <h2 id="call-desk-title">Why wait? We'll call you.</h2>
+      <p class="call-desk-lead">Need something cleared up? Leave your number. We ring you within a minute during shop hours.</p>
+      <div class="call-desk-pills">
+        <span>No hold</span>
+        <span>Phone or email</span>
+        <span>Ships nationwide</span>
+      </div>
+    </header>
+    <div class="call-desk-body">
+      <div class="call-desk-bubble">
+        <p>Why wait? We'll call you. Need a paper stock, a rush, a file check, or what's on press tonight? Leave your number. A person at Stevdan Graphics rings you in a minute.</p>
+      </div>
+      <div class="call-desk-modes" role="tablist" aria-label="How to reach us">
+        <a class="call-desk-mode" href="tel:+16467968947">Call us now</a>
+        <button class="call-desk-mode is-active" type="button" data-call-mode="callback" aria-pressed="true">We'll call you</button>
+      </div>
+      <form id="call-form" class="call-desk-form">
+        <label class="sr" for="call-name">Name</label>
+        <input id="call-name" name="name" autocomplete="name" placeholder="Your name" required>
+        <div class="call-desk-row">
+          <label class="sr" for="call-phone">Phone</label>
+          <input id="call-phone" name="phone" type="tel" autocomplete="tel" placeholder="Drop your number" required>
+          <button class="call-desk-send" type="submit">Send</button>
+        </div>
+        <label class="sr" for="call-note">What do you need?</label>
+        <textarea id="call-note" name="note" rows="3" placeholder="What should we call about? (optional)"></textarea>
+        <p id="call-status" class="call-desk-status" role="status"></p>
+      </form>
+      <p class="call-desk-direct">Prefer to dial? <a href="tel:+16467968947">(646) 796-8947</a> · <a href="mailto:gstevdan@gmail.com">gstevdan@gmail.com</a></p>
+    </div>
+  </div>
 </dialog>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/answers/index.html">Printing answers</a><span aria-hidden="true"> / </span><span aria-current="page">What is 32 pt cardstock?</span></nav>
@@ -84,10 +109,10 @@
       <p><a href="tel:+16467968947">(646) 796-8947</a><br><a href="mailto:gstevdan@gmail.com">gstevdan@gmail.com</a><br><a href="https://www.instagram.com/stevdanprints">Instagram @stevdanprints</a></p>
     </div>
     <nav aria-label="Shop"><a href="/c/cards.html">Cards</a><a href="/c/stationery.html">Stationery</a><a href="/c/marketing.html">Marketing</a><a href="/c/signs.html">Signs</a><a href="/c/stickers.html">Stickers</a><a href="/c/tags.html">Tags</a><a href="/c/books.html">Books</a><a href="/c/scarves.html">Scarves</a><a href="/c/more.html">More</a></nav>
-    <nav aria-label="Guides"><a href="/guides/print-ready-pdf.html">How to make a print-ready PDF</a><a href="/guides/business-card-bleed.html">Business card size and bleed</a><a href="/guides/postcard-sizes.html">Postcard sizes for USPS card postage</a><a href="/guides/cmyk-vs-rgb.html">CMYK vs RGB for print files</a><a href="/guides/banner-sizes.html">Banner size guide</a><a href="/guides/window-graphic-install.html">How to install a window graphic</a><a href="/guides/matte-vs-gloss.html">Matte vs gloss paper</a><a href="/guides/brochure-folds.html">Brochure folds and panel layout</a><a href="/guides/print-quantity-planning.html">How many prints to order</a><a href="/guides/eddm-direct-mail.html">EDDM and direct mail print sizes</a><a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/hicksville.html">Commercial printing in Hicksville</a><a href="/hicksville/business-cards.html">Hicksville business cards</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a></nav>
+    <nav aria-label="Guides"><a href="/guides/print-ready-pdf.html">How to make a print-ready PDF</a><a href="/guides/business-card-bleed.html">Business card size and bleed</a><a href="/guides/postcard-sizes.html">Postcard sizes for USPS card postage</a><a href="/guides/cmyk-vs-rgb.html">CMYK vs RGB for print files</a><a href="/guides/banner-sizes.html">Banner size guide</a><a href="/guides/window-graphic-install.html">How to install a window graphic</a><a href="/guides/matte-vs-gloss.html">Matte vs gloss paper</a><a href="/guides/brochure-folds.html">Brochure folds and panel layout</a><a href="/guides/print-quantity-planning.html">How many prints to order</a><a href="/guides/eddm-direct-mail.html">EDDM and direct mail print sizes</a><a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/call.html">We'll call you</a><a href="/hicksville.html">Commercial printing in Hicksville</a><a href="/hicksville/business-cards.html">Hicksville business cards</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a></nav>
   </div>
 </footer>
-<button class="call-fab" type="button" data-open-call>Get a call in minutes</button>
+<button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
 <script type="module" src="/src/shop.js"></script>
 </body>
 </html>
