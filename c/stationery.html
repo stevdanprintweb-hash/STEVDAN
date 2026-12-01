@@ -38,9 +38,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -95,7 +97,7 @@
   <p class="kicker">Category</p>
   <h1>Stationery</h1>
   <p class="lede">Choose the stationery piece, then order that one.</p>
-  <div class="store-grid"><a class="store-card" href="/digital/letterheads.html">
+  <div class="store-grid"><a class="store-card" href="/digital/letterheads.html" data-search="letterheads company sheets for letters, quotes, and official correspondence.">
         <span class="shot"><img src="/images/digital/letterheads.webp" alt="Letterheads"></span>
         <span class="info">
           <strong>Letterheads</strong>
@@ -103,7 +105,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/envelopes.html">
+      </a><a class="store-card" href="/digital/envelopes.html" data-search="envelopes matching envelopes for the letterhead, in the size the mailing needs.">
         <span class="shot"><img src="/images/digital/envelopes.webp" alt="Envelopes"></span>
         <span class="info">
           <strong>Envelopes</strong>
@@ -111,7 +113,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/folders.html">
+      </a><a class="store-card" href="/digital/folders.html" data-search="folders presentation folders that hold a proposal, a leave-behind, or a sales kit.">
         <span class="shot"><img src="/images/digital/folders.webp" alt="Folders"></span>
         <span class="info">
           <strong>Folders</strong>
@@ -119,7 +121,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/notepads.html">
+      </a><a class="store-card" href="/digital/notepads.html" data-search="notepads branded pads for the desk, a meeting, or a giveaway.">
         <span class="shot"><img src="/images/digital/notepads.webp" alt="Notepads"></span>
         <span class="info">
           <strong>Notepads</strong>
@@ -127,7 +129,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/notebooks.html">
+      </a><a class="store-card" href="/digital/notebooks.html" data-search="notebooks and journals bound notebooks with a printed cover and inside pages.">
         <span class="shot"><img src="/images/digital/notebooks.webp" alt="Notebooks and journals"></span>
         <span class="info">
           <strong>Notebooks and journals</strong>
@@ -135,7 +137,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/binding.html">
+      </a><a class="store-card" href="/digital/binding.html" data-search="binding comb and other binds that turn loose sheets into a booklet.">
         <span class="shot"><img src="/images/digital/binding.webp" alt="Binding"></span>
         <span class="info">
           <strong>Binding</strong>
@@ -143,7 +145,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/certificates.html">
+      </a><a class="store-card" href="/digital/certificates.html" data-search="certificates award and completion certificates, with a seal if you want one.">
         <span class="shot"><img src="/images/digital/certificates.webp" alt="Certificates"></span>
         <span class="info">
           <strong>Certificates</strong>
@@ -151,7 +153,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/calendars.html">
+      </a><a class="store-card" href="/digital/calendars.html" data-search="calendars wall and desk calendars printed with your year and your artwork.">
         <span class="shot"><img src="/images/digital/calendars.webp" alt="Calendars"></span>
         <span class="info">
           <strong>Calendars</strong>
@@ -159,7 +161,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/stationery.html">
+      </a><a class="store-card" href="/stationery.html" data-search="stationery letterhead on 8.5 × 11 in, with a layout or your file.">
         <span class="shot"><img src="/images/digital/letterheads.webp" alt="Stationery printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>Stationery</strong>

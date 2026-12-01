@@ -38,9 +38,11 @@
       <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div><a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
-    <form class="find" action="/shop.html" role="search">
+    <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products">
+      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
@@ -95,7 +97,7 @@
   <p class="kicker">Category</p>
   <h1>More print</h1>
   <p class="lede">Choose the piece, then order that one.</p>
-  <div class="store-grid"><a class="store-card" href="/digital/stamp-self-ink.html">
+  <div class="store-grid"><a class="store-card" href="/digital/stamp-self-ink.html" data-search="self-ink stamps a stamp with its own ink pad, for a mark you use often.">
         <span class="shot"><img src="/images/digital/stamp-self-ink.webp" alt="Self-ink stamps"></span>
         <span class="info">
           <strong>Self-ink stamps</strong>
@@ -103,7 +105,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/seal-wax.html">
+      </a><a class="store-card" href="/digital/seal-wax.html" data-search="wax seals a wax stamp for invitations, certificates, and packages.">
         <span class="shot"><img src="/images/digital/seal-wax.webp" alt="Wax seals"></span>
         <span class="info">
           <strong>Wax seals</strong>
@@ -111,7 +113,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/seal-emboss.html">
+      </a><a class="store-card" href="/digital/seal-emboss.html" data-search="embossing seals a pressed seal with no ink, for a formal mark on paper.">
         <span class="shot"><img src="/images/digital/seal-emboss.webp" alt="Embossing seals"></span>
         <span class="info">
           <strong>Embossing seals</strong>
@@ -119,7 +121,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/car-mat.html">
+      </a><a class="store-card" href="/digital/car-mat.html" data-search="car mats a printed mat cut for a vehicle floor.">
         <span class="shot"><img src="/images/digital/car-mat.webp" alt="Car mats"></span>
         <span class="info">
           <strong>Car mats</strong>
@@ -127,7 +129,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/table-mat.html">
+      </a><a class="store-card" href="/digital/table-mat.html" data-search="table mats a printed mat for a restaurant, an event, or a branded table.">
         <span class="shot"><img src="/images/digital/table-mat.webp" alt="Table mats"></span>
         <span class="info">
           <strong>Table mats</strong>
@@ -135,7 +137,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/compliment.html">
+      </a><a class="store-card" href="/digital/compliment.html" data-search="compliment slips a small branded note that goes out with an order.">
         <span class="shot"><img src="/images/digital/compliment.webp" alt="Compliment slips"></span>
         <span class="info">
           <strong>Compliment slips</strong>
@@ -143,7 +145,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/coupons.html">
+      </a><a class="store-card" href="/digital/coupons.html" data-search="tickets and coupons numbered tickets and offer coupons.">
         <span class="shot"><img src="/images/digital/coupons.webp" alt="Tickets and coupons"></span>
         <span class="info">
           <strong>Tickets and coupons</strong>
@@ -151,7 +153,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/scratch.html">
+      </a><a class="store-card" href="/digital/scratch.html" data-search="scratch and win cards a card with a scratch panel for a promotion.">
         <span class="shot"><img src="/images/digital/scratch.webp" alt="Scratch and win cards"></span>
         <span class="info">
           <strong>Scratch and win cards</strong>
@@ -159,7 +161,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/door-hanger.html">
+      </a><a class="store-card" href="/digital/door-hanger.html" data-search="door hangers a printed hanger for a door knob.">
         <span class="shot"><img src="/images/digital/door-hanger.webp" alt="Door hangers"></span>
         <span class="info">
           <strong>Door hangers</strong>
@@ -167,7 +169,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/tent-card.html">
+      </a><a class="store-card" href="/digital/tent-card.html" data-search="tent cards a folded card that stands on a table.">
         <span class="shot"><img src="/images/digital/tent-card.webp" alt="Tent cards"></span>
         <span class="info">
           <strong>Tent cards</strong>
@@ -175,7 +177,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/cd.html">
+      </a><a class="store-card" href="/digital/cd.html" data-search="cd and dvd printing print directly on the face of the disc.">
         <span class="shot"><img src="/images/digital/cd.webp" alt="CD and DVD printing"></span>
         <span class="info">
           <strong>CD and DVD printing</strong>
@@ -183,7 +185,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/cd-cover.html">
+      </a><a class="store-card" href="/digital/cd-cover.html" data-search="cd and dvd covers a cover, sleeve, or insert for the case.">
         <span class="shot"><img src="/images/digital/cd-cover.webp" alt="CD and DVD covers"></span>
         <span class="info">
           <strong>CD and DVD covers</strong>
@@ -191,7 +193,7 @@
           
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/packaging.html">
+      </a><a class="store-card" href="/packaging.html" data-search="packaging custom packaging and corporate marketing pieces.">
         <span class="shot"><img src="/images/digital/folders.webp" alt="Packaging printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>Packaging</strong>
