@@ -235,15 +235,17 @@ const searchIndex = [
     haystack: 'scarves scarf head neck twill printed fabric apparel',
   },
   ...digitalCatalog.flatMap((group) =>
-    group.items.map(([file, name, text]) => {
-      const slug = file.replace(/\.webp$/, '')
-      return {
-        name,
-        href: `/digital/${slug}.html`,
-        blurb: `${group.category}. ${text}`,
-        haystack: `${name} ${group.category} ${text} ${slug.replace(/-/g, ' ')}`.toLowerCase(),
-      }
-    }),
+    group.items
+      .map(([file, name, text]) => {
+        const slug = file.replace(/\.webp$/, '')
+        return {
+          name,
+          href: `/digital/${slug}.html`,
+          blurb: `${group.category}. ${text}`,
+          haystack: `${name} ${group.category} ${text} ${slug.replace(/-/g, ' ')}`.toLowerCase(),
+        }
+      })
+      .filter((item) => !['business-cards', 'flyers'].includes(item.href.split('/').pop().replace(/\.html$/, ''))),
   ),
 ]
 
@@ -624,31 +626,35 @@ if (checkout) {
   const codLabel = document.querySelector('#cod-label')
   const items = readCart()
   if (!items.length) {
-    lines.innerHTML = '<p>The order is empty. <a href="/business-cards.html">Choose a product</a>.</p>'
+    lines.innerHTML = '<p>The order is empty. <a href="/shop.html">Choose a product</a>.</p>'
     checkout.querySelector('button').disabled = true
+    for (const node of checkout.querySelectorAll('h2, fieldset')) node.hidden = true
+    totalNode.textContent = 'Add a product before checkout.'
+    dueNode.textContent = 'No payment is due on an empty cart.'
   } else {
     lines.innerHTML = items.map(lineMarkup).join('')
   }
 
   const shipMethod = () => {
-    const value = checkout.ship.value
+    const value = checkout.ship?.value
     if (value === 'faster' || value === 'pickup') return value
     return 'ground'
   }
 
   const paintTotal = () => {
+    if (!readCart().length) return
     const method = shipMethod()
     const copy = paymentCopy(method)
     const goods = subtotal(readCart())
     const shipping = shipCost(goods, method)
     const due = goods + shipping
     const pickup = method === 'pickup'
-    addressFields.hidden = pickup
-    for (const input of addressFields.querySelectorAll('input')) {
+    if (addressFields) addressFields.hidden = pickup
+    for (const input of addressFields?.querySelectorAll('input') || []) {
       input.required = !pickup
       input.disabled = pickup
     }
-    codLabel.textContent = copy.label
+    if (codLabel) codLabel.textContent = copy.label
     checkout.querySelector('button').textContent = pickup ? 'Place cash at pickup order' : 'Place cash on delivery order'
     totalNode.textContent = `Print ${money(goods)} + shipping ${money(shipping)} = ${money(due)}`
     dueNode.textContent = `${copy.due}: ${money(due)}. No card is charged.`

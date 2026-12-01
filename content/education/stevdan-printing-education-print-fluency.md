@@ -1,5 +1,5 @@
 ---
-title: "Stevdan Printing Education Series: Building Print Fluency for Teams"
+title: "Print Education for Teams: Building Print Fluency"
 description: "Learn print education for teams with Stevdan Printing: specs, materials, proofing, checklists, and SEO-friendly education for better print results."
 keywords:
   - "print education for teams"
