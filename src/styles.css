@@ -457,11 +457,205 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
   right: 1rem;
   bottom: 1rem;
   z-index: 20;
+  box-shadow: 0 12px 28px rgb(84 38 163 / 28%);
 }
-#call-desk { border: 0; padding: 0; max-width: 28rem; width: calc(100% - 2rem); }
-#call-desk::backdrop { background: rgb(20 18 15 / 45%); }
-#call-desk form { padding: 1.2rem; }
-.call-close { background: transparent; border: 0; text-decoration: underline; margin-top: 0.4rem; }
+#call-desk.call-desk {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  width: min(440px, 100vw);
+  height: 100vh;
+  max-height: 100vh;
+  position: fixed;
+  inset: 0 0 0 auto;
+  background: transparent;
+  overflow: visible;
+}
+#call-desk.call-desk[open] {
+  display: flex;
+  justify-content: flex-end;
+}
+#call-desk.call-desk::backdrop {
+  background: rgb(15 18 32 / 48%);
+}
+.call-desk-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #f4f1ea;
+  box-shadow: -18px 0 48px rgb(0 0 0 / 22%);
+  overflow: auto;
+}
+.call-desk-hero {
+  position: relative;
+  background: linear-gradient(160deg, #1a2744 0%, #121a2e 100%);
+  color: #f8fafc;
+  padding: 1.35rem 1.25rem 1.45rem;
+}
+.call-desk-x {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.call-desk-icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.85rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #1a2744;
+  font-size: 1.15rem;
+}
+.call-desk-eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--yellow);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.call-desk-hero h1,
+.call-desk-hero h2 {
+  margin: 0 0 0.55rem;
+  color: #fff;
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+}
+.call-desk-lead {
+  margin: 0 0 1rem;
+  color: #d7deea;
+  max-width: 28rem;
+}
+.call-desk-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.call-desk-pills span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #1a2744;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.call-desk-body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem 1.15rem 1.5rem;
+}
+.call-desk-bubble {
+  background: #fff;
+  border: 1px solid #e4ddd0;
+  border-radius: 18px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 8px 20px rgb(26 39 68 / 6%);
+}
+.call-desk-bubble p { margin: 0; color: var(--muted); }
+.call-desk-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.call-desk-mode {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid #1a2744;
+  background: #fff;
+  color: #1a2744;
+  text-decoration: none;
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+}
+.call-desk-mode.is-active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #1a2744;
+}
+.call-desk-form {
+  display: grid;
+  gap: 0.7rem;
+}
+.call-desk-form input,
+.call-desk-form textarea {
+  border: 1.5px solid #1a2744;
+  border-radius: 12px;
+  background: #fff;
+}
+.call-desk-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55rem;
+  align-items: stretch;
+}
+.call-desk-send {
+  min-width: 5.5rem;
+  border: 0;
+  border-radius: 12px;
+  background: #d7d2c8;
+  color: #1a2744;
+  font-weight: 700;
+  padding: 0 1rem;
+  cursor: pointer;
+}
+.call-desk-send:not(:disabled) {
+  background: var(--yellow);
+}
+.call-desk-send:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.call-desk-status {
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--press);
+  font-weight: 600;
+}
+.call-desk-direct {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.call-desk-direct a { color: var(--ink); font-weight: 600; }
+.call-page {
+  padding: 1.4rem 0 3rem;
+}
+.call-page-panel {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: min(780px, calc(100vh - 8rem));
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgb(26 39 68 / 18%);
+}
+@media (max-width: 640px) {
+  #call-desk.call-desk {
+    width: 100vw;
+  }
+  .call-page-panel {
+    border-radius: 16px;
+  }
+}
 .design[aria-pressed="true"] { outline: 3px solid var(--press); }
 .design span { display: block; font-family: var(--serif); font-size: 1.3rem; }
 .design small { color: var(--muted); }
