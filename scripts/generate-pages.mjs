@@ -2025,6 +2025,12 @@ function educationCoverPath(slug, image) {
   return `/images/blog/${slug}.svg`
 }
 
+function formatEducationDate(value) {
+  const date = new Date(`${value}T12:00:00Z`)
+  if (Number.isNaN(date.getTime())) return value
+  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+}
+
 function stripHotlinkedImages(markdown) {
   return markdown
     .replace(/!\[[^\]]*\]\(https?:\/\/[^)]+\)\s*/g, '')
@@ -2137,7 +2143,7 @@ const educationRecords = educationPosts().map((post, index, posts) => {
 <article class="wrap sheet lesson" itemscope itemtype="https://schema.org/BlogPosting">
   <p class="kicker">${esc(post.category)}</p>
   <h1 itemprop="headline">${esc(post.title)}</h1>
-  <p class="lesson-meta"><time datetime="${esc(post.date)}" itemprop="datePublished">${esc(post.date)}</time> · ${esc(post.author)}</p>
+  <p class="lesson-meta"><time datetime="${esc(post.date)}" itemprop="datePublished">${esc(formatEducationDate(post.date))}</time> · ${esc(post.author)}</p>
   <figure class="lesson-cover">
     <img src="${post.image}" alt="${esc(post.imageAlt)}" width="1200" height="630" itemprop="image" fetchpriority="high" decoding="async">
     <figcaption>${esc(post.imageAlt)}</figcaption>
