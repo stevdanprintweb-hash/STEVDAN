@@ -57,11 +57,13 @@ function htmlInputs(dir) {
   const guides = join(dir, 'guides')
   const answers = join(dir, 'answers')
   const education = join(dir, 'education')
+  const blog = join(dir, 'blog')
   const digital = join(dir, 'digital')
   for (const [folder, prefix] of [
     [guides, 'guide'],
     [answers, 'answer'],
     [education, 'education'],
+    [blog, 'blog'],
     [digital, 'piece'],
     [join(dir, 'c'), 'cat'],
     [join(dir, 'hicksville'), 'hicksville'],
