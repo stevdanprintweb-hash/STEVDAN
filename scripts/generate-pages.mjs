@@ -300,7 +300,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
-    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/proofing.html">Proofing</a><a href="/samples.html">Samples</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
     <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
   </div>
 </footer>
@@ -426,10 +426,11 @@ function storeCards() {
   return products
     .map((product) => {
       const { low } = range(product)
-      const haystack = `${product.name} ${product.blurb} ${product.slug} ${product.h1}`.toLowerCase()
+      const haystack = `${product.name} ${product.blurb} ${product.slug} ${product.h1} ready-to-order priced`.toLowerCase()
       return `<a class="store-card" href="/${product.slug}.html" data-search="${esc(haystack)}">
-        <span class="shot">${productShot(product)}</span>
+        <span class="shot">${productShot(product)}<span class="sample-label">Product sample</span></span>
         <span class="info">
+          <span class="ready-badge">Ready to order</span>
           <strong>${esc(product.name)}</strong>
           <span>${esc(product.blurb)}</span>
           <em>From $${money(low)}</em>
@@ -492,9 +493,10 @@ function writeDigitalProducts() {
   <h1>${esc(item.name)}</h1>
   <div class="builder">
     <div>
-      ${photoSet(galleryPhotos(item.slug, `/images/digital/${item.file}`), `${item.name} printed by Stevdan Graphics`)}
+      <p class="sample-banner"><span class="sample-label">Product sample</span> Design example photo. Not a named customer project.</p>
+      ${photoSet(galleryPhotos(item.slug, `/images/digital/${item.file}`), `${item.name} product sample printed by Stevdan Graphics`)}
       <p class="lede">${esc(item.text)}</p>
-      <p>The photo shows the product. Your file replaces it. Stevdan Graphics prints it and ships it nationwide in the United States.</p>
+      <p>The photo is a product sample. Your file replaces it. Stevdan Graphics prints it and ships it nationwide in the United States.</p>
     </div>
     ${quoteForm(item.name)}
   </div>
@@ -525,9 +527,10 @@ ${blocks}`
 }
 
 function scarfCard() {
-  return `<a class="store-card" href="/scarves.html" data-search="scarves scarf head neck twill printed fabric apparel">
-        <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf from Stevdan Graphics"></span>
+  return `<a class="store-card" href="/scarves.html" data-search="scarves scarf head neck twill printed fabric apparel quote-led">
+        <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf product sample"><span class="sample-label">Product sample</span></span>
         <span class="info">
+          <span class="ready-badge quote">Quote-led</span>
           <strong>Scarves</strong>
           <span>Head, neck, and twill scarves printed with your artwork.</span>
           <span class="buy">Request a quote</span>
@@ -549,7 +552,8 @@ function quoteForm(name) {
     <label><span>Quantity</span><input name="qty" inputmode="numeric" required placeholder="100"></label>
     <label><span>Production time</span><select name="turn"><option>Standard production</option><option>Faster production</option></select></label>
     <p class="note">Faster production shortens the press schedule. Shipping speed is chosen later. The facility confirms the in-hand date before printing.</p>
-    <label><span>Proof</span><select name="proof"><option>Print after you confirm the file</option><option>Hold for a proof before the run</option></select></label>
+    <label><span>Proof</span><select name="proof"><option>No separate proof — print after the facility checks the file</option><option>PDF proof — hold for a proof file before the run</option><option>Design review — a person reviews layout before printing</option></select></label>
+    <p class="note"><a href="/proofing.html">How proofing works</a></p>
     <label><span>Artwork notes</span><textarea name="notes" maxlength="500" placeholder="File name, colors, or a cut path called Cut"></textarea></label>
     <p class="assume">This product is quoted. The price is confirmed before printing and is not invented on this page. Ground shipping is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected. A confirmed test order is paid in cash on delivery or at pickup until card billing is on.</p>
     <p><a href="/design.html">Get design help</a></p>
@@ -593,8 +597,8 @@ function goalTile({ href, name, text, image }) {
 
 function kitCard(kit) {
   return `<a class="kit-card" href="${kit.href}">
-      <img src="${kit.image}" alt="${esc(kit.name)}" loading="lazy">
-      <p class="kicker">Industry starter kit</p>
+      <img src="${kit.image}" alt="${esc(kit.name)} design example" loading="lazy">
+      <p class="kicker">Design example · starter kit</p>
       <strong>${esc(kit.name)}</strong>
       <span>${esc(kit.text)}</span>
       <em>Build this kit</em>
@@ -657,7 +661,7 @@ function homePage() {
       <li><strong>Choose a product</strong><span>Open the card, the banner, the label, or the mailer.</span></li>
       <li><strong>Upload the artwork</strong><span>Send a PDF, PNG, or JPG, or ask for design help.</span></li>
       <li><strong>See the price</strong><span>Priced products update before they go in the cart. Quoted products are confirmed before printing.</span></li>
-      <li><strong>Approve the proof</strong><span>Ask us to hold for a proof, or print after you confirm the file.</span></li>
+      <li><strong>Approve the proof</strong><span>Choose no separate proof, a PDF proof, or a design review. <a href="/proofing.html">How proofing works</a>.</span></li>
       <li><strong>Pick up or ship</strong><span>Pickup at our Hicksville facility is free. Ground ships nationwide.</span></li>
     </ol>
   </div>
@@ -683,7 +687,7 @@ function homePage() {
     <div class="nation-grid">
       <p><strong>Ships to every state</strong><span>Ground is $8.95 and free when the print total is $75. Faster shipping is $18.95.</span></p>
       <p><strong>Design support</strong><span>A person can review a file that is not ready. <a href="/design.html">Get design help</a>.</span></p>
-      <p><strong>Proof before the run</strong><span>Ask to hold for a proof. A press error is reprinted. <a href="/policies.html">Read the policy</a>.</span></p>
+      <p><strong>Proof before the run</strong><span>Pick no proof, a PDF proof, or design review. A press error is reprinted. <a href="/proofing.html">How proofing works</a>.</span></p>
       <p><strong>Google listing</strong><span>${SHOP.googleRating} from ${SHOP.googleReviewCount} reviews on Google. We do not invent review quotes on this site. <a href="${SHOP.maps}">Open the listing</a>.</span></p>
       <p><strong>Support on the order</strong><span>Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> or <a href="/call.html">leave a number for a callback</a>.</span></p>
       <p><strong>Checkout today</strong><span>Card billing is not connected yet. A test order is paid in cash on delivery or at pickup. <a href="/launch.html">What is available now</a>.</span></p>
@@ -811,8 +815,8 @@ function productPage(product) {
   <div class="kit-grid">${relatedKits
     .map(
       (kit) => `<a class="kit-card" href="/kits/${kit.slug}.html">
-      <img src="${kit.image}" alt="${esc(kit.title)}" loading="lazy">
-      <p class="kicker">${esc(kit.label)}</p>
+      <img src="${kit.image}" alt="${esc(kit.title)} design example" loading="lazy">
+      <p class="kicker">Design example · ${esc(kit.label)}</p>
       <strong>${esc(kit.title)}</strong>
       <span>${esc(kit.goal)}</span>
       <em>Build this kit</em>
@@ -833,8 +837,8 @@ function productPage(product) {
   <h1>${esc(product.h1)}</h1>
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
     <div>
-      ${photos.length ? photoSet(photos, `${product.name} printed by Stevdan Graphics`) : `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`}
-      <p class="note">${photos.length ? 'These photos show the product. Upload your file, up to 40 MB. A picture of your art shows large here and again at checkout.' : 'Upload a PDF, PNG, or JPG up to 40 MB. A picture shows large here and again at checkout.'}</p>
+      ${photos.length ? `<p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p>${photoSet(photos, `${product.name} product sample printed by Stevdan Graphics`)}` : `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`}
+      <p class="note">${photos.length ? 'These photos are product samples. Upload your file, up to 40 MB. A picture of your art shows large here and again at checkout.' : 'Upload a PDF, PNG, or JPG up to 40 MB. A picture shows large here and again at checkout.'}</p>
       <label class="upload">
         <span>Upload a PDF, PNG, or JPG</span>
         <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
@@ -864,9 +868,11 @@ function productPage(product) {
       <p class="note">Faster production shortens the press schedule and raises the print price. It does not change the shipping method. The facility confirms the in-hand date before printing.</p>
       <p id="ship-estimate" class="note"></p>
       <label><span>Proof</span><select name="proof">
-        <option value="page" data-factor="1" selected>Check the file on this page, then print</option>
-        <option value="hold" data-factor="1">Hold for a proof before the run</option>
+        <option value="page" data-factor="1" selected>No separate proof — print after the facility checks the file</option>
+        <option value="hold" data-factor="1">PDF proof — hold for a proof file before the run</option>
+        <option value="design" data-factor="1.08">Design review — a person reviews layout before printing</option>
       </select></label>
+      <p class="note"><a href="/proofing.html">How proofing works</a>: what we check, who approves, and when production starts.</p>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
       <p class="assume">This is the print price for the size, material, sides, finish, production speed, and quantity selected. Shipping is added at checkout. Ground is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected. A test order is paid in cash on delivery or at pickup until card billing is on.</p>
@@ -884,14 +890,31 @@ function productPage(product) {
     <div class="material-grid">${materialTiles}${finishNote}</div>
   </section>
   ${depthBlock}
+  <section class="proof-band" aria-labelledby="proof-${product.slug}">
+    <h2 id="proof-${product.slug}">Proofing for this product</h2>
+    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a>.</p>
+    <ul class="steps">
+      <li><strong>No separate proof</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
+      <li><strong>PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change before ink hits the stock.</span></li>
+      <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
+    </ul>
+  </section>
   ${copy}
   <dl class="specs">${specs}</dl>
   ${kitLinks}
   <h2>Related products</h2>
-  <div class="text-links">${products
+  <div class="shop-cards related-grid">${products
     .filter((item) => item.slug !== product.slug)
     .slice(0, 4)
-    .map((item) => `<a href="/${item.slug}.html">${esc(item.name)}</a>`)
+    .map((item) => {
+      const { low } = range(item)
+      return `<a class="shop-card" href="/${item.slug}.html">
+      ${productShot(item)}
+      <strong>${esc(item.name)}</strong>
+      <span>${esc(item.blurb)}</span>
+      <span class="ready">From $${money(low)}</span>
+    </a>`
+    })
     .join('')}</div>
   <h2>Questions about ${esc(product.name.toLowerCase())}</h2>
   ${faqHtml(product.faqs)}
@@ -1202,12 +1225,14 @@ write(
     path: '/shop.html',
     h1: 'Print products, shipped nationwide',
     kicker: 'Shop',
-    body: `<p class="lede">Start by product, by goal, or by industry. Priced products show the print price before they go in the cart. Quoted products confirm the price before printing.</p>
+    body: `<p class="lede">Start by product, by goal, or by industry. Ready-to-order products show the print price before they go in the cart. Quote-led products confirm the price before printing.</p>
 <nav class="shop-paths" aria-label="Shop paths">
   <a href="#by-product">By product</a>
   <a href="#by-goal">By goal</a>
   <a href="#by-industry">By industry</a>
   <a href="/kits/index.html">Starter kits</a>
+  <a href="/compare/index.html">Compare options</a>
+  <a href="/proofing.html">Proofing</a>
 </nav>
 <section id="by-goal" class="shop-path-block" aria-labelledby="goal-shop-heading">
   <h2 id="goal-shop-heading">Shop by goal</h2>
@@ -1219,14 +1244,16 @@ write(
 </section>
 <section id="by-product" class="shop-path-block" aria-labelledby="product-shop-heading">
   <h2 id="product-shop-heading">All products</h2>
+  <p>Ready-to-order items have online pricing. Quote-led items use a request form. Photos below are product samples, not named customer jobs.</p>
   <p class="search-empty" id="search-empty" hidden>No products match that search. Try <button type="button" data-clear-search>clearing the search</button>, or browse cards, flyers, banners, and stickers below.</p>
   <div class="store-grid">${storeCards()}${scarfCard()}${digitalItems()
     .filter((item) => !['business-cards', 'flyers'].includes(item.slug))
     .map((item) => {
-      const haystack = `${item.name} ${item.category} ${item.text} ${item.slug}`.toLowerCase()
+      const haystack = `${item.name} ${item.category} ${item.text} ${item.slug} quote-led`.toLowerCase()
       return `<a class="store-card" href="/digital/${item.slug}.html" data-search="${esc(haystack)}">
-        <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics" loading="lazy"></span>
+        <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy"><span class="sample-label">Product sample</span></span>
         <span class="info">
+          <span class="ready-badge quote">Quote-led</span>
           <strong>${esc(item.name)}</strong>
           <span>${esc(item.category)}. ${esc(item.text)}</span>
           <span class="buy">Request a quote</span>
@@ -1427,23 +1454,73 @@ write(
   simplePage({
     title: 'Print Production Equipment | Stevdan Graphics',
     description:
-      'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.',
+      'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. See which products each press supports and what ships from Hicksville.',
     path: '/production.html',
     h1: 'Production',
     kicker: 'The floor',
-    body: `<ol class="steps">
-  <li><strong>Canon Colorado UVgel</strong><span>Large-format UVgel printing with dual-roll media and matte or gloss for banners, vinyl, window graphics, and signage.</span></li>
-  <li><strong>Xerox Versant 280</strong><span>Digital color for business cards, brochures, catalogs, and booklets, with folding and saddle-stitch finishing.</span></li>
-  <li><strong>Summa vinyl cutting</strong><span>Decals, vinyl lettering, contour graphics, and custom signage.</span></li>
-  <li><strong>DTF and custom apparel</strong><span>T-shirts, uniforms, and promotional apparel with DTF transfer graphics.</span></li>
+    body: `<p class="lede">Equipment matters when it connects to a finished piece. Below is what each press produces in-house, what finishing follows, and which products you can order today.</p>
+<ol class="steps">
+  <li><strong>Canon Colorado UVgel</strong><span>Large-format UVgel for banners, window film, vinyl signs, and posters. Dual-roll media with matte or gloss. Produced in Hicksville; installation for window film is at your site.</span></li>
+  <li><strong>Xerox Versant 280</strong><span>Digital color for business cards, postcards, flyers, stationery, brochures, and short-run booklets. Folding and saddle-stitch finish in-house when the piece needs it.</span></li>
+  <li><strong>Summa vinyl cutting</strong><span>Contour cut for stickers, decals, lettering, and die-cut shapes. Cut paths must be named Cut in the file.</span></li>
+  <li><strong>DTF and custom apparel</strong><span>Transfers for shirts and uniforms. Apparel blanks may be sourced; the graphic is produced here. Quote-led until priced apparel pages ship.</span></li>
 </ol>
+<h2>What each capability produces</h2>
+<div class="catalog-list">
+  <a class="catalog-row" href="/banners.html"><strong>Banners and large format</strong><span>Colorado UVgel · hem and grommets · outdoor vinyl.</span><em>Order</em></a>
+  <a class="catalog-row" href="/window-graphics.html"><strong>Window graphics</strong><span>Clear or white film · sized to the pane · ships rolled.</span><em>Order</em></a>
+  <a class="catalog-row" href="/business-cards.html"><strong>Cards and postcards</strong><span>Versant 280 · matte, gloss, thick, or spot UV.</span><em>Order</em></a>
+  <a class="catalog-row" href="/flyers.html"><strong>Flyers and stationery</strong><span>Digital color · short runs · matching envelopes on request.</span><em>Order</em></a>
+  <a class="catalog-row" href="/stickers.html"><strong>Stickers and cut vinyl</strong><span>Summa cutting · die-cut outlines · indoor or outdoor film.</span><em>Order</em></a>
+  <a class="catalog-row" href="/packaging.html"><strong>Packaging</strong><span>Printed boards and sleeves · dielines checked before the run.</span><em>Order</em></a>
+</div>
+<h2>In-house versus partner</h2>
+<ul class="steps">
+  <li><strong>In-house</strong><span>Digital color, large-format UVgel, vinyl cutting, folding, basic binding, inspection, packing, and Hicksville pickup.</span></li>
+  <li><strong>Partner or sourced</strong><span>Specialty foils, some apparel blanks, and installation labor at remote storefronts when you hire an installer.</span></li>
+</ul>
 <h2>How a job moves</h2>
 <ol class="steps">
-  <li><strong>Artwork and prepress</strong><span>Dimensions, resolution, and a print-ready file.</span></li>
+  <li><strong>Artwork and prepress</strong><span>Size, bleed, resolution, and cut paths. Choose no separate proof, a PDF proof, or design review. <a href="/proofing.html">Proofing modes</a>.</span></li>
   <li><strong>Print production</strong><span>Color, material, and the press that fits the piece.</span></li>
-  <li><strong>Finishing and inspection</strong><span>Cutting, folding, binding, and a quality check.</span></li>
-  <li><strong>Pickup or delivery</strong><span>Packed at 459 S Broadway, or shipped.</span></li>
-</ol>`,
+  <li><strong>Finishing and inspection</strong><span>Cutting, folding, binding, and a quality check against the approved file.</span></li>
+  <li><strong>Pickup or delivery</strong><span>Packed at 459 S Broadway, or shipped nationwide.</span></li>
+</ol>
+<p>Facility photography of presses and finishing expands as new photos are approved. Until then, product sample photos show the finished work type, not a named client job.</p>
+<p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/hicksville.html">Hicksville facility</a></p>`,
+  }),
+)
+
+write(
+  'proofing.html',
+  simplePage({
+    title: 'Print Proofing Options | Stevdan Graphics',
+    description:
+      'Choose no separate proof, a PDF proof, or a design review before Stevdan Graphics prints. See what we check, who approves, and when production starts.',
+    path: '/proofing.html',
+    h1: 'How proofing works',
+    kicker: 'Before the press',
+    body: `<p class="lede">Every order gets a facility file check. You also choose how much review happens before ink hits the stock. Production starts only when that path is clear.</p>
+<h2>Three proof modes</h2>
+<ol class="steps">
+  <li><strong>No separate proof</strong><span>You confirm the file on the product page. We still check size, bleed, and cut paths. If the file fails that check, we email you before printing. The run starts after the facility check passes.</span></li>
+  <li><strong>PDF proof</strong><span>We hold the job and send a proof file with a version number. You approve it or request a change. Printing starts after approval. Use this when color placement or layout must match exactly.</span></li>
+  <li><strong>Design review</strong><span>A person reviews margins, type size, and readability before the run. Choose this when the file is close but not finished, or when you want layout help without a full redesign. <a href="/design.html">Design help</a> covers larger artwork work.</span></li>
+</ol>
+<h2>What we check on every file</h2>
+<ul class="steps">
+  <li><strong>Size and bleed</strong><span>Finished size plus 0.125 in bleed when the product needs it.</span></li>
+  <li><strong>Resolution</strong><span>Images sharp enough for the viewing distance of the piece.</span></li>
+  <li><strong>Cut paths</strong><span>Die-cut and sticker jobs need a path named Cut.</span></li>
+  <li><strong>Safety</strong><span>Type and logos stay clear of trim and corners.</span></li>
+</ul>
+<h2>Who approves</h2>
+<p>You approve the PDF proof or design-review notes. The facility does not print a held job until you say yes. On the no-separate-proof path, your product-page confirmation plus a passing facility check is the green light.</p>
+<h2>Revisions</h2>
+<p>A change request after a PDF proof creates the next version. Small layout notes in design review stay on the same ticket. A new design or a wrong phone number in the file is customer responsibility; a press mismatch against the approved file is reprinted. <a href="/policies.html">Proof and reprint policy</a>.</p>
+<h2>When production starts</h2>
+<p>Standard or faster production timing begins after proof approval, or after the facility check on the no-separate-proof path. Shipping is separate and chosen at checkout.</p>
+<p><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/policies.html">Proof and reprint policy</a> <a class="button ghost" href="/call.html">We'll call you</a></p>`,
   }),
 )
 
@@ -2143,7 +2220,7 @@ function hicksvilleHubPage() {
 <h2>How a Hicksville order works</h2>
 <ol class="steps">${process}</ol>
 <h2>Artwork and proofing</h2>
-<p>Upload a print-ready PDF, PNG, or JPG on the product page. Ask to hold for a proof, or print after the facility checks the file. A press error is reprinted. A mistake in the file is a new order. Read the <a href="/policies.html">proof and reprint policy</a>.</p>
+<p>Upload a print-ready PDF, PNG, or JPG on the product page. Choose no separate proof, a PDF proof, or a design review. A press error is reprinted. A mistake in the file is a new order. Read <a href="/proofing.html">how proofing works</a> and the <a href="/policies.html">proof and reprint policy</a>.</p>
 <p>Useful guides: <a href="/guides/print-ready-pdf.html">print-ready PDF</a>, <a href="/guides/business-card-bleed.html">business card bleed</a>, <a href="/guides/brochure-folds.html">brochure folds</a>, <a href="/guides/banner-sizes.html">banner sizes</a>.</p>
 <h2>Nearby areas</h2>
 <p>${nearby}</p>
@@ -2325,9 +2402,9 @@ write(
     path: '/policies.html',
     h1: 'Proof, reprint, and payment',
     kicker: 'Policies',
-    body: `<p class="lede">These are the rules for the file, a reprint, and payment.</p>
+    body: `<p class="lede">These are the rules for the file, a reprint, and payment. For the three proof modes, see <a href="/proofing.html">how proofing works</a>.</p>
 <h2>File check</h2>
-<p>After you place the order, we check the file for size, bleed, and a cut path when the product needs one. If the file is not ready, we email you before it goes on press. This is not an online proof you approve in an account. The check is done by the facility.</p>
+<p>After you place the order, we check the file for size, bleed, and a cut path when the product needs one. If the file is not ready, we email you before it goes on press. On the no-separate-proof path, that facility check is the gate. On PDF proof or design review, production waits for your approval.</p>
 <h2>Reprint</h2>
 <p>If the printed piece does not match the file because of a press error, we reprint it. If the file itself has the mistake, such as a wrong phone number, missing bleed, or type in the cut area, that reprint is a new order.</p>
 <h2>Who prints it</h2>
@@ -2886,7 +2963,8 @@ const indexable = [
   ['/launch.html', 'What Is Available Now | Stevdan Graphics', 'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, and ship nationwide. Card billing is not connected yet.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
-  ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.'],
+  ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. See which products each press supports and what ships from Hicksville.'],
+  ['/proofing.html', 'Print Proofing Options | Stevdan Graphics', 'Choose no separate proof, a PDF proof, or a design review before Stevdan Graphics prints. See what we check, who approves, and when production starts.'],
   ['/wholesale.html', 'Wholesale Printing Partnerships | Stevdan Graphics', 'Wholesale print production, print-shop partnerships, and recurring commercial accounts. Stevdan Graphics ships nationwide.'],
   ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.'],
   ['/kits/index.html', 'Industry Starter Kits | Stevdan Graphics', 'Labeled industry starter kits for roofing, restaurants, real estate, salons, and packaging. Design examples you can rebuild with Stevdan Graphics.'],

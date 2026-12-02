@@ -186,4 +186,124 @@ export const productDepth = {
       'Both sides are available when the back carries the details.',
     ],
   },
+  posters: {
+    headline: 'How to choose a poster finish',
+    compare: [
+      {
+        name: '18 × 24 in',
+        text: 'Indoor walls, windows, and stands where viewers are a few feet away.',
+        image: '/images/digital/gallery/tent-card-1.webp',
+      },
+      {
+        name: '24 × 36 in',
+        text: 'Larger wall presence. Still ships flat or in a tube.',
+        image: '/images/digital/gallery/tent-card-2.webp',
+      },
+      {
+        name: 'Satin vs gloss',
+        text: 'Satin cuts glare in bright rooms. Gloss lifts photos and solid color.',
+        image: '/images/digital/gallery/tent-card-3.webp',
+      },
+    ],
+    uses: [
+      ['Price lists', 'Salons and cafes need readable type under shop lights.'],
+      ['Events', 'Schedule or map posters near an entrance.'],
+      ['Windows', 'A poster behind glass when film is not required.'],
+    ],
+    tips: [
+      '150 pixels per inch at finished size is enough for posters read from a few feet.',
+      'Keep type out of the trim. Bleed is still 0.125 in.',
+      'Ask for satin when the room is bright.',
+    ],
+  },
+  stationery: {
+    headline: 'How to choose stationery',
+    compare: [
+      {
+        name: 'Letterhead',
+        text: '8.5 × 11 in sheets for letters, quotes, and formal notes.',
+        image: '/images/digital/gallery/letterheads-1.webp',
+      },
+      {
+        name: 'Matching envelopes',
+        text: 'Pair the letterhead with envelopes so the brand stays consistent.',
+        image: '/images/digital/gallery/envelopes-1.webp',
+      },
+      {
+        name: 'Uncoated writing paper',
+        text: 'Easier to write and stamp. Best for correspondence.',
+        image: '/images/digital/gallery/letterheads-2.webp',
+      },
+    ],
+    uses: [
+      ['Quotes and proposals', 'A clean first page before the packet.'],
+      ['Client letters', 'Formal notes that still feel branded.'],
+      ['Office kits', 'Match cards, letterhead, and envelopes.'],
+    ],
+    tips: [
+      'Keep the logo out of the printer’s gripper margin.',
+      'Order envelopes with the letterhead when the suite must match.',
+      'Upload a PDF with fonts outlined or embedded.',
+    ],
+  },
+  'window-graphics': {
+    headline: 'How to choose window film',
+    compare: [
+      {
+        name: 'Clear film',
+        text: 'The shop stays visible around the print.',
+        image: '/images/digital/gallery/door-hanger-1.webp',
+      },
+      {
+        name: 'White vinyl',
+        text: 'Opaque panel that reads like a solid sign on glass.',
+        image: '/images/digital/gallery/door-hanger-2.webp',
+      },
+      {
+        name: 'Sized to the pane',
+        text: 'Measure width and height of the glass, not the whole facade.',
+        image: '/images/digital/gallery/door-hanger-3.webp',
+      },
+    ],
+    uses: [
+      ['Storefronts', 'Hours, offer, or brand mark on the glass.'],
+      ['Offices', 'Brokerage or salon windows facing the street.'],
+      ['Restaurants', 'Specials that change with a new panel.'],
+    ],
+    tips: [
+      'Installation is done at the storefront. The film ships to you.',
+      'Use a PNG with a real transparent background for clear film.',
+      'Write the pane size in the notes.',
+    ],
+  },
+  'die-cut-postcards': {
+    headline: 'How to set up a die-cut postcard',
+    compare: [
+      {
+        name: 'Custom outline',
+        text: 'The cut follows a path named Cut in the PDF.',
+        image: '/images/digital/gallery/sticker-diecut-1.webp',
+      },
+      {
+        name: 'Standard card sizes',
+        text: 'Start from a familiar mail size, then cut the silhouette.',
+        image: '/images/digital/gallery/thank-you-1.webp',
+      },
+      {
+        name: 'Keep type inside',
+        text: 'Leave space from the cut edge so letters are not trimmed.',
+        image: '/images/digital/gallery/sticker-diecut-2.webp',
+      },
+    ],
+    uses: [
+      ['Brand launches', 'A shape that matches the logo.'],
+      ['Events', 'A silhouette guests keep as a reminder.'],
+      ['Retail', 'A shaped mailer that stands out in a stack.'],
+    ],
+    tips: [
+      'Name the cut path Cut. Do not put the cut on the artwork layer.',
+      'Extend color past the cut so the edge stays filled.',
+      'Confirm postage class if the finished piece will mail.',
+    ],
+  },
 }
