@@ -10,6 +10,8 @@
     { "src": "/kits/", "dest": "/kits/index.html" },
     { "src": "/cases", "dest": "/cases/index.html" },
     { "src": "/cases/", "dest": "/cases/index.html" },
+    { "src": "/compare", "dest": "/compare/index.html" },
+    { "src": "/compare/", "dest": "/compare/index.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "status": 404, "dest": "/404.html" }
   ]

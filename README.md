@@ -28,6 +28,8 @@ Orders and accounts are stored in the browser today. Card billing is not connect
 - `/kits/` holds labeled design-example starter kits (not published client case studies).
 - `/cases/` holds facility work examples plus a permission form for real customer case studies.
 - Top product pages include finish compares, use cases, and materials bands.
+- `/compare/` ranks stock and size decisions (16pt vs 32pt, matte vs gloss, postcards, banners, vinyl, production speed).
+- Local intent pages: Hicksville pickup, faster Long Island printing, NYC commercial shipping.
 - Checkout supports cash and a no-charge card test mode; proof approve/change stays in the browser until live proofs connect.
 
 ## SEO notes

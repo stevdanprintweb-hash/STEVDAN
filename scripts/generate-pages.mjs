@@ -31,6 +31,7 @@ import {
 } from '../src/data/experience.js'
 import { productDepth } from '../src/data/product-depth.js'
 import { facilityExamples, permissionedCases } from '../src/data/cases.js'
+import { compareIndex, comparisons, localRanking } from '../src/data/ranking.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const galleries = JSON.parse(readFileSync(join(root, 'src/data/galleries.json'), 'utf8'))
@@ -222,7 +223,7 @@ function productMenu() {
     <button type="button" data-mega aria-expanded="false" aria-controls="product-menu">Products</button>
     <div id="product-menu" class="mega-panel" hidden>
       ${columns}
-      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/index.html">Starter kits</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">By industry</a><a href="/c/scarves.html">Scarves</a></div>
+      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">By industry</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div>`
 }
@@ -300,7 +301,7 @@ function footer() {
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
     <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
-    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville.html">Hicksville facility</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
+    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
@@ -642,7 +643,7 @@ function homePage() {
 <section class="wrap band" aria-labelledby="shop-heading">
   <h2 id="shop-heading">Shop by product</h2>
   <div class="shop-cards">${shopCategories.map(shopTile).join('')}</div>
-  <p class="band-foot"><a href="/shop.html">See the full catalog</a> · <a href="/industries.html">Shop by industry</a> · <a href="/cases/index.html">Work examples</a></p>
+  <p class="band-foot"><a href="/shop.html">See the full catalog</a> · <a href="/compare/index.html">Compare stocks and sizes</a> · <a href="/industries.html">Shop by industry</a> · <a href="/cases/index.html">Work examples</a></p>
 </section>
 <section class="wrap band" aria-labelledby="kit-heading">
   <h2 id="kit-heading">Industry starter kits</h2>
@@ -896,6 +897,16 @@ function productPage(product) {
   ${faqHtml(product.faqs)}
   <h2>File guides</h2>
   <div class="text-links">${related}</div>
+  ${
+    comparisons.some((item) => item.product === path)
+      ? `<h2>Compare options before you order</h2>
+  <div class="text-links">${comparisons
+    .filter((item) => item.product === path || (product.slug === 'business-cards' && item.product === '/business-cards.html'))
+    .slice(0, 4)
+    .map((item) => `<a href="/compare/${item.slug}.html">${esc(item.h1)}</a>`)
+    .join('')}<a href="/compare/index.html">All comparisons</a></div>`
+      : `<p class="band-foot"><a href="/compare/index.html">Compare stocks, sizes, and production speeds</a></p>`
+  }
 </article>`,
   )
 }
@@ -1784,23 +1795,43 @@ ${guideLinks ? `<h2>Useful guides</h2><div class="text-links">${guideLinks}</div
   })
 }
 
+function kitStartingFrom(kit) {
+  let total = 0
+  let priced = 0
+  for (const [, href] of kit.products) {
+    const slug = href.replace(/^\//, '').replace(/\.html$/, '')
+    const product = bySlug[slug]
+    if (!product) continue
+    total += range(product).low
+    priced += 1
+  }
+  if (!priced) return null
+  return { total, priced }
+}
+
 function kitPage(kit) {
   const path = `/kits/${kit.slug}.html`
+  const start = kitStartingFrom(kit)
   const productRows = kit.products
-    .map(
-      ([name, href]) =>
-        `<a class="shop-card" href="${href}">
+    .map(([name, href]) => {
+      const slug = href.replace(/^\//, '').replace(/\.html$/, '')
+      const product = bySlug[slug]
+      const priceBit = product ? ` Starts at $${money(range(product).low)}.` : ''
+      return `<a class="shop-card" href="${href}">
       <img src="${kit.images[kit.products.findIndex((item) => item[0] === name)] || kit.image}" alt="${esc(name)}" loading="lazy">
       <strong>${esc(name)}</strong>
-      <span>Open this product and upload your art.</span>
+      <span>Open this product and upload your art.${priceBit}</span>
       <em class="ready">Order</em>
-    </a>`,
-    )
+    </a>`
+    })
     .join('')
   const gallery = kit.images
     .map((src, index) => `<img src="${src}" alt="${esc(kit.title)} piece ${index + 1}" loading="lazy">`)
     .join('')
   const kitDescription = `${kit.title} for ${kit.business.toLowerCase()}. Labeled design example with products you can order from Stevdan Graphics online.`
+  const priceFact = start
+    ? `<div><dt>Priced pieces from</dt><dd>About $${money(start.total)} when you take the starting quantity on each priced product (${start.priced} priced ${start.priced === 1 ? 'item' : 'items'}). Quoted pieces confirm before printing.</dd></div>`
+    : ''
   return simplePage({
     title: `${kit.title} | Stevdan Graphics`,
     description: kitDescription,
@@ -1809,17 +1840,19 @@ function kitPage(kit) {
     kicker: kit.label,
     body: `<p class="lede">${esc(kit.goal)}</p>
 <p class="kit-disclaimer">This is a labeled design example for planning an order. It is not a published customer case study.</p>
+${start ? `<p class="note"><strong>Kit starting point:</strong> about $${money(start.total)} for the priced pieces at their lowest listed quantities.</p>` : ''}
 <div class="kit-hero-gallery">${gallery}</div>
 <dl class="case-facts">
   <div><dt>Business type</dt><dd>${esc(kit.business)}</dd></div>
   <div><dt>Goal</dt><dd>${esc(kit.goal)}</dd></div>
   <div><dt>Approach</dt><dd>${esc(kit.approach)}</dd></div>
   <div><dt>What you receive</dt><dd>${esc(kit.received)}</dd></div>
+  ${priceFact}
 </dl>
 <h2>Build this kit</h2>
 <div class="shop-cards">${productRows}</div>
 <p class="actions"><a class="button buy" href="${kit.buildHref}">Open the industry page</a> <a class="button ghost" href="/design.html">Get design help</a></p>
-<p>Related: ${kit.related.map((href) => `<a href="${href}">${esc(href.replace(/^\//, '').replace('.html', '').replace(/-/g, ' '))}</a>`).join(' · ')}</p>`,
+<p>Related: ${kit.related.map((href) => `<a href="${href}">${esc(href.replace(/^\//, '').replace('.html', '').replace(/-/g, ' '))}</a>`).join(' · ')} · <a href="/compare/index.html">Print comparisons</a></p>`,
   })
 }
 
@@ -1834,11 +1867,82 @@ write(
     path: '/kits/index.html',
     h1: 'Industry starter kits',
     kicker: 'Design examples',
-    body: `<p class="lede">Each kit shows a common set of pieces for one kind of business. These are design examples, not published client projects.</p>
+    body: `<p class="lede">Each kit shows a common set of pieces for one kind of business. These are design examples, not published client projects. Priced pieces show a starting total on each kit page.</p>
 <div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
-<p><a class="button" href="/shop.html">Shop all products</a> <a class="button ghost" href="/cases/index.html">See work examples</a></p>`,
+<p><a class="button" href="/shop.html">Shop all products</a> <a class="button ghost" href="/compare/index.html">Compare stocks and sizes</a> <a class="button ghost" href="/cases/index.html">See work examples</a></p>`,
   }),
 )
+
+function comparisonPage(item) {
+  const sections = item.sections
+    .map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`)
+    .join('')
+  const related = item.related.map((href) => `<a href="${href}">${esc(href.replace(/^\//, '').replace(/\.html$/, '').replace(/compare\//, '').replace(/guides\//, '').replace(/-/g, ' '))}</a>`).join('')
+  return simplePage({
+    title: `${item.title} | Stevdan Graphics`,
+    description: item.description,
+    path: `/compare/${item.slug}.html`,
+    h1: item.h1,
+    kicker: item.kicker,
+    schemas: [faqSchema(item.faqs)],
+    body: `<p class="lede">${esc(item.lede)}</p>
+<ol class="steps">${sections}</ol>
+<h2>Questions</h2>
+${faqHtml(item.faqs)}
+<p class="actions"><a class="button buy" href="${item.product}">Order this product</a> <a class="button ghost" href="/compare/index.html">All comparisons</a> <a class="button ghost" href="/samples.html">Request samples</a></p>
+${related ? `<h2>Related reading</h2><div class="text-links">${related}</div>` : ''}`,
+  })
+}
+
+mkdirSync(join(root, 'compare'), { recursive: true })
+for (const item of comparisons) write(`compare/${item.slug}.html`, comparisonPage(item))
+write(
+  'compare/index.html',
+  simplePage({
+    title: compareIndex.title,
+    description: compareIndex.description,
+    path: '/compare/index.html',
+    h1: compareIndex.h1,
+    kicker: 'Buyers guides',
+    body: `<p class="lede">${esc(compareIndex.lede)}</p>
+<div class="entry-grid">${comparisons
+      .map(
+        (item) =>
+          `<a href="/compare/${item.slug}.html"><strong>${esc(item.h1)}</strong><span>${esc(item.lede)}</span></a>`,
+      )
+      .join('')}</div>
+<h2>Local printing intent</h2>
+<div class="goal-grid">${localRanking
+      .map(
+        (item) =>
+          `<a class="goal" href="/${item.slug}.html"><strong>${esc(item.h1)}</strong><span>${esc(item.lede)}</span></a>`,
+      )
+      .join('')}</div>
+<p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/kits/index.html">Starter kits</a></p>`,
+  }),
+)
+
+for (const page of localRanking) {
+  const sections = page.sections
+    .map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`)
+    .join('')
+  const links = page.links.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join('')
+  write(
+    `${page.slug}.html`,
+    simplePage({
+      title: `${page.title} | Stevdan Graphics`,
+      description: page.description,
+      path: `/${page.slug}.html`,
+      h1: page.h1,
+      kicker: page.kicker,
+      schemas: [orgSchema()],
+      body: `<p class="lede">${esc(page.lede)}</p>
+<ol class="steps">${sections}</ol>
+<div class="text-links">${links}</div>
+<p class="actions"><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/compare/index.html">Compare options</a> <a class="button ghost" href="/call.html">We'll call you</a></p>`,
+    }),
+  )
+}
 
 function facilityExamplePage(example) {
   const gallery = example.images
@@ -2797,6 +2901,9 @@ const indexable = [
     `${item.title} | Stevdan Graphics`,
     `${item.title}: facility example photos from Stevdan Graphics. Not a named client case study. Order matching products online.`,
   ]),
+  [ '/compare/index.html', compareIndex.title, compareIndex.description ],
+  ...comparisons.map((item) => [`/compare/${item.slug}.html`, `${item.title} | Stevdan Graphics`, item.description]),
+  ...localRanking.map((item) => [`/${item.slug}.html`, `${item.title} | Stevdan Graphics`, item.description]),
   ...trades.map((trade) => [`/${trade.slug}.html`, trade.title, trade.description]),
   ['/new-york-city.html', 'Commercial Printing for New York City | Stevdan Graphics', 'New York City commercial printing from Hicksville. No borough storefront. Cards, signs, menus, and packaging ship to all five boroughs.'],
   ['/new-york.html', 'Printing for New York State | Stevdan Graphics', 'New York State print orders ship from Hicksville on Long Island. Pickup at our Hicksville facility only. Ground shipping is $8.95 and free at $75.'],
