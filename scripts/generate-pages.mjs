@@ -22,6 +22,13 @@ import {
   longIslandHubExtra,
   nassauHub,
 } from '../src/data/local-seo.js'
+import {
+  designExamples,
+  industryKits,
+  materialCompares,
+  shopCategories,
+  shopGoals,
+} from '../src/data/experience.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const galleries = JSON.parse(readFileSync(join(root, 'src/data/galleries.json'), 'utf8'))
@@ -213,7 +220,7 @@ function productMenu() {
     <button type="button" data-mega aria-expanded="false" aria-controls="product-menu">Products</button>
     <div id="product-menu" class="mega-panel" hidden>
       ${columns}
-      <div><strong>All products</strong><a href="/shop.html">Shop the full catalog</a><a href="/c/scarves.html">Scarves</a></div>
+      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/index.html">Starter kits</a><a href="/industries.html">By industry</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div>`
 }
@@ -291,7 +298,7 @@ function footer() {
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
     <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
-    <nav aria-label="Explore"><strong>Explore</strong><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville.html">Hicksville facility</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
+    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville.html">Hicksville facility</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
@@ -564,55 +571,35 @@ function caseStudy({ title, business, product, job, visual, options, href }) {
   </article>`
 }
 
-function homePage() {
-  const faqs = homeFaqs()
-  const shopCards = [
-    ['/business-cards.html', 'Business cards', 'The card a client keeps.', '/images/digital/business-cards.webp'],
-    ['/digital/brochures.html', 'Brochures', 'A folded piece for a service or a product line.', '/images/digital/brochures.webp'],
-    ['/flyers.html', 'Flyers', 'A sheet for an offer, an event, or a handout.', '/images/digital/flyers.webp'],
-    ['/banners.html', 'Signs', 'Banners, posters, and window graphics.', '/images/products/banners.svg'],
-    ['/stickers.html', 'Stickers', 'Die-cut, vinyl, foil, and roll labels.', '/images/digital/sticker-diecut.webp'],
-    ['/packaging.html', 'Packaging', 'Mailers, sleeves, and matching cards.', '/images/products/packaging.svg'],
-    ['/postcards.html', 'Direct mail', 'Postcards sized for a U.S. mailing.', '/images/products/postcards.svg'],
-    ['/digital/menus.html', 'Menus', 'A menu card for the table or the counter.', '/images/digital/menus.webp'],
-  ]
-  const goals = [
-    ['/flyers.html', 'Promote the business', 'Flyers, menus, and offers people can hold.'],
-    ['/business-cards.html', 'Look more professional', 'Cards, letterhead, and envelopes that match.'],
-    ['/banners.html', 'Sign the location', 'Banners, posters, and window graphics.'],
-    ['/packaging.html', 'Package the product', 'A mailer, a label, and a card that match.'],
-    ['/postcards.html', 'Reach local customers', 'Postcards and letters for a U.S. mailing.'],
-    ['/events.html', 'Materials for an event', 'Flyers, tent cards, and banners for a date.'],
-  ]
-  const kits = [
-    ['/contractors.html', 'Roofing starter kit', 'Business cards · door hangers · brochure · banner', '/images/digital/brochures.webp'],
-    ['/restaurants.html', 'Restaurant menu kit', 'Menu card · flyer · door hanger', '/images/digital/flyers.webp'],
-    ['/real-estate.html', 'Real estate listing package', 'Postcards · flyers · window graphics', '/images/digital/business-cards.webp'],
-    ['/salons.html', 'Salon appointment cards', 'Cards · window film · posters', '/images/digital/business-cards.webp'],
-    ['/packaging-brands.html', 'Retail packaging', 'Mailer · label · matching card', '/images/digital/folders.webp'],
-    ['/events.html', 'Event signage', 'Flyers · tent cards · banners', '/images/digital/tent-card.webp'],
-    ['/stickers.html', 'Pet brand labels', 'Stickers · hang tags · a card', '/images/digital/sticker-diecut.webp'],
-  ]
-  const finishes = [
-    ['/business-cards.html', 'Matte', '16 pt matte card stock.', '/images/digital/business-cards.webp'],
-    ['/business-cards.html', 'Gloss', '16 pt gloss on the same card size.', '/images/digital/gallery/business-cards-3.webp'],
-    ['/business-cards.html', 'Spot UV', 'Shine on part of a 3.5 × 2 in card.', '/images/digital/gallery/business-cards-5.webp'],
-    ['/business-cards.html', 'Thick card', '32 pt card stock.', '/images/digital/gallery/business-cards-2.webp'],
-    ['/digital/tag-kraft.html', 'Kraft', 'Uncoated kraft board for tags.', '/images/digital/tag-kraft.webp'],
-    ['/digital/sticker-clear.html', 'Clear vinyl', 'A clear film so the surface shows through.', '/images/digital/sticker-clear.webp'],
-  ]
-  const shopTile = ([href, name, text, src]) => `<a class="shop-card" href="${href}">
-      <img src="${src}" alt="${esc(name)} printed by Stevdan Graphics">
+function shopTile({ href, name, text, image, ready }) {
+  return `<a class="shop-card" href="${href}">
+      <img src="${image}" alt="${esc(name)} printed by Stevdan Graphics" loading="lazy">
+      <strong>${esc(name)}</strong>
+      <span>${esc(text)}</span>
+      ${ready ? `<em class="ready">${esc(ready)}</em>` : ''}
+    </a>`
+}
+
+function goalTile({ href, name, text, image }) {
+  return `<a class="goal goal-photo" href="${href}">
+      <img src="${image}" alt="" loading="lazy">
       <strong>${esc(name)}</strong>
       <span>${esc(text)}</span>
     </a>`
-  const kitCard = ([href, name, pieces, src]) => `<a class="kit-card" href="${href}">
-      <img src="${src}" alt="${esc(name)}">
-      <p class="kicker">Design example</p>
-      <strong>${esc(name)}</strong>
-      <span>${esc(pieces)}</span>
-      <em>Create something similar</em>
+}
+
+function kitCard(kit) {
+  return `<a class="kit-card" href="${kit.href}">
+      <img src="${kit.image}" alt="${esc(kit.name)}" loading="lazy">
+      <p class="kicker">Industry starter kit</p>
+      <strong>${esc(kit.name)}</strong>
+      <span>${esc(kit.text)}</span>
+      <em>Build this kit</em>
     </a>`
+}
+
+function homePage() {
+  const faqs = homeFaqs()
   return shell(
     {
       title: 'Print for Your Business | Stevdan Graphics',
@@ -621,40 +608,44 @@ function homePage() {
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
-    `<section class="commerce-hero">
-  <div class="hero-copy">
-    <p class="kicker">Stevdan Graphics</p>
-    <h1>Make your business impossible to ignore.</h1>
-    <p class="lede">${esc(localPromise.support)}</p>
-    <div class="actions">
-      <a class="button buy" href="/shop.html">Shop products</a>
-      <a class="button ghost" href="/hicksville.html">Hicksville facility</a>
+    `<section class="desire-hero" aria-label="Stevdan Graphics">
+  <div class="desire-media" aria-hidden="true">
+    <img class="desire-bg" src="/images/digital/business-cards.webp" alt="">
+  </div>
+  <div class="desire-shell">
+    <div class="desire-copy">
+      <p class="brand-lockup">Stevdan Graphics</p>
+      <h1>Print that makes the business look finished.</h1>
+      <p class="lede">Cards, signs, labels, and packaging from our Hicksville facility. Upload the art, see the options, then pick up on Long Island or ship nationwide.</p>
+      <div class="actions">
+        <a class="button buy" href="/shop.html">Shop products</a>
+        <a class="button ghost" href="/kits/index.html">Browse starter kits</a>
+      </div>
     </div>
-    <p class="trust-line">Real examples · Clear options · Proof before production · Pickup at our Hicksville facility</p>
+    <div class="desire-collage" aria-hidden="true">
+      <img src="/images/digital/brochures.webp" alt="">
+      <img src="/images/digital/flyers.webp" alt="">
+      <img src="/images/digital/sticker-diecut.webp" alt="">
+      <img src="/images/digital/menus.webp" alt="">
+      <img src="/images/digital/folders.webp" alt="">
+      <img src="/images/digital/door-hanger.webp" alt="">
+    </div>
   </div>
-  <div class="hero-stage" aria-label="Printed products">
-    <img class="float f1" src="/images/digital/business-cards.webp" alt="Business cards">
-    <img class="float f2" src="/images/digital/brochures.webp" alt="Folded brochure">
-    <img class="float f3" src="/images/digital/flyers.webp" alt="Printed flyer">
-    <img class="float f4" src="/images/digital/sticker-diecut.webp" alt="Sticker sheet">
-    <img class="float f5" src="/images/digital/folders.webp" alt="Presentation folder">
-    <img class="float f6" src="/images/digital/door-hanger.webp" alt="Door hanger">
-    <img class="float f7" src="/images/digital/envelopes.webp" alt="Printed envelopes">
-    <img class="float f8" src="/images/digital/tent-card.webp" alt="Tent card">
-  </div>
+</section>
+<section class="wrap band" aria-labelledby="goal-heading">
+  <h2 id="goal-heading">Start with what you need done</h2>
+  <p>Pick a goal. Each path opens the products that usually finish that job.</p>
+  <div class="goal-grid">${shopGoals.map(goalTile).join('')}</div>
 </section>
 <section class="wrap band" aria-labelledby="shop-heading">
   <h2 id="shop-heading">Shop by product</h2>
-  <div class="shop-cards">${shopCards.map(shopTile).join('')}</div>
-</section>
-<section class="wrap band" aria-labelledby="goal-heading">
-  <h2 id="goal-heading">Shop by what you need</h2>
-  <div class="goal-grid">${goals.map(([href, name, text]) => `<a class="goal" href="${href}"><strong>${esc(name)}</strong><span>${esc(text)}</span></a>`).join('')}</div>
+  <div class="shop-cards">${shopCategories.map(shopTile).join('')}</div>
+  <p class="band-foot"><a href="/shop.html">See the full catalog</a> · <a href="/industries.html">Shop by industry</a></p>
 </section>
 <section class="wrap band" aria-labelledby="kit-heading">
-  <h2 id="kit-heading">Design examples</h2>
-  <p>These are design examples, not finished client projects. A customer story is published only when that customer gives permission.</p>
-  <div class="kit-grid">${kits.map(kitCard).join('')}</div>
+  <h2 id="kit-heading">Industry starter kits</h2>
+  <p>These are labeled design examples you can rebuild with your art. They are not published customer case studies.</p>
+  <div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
 </section>
 <section class="process" aria-labelledby="see-heading">
   <div class="wrap">
@@ -664,14 +655,14 @@ function homePage() {
       <li><strong>Upload the artwork</strong><span>Send a PDF, PNG, or JPG, or ask for design help.</span></li>
       <li><strong>See the price</strong><span>Priced products update before they go in the cart. Quoted products are confirmed before printing.</span></li>
       <li><strong>Approve the proof</strong><span>Ask us to hold for a proof, or print after you confirm the file.</span></li>
-      <li><strong>Track the order</strong><span>The ticket stays in this browser. Press updates appear when the facility confirms the job.</span></li>
+      <li><strong>Pick up or ship</strong><span>Pickup at our Hicksville facility is free. Ground ships nationwide.</span></li>
     </ol>
   </div>
 </section>
 <section class="wrap band" aria-labelledby="finish-heading">
   <h2 id="finish-heading">Materials and finishes</h2>
-  <p>These are finishes you can order now. Each one opens the product page.</p>
-  <div class="shop-cards finish-grid">${finishes.map(shopTile).join('')}</div>
+  <p>Feel the difference before you commit a large run. Open a product, or <a href="/samples.html">request samples</a>.</p>
+  <div class="shop-cards finish-grid">${materialCompares.map(shopTile).join('')}</div>
 </section>
 <section class="wrap band" aria-labelledby="local-heading">
   <h2 id="local-heading">Printed in Hicksville for Long Island and New York</h2>
@@ -685,14 +676,14 @@ function homePage() {
 </section>
 <section class="nation" aria-labelledby="nation-heading">
   <div class="wrap">
-    <h2 id="nation-heading">A New York press, shipping nationwide</h2>
+    <h2 id="nation-heading">Why businesses print with Stevdan</h2>
     <div class="nation-grid">
       <p><strong>Ships to every state</strong><span>Ground is $8.95 and free when the print total is $75. Faster shipping is $18.95.</span></p>
       <p><strong>Design support</strong><span>A person can review a file that is not ready. <a href="/design.html">Get design help</a>.</span></p>
       <p><strong>Proof before the run</strong><span>Ask to hold for a proof. A press error is reprinted. <a href="/policies.html">Read the policy</a>.</span></p>
-      <p><strong>Google listing</strong><span>${SHOP.googleRating} from ${SHOP.googleReviewCount} reviews. The review text stays on Google. <a href="${SHOP.maps}">Open the listing</a>.</span></p>
-      <p><strong>Support on the order</strong><span>Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> and use the order number on the ticket.</span></p>
-      <p><strong>Checkout</strong><span>Card, Apple Pay, and Google Pay are not connected yet. A test order is paid in cash on delivery or at pickup until they are. <a href="/launch.html">What is available now</a>.</span></p>
+      <p><strong>Google listing</strong><span>${SHOP.googleRating} from ${SHOP.googleReviewCount} reviews on Google. We do not invent review quotes on this site. <a href="${SHOP.maps}">Open the listing</a>.</span></p>
+      <p><strong>Support on the order</strong><span>Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> or <a href="/call.html">leave a number for a callback</a>.</span></p>
+      <p><strong>Checkout today</strong><span>Card billing is not connected yet. A test order is paid in cash on delivery or at pickup. <a href="/launch.html">What is available now</a>.</span></p>
     </div>
   </div>
 </section>
@@ -761,6 +752,50 @@ function productPage(product) {
     },
   }
   const defaultPrice = money(priceFor(product, product.sizes[0].id, product.stocks[0].id, Object.keys(product.base)[0]))
+  const materialTiles = product.stocks
+    .map((stock) => {
+      const tip =
+        /matte/i.test(stock.label)
+          ? 'Soft look. Easier to write on.'
+          : /gloss/i.test(stock.label)
+            ? 'Brighter color. More reflection.'
+            : /spot\s*uv|uv/i.test(stock.label)
+              ? 'Shine on a logo or line while the rest stays soft.'
+              : /32\s*pt|thick/i.test(stock.label)
+                ? 'A rigid card people notice in the hand.'
+                : /vinyl|banner/i.test(stock.label)
+                  ? 'Outdoor-ready with hem and grommets when ordered as a banner.'
+                  : /film|clear/i.test(stock.label)
+                    ? 'Shows the glass or surface through the print.'
+                    : /kraft|uncoated/i.test(stock.label)
+                      ? 'Natural feel for packaging and tags.'
+                      : 'Select this option in the builder above.'
+      return `<div class="material-tile">
+        <strong>${esc(stock.label)}</strong>
+        <span>${esc(tip)}</span>
+      </div>`
+    })
+    .join('')
+  const finishNote = ['banners', 'posters', 'window-graphics', 'packaging'].includes(product.slug)
+    ? ''
+    : `<div class="material-tile"><strong>Square or rounded corners</strong><span>Rounded corners are cut after printing. Keep type out of the corners.</span></div>`
+  const relatedKits = designExamples
+    .filter((kit) => kit.products.some(([, href]) => href === path || href === `/${product.slug}.html`))
+    .slice(0, 3)
+  const kitLinks = relatedKits.length
+    ? `<h2>Starter kits that use ${esc(product.name.toLowerCase())}</h2>
+  <div class="kit-grid">${relatedKits
+    .map(
+      (kit) => `<a class="kit-card" href="/kits/${kit.slug}.html">
+      <img src="${kit.image}" alt="${esc(kit.title)}" loading="lazy">
+      <p class="kicker">${esc(kit.label)}</p>
+      <strong>${esc(kit.title)}</strong>
+      <span>${esc(kit.goal)}</span>
+      <em>Build this kit</em>
+    </a>`,
+    )
+    .join('')}</div>`
+    : ''
   return shell(
     {
       title: product.title,
@@ -819,8 +854,14 @@ function productPage(product) {
       <p id="save-note" class="note" aria-live="polite"></p>
     </form>
   </div>
+  <section class="materials-band" aria-labelledby="materials-${product.slug}">
+    <h2 id="materials-${product.slug}">Materials and finishes</h2>
+    <p>Compare what you can select on this product. <a href="/samples.html">Request samples</a> if you want to feel the stock first.</p>
+    <div class="material-grid">${materialTiles}${finishNote}</div>
+  </section>
   ${copy}
   <dl class="specs">${specs}</dl>
+  ${kitLinks}
   <h2>Related products</h2>
   <div class="text-links">${products
     .filter((item) => item.slug !== product.slug)
@@ -1102,24 +1143,39 @@ write(
     path: '/shop.html',
     h1: 'Print products, shipped nationwide',
     kicker: 'Shop',
-    body: `<p class="lede">Search the catalog, open a product, and set the size, material, and quantity. Priced products show the print price before they go in the cart. Quoted products confirm the price before printing.</p>
-<p class="search-empty" id="search-empty" hidden>No products match that search. Try <button type="button" data-clear-search>clearing the search</button>, or browse cards, flyers, banners, and stickers below.</p>
-<div class="store-grid">${storeCards()}${scarfCard()}${digitalItems()
-      .filter((item) => !['business-cards', 'flyers'].includes(item.slug))
-      .map(
-        (item) => {
-          const haystack = `${item.name} ${item.category} ${item.text} ${item.slug}`.toLowerCase()
-          return `<a class="store-card" href="/digital/${item.slug}.html" data-search="${esc(haystack)}">
-        <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics"></span>
+    body: `<p class="lede">Start by product, by goal, or by industry. Priced products show the print price before they go in the cart. Quoted products confirm the price before printing.</p>
+<nav class="shop-paths" aria-label="Shop paths">
+  <a href="#by-product">By product</a>
+  <a href="#by-goal">By goal</a>
+  <a href="#by-industry">By industry</a>
+  <a href="/kits/index.html">Starter kits</a>
+</nav>
+<section id="by-goal" class="shop-path-block" aria-labelledby="goal-shop-heading">
+  <h2 id="goal-shop-heading">Shop by goal</h2>
+  <div class="goal-grid">${shopGoals.map(goalTile).join('')}</div>
+</section>
+<section id="by-industry" class="shop-path-block" aria-labelledby="industry-shop-heading">
+  <h2 id="industry-shop-heading">Shop by industry</h2>
+  <div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
+</section>
+<section id="by-product" class="shop-path-block" aria-labelledby="product-shop-heading">
+  <h2 id="product-shop-heading">All products</h2>
+  <p class="search-empty" id="search-empty" hidden>No products match that search. Try <button type="button" data-clear-search>clearing the search</button>, or browse cards, flyers, banners, and stickers below.</p>
+  <div class="store-grid">${storeCards()}${scarfCard()}${digitalItems()
+    .filter((item) => !['business-cards', 'flyers'].includes(item.slug))
+    .map((item) => {
+      const haystack = `${item.name} ${item.category} ${item.text} ${item.slug}`.toLowerCase()
+      return `<a class="store-card" href="/digital/${item.slug}.html" data-search="${esc(haystack)}">
+        <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} printed by Stevdan Graphics" loading="lazy"></span>
         <span class="info">
           <strong>${esc(item.name)}</strong>
           <span>${esc(item.category)}. ${esc(item.text)}</span>
           <span class="buy">Request a quote</span>
         </span>
       </a>`
-        },
-      )
-      .join('')}</div>`,
+    })
+    .join('')}</div>
+</section>`,
   }),
 )
 
@@ -1360,14 +1416,17 @@ write(
     path: '/industries.html',
     h1: 'Industries we serve',
     kicker: 'Who the work is for',
-    body: `<p class="lede">These are the pieces each kind of business usually orders. They are product examples, not claims about a named client.</p>
+    body: `<p class="lede">Open a starter kit for a common job, or browse the trade pages. These are product examples, not claims about a named client.</p>
+<div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
+<h2>Trade pages</h2>
 <ol class="steps">
-  <li><strong>Real estate and property</strong><span>Listing flyers, postcards, and window graphics. <a href="/flyers.html">Flyers</a>, <a href="/postcards.html">postcards</a>, <a href="/window-graphics.html">window graphics</a>.</span></li>
-  <li><strong>Retail and hospitality</strong><span>Menus on flyer stock, posters, stickers, and storefront film. <a href="/flyers.html">Flyers</a>, <a href="/posters.html">posters</a>, <a href="/stickers.html">stickers</a>.</span></li>
-  <li><strong>Construction and development</strong><span>Site banners and large posters. <a href="/banners.html">Banners</a>, <a href="/posters.html">posters</a>.</span></li>
-  <li><strong>Corporate and professional</strong><span>Business cards, letterhead, and folders. <a href="/business-cards.html">Cards</a>, <a href="/stationery.html">stationery</a>.</span></li>
-  <li><strong>Education and organizations</strong><span>Programs, booklets, and event banners. <a href="/flyers.html">Flyers</a>, <a href="/banners.html">banners</a>.</span></li>
-  <li><strong>Print and design partners</strong><span>Overflow large-format and die-cut work. <a href="/wholesale.html">Wholesale</a>, <a href="/die-cut-postcards.html">die-cut postcards</a>.</span></li>
+  <li><strong>Restaurants</strong><span>Menus, flyers, window film, tent cards. <a href="/restaurants.html">Restaurant printing</a>.</span></li>
+  <li><strong>Real estate</strong><span>Listing flyers, postcards, cards, office film. <a href="/real-estate.html">Real estate printing</a>.</span></li>
+  <li><strong>Contractors</strong><span>Site banners, posters, crew cards. <a href="/contractors.html">Contractor printing</a>.</span></li>
+  <li><strong>Salons</strong><span>Appointment cards, posters, window film. <a href="/salons.html">Salon printing</a>.</span></li>
+  <li><strong>Events</strong><span>Entrance banners, programs, save-the-dates. <a href="/events.html">Event printing</a>.</span></li>
+  <li><strong>Packaging brands</strong><span>Mailers, labels, matching cards. <a href="/packaging-brands.html">Packaging printing</a>.</span></li>
+  <li><strong>Print partners</strong><span>Overflow large-format and die-cut work. <a href="/wholesale.html">Wholesale</a>.</span></li>
 </ol>
 <p>The pictures on each product page are facility examples. A finished client project is not shown until the facility has permission to publish it. Read the <a href="/policies.html">proof and reprint policy</a> before you send a file.</p>`,
   }),
@@ -1626,7 +1685,13 @@ function tradePage(trade) {
     .map(([slug, name, text]) => {
       const product = bySlug[slug]
       const low = range(product).low
-      return `<li><strong>${esc(name)}</strong><span>${esc(text)} Starts at $${money(low)}. <a href="/${slug}.html">Order ${esc(product.name.toLowerCase())}</a>.</span></li>`
+      const photo = productPhotos(slug)[0] || `/images/products/${slug}.svg`
+      return `<a class="shop-card" href="/${slug}.html">
+        <img src="${photo}" alt="${esc(name)} printed by Stevdan Graphics" loading="lazy">
+        <strong>${esc(name)}</strong>
+        <span>${esc(text)} Starts at $${money(low)}.</span>
+        <em class="ready">Order ${esc(product.name.toLowerCase())}</em>
+      </a>`
     })
     .join('')
   const guideLinks = [...new Set(trade.pieces.flatMap(([slug]) => productGuideMap[slug] || []))]
@@ -1635,6 +1700,11 @@ function tradePage(trade) {
     .slice(0, 4)
     .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
     .join('')
+  const matchedKits = industryKits.filter((kit) => kit.trade === `/${trade.slug}.html`)
+  const kitBlock = matchedKits.length
+    ? `<h2>Starter kit for this industry</h2>
+<div class="kit-grid">${matchedKits.map(kitCard).join('')}</div>`
+    : ''
   const localExtra =
     trade.slug === 'long-island'
       ? `<h2>Hicksville product pages for Long Island</h2>
@@ -1656,13 +1726,71 @@ function tradePage(trade) {
     kicker: trade.kicker,
     schemas: trade.slug === 'long-island' ? [orgSchema()] : [],
     body: `<p class="lede">${esc(trade.lede)}</p>
-<ol class="steps">${rows}</ol>
+${kitBlock}
+<h2>Pieces in a typical order</h2>
+<div class="shop-cards">${rows}</div>
 ${localExtra}
 ${guideLinks ? `<h2>Useful guides</h2><div class="text-links">${guideLinks}</div>` : ''}
 <p>Standard production is the base schedule. Faster production shortens the time on the press and raises the print price. Shipping is chosen at checkout: ground is $8.95 and free at $75, faster shipping is $18.95, and pickup at our Hicksville facility is free. The <a href="/policies.html">proof and reprint policy</a> says what happens if the file or the press is wrong.</p>
 <p><a class="button" href="/hicksville.html">Hicksville commercial printing</a> <a class="button ghost" href="/shop.html">See all products</a></p>`,
   })
 }
+
+function kitPage(kit) {
+  const path = `/kits/${kit.slug}.html`
+  const productRows = kit.products
+    .map(
+      ([name, href]) =>
+        `<a class="shop-card" href="${href}">
+      <img src="${kit.images[kit.products.findIndex((item) => item[0] === name)] || kit.image}" alt="${esc(name)}" loading="lazy">
+      <strong>${esc(name)}</strong>
+      <span>Open this product and upload your art.</span>
+      <em class="ready">Order</em>
+    </a>`,
+    )
+    .join('')
+  const gallery = kit.images
+    .map((src, index) => `<img src="${src}" alt="${esc(kit.title)} piece ${index + 1}" loading="lazy">`)
+    .join('')
+  const kitDescription = `${kit.title} for ${kit.business.toLowerCase()}. Labeled design example with products you can order from Stevdan Graphics online.`
+  return simplePage({
+    title: `${kit.title} | Stevdan Graphics`,
+    description: kitDescription,
+    path,
+    h1: kit.title,
+    kicker: kit.label,
+    body: `<p class="lede">${esc(kit.goal)}</p>
+<p class="kit-disclaimer">This is a labeled design example for planning an order. It is not a published customer case study.</p>
+<div class="kit-hero-gallery">${gallery}</div>
+<dl class="case-facts">
+  <div><dt>Business type</dt><dd>${esc(kit.business)}</dd></div>
+  <div><dt>Goal</dt><dd>${esc(kit.goal)}</dd></div>
+  <div><dt>Approach</dt><dd>${esc(kit.approach)}</dd></div>
+  <div><dt>What you receive</dt><dd>${esc(kit.received)}</dd></div>
+</dl>
+<h2>Build this kit</h2>
+<div class="shop-cards">${productRows}</div>
+<p class="actions"><a class="button buy" href="${kit.buildHref}">Open the industry page</a> <a class="button ghost" href="/design.html">Get design help</a></p>
+<p>Related: ${kit.related.map((href) => `<a href="${href}">${esc(href.replace(/^\//, '').replace('.html', '').replace(/-/g, ' '))}</a>`).join(' · ')}</p>`,
+  })
+}
+
+mkdirSync(join(root, 'kits'), { recursive: true })
+for (const kit of designExamples) write(`kits/${kit.slug}.html`, kitPage(kit))
+write(
+  'kits/index.html',
+  simplePage({
+    title: 'Industry Starter Kits | Stevdan Graphics',
+    description:
+      'Labeled industry starter kits for roofing, restaurants, real estate, salons, and packaging. Design examples you can rebuild with Stevdan Graphics.',
+    path: '/kits/index.html',
+    h1: 'Industry starter kits',
+    kicker: 'Design examples',
+    body: `<p class="lede">Each kit shows a common set of pieces for one kind of business. These are design examples, not published client projects.</p>
+<div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
+<p><a class="button" href="/shop.html">Shop all products</a> <a class="button ghost" href="/industries.html">Browse industries</a></p>`,
+  }),
+)
 
 for (const trade of trades) write(`${trade.slug}.html`, tradePage(trade))
 
@@ -2531,6 +2659,12 @@ const indexable = [
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. Stevdan Graphics ships finished work nationwide.'],
   ['/wholesale.html', 'Wholesale Printing Partnerships | Stevdan Graphics', 'Wholesale print production, print-shop partnerships, and recurring commercial accounts. Stevdan Graphics ships nationwide.'],
   ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.'],
+  ['/kits/index.html', 'Industry Starter Kits | Stevdan Graphics', 'Labeled industry starter kits for roofing, restaurants, real estate, salons, and packaging. Design examples you can rebuild with Stevdan Graphics.'],
+  ...designExamples.map((kit) => [
+    `/kits/${kit.slug}.html`,
+    `${kit.title} | Stevdan Graphics`,
+    `${kit.title} for ${kit.business.toLowerCase()}. Labeled design example with products you can order from Stevdan Graphics online.`,
+  ]),
   ...trades.map((trade) => [`/${trade.slug}.html`, trade.title, trade.description]),
   ['/new-york-city.html', 'Commercial Printing for New York City | Stevdan Graphics', 'New York City commercial printing from Hicksville. No borough storefront. Cards, signs, menus, and packaging ship to all five boroughs.'],
   ['/new-york.html', 'Printing for New York State | Stevdan Graphics', 'New York State print orders ship from Hicksville on Long Island. Pickup at our Hicksville facility only. Ground shipping is $8.95 and free at $75.'],

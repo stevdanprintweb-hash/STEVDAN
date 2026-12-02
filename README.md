@@ -21,13 +21,21 @@ The default Vite port is 5173. `npm run build` writes the static site to `dist/`
 
 Orders and accounts are stored in the browser today. Card billing is not connected yet. Welcome email needs the host env configured for `/api/welcome`.
 
+## Shop paths
+
+- Homepage leads with product visuals, goals, and industry starter kits.
+- `/shop.html` organizes the catalog by product, goal, and industry.
+- `/kits/` holds labeled design-example starter kits (not published client case studies).
+- Product pages include a materials/finishes band tied to the builder options.
+
 ## SEO notes
 
 - `npm run generate` rebuilds pages, `public/sitemap.xml`, and `public/robots.txt`.
 - Thin far-region New York pages stay live but are `noindex` and omitted from the sitemap. Indexed local pages stay: Hicksville, Nassau, Suffolk, Queens, Brooklyn, Manhattan, plus the Long Island / NYC / NY hubs.
 - Local hubs: `/hicksville.html`, `/nassau-county.html`, `/long-island.html`, `/new-york-city.html`, plus Hicksville product pages under `/hicksville/`.
-- Product pages link to matching file guides. Industry pages link products and useful guides.
+- Product pages link to matching file guides. Industry pages and kits link products and useful guides.
 - PrintShop schema includes Hicksville geo and Long Island / NYC service areas. Keep NAP identical on the site, Google Business Profile, and invoices.
+- Experience content lives in `src/data/experience.js` (goals, kits, materials).
 
 Vercel uses `vercel.json`: install with `npm ci`, build with `npm run build`, and publish `dist`. Import this GitHub repository in Vercel and add `stevdanprints.com` under Domains.
 
