@@ -984,6 +984,10 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   border-radius: 12px;
   background: var(--lavender);
 }
+.depth-band { margin: 1.8rem 0 2.2rem; }
+.depth-band h3 { margin: 1.2rem 0 0.5rem; }
+.depth-card { cursor: default; }
+.depth-card:hover { transform: none; box-shadow: none; }
 .process { background: var(--cobalt); color: #fff; padding: 2rem 0; }
 .process h2, .process .steps li::before { color: #fff; }
 .process .steps li { border-top-color: rgba(255, 255, 255, 0.28); }

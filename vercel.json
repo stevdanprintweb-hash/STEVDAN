@@ -8,6 +8,8 @@
   "routes": [
     { "src": "/kits", "dest": "/kits/index.html" },
     { "src": "/kits/", "dest": "/kits/index.html" },
+    { "src": "/cases", "dest": "/cases/index.html" },
+    { "src": "/cases/", "dest": "/cases/index.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "status": 404, "dest": "/404.html" }
   ]
