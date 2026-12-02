@@ -436,7 +436,7 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
 .lesson ul, .lesson ol { margin: 0.2rem 0 1rem; padding-left: 1.2rem; }
 .lesson-meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
 .lesson-cover { margin: 0 0 1.4rem; }
-.lesson-cover img { margin: 0; max-height: 420px; border-radius: 10px; background: #0b1220; }
+.lesson-cover img { margin: 0; max-height: 420px; object-fit: contain; border-radius: 10px; background: #0b1220; }
 .lesson-cover figcaption,
 .lesson-product figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.45rem; }
 .lesson-product { margin: 1.6rem 0; }
@@ -775,9 +775,17 @@ legend { font-weight: 700; padding: 0 0.3rem; }
 details { padding: 0.2rem 0.9rem; }
 summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 .foot { border-top: 1px solid var(--line); background: #fff; padding: 1.5rem 0 2.5rem; }
-.foot-grid { display: grid; gap: 1rem; }
-.foot nav { display: grid; }
-.foot a { color: var(--muted); text-decoration: none; padding: 0.2rem 0; }
+.foot-grid { display: grid; gap: 1.4rem; }
+.foot nav { display: grid; gap: 0.2rem; align-content: start; }
+.foot nav strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.foot a { color: var(--muted); text-decoration: none; padding: 0.15rem 0; line-height: 1.35; }
 .foot a:hover { color: var(--ink); }
 input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 2px solid var(--press);
@@ -889,16 +897,20 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
 .status-rail li.is-done { background: var(--mint); }
 
 @media (max-width: 899px) {
+  .promise { font-size: 0.82rem; padding: 0.35rem 0.75rem; }
   .bar {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "logo menu" "search search" "account account";
-    padding-bottom: 0.7rem;
+    padding-bottom: 0.55rem;
+    min-height: 0;
+    gap: 0.45rem;
   }
   .logo { grid-area: logo; }
   .find { grid-area: search; }
-  .account-links { grid-area: account; }
+  .account-links { grid-area: account; gap: 0.45rem; }
   .nav-toggle { grid-area: menu; }
   #site-nav { position: absolute; left: 0; right: 0; top: 100%; width: auto; margin: 0; }
+  .lesson-cover img { max-height: 220px; }
   .hero-stage { min-height: 220px; order: -1; }
   .hero-copy { padding: 1.4rem 1rem 5rem; }
   .commerce-hero { display: flex; flex-direction: column; }
@@ -919,7 +931,8 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
 }
 @media (min-width: 900px) {
   .nav-toggle { display: none; }
-  .bar { grid-template-columns: max-content max-content minmax(11rem, 1fr) max-content; }
+  .bar { grid-template-columns: max-content max-content minmax(14rem, 1fr) max-content; }
+  .foot-grid { grid-template-columns: 1.2fr 0.9fr 1fr 1fr; align-items: start; }
   .logo-name small { display: none; }
   #site-nav { font-size: 0.95rem; gap: 0.15rem 0.7rem; }
   .commerce-hero { grid-template-columns: minmax(280px, 0.86fr) 1.14fr; min-height: 680px; }
@@ -945,7 +958,7 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   .builder .designs { grid-template-columns: 1fr; }
   .builder { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
   .options { position: sticky; top: 5.4rem; }
-  .steps, .foot-grid, .specs { grid-template-columns: 1fr 1fr 1fr; }
+  .steps, .specs { grid-template-columns: 1fr 1fr 1fr; }
   .specs { grid-template-columns: 1fr 1fr; }
 }
 

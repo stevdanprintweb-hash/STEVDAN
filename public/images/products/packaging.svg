@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#4C1D95"/>
+  <rect x="48" y="48" width="1104" height="804" rx="28" fill="#ffffff" opacity="0.08"/>
+  <text x="80" y="160" fill="#E2E8F0" font-family="system-ui,sans-serif" font-size="28" letter-spacing="4">STEVDAN GRAPHICS</text>
+  <text x="80" y="420" fill="#F8FAFC" font-family="Georgia,serif" font-size="72" font-weight="700">Packaging</text>
+  <text x="80" y="500" fill="#CBD5E1" font-family="system-ui,sans-serif" font-size="32">Mailers and boxes</text>
+  <rect x="80" y="700" width="220" height="18" fill="#F5C518"/>
+  <rect x="320" y="700" width="140" height="18" fill="#E6007E"/>
+  <rect x="480" y="700" width="100" height="18" fill="#00A8E8"/>
+</svg>

@@ -96,15 +96,15 @@ function galleryPhotos(slug, primary) {
 
 const pricedCovers = {
   'business-cards': ['business-cards', '/images/digital/business-cards.webp'],
-  postcards: ['flyers', '/images/digital/flyers.webp'],
-  'die-cut-postcards': ['sticker-diecut', '/images/digital/sticker-diecut.webp'],
+  postcards: ['thank-you', '/images/products/postcards.svg'],
+  'die-cut-postcards': ['sticker-diecut', '/images/products/die-cut-postcards.svg'],
   flyers: ['flyers', '/images/digital/flyers.webp'],
-  posters: ['door-hanger', '/images/digital/tent-card.webp'],
+  posters: ['tent-card', '/images/products/posters.svg'],
   stickers: ['sticker-diecut', '/images/digital/sticker-diecut.webp'],
-  banners: ['door-hanger', '/images/digital/door-hanger.webp'],
+  banners: ['door-hanger', '/images/products/banners.svg'],
   stationery: ['letterheads', '/images/digital/letterheads.webp'],
-  'window-graphics': ['door-hanger', '/images/digital/door-hanger.webp'],
-  packaging: ['folders', '/images/digital/folders.webp'],
+  'window-graphics': ['door-hanger', '/images/products/window-graphics.svg'],
+  packaging: ['folders', '/images/products/packaging.svg'],
 }
 
 function productPhotos(slug) {
@@ -227,8 +227,8 @@ function header() {
     <nav id="site-nav" aria-label="Shop">${productMenu()}<a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
     <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
-      <button class="find-go" type="submit" aria-label="Search">Search</button>
+      <input id="q" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search products">Go</button>
       <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
@@ -282,9 +282,6 @@ function header() {
 
 function footer() {
   const shop = shopNav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')
-  const guideLinks = guides
-    .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
-    .join('')
   return `<footer class="foot">
   <div class="wrap foot-grid">
     <div>
@@ -292,8 +289,9 @@ function footer() {
       <p>Stevdan Graphics, Inc.<br>${SHOP.street}<br>${SHOP.city}, ${SHOP.region} ${SHOP.postal}</p>
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
-    <nav aria-label="Shop">${shop}</nav>
-    <nav aria-label="Guides">${guideLinks}<a href="/launch.html">What is available now</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a><a href="/call.html">We'll call you</a><a href="/hicksville.html">Commercial printing in Hicksville</a><a href="/hicksville/business-cards.html">Hicksville business cards</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a><a href="/new-york-places.html">All New York</a><a href="/corporate.html">Corporate rep</a><a href="/policies.html">Proof and reprint</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a></nav>
+    <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
+    <nav aria-label="Explore"><strong>Explore</strong><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville.html">Hicksville shop</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
@@ -522,7 +520,7 @@ function scarfCard() {
         <span class="info">
           <strong>Scarves</strong>
           <span>Head, neck, and twill scarves printed with your artwork.</span>
-          <span class="buy">Order</span>
+          <span class="buy">Request a quote</span>
         </span>
       </a>`
 }
@@ -572,11 +570,11 @@ function homePage() {
     ['/business-cards.html', 'Business cards', 'The card a client keeps.', '/images/digital/business-cards.webp'],
     ['/digital/brochures.html', 'Brochures', 'A folded piece for a service or a product line.', '/images/digital/brochures.webp'],
     ['/flyers.html', 'Flyers', 'A sheet for an offer, an event, or a handout.', '/images/digital/flyers.webp'],
-    ['/banners.html', 'Signs', 'Banners, posters, and window graphics.', '/images/digital/door-hanger.webp'],
+    ['/banners.html', 'Signs', 'Banners, posters, and window graphics.', '/images/products/banners.svg'],
     ['/stickers.html', 'Stickers', 'Die-cut, vinyl, foil, and roll labels.', '/images/digital/sticker-diecut.webp'],
-    ['/packaging.html', 'Packaging', 'Mailers, sleeves, and matching cards.', '/images/digital/folders.webp'],
-    ['/postcards.html', 'Direct mail', 'Postcards sized for a U.S. mailing.', '/images/digital/flyers.webp'],
-    ['/digital/menus.html', 'Menus', 'A menu card for the table or the counter.', '/images/digital/tent-card.webp'],
+    ['/packaging.html', 'Packaging', 'Mailers, sleeves, and matching cards.', '/images/products/packaging.svg'],
+    ['/postcards.html', 'Direct mail', 'Postcards sized for a U.S. mailing.', '/images/products/postcards.svg'],
+    ['/digital/menus.html', 'Menus', 'A menu card for the table or the counter.', '/images/digital/menus.webp'],
   ]
   const goals = [
     ['/flyers.html', 'Promote the business', 'Flyers, menus, and offers people can hold.'],
@@ -957,14 +955,15 @@ write(
     path: '/shipping.html',
     h1: 'Nationwide shipping',
     kicker: 'Shipping',
-    body: `<p class="lede">Print orders ship to U.S. addresses. Ground shipping is $8.95 and free when the print total is $75 or more.</p>
+    body: `<p class="lede">Print orders ship to U.S. addresses from the Hicksville press. Ground shipping is $8.95 and free when the print total is $75 or more.</p>
 <dl class="specs">
-  <div><dt>Pickup</dt><dd>Free at 459 S Broadway, Hicksville, NY 11801.</dd></div>
-  <div><dt>Ground</dt><dd>$8.95. Free when the print total is $75 or more.</dd></div>
-  <div><dt>Faster</dt><dd>$18.95. Not free at $75.</dd></div>
-  <div><dt>Hours</dt><dd><a href="${SHOP.maps}">Current hours are on the Google listing.</a></dd></div>
+  <div><dt>Pickup</dt><dd>Free at 459 S Broadway, Hicksville, NY 11801. Nassau County jobs can pick up when the ticket is ready.</dd></div>
+  <div><dt>Ground</dt><dd>$8.95 nationwide. Free when the print total is $75 or more.</dd></div>
+  <div><dt>Faster</dt><dd>$18.95 carrier upgrade. Not free at $75.</dd></div>
+  <div><dt>Hours</dt><dd><a href="${SHOP.maps}">Current hours are on the Google listing</a>. Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> before a same-day pickup.</dd></div>
 </dl>
-<p>Cash on delivery is the test payment, including cash at pickup. Card, Apple Pay, and Google Pay are the billing methods coming next. Cash is removed when those are on. Production starts after the job ticket is reviewed.</p>`,
+<p>We email tracking when a shipped order leaves, or when a pickup order is ready. Cash on delivery is the test payment, including cash at pickup. Card, Apple Pay, and Google Pay are next. Production starts after the shop reviews the file.</p>
+<p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/call.html">Ask about shipping</a></p>`,
   }),
 )
 
@@ -973,6 +972,9 @@ const allFaqs = [
   ['Which file types can I upload?', 'PDF, PNG, and JPG. PDF is the best file for type and for a die line.'],
   ['What is bleed?', 'Bleed is extra artwork past the cut line, usually 0.125 in, so a short cut does not leave a white edge. Read the print-ready PDF guide.'],
   ['Can I order die-cut postcards?', 'Yes. Upload a PDF with a closed path named Cut, or describe the outline in the notes.'],
+  ['Do you offer pickup?', 'Yes. Pickup is free at 459 S Broadway, Hicksville, NY 11801. Shipping covers the rest of the United States.'],
+  ['How do I get a call back?', 'Open We’ll call you, leave your number, and Send opens an email to the shop. Or dial (646) 796-8947.'],
+  ['Where are the long print guides?', 'The print blog and education library have 125 guides on paper, files, banners, packaging, and more.'],
 ]
 write(
   'faq.html',
@@ -984,8 +986,9 @@ write(
     h1: 'Custom printing questions',
     kicker: 'FAQ',
     schemas: [faqSchema(allFaqs)],
-    body: `${faqHtml(allFaqs)}
-<p><a href="/guides/print-ready-pdf.html">How to make a print-ready PDF</a></p>`,
+    body: `<p class="lede">Short answers for files, shipping, pickup, and how an order ticket works. For deeper guides, open the print blog.</p>
+${faqHtml(allFaqs)}
+<p><a class="button" href="/guides/print-ready-pdf.html">Print-ready PDF guide</a> <a class="button ghost" href="/answers/index.html">More printing answers</a> <a class="button ghost" href="/call.html">We'll call you</a></p>`,
   }),
 )
 
@@ -1102,6 +1105,7 @@ write(
     body: `<p class="lede">Search the catalog, open a product, and set the size, material, and quantity. Priced products show the print price before they go in the cart. Quoted products confirm the price before printing.</p>
 <p class="search-empty" id="search-empty" hidden>No products match that search. Try <button type="button" data-clear-search>clearing the search</button>, or browse cards, flyers, banners, and stickers below.</p>
 <div class="store-grid">${storeCards()}${scarfCard()}${digitalItems()
+      .filter((item) => !['business-cards', 'flyers'].includes(item.slug))
       .map(
         (item) => {
           const haystack = `${item.name} ${item.category} ${item.text} ${item.slug}`.toLowerCase()
@@ -1183,12 +1187,16 @@ write(
       <p class="kicker">Stevdan Graphics</p>
       <h1 id="account-title">Sign in</h1>
       <p class="lede" id="account-lede">Upload the artwork, see it, then check out.</p>
-      <div id="google-button" data-client-id="${esc(googleClientId)}"></div>
-      <button class="google-btn" id="google-fallback" type="button">
+      <div id="google-button" data-client-id="${esc(googleClientId)}" ${googleClientId ? '' : 'hidden'}></div>
+      ${
+        googleClientId
+          ? `<button class="google-btn" id="google-fallback" type="button" hidden>
         <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.8H9v3.4h4.8c-.2 1.1-.8 2-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.6-1.9.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3C2.4 16 5.5 18 9 18z"/><path fill="#FBBC05" d="M3.9 10.7c-.2-.6-.3-1.2-.3-1.7s.1-1.2.3-1.7V5H.9C.3 6.2 0 7.6 0 9s.3 2.8.9 4l3-2.3z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6C13.5.9 11.4 0 9 0 5.5 0 2.4 2 1 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6z"/></svg>
         Continue with Google
       </button>
-      <p class="login-or">or use email</p>
+      <p class="login-or">or use email</p>`
+          : `<p class="login-or">Sign in with email on this browser</p>`
+      }
       <label class="name-field" hidden><span>Name</span><input name="name" autocomplete="name"></label>
       <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
       <label><span>Password</span><input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
@@ -1998,6 +2006,19 @@ function parseFrontmatter(raw) {
   return { data, body }
 }
 
+function rewriteEducationUrl(url) {
+  if (url === '/blog' || url === '/blog/') return '/blog/index.html'
+  if (url.startsWith('/blog/')) {
+    const slug = url.replace(/^\/blog\//, '').replace(/\/$/, '')
+    return `/education/${slug}.html`
+  }
+  if (url.startsWith('/category/')) {
+    const category = url.replace(/^\/category\//, '').replace(/\/$/, '')
+    return `/education/index.html#category-${category}`
+  }
+  return url
+}
+
 function inlineMd(text) {
   const tokens = []
   const stash = (html) => {
@@ -2011,7 +2032,8 @@ function inlineMd(text) {
   })
   source = source.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
     if (!/^https?:\/\//.test(url) && !url.startsWith('/')) return esc(label)
-    return stash(`<a href="${esc(url)}">${esc(label)}</a>`)
+    const href = rewriteEducationUrl(url)
+    return stash(`<a href="${esc(href)}">${esc(label)}</a>`)
   })
   let safe = esc(source)
   safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -2149,6 +2171,7 @@ function educationPosts() {
         title: data.title || slug,
         description: data.description || '',
         category: data.categoryName || 'Print education',
+        categorySlug: data.category || 'print-education',
         date: data.date || '2024-01-01',
         author: data.author || 'Stevdan Graphics Education Team',
         keywords,
@@ -2244,14 +2267,15 @@ const educationRecords = educationPosts().map((post, index, posts) => {
 })
 const educationGroups = new Map()
 for (const post of educationPosts()) {
-  if (!educationGroups.has(post.category)) educationGroups.set(post.category, [])
-  educationGroups.get(post.category).push(post)
+  const key = post.category
+  if (!educationGroups.has(key)) educationGroups.set(key, { slug: post.categorySlug, posts: [] })
+  educationGroups.get(key).posts.push(post)
 }
 const educationIndex = [...educationGroups.entries()]
   .sort((a, b) => a[0].localeCompare(b[0]))
   .map(
-    ([category, posts]) =>
-      `<h2>${esc(category)}</h2><div class="edu-grid">${posts
+    ([category, group]) =>
+      `<h2 id="category-${esc(group.slug)}">${esc(category)}</h2><div class="edu-grid">${group.posts
         .map(
           (post) =>
             `<a class="edu-card" href="/education/${post.slug}.html"><img src="${post.image}" alt="${esc(post.imageAlt)}" width="1200" height="630" loading="lazy" decoding="async"><span>${esc(post.title)}</span></a>`,
