@@ -30,6 +30,7 @@ import {
   shopGoals,
 } from '../src/data/experience.js'
 import { productDepth } from '../src/data/product-depth.js'
+import { quoteDepth } from '../src/data/quote-depth.js'
 import { facilityExamples, permissionedCases } from '../src/data/cases.js'
 import { compareIndex, comparisons, localRanking } from '../src/data/ranking.js'
 
@@ -300,7 +301,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
-    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/proofing.html">Proofing</a><a href="/samples.html">Samples</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/proofing.html">Proofing</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
     <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
   </div>
 </footer>
@@ -412,7 +413,7 @@ function homeFaqs() {
     ['Can I upload my own design?', 'Yes. A priced product page accepts a PDF, PNG, or JPG. The photos on the page show the product. Your file is what we print.'],
     ['Do you ship?', 'Yes. Orders ship nationwide in the United States. Ground shipping is $8.95, and it is free when the print total is $75 or more.'],
     ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Instagram is @stevdanprints. Current hours are on the Google listing.'],
-    ['How is an order paid?', 'Card, Apple Pay, and Google Pay are not connected yet. Until they are, a test order is paid in cash when it is delivered, or in cash at pickup in Hicksville. Cash is removed when card billing is on. The site does not take a card number.'],
+    ['How is an order paid?', 'Stripe Checkout connects when STRIPE_SECRET_KEY is set on the host. Cash on delivery and cash at pickup stay available. Apple Pay and Google Pay appear inside Stripe Checkout when Stripe enables them for the account. Stevdan pages never ask for a raw card number.'],
   ]
 }
 
@@ -427,7 +428,7 @@ function storeCards() {
     .map((product) => {
       const { low } = range(product)
       const haystack = `${product.name} ${product.blurb} ${product.slug} ${product.h1} ready-to-order priced`.toLowerCase()
-      return `<a class="store-card" href="/${product.slug}.html" data-search="${esc(haystack)}">
+      return `<a class="store-card" href="/${product.slug}.html" data-ready="ready" data-search="${esc(haystack)}">
         <span class="shot">${productShot(product)}<span class="sample-label">Product sample</span></span>
         <span class="info">
           <span class="ready-badge">Ready to order</span>
@@ -483,6 +484,27 @@ function writeDigitalProducts() {
       { name: 'Digital print', path: '/digital-print.html' },
       { name: item.name, path },
     ])
+    const depth = quoteDepth[item.slug]
+    const depthBlock = depth
+      ? `<section class="depth-band" aria-labelledby="depth-${item.slug}">
+  <h2 id="depth-${item.slug}">${esc(depth.headline)}</h2>
+  <div class="shop-cards finish-grid">${depth.compare
+    .map(
+      (entry) => `<div class="shop-card depth-card">
+    <img src="${entry.image}" alt="${esc(entry.name)}" loading="lazy">
+    <strong>${esc(entry.name)}</strong>
+    <span>${esc(entry.text)}</span>
+  </div>`,
+    )
+    .join('')}</div>
+  <h3>Common uses</h3>
+  <ul class="steps">${depth.uses
+    .map(([name, text]) => `<li><strong>${esc(name)}</strong><span>${esc(text)}</span></li>`)
+    .join('')}</ul>
+  <h3>File tips</h3>
+  <ul class="steps">${depth.tips.map((tip) => `<li><span>${esc(tip)}</span></li>`).join('')}</ul>
+</section>`
+      : ''
     write(
       `digital/${item.slug}.html`,
       shell(
@@ -500,6 +522,7 @@ function writeDigitalProducts() {
     </div>
     ${quoteForm(item.name)}
   </div>
+  ${depthBlock}
 </article>`,
       ),
     )
@@ -527,7 +550,7 @@ ${blocks}`
 }
 
 function scarfCard() {
-  return `<a class="store-card" href="/scarves.html" data-search="scarves scarf head neck twill printed fabric apparel quote-led">
+  return `<a class="store-card" href="/scarves.html" data-ready="quote" data-search="scarves scarf head neck twill printed fabric apparel quote-led">
         <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf product sample"><span class="sample-label">Product sample</span></span>
         <span class="info">
           <span class="ready-badge quote">Quote-led</span>
@@ -622,10 +645,11 @@ function homePage() {
   <div class="desire-shell">
     <div class="desire-copy">
       <p class="brand-lockup">Stevdan Graphics</p>
-      <h1>Print that makes the business look finished.</h1>
-      <p class="lede">Cards, signs, labels, and packaging from our Hicksville facility. Upload the art, see the options, then pick up on Long Island or ship nationwide.</p>
+      <h1>Business cards, signs, labels, and packaging you can order today.</h1>
+      <p class="lede">Product-first printing from our Hicksville facility. Upload the art, see size and stock options, then pick up on Long Island or ship nationwide.</p>
       <div class="actions">
         <a class="button buy" href="/shop.html">Shop products</a>
+        <a class="button ghost" href="/cases/index.html">See customer work</a>
         <a class="button ghost" href="/kits/index.html">Browse starter kits</a>
       </div>
     </div>
@@ -647,7 +671,23 @@ function homePage() {
 <section class="wrap band" aria-labelledby="shop-heading">
   <h2 id="shop-heading">Shop by product</h2>
   <div class="shop-cards">${shopCategories.map(shopTile).join('')}</div>
-  <p class="band-foot"><a href="/shop.html">See the full catalog</a> · <a href="/compare/index.html">Compare stocks and sizes</a> · <a href="/industries.html">Shop by industry</a> · <a href="/cases/index.html">Work examples</a></p>
+  <p class="band-foot"><a href="/shop.html">See the full catalog</a> · <a href="/compare/index.html">Compare stocks and sizes</a> · <a href="/industries.html">Shop by industry</a> · <a href="/cases/index.html">Work examples</a> · <a href="/proofing.html">Proofing</a> · <a href="/reviews.html">Reviews</a></p>
+</section>
+<section class="wrap band" aria-labelledby="work-heading">
+  <h2 id="work-heading">Customer work</h2>
+  <p>Facility examples show real press output from Hicksville. We do not invent named case studies or fake customer photos. Permissioned stories publish only after written approval.</p>
+  <div class="kit-grid">${facilityExamples
+    .map(
+      (item) => `<a class="kit-card" href="/cases/${item.slug}.html">
+      <img src="${item.image}" alt="${esc(item.title)}" loading="lazy">
+      <p class="kicker">${esc(item.label)}</p>
+      <strong>${esc(item.title)}</strong>
+      <span>${esc(item.text)}</span>
+      <em>View example</em>
+    </a>`,
+    )
+    .join('')}</div>
+  <p class="band-foot"><a href="/cases/index.html">All work examples</a> · <a href="/cases/index.html#permission">Request case-study permission</a> · <a href="/proofing.html">How proofing works</a> · <a href="/reviews.html">Google reviews</a></p>
 </section>
 <section class="wrap band" aria-labelledby="kit-heading">
   <h2 id="kit-heading">Industry starter kits</h2>
@@ -688,9 +728,9 @@ function homePage() {
       <p><strong>Ships to every state</strong><span>Ground is $8.95 and free when the print total is $75. Faster shipping is $18.95.</span></p>
       <p><strong>Design support</strong><span>A person can review a file that is not ready. <a href="/design.html">Get design help</a>.</span></p>
       <p><strong>Proof before the run</strong><span>Pick no proof, a PDF proof, or design review. A press error is reprinted. <a href="/proofing.html">How proofing works</a>.</span></p>
-      <p><strong>Google listing</strong><span>${SHOP.googleRating} from ${SHOP.googleReviewCount} reviews on Google. We do not invent review quotes on this site. <a href="${SHOP.maps}">Open the listing</a>.</span></p>
+      <p><strong>Google listing</strong><span>${SHOP.googleRating} from ${SHOP.googleReviewCount} reviews on Google. We do not invent review quotes on this site. <a href="/reviews.html">Reviews page</a> · <a href="${SHOP.maps}">Open the listing</a>.</span></p>
       <p><strong>Support on the order</strong><span>Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> or <a href="/call.html">leave a number for a callback</a>.</span></p>
-      <p><strong>Checkout today</strong><span>Card billing is not connected yet. A test order is paid in cash on delivery or at pickup. <a href="/launch.html">What is available now</a>.</span></p>
+      <p><strong>Checkout today</strong><span>Pay by card through Stripe Checkout when STRIPE_SECRET_KEY is set, or pay cash on delivery or at pickup. <a href="/launch.html">What is available now</a>.</span></p>
     </div>
   </div>
 </section>
@@ -1245,12 +1285,17 @@ write(
 <section id="by-product" class="shop-path-block" aria-labelledby="product-shop-heading">
   <h2 id="product-shop-heading">All products</h2>
   <p>Ready-to-order items have online pricing. Quote-led items use a request form. Photos below are product samples, not named customer jobs.</p>
+  <div class="ready-filters" role="group" aria-label="Filter by order readiness">
+    <button type="button" class="ready-filter" data-ready-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="ready-filter" data-ready-filter="ready" aria-pressed="false">Ready to order</button>
+    <button type="button" class="ready-filter" data-ready-filter="quote" aria-pressed="false">Quote-led</button>
+  </div>
   <p class="search-empty" id="search-empty" hidden>No products match that search. Try <button type="button" data-clear-search>clearing the search</button>, or browse cards, flyers, banners, and stickers below.</p>
   <div class="store-grid">${storeCards()}${scarfCard()}${digitalItems()
     .filter((item) => !['business-cards', 'flyers'].includes(item.slug))
     .map((item) => {
       const haystack = `${item.name} ${item.category} ${item.text} ${item.slug} quote-led`.toLowerCase()
-      return `<a class="store-card" href="/digital/${item.slug}.html" data-search="${esc(haystack)}">
+      return `<a class="store-card" href="/digital/${item.slug}.html" data-ready="quote" data-search="${esc(haystack)}">
         <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy"><span class="sample-label">Product sample</span></span>
         <span class="info">
           <span class="ready-badge quote">Quote-led</span>
@@ -1374,32 +1419,100 @@ write(
 )
 
 write(
+  'reviews.html',
+  simplePage({
+    title: 'Customer Reviews | Stevdan Graphics',
+    description: `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`,
+    path: '/reviews.html',
+    h1: 'Customer reviews',
+    kicker: 'Social proof',
+    body: `<p class="lede">We publish the Google aggregate rating only. Individual review quotes and customer photos are not invented on this site.</p>
+<div class="catalog-list">
+  <div class="catalog-row"><strong>${esc(SHOP.googleRating)} on Google</strong><span>From ${esc(String(SHOP.googleReviewCount))} Google reviews for Stevdan Graphics, Inc. in Hicksville.</span><em>Aggregate</em></div>
+</div>
+<p>Open the live listing to read every review in Google’s own interface. Ratings and counts can change when new reviews arrive.</p>
+<p class="actions"><a class="button buy" href="${SHOP.maps}" rel="noopener">Open the Google listing</a> <a class="button ghost" href="${SHOP.maps}" rel="noopener">Leave a Google review</a></p>
+<h2>Case studies are separate</h2>
+<p>Named customer stories need written permission. Until then, browse labeled facility examples. <a href="/cases/index.html">Work examples</a> · <a href="/cases/index.html#permission">Request case-study permission</a>.</p>
+<p><a href="/proofing.html">How proofing works</a> · <a href="/shop.html">Shop products</a></p>`,
+  }),
+)
+
+write(
+  'photo-brief.html',
+  simplePage({
+    title: 'Photography Brief for Print Assets | Stevdan Graphics',
+    description:
+      'Shot list for facility, product, staff, finishing, packaging, and pickup photography. A brief for building the Stevdan Graphics asset library — not fake photos.',
+    path: '/photo-brief.html',
+    h1: 'Photography brief',
+    kicker: 'Asset library',
+    body: `<p class="lede">This page is a production brief for real photography. It is not a gallery of invented customer jobs. Use it when shooting the facility and finished product library.</p>
+<h2>Facility</h2>
+<ol class="steps">
+  <li><strong>Press floor overview</strong><span>Wide shot of digital and large-format areas with clean aisles.</span></li>
+  <li><strong>Canon Colorado and Versant</strong><span>Close work on each press with a readable job on the bed or console.</span></li>
+  <li><strong>Cutting and finishing</strong><span>Summa or table work with cut paths and stacked sheets in frame.</span></li>
+</ol>
+<h2>Product</h2>
+<ol class="steps">
+  <li><strong>Hero product on white</strong><span>Cards, menus, stickers, banners, and packaging as product samples — labeled as samples on the site.</span></li>
+  <li><strong>Detail crops</strong><span>Corners, spot UV, kiss-cut edges, grommets, and fold scores.</span></li>
+  <li><strong>Scale reference</strong><span>A hand or ruler when size is hard to read from a flat shot.</span></li>
+</ol>
+<h2>Staff</h2>
+<ol class="steps">
+  <li><strong>Prepress review</strong><span>A person checking a PDF or printed proof at a desk.</span></li>
+  <li><strong>Press operator</strong><span>Loading media or inspecting a sheet without staging fake customers.</span></li>
+</ol>
+<h2>Finishing</h2>
+<ol class="steps">
+  <li><strong>Fold, stitch, laminate</strong><span>Hands on finishing gear with the piece clearly identifiable.</span></li>
+  <li><strong>Quality check</strong><span>Color and registration check under even light.</span></li>
+</ol>
+<h2>Packaging</h2>
+<ol class="steps">
+  <li><strong>Banded stacks</strong><span>Finished cards or flyers ready for the box.</span></li>
+  <li><strong>Labeled cartons</strong><span>Outbound boxes with job labels visible, no invented brand names.</span></li>
+</ol>
+<h2>Pickup</h2>
+<ol class="steps">
+  <li><strong>Hicksville counter</strong><span>Pickup desk and ready shelf at 459 S Broadway.</span></li>
+  <li><strong>Will-call handoff</strong><span>Bagaged order leaving the counter — still a facility shot, not a staged customer testimonial.</span></li>
+</ol>
+<p class="kit-disclaimer">Until new photos are shot and approved, the site keeps using labeled product samples and facility examples. Do not publish fake customer portraits or invented job photos.</p>
+<p class="actions"><a class="button buy" href="/cases/index.html">Facility work examples</a> <a class="button ghost" href="/samples.html">Request material samples</a></p>`,
+  }),
+)
+
+write(
   'launch.html',
   simplePage({
     title: 'What Is Available Now | Stevdan Graphics',
     description:
-      'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, and ship nationwide. Card billing is not connected yet.',
+      'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, pay by card when Stripe is connected, and ship nationwide.',
     path: '/launch.html',
     h1: 'What is available now',
     kicker: 'Launch status',
-    body: `<p class="lede">Stevdan Graphics prints in New York and ships nationwide. This page says what the site can do today, and what is still being connected.</p>
+    body: `<p class="lede">Stevdan Graphics prints in New York and ships nationwide. This page says what the site can do today, and what still needs a live key or cloud database on the host.</p>
 <h2>Available now</h2>
 <ol class="steps">
   <li><strong>Shop the catalog</strong><span>Cards, brochures, flyers, signs, stickers, packaging, menus, and direct mail each have a page and a photo.</span></li>
   <li><strong>See the options</strong><span>Priced products show size, material, sides, quantity, production speed, and a price before the cart. Other products are quoted before printing.</span></li>
   <li><strong>Upload artwork</strong><span>A picture up to 40 MB shows large on the product page, in the cart, and at checkout. A PDF is accepted and named on the order.</span></li>
-  <li><strong>Ask for a proof</strong><span>You can ask the facility to hold for a proof, or print after you confirm the file. A proof file with a version number is not sent automatically yet.</span></li>
-  <li><strong>Account on this browser</strong><span>Create an account, sign in, save a design, and reorder. The account and the file do not follow you to another computer.</span></li>
+  <li><strong>Stripe-ready checkout API</strong><span>Checkout can open Stripe Checkout when STRIPE_SECRET_KEY is set. Without that key, a card order saves as card-ready with no charge. Cash on delivery and cash at pickup stay available. Stevdan pages never collect raw card numbers.</span></li>
+  <li><strong>Proof approve or change</strong><span>On the order ticket you can approve a proof or request a change. When facility email is connected, the desk is notified. Without that key, the action still saves in this browser.</span></li>
+  <li><strong>Sync codes for multi-device</strong><span>Generate a short sync code to move a saved account or order ticket between browsers on this device set. A shared cloud database is not required for that handoff.</span></li>
   <li><strong>Welcome email</strong><span>A welcome note is sent to the address on a new account when email delivery is connected.</span></li>
   <li><strong>Shipping and support</strong><span>Ground is $8.95 and free at $75. Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>. A press error is reprinted. <a href="/policies.html">Read the policy</a>.</span></li>
 </ol>
 <h2>Coming next</h2>
 <ol class="steps">
-  <li><strong>Card billing</strong><span>Card, Apple Pay, and Google Pay are shown at checkout and are not connected. Today’s test order is paid in cash on delivery or at pickup.</span></li>
+  <li><strong>Live Stripe key on the host</strong><span>Card checkout charges only after STRIPE_SECRET_KEY is set in the deployment. Apple Pay and Google Pay appear inside Stripe Checkout when the Stripe account enables them.</span></li>
+  <li><strong>Cloud order database</strong><span>Orders and accounts can still live in the browser. A shared cloud database would keep the same ticket across phones without a sync code.</span></li>
   <li><strong>Google sign-in</strong><span>The button is on the sign-in page. It completes when a Google client ID is connected.</span></li>
-  <li><strong>An account on every device</strong><span>Saved designs and orders stay in this browser for now.</span></li>
-  <li><strong>A proof you can approve</strong><span>The next proof step is a file with a version number, and a way to approve it or request a change.</span></li>
-  <li><strong>Carrier tracking</strong><span>Order status shows the ticket saved here. Press and shipping steps stay unmarked until the facility confirms them.</span></li>
+  <li><strong>Automatic proof files</strong><span>Versioned proof PDFs from the press are not emailed automatically yet. Approve and change actions are ready; the file attach step is next.</span></li>
+  <li><strong>Carrier tracking marks</strong><span>Order status shows the ticket saved here. Press and shipping steps stay unmarked until the facility confirms them.</span></li>
 </ol>
 <p><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/design.html">Get design help</a></p>`,
   }),
@@ -1589,14 +1702,14 @@ write(
   'checkout.html',
   shell(
     {
-      title: 'Checkout, Cash on Delivery | Stevdan Graphics',
-      description: 'Enter a U.S. address. Cash on delivery is the test payment. Card billing is not on this order yet.',
+      title: 'Checkout | Stevdan Graphics',
+      description: 'Enter a U.S. address. Pay by card through Stripe Checkout when connected, or pay cash on delivery or at pickup.',
       path: '/checkout.html',
       robots: 'noindex, follow',
     },
     `<article class="wrap sheet">
   <h1>Checkout</h1>
-  <p class="lede">Sign in, look at the artwork, then place the order. Card billing is not connected. This test order is paid in cash on delivery or at pickup.</p>
+  <p class="lede">Sign in, look at the artwork, then place the order. Pay by card through Stripe Checkout when STRIPE_SECRET_KEY is set on the host, or choose cash on delivery or at pickup. This site never asks for a raw card number.</p>
   <div id="checkout-account"></div>
   <form id="checkout" class="checkout">
     <h2>Your artwork</h2>
@@ -1622,16 +1735,17 @@ write(
     </fieldset>
     <fieldset>
       <legend>Payment</legend>
-      <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery. Testing only. Pay when the order arrives.</span></label>
-      <label class="choice"><input type="radio" name="pay" value="card-test"> Card (browser test). No charge. Marks the ticket for card billing once Stripe is connected.</label>
-      <label class="choice"><input type="radio" name="pay" value="apple" disabled> Apple Pay. Connects with card billing.</label>
-      <label class="choice"><input type="radio" name="pay" value="google" disabled> Google Pay. Connects with card billing.</label>
-      <p id="pay-note" class="note">Card test mode saves the order without charging a card. Live card, Apple Pay, and Google Pay need a Stripe key on the host.</p>
+      <label class="choice"><input type="radio" name="pay" value="card" checked> Pay by card / Stripe Checkout</label>
+      <label class="choice"><input type="radio" name="pay" value="card-test"> Card (browser test). No charge. Marks the ticket for card billing without opening Stripe.</label>
+      <label class="choice"><input type="radio" name="pay" value="cod"> <span id="cod-label">Cash on delivery or cash at pickup. Pay when the order arrives or when you collect it.</span></label>
+      <label class="choice"><input type="radio" name="pay" value="apple" disabled> Apple Pay. Appears inside Stripe Checkout when enabled on the Stripe account.</label>
+      <label class="choice"><input type="radio" name="pay" value="google" disabled> Google Pay. Appears inside Stripe Checkout when enabled on the Stripe account.</label>
+      <p id="pay-note" class="note">Card opens Stripe Checkout when STRIPE_SECRET_KEY is set. Apple Pay and Google Pay appear there when enabled on the Stripe account. Without a key, the order saves as card-ready with no charge.</p>
     </fieldset>
     <p id="checkout-total" class="price" aria-live="polite"></p>
     <p id="checkout-due" class="note"></p>
     <p id="checkout-error" class="error" role="alert"></p>
-    <button class="button" type="submit">Place cash on delivery order</button>
+    <button class="button" type="submit">Continue to card payment</button>
   </form>
 </article>`,
   ),
@@ -1909,6 +2023,25 @@ function kitPage(kit) {
   const priceFact = start
     ? `<div><dt>Priced pieces from</dt><dd>About $${money(start.total)} when you take the starting quantity on each priced product (${start.priced} priced ${start.priced === 1 ? 'item' : 'items'}). Quoted pieces confirm before printing.</dd></div>`
     : ''
+  const buildSteps = kit.products
+    .map(
+      ([name, href], index) =>
+        `<li><strong>Step ${index + 1}: ${esc(name)}</strong><span>Open <a href="${href}">${esc(name.toLowerCase())}</a>, set size and quantity, and upload the matching artwork.</span></li>`,
+    )
+    .join('')
+  const relatedKits = designExamples
+    .filter((other) => other.slug !== kit.slug)
+    .slice(0, 4)
+    .map(
+      (other) => `<a class="kit-card" href="/kits/${other.slug}.html">
+      <img src="${other.image}" alt="${esc(other.title)} design example" loading="lazy">
+      <p class="kicker">Design example · ${esc(other.label)}</p>
+      <strong>${esc(other.title)}</strong>
+      <span>${esc(other.goal)}</span>
+      <em>Build this kit</em>
+    </a>`,
+    )
+    .join('')
   return simplePage({
     title: `${kit.title} | Stevdan Graphics`,
     description: kitDescription,
@@ -1926,10 +2059,28 @@ ${start ? `<p class="note"><strong>Kit starting point:</strong> about $${money(s
   <div><dt>What you receive</dt><dd>${esc(kit.received)}</dd></div>
   ${priceFact}
 </dl>
-<h2>Build this kit</h2>
+<h2>How to build this kit</h2>
+<ol class="steps">
+  <li><strong>Confirm the set</strong><span>${esc(kit.received)}</span></li>
+  ${buildSteps}
+  <li><strong>Review before the press</strong><span>Choose a proof mode on each product. <a href="/proofing.html">How proofing works</a>.</span></li>
+</ol>
+<h2>File checklist</h2>
+<ul class="steps">
+  <li><strong>Print-ready file</strong><span>PDF preferred. PNG or JPG accepted when the art is flat.</span></li>
+  <li><strong>Bleed</strong><span>Add 0.125 in bleed on pieces that print to the edge.</span></li>
+  <li><strong>Fonts and logos</strong><span>Outline or embed fonts. Keep logos sharp enough for the finished size.</span></li>
+  <li><strong>Cut paths</strong><span>Name contour paths Cut when a sticker or shape needs a custom edge.</span></li>
+  <li><strong>Matching set</strong><span>Use one color system across every piece in this kit so the brand reads as finished.</span></li>
+</ul>
+<h2>Proof path</h2>
+<p>Production does not start until the chosen proof path is clear. Pick no separate proof, a PDF proof, or a design review on each product page. <a href="/proofing.html">Read the full proofing guide</a>.</p>
+<h2>Products in this kit</h2>
 <div class="shop-cards">${productRows}</div>
-<p class="actions"><a class="button buy" href="${kit.buildHref}">Open the industry page</a> <a class="button ghost" href="/design.html">Get design help</a></p>
-<p>Related: ${kit.related.map((href) => `<a href="${href}">${esc(href.replace(/^\//, '').replace('.html', '').replace(/-/g, ' '))}</a>`).join(' · ')} · <a href="/compare/index.html">Print comparisons</a></p>`,
+<p class="actions"><a class="button buy" href="${kit.buildHref}">Open the industry page</a> <a class="button ghost" href="/design.html">Get design help</a> <a class="button ghost" href="/proofing.html">Proofing</a></p>
+<h2>Related kits</h2>
+<div class="kit-grid">${relatedKits}</div>
+<p>Related: ${kit.related.map((href) => `<a href="${href}">${esc(href.replace(/^\//, '').replace('.html', '').replace(/-/g, ' '))}</a>`).join(' · ')} · <a href="/compare/index.html">Print comparisons</a> · <a href="/kits/index.html">All starter kits</a></p>`,
   })
 }
 
@@ -2410,7 +2561,7 @@ write(
 <h2>Who prints it</h2>
 <p>Stevdan Graphics, Inc. prints the work at 459 S Broadway, Hicksville, NY 11801, and ships it to U.S. addresses. The layouts on each product page are starting points. Your upload replaces them.</p>
 <h2>Payment and delivery</h2>
-<p>Cash on delivery, including cash at pickup, is the test payment. Card, Apple Pay, and Google Pay are next. Cash is removed when those billing methods are on. We email you when a shipped order leaves, or when a pickup order is ready.</p>
+<p>Pay by card through Stripe Checkout when <code>STRIPE_SECRET_KEY</code> is set on the host. Apple Pay and Google Pay appear inside Stripe Checkout when the Stripe account enables them. Cash on delivery and cash at pickup stay available. Stevdan pages never ask for a raw card number. We email you when a shipped order leaves, or when a pickup order is ready.</p>
 <p><a class="button" href="/shop.html">Order now</a></p>`,
   }),
 )
@@ -2960,7 +3111,9 @@ const indexable = [
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
   ['/order-status.html', 'Print Order Status | Stevdan Graphics', 'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the facility confirms the job. Orders ship nationwide.'],
-  ['/launch.html', 'What Is Available Now | Stevdan Graphics', 'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, and ship nationwide. Card billing is not connected yet.'],
+  ['/launch.html', 'What Is Available Now | Stevdan Graphics', 'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, pay by card when Stripe is connected, and ship nationwide.'],
+  ['/reviews.html', 'Customer Reviews | Stevdan Graphics', `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`],
+  ['/photo-brief.html', 'Photography Brief for Print Assets | Stevdan Graphics', 'Shot list for facility, product, staff, finishing, packaging, and pickup photography. A brief for building the Stevdan Graphics asset library — not fake photos.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. See which products each press supports and what ships from Hicksville.'],

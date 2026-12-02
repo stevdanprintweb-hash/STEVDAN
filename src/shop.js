@@ -297,6 +297,8 @@ const searchEmpty = document.querySelector('#search-empty')
 const query = new URLSearchParams(window.location.search).get('q')?.trim() || ''
 if (searchBox && query) searchBox.value = query
 
+let readinessFilter = 'all'
+
 function filterCards(term) {
   const cards = [...document.querySelectorAll('.store-card')]
   if (!cards.length) return 0
@@ -304,13 +306,25 @@ function filterCards(term) {
   for (const card of cards) {
     const name = card.querySelector('strong')?.textContent || ''
     const haystack = (card.dataset.search || card.textContent || '').toLowerCase()
-    const show = !term.trim() || matches(haystack, term, name)
+    const readiness = card.dataset.ready || (haystack.includes('quote-led') ? 'quote' : 'ready')
+    const readyOk = readinessFilter === 'all' || readiness === readinessFilter
+    const show = readyOk && (!term.trim() || matches(haystack, term, name))
     card.hidden = !show
     if (show) visible += 1
   }
-  if (searchEmpty) searchEmpty.hidden = !term.trim() || visible > 0
+  if (searchEmpty) searchEmpty.hidden = visible > 0 || (!term.trim() && readinessFilter === 'all')
   return visible
 }
+
+document.querySelectorAll('[data-ready-filter]').forEach((button) => {
+  button.addEventListener('click', () => {
+    readinessFilter = button.dataset.readyFilter || 'all'
+    document.querySelectorAll('[data-ready-filter]').forEach((node) => {
+      node.setAttribute('aria-pressed', String(node === button))
+    })
+    filterCards(searchBox?.value || query || '')
+  })
+})
 
 function paintSuggestions(term) {
   if (!searchResults || !searchBox) return
@@ -570,25 +584,40 @@ function ticketMail(order, copy) {
 }
 
 function paymentCopy(method, payment = 'cod') {
+  if (payment === 'card-paid') {
+    return {
+      label: 'Paid by card',
+      due: 'Paid',
+      ticket: 'Card payment completed through Stripe Checkout. Keep this ticket for the facility.',
+    }
+  }
+  if (payment === 'card') {
+    return {
+      label: 'Pay by card (Stripe Checkout)',
+      due: 'Pay by card',
+      ticket:
+        'Card checkout uses Stripe when STRIPE_SECRET_KEY is set on the host. Apple Pay and Google Pay appear in Stripe Checkout when Stripe enables them for the account.',
+    }
+  }
   if (payment === 'card-test') {
     return {
       label: 'Card (browser test). No charge on this ticket.',
       due: 'Card test · no charge',
       ticket:
-        'This ticket is marked for card billing in test mode. No card was charged. Live Stripe billing is not connected on this host yet.',
+        'This ticket is marked for card billing in test mode. No card was charged. Add STRIPE_SECRET_KEY on the host for live card checkout.',
     }
   }
   if (method === 'pickup') {
     return {
-      label: 'Cash at pickup. Testing only. Pay when you collect the order.',
+      label: 'Cash at pickup. Pay when you collect the order.',
       due: 'Due at pickup',
-      ticket: 'This is the test payment. Pay this amount in cash when you pick up the order. Cash is removed when card billing is on.',
+      ticket: 'Pay this amount in cash when you pick up the order. Prefer card when Stripe is connected on the host.',
     }
   }
   return {
-    label: 'Cash on delivery. Testing only. Pay when the order arrives.',
+    label: 'Cash on delivery. Pay when the order arrives.',
     due: 'Due on delivery',
-    ticket: 'This is the test payment. Pay this amount in cash when the order is delivered. Cash is removed when card billing is on.',
+    ticket: 'Pay this amount in cash when the order is delivered. Prefer card when Stripe is connected on the host.',
   }
 }
 
@@ -609,7 +638,7 @@ if (cartRoot) {
     cartRoot.innerHTML = `${items.map((item) => lineMarkup(item, { removable: true })).join('')}
       <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
       <p class="price">Print ${money(total)} + shipping ${money(shipping)} = ${money(total + shipping)}</p>
-      <p>Payment on this test order is cash when it arrives, or cash at pickup. Card billing is not connected yet.</p>
+      <p>Pay by card at checkout when Stripe is connected, or pay cash on delivery / at pickup.</p>
       <div class="actions">
         <a class="button" href="/checkout.html">Checkout</a>
         <a class="button ghost" href="/shop.html">Keep shopping</a>
@@ -649,7 +678,12 @@ if (checkout) {
     return 'ground'
   }
 
-  const payMethod = () => (checkout.pay?.value === 'card-test' ? 'card-test' : 'cod')
+  const payMethod = () => {
+    const value = checkout.pay?.value
+    if (value === 'card') return 'card'
+    if (value === 'card-test') return 'card-test'
+    return 'cod'
+  }
 
   const paintTotal = () => {
     if (!readCart().length) return
@@ -669,21 +703,27 @@ if (checkout) {
     const payNote = document.querySelector('#pay-note')
     if (payNote) {
       payNote.textContent =
-        payment === 'card-test'
-          ? 'Card test mode saves the order without charging. Connect Stripe on the host for live card, Apple Pay, and Google Pay.'
-          : 'Card test mode saves the order without charging a card. Live card, Apple Pay, and Google Pay need a Stripe key on the host.'
+        payment === 'card'
+          ? 'Card opens Stripe Checkout when STRIPE_SECRET_KEY is set. Apple Pay and Google Pay appear there when enabled on the Stripe account. Without a key, the order saves as card-ready with no charge.'
+          : payment === 'card-test'
+            ? 'Card test mode saves the order without charging.'
+            : 'Cash remains available. Card checkout is preferred when Stripe is connected.'
     }
     checkout.querySelector('button').textContent =
-      payment === 'card-test'
-        ? 'Place card-test order'
-        : pickup
-          ? 'Place cash at pickup order'
-          : 'Place cash on delivery order'
+      payment === 'card'
+        ? 'Continue to card payment'
+        : payment === 'card-test'
+          ? 'Place card-test order'
+          : pickup
+            ? 'Place cash at pickup order'
+            : 'Place cash on delivery order'
     totalNode.textContent = `Print ${money(goods)} + shipping ${money(shipping)} = ${money(due)}`
     dueNode.textContent =
-      payment === 'card-test'
-        ? `${copy.due}. Print + shipping total ${money(due)}.`
-        : `${copy.due}: ${money(due)}. No card is charged.`
+      payment === 'card'
+        ? `${copy.due}: ${money(due)}. You finish payment on Stripe.`
+        : payment === 'card-test'
+          ? `${copy.due}. Print + shipping total ${money(due)}.`
+          : `${copy.due}: ${money(due)}. No card is charged.`
   }
   checkout.addEventListener('change', paintTotal)
   paintTotal()
@@ -716,8 +756,8 @@ if (checkout) {
     }
     const data = new FormData(checkout)
     const pay = String(data.get('pay') || 'cod')
-    if (pay !== 'cod' && pay !== 'card-test') {
-      errorNode.textContent = 'Choose cash on delivery or card test mode. Live card billing is not connected yet.'
+    if (!['cod', 'card', 'card-test'].includes(pay)) {
+      errorNode.textContent = 'Choose cash on delivery, card, or card test mode.'
       return
     }
     const customer = {
@@ -750,7 +790,7 @@ if (checkout) {
     }
     const goods = subtotal(current)
     const shipping = shipCost(goods, method)
-    const payment = pay === 'card-test' ? 'card-test' : 'cod'
+    const payment = pay === 'card' ? 'card' : pay === 'card-test' ? 'card-test' : 'cod'
     const order = {
       id: `SD-${Math.floor(100000 + Math.random() * 900000)}`,
       items: current,
@@ -758,11 +798,13 @@ if (checkout) {
       method,
       payment,
       paymentLabel:
-        payment === 'card-test'
-          ? 'Card (browser test) · no charge'
-          : method === 'pickup'
-            ? 'Cash at pickup'
-            : 'Cash on delivery',
+        payment === 'card'
+          ? 'Card · Stripe Checkout'
+          : payment === 'card-test'
+            ? 'Card (browser test) · no charge'
+            : method === 'pickup'
+              ? 'Cash at pickup'
+              : 'Cash on delivery',
       shipping,
       total: Math.round((goods + shipping) * 100) / 100,
       placedAt: new Date().toISOString(),
@@ -801,11 +843,12 @@ if (checkout) {
             : 'page-check',
         printing: 'waiting',
         shipped: 'waiting',
+        payment: payment === 'card' ? 'pending' : payment === 'card-test' ? 'test' : 'cod',
       },
     }
     const button = checkout.querySelector('button')
     button.disabled = true
-    errorNode.textContent = 'Saving the order…'
+    errorNode.textContent = payment === 'card' ? 'Starting card payment…' : 'Saving the order…'
     order.email = { ok: false, error: 'No confirmation email is sent. Keep this ticket.' }
     const saved = JSON.stringify(order)
     sessionStorage.setItem(ORDER_KEY, saved)
@@ -819,6 +862,52 @@ if (checkout) {
     }
     history.unshift(order)
     localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
+
+    if (payment === 'card') {
+      try {
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            orderId: order.id,
+            email: customer.email,
+            total: order.total,
+            items: [
+              ...current.map((item) => ({ name: item.name || item.design || 'Print item', price: item.price })),
+              ...(shipping > 0 ? [{ name: 'Shipping', price: shipping }] : []),
+            ],
+          }),
+        })
+        const result = await response.json()
+        if (result?.url) {
+          localStorage.removeItem(CART_KEY)
+          paintCount([])
+          window.location.href = result.url
+          return
+        }
+        order.payment = 'card-test'
+        order.paymentLabel = 'Card-ready · Stripe not connected · no charge'
+        order.status = { ...order.status, payment: 'mock' }
+        order.email = { ok: false, error: result?.reason || 'Stripe is not connected. Order saved without a charge.' }
+        const fallback = JSON.stringify(order)
+        sessionStorage.setItem(ORDER_KEY, fallback)
+        localStorage.setItem(ORDER_KEY, fallback)
+        history[0] = order
+        localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
+        errorNode.textContent = result?.reason || 'Stripe is not connected. Saving as card-ready without a charge.'
+      } catch {
+        order.payment = 'card-test'
+        order.paymentLabel = 'Card-ready · checkout API unreachable · no charge'
+        order.status = { ...order.status, payment: 'mock' }
+        const fallback = JSON.stringify(order)
+        sessionStorage.setItem(ORDER_KEY, fallback)
+        localStorage.setItem(ORDER_KEY, fallback)
+        history[0] = order
+        localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
+        errorNode.textContent = 'Card checkout could not start. Order saved as card-ready without a charge.'
+      }
+    }
+
     localStorage.removeItem(CART_KEY)
     paintCount([])
     window.location.href = '/order.html'
@@ -832,6 +921,18 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
     order = JSON.parse(sessionStorage.getItem(ORDER_KEY) || localStorage.getItem(ORDER_KEY) || 'null')
   } catch {
     order = null
+  }
+  const paidParams = new URLSearchParams(window.location.search)
+  if (order?.id && paidParams.get('paid') === '1') {
+    order.payment = 'card-paid'
+    order.paymentLabel = 'Paid by card · Stripe'
+    order.status = { ...(order.status || {}), payment: 'paid' }
+    const saved = JSON.stringify(order)
+    sessionStorage.setItem(ORDER_KEY, saved)
+    localStorage.setItem(ORDER_KEY, saved)
+    const history = savedOrders().map((item) => (item.id === order.id ? order : item))
+    if (!history.some((item) => item.id === order.id)) history.unshift(order)
+    writeOrderHistory(history)
   }
   if (order?.id) {
     const when = new Intl.DateTimeFormat('en-US', {
@@ -984,7 +1085,26 @@ function writeOrderHistory(orders) {
   }
 }
 
-function updateProof(orderId, action) {
+async function notifyProof(order, action) {
+  try {
+    const response = await fetch('/api/proof', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        orderId: order.id,
+        action,
+        email: order.customer?.email || '',
+        version: order.proof?.version || 1,
+        note: order.proof?.note || '',
+      }),
+    })
+    return await response.json()
+  } catch {
+    return { ok: false, reason: 'Proof notice could not reach the facility API.' }
+  }
+}
+
+async function updateProof(orderId, action) {
   const orders = savedOrders()
   const index = orders.findIndex((item) => item.id === orderId)
   if (index < 0) return null
@@ -994,7 +1114,7 @@ function updateProof(orderId, action) {
     order.proof = {
       version,
       status: 'approved',
-      note: 'Customer marked the proof approved in this browser.',
+      note: 'Customer marked the proof approved. Facility notified when email is connected.',
       updatedAt: new Date().toISOString(),
     }
     order.status = { ...(order.status || {}), proof: 'approved' }
@@ -1007,6 +1127,8 @@ function updateProof(orderId, action) {
     }
     order.status = { ...(order.status || {}), proof: 'change' }
   }
+  const notice = await notifyProof(order, action)
+  if (notice?.reason) order.proof.note = `${order.proof.note} ${notice.reason}`
   orders[index] = order
   writeOrderHistory(orders)
   return order
@@ -1016,8 +1138,9 @@ const statusRoot = document.querySelector('#status-root')
 if (statusRoot) {
   const orders = savedOrders()
   statusRoot.innerHTML = orders.length
-    ? orders.map(statusCard).join('')
-    : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a>.</p>'
+    ? `${orders.map(statusCard).join('')}
+      <p class="note">Need this ticket on another phone? Open your <a href="/account.html">account</a> and copy a sync code.</p>`
+    : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a> or <a href="/account.html">import a sync code</a>.</p>'
 }
 
 function paintAccountHome() {
@@ -1192,9 +1315,54 @@ if (googleClientId && googleHost) {
 const accountOrders = document.querySelector('#account-orders')
 if (accountOrders) {
   const orders = savedOrders()
-  accountOrders.innerHTML = orders.length
-    ? `<h2>Orders on this browser</h2>${orders.map((order) => `<p><a href="/order-status.html">${esc(order.id)}</a> <button class="button ghost" type="button" data-reorder="${esc(order.id)}">Reorder this job</button></p>`).join('')}`
-    : '<p>No order is saved in this browser yet.</p>'
+  accountOrders.innerHTML = `${
+    orders.length
+      ? `<h2>Orders on this browser</h2>${orders.map((order) => `<p><a href="/order-status.html">${esc(order.id)}</a> <button class="button ghost" type="button" data-reorder="${esc(order.id)}">Reorder this job</button></p>`).join('')}`
+      : '<p>No order is saved in this browser yet.</p>'
+  }
+  <h2>Move jobs between devices</h2>
+  <p class="note">Cloud accounts across phones are not live yet. Export a sync code here, then import it on another browser. Designs and orders stay with the code you paste.</p>
+  <div class="actions">
+    <button class="button ghost" type="button" id="export-sync">Copy sync code</button>
+  </div>
+  <label><span>Paste a sync code</span><textarea id="import-sync" rows="4" placeholder="Paste the sync code from another browser"></textarea></label>
+  <button class="button ghost" type="button" id="import-sync-btn">Import sync code</button>
+  <p id="sync-status" class="note" role="status"></p>`
+  document.querySelector('#export-sync')?.addEventListener('click', async () => {
+    const payload = {
+      v: 1,
+      orders: savedOrders(),
+      designs: readDesigns(),
+      exportedAt: new Date().toISOString(),
+    }
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+    try {
+      await navigator.clipboard.writeText(code)
+      document.querySelector('#sync-status').textContent = 'Sync code copied. Paste it on the other browser.'
+    } catch {
+      document.querySelector('#import-sync').value = code
+      document.querySelector('#sync-status').textContent = 'Copy the code from the box below.'
+    }
+  })
+  document.querySelector('#import-sync-btn')?.addEventListener('click', () => {
+    const status = document.querySelector('#sync-status')
+    try {
+      const raw = decodeURIComponent(escape(atob(String(document.querySelector('#import-sync')?.value || '').trim())))
+      const data = JSON.parse(raw)
+      if (!data || data.v !== 1) throw new Error('bad')
+      const orders = Array.isArray(data.orders) ? data.orders : []
+      const designs = Array.isArray(data.designs) ? data.designs : []
+      const mergedOrders = [...orders, ...savedOrders()].filter(
+        (item, index, list) => list.findIndex((row) => row.id === item.id) === index,
+      )
+      writeOrderHistory(mergedOrders)
+      localStorage.setItem('stevdan-designs', JSON.stringify([...designs, ...readDesigns()].slice(0, 40)))
+      status.textContent = `Imported ${orders.length} order(s) and ${designs.length} design(s).`
+      window.location.reload()
+    } catch {
+      status.textContent = 'That sync code could not be read. Copy it again from the other browser.'
+    }
+  })
 }
 
 const savedDesigns = document.querySelector('#saved-designs')
@@ -1224,18 +1392,21 @@ function cartFromItems(items) {
 document.addEventListener('click', (event) => {
   const proofAction = event.target.closest('[data-proof-action]')
   if (proofAction) {
-    const order = updateProof(proofAction.dataset.order, proofAction.dataset.proofAction)
-    const note = document.querySelector('#proof-note')
-    if (note && order?.proof) note.textContent = order.proof.note
-    if (statusRoot) {
-      const orders = savedOrders()
-      statusRoot.innerHTML = orders.length
-        ? orders.map(statusCard).join('')
-        : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a>.</p>'
-    }
-    if (orderRoot && order && window.location.pathname.endsWith('/order.html')) {
-      window.location.reload()
-    }
+    proofAction.disabled = true
+    updateProof(proofAction.dataset.order, proofAction.dataset.proofAction).then((order) => {
+      const note = document.querySelector('#proof-note')
+      if (note && order?.proof) note.textContent = order.proof.note
+      if (statusRoot) {
+        const orders = savedOrders()
+        statusRoot.innerHTML = orders.length
+          ? orders.map(statusCard).join('')
+          : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a>.</p>'
+      }
+      if (orderRoot && order && window.location.pathname.endsWith('/order.html')) {
+        window.location.reload()
+      }
+      proofAction.disabled = false
+    })
     return
   }
   const reorder = event.target.closest('[data-reorder]')
