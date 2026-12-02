@@ -766,17 +766,39 @@ if (checkout) {
       shipping,
       total: Math.round((goods + shipping) * 100) / 100,
       placedAt: new Date().toISOString(),
-      proof: {
-        version: 1,
-        status: current.some((item) => /hold for a proof/i.test(item.proof || '')) ? 'hold' : 'page-check',
-        note: current.some((item) => /hold for a proof/i.test(item.proof || ''))
-          ? 'Hold for a proof before the run.'
-          : 'Customer checked the file on the product page.',
-        updatedAt: new Date().toISOString(),
-      },
+      proof: (() => {
+        const wantsDesign = current.some((item) => /design review/i.test(item.proof || ''))
+        const wantsHold = current.some((item) => /pdf proof|hold for a proof/i.test(item.proof || ''))
+        if (wantsDesign) {
+          return {
+            version: 1,
+            status: 'design',
+            note: 'Design review before the run.',
+            updatedAt: new Date().toISOString(),
+          }
+        }
+        if (wantsHold) {
+          return {
+            version: 1,
+            status: 'hold',
+            note: 'Hold for a PDF proof before the run.',
+            updatedAt: new Date().toISOString(),
+          }
+        }
+        return {
+          version: 1,
+          status: 'page-check',
+          note: 'No separate proof. Facility checks the file, then prints.',
+          updatedAt: new Date().toISOString(),
+        }
+      })(),
       status: {
         saved: true,
-        proof: current.some((item) => /hold for a proof/i.test(item.proof || '')) ? 'waiting' : 'page-check',
+        proof: current.some((item) => /design review/i.test(item.proof || ''))
+          ? 'waiting'
+          : current.some((item) => /pdf proof|hold for a proof/i.test(item.proof || ''))
+            ? 'waiting'
+            : 'page-check',
         printing: 'waiting',
         shipped: 'waiting',
       },
@@ -927,10 +949,12 @@ function statusCard(order) {
       : proof.status === 'change'
         ? `Change requested · next v${proof.version}`
         : proof.status === 'hold'
-          ? `Hold for proof · v${proof.version}`
-          : proof.status === 'page-check'
-            ? `Checked on product page · v${proof.version}`
-            : `Waiting · v${proof.version}`
+          ? `PDF proof hold · v${proof.version}`
+          : proof.status === 'design'
+            ? `Design review · v${proof.version}`
+            : proof.status === 'page-check'
+              ? `No separate proof · v${proof.version}`
+              : `Waiting · v${proof.version}`
   return `<article class="line">
     <p class="kicker">${esc(order.id)}</p>
     <p>Saved ${esc(when)} Eastern. Support: <a href="mailto:${EMAIL}?subject=${encodeURIComponent(`Order ${order.id}`)}">email this order number</a> or call (646) 796-8947.</p>

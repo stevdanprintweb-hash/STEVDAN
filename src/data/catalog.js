@@ -49,7 +49,7 @@ export const products = [
     ],
     faqs: [
       ['Can I upload my own business card design?', 'Yes. Upload a PDF, PNG, or JPG. A card file with bleed is 3.75 × 2.25 in. You can also start from a layout on this page.'],
-      ['What stock can I print on?', '16 pt matte, 16 pt gloss, 32 pt thick, or spot UV. Spot UV is one of the finishes listed for Stevdan Prints on Google.'],
+      ['What stock can I print on?', '16 pt matte, 16 pt gloss, 32 pt thick, or spot UV. Spot UV adds a glossy highlight to selected areas while the rest of the card stays soft.'],
       ['Do you ship business cards?', 'Yes. Enter a U.S. ship-to address at checkout. Ground shipping is $8.95, or free when the print total is $75 or more.'],
     ],
   },
@@ -318,7 +318,7 @@ export const products = [
       'Upload the artwork or start from a layout. Ground shipping is $8.95, and free when the print total is $75 or more.',
     ],
     faqs: [
-      ['Do you print window graphics?', 'Yes. Stevdan Prints lists custom window graphics, signage, banners, and posters.'],
+      ['Do you print window graphics?', 'Yes. Clear film and white vinyl for storefront glass, plus matching banners and posters when the job needs more than one piece.'],
       ['Can I pick them up?', 'Yes. Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947.'],
       ['What file should I upload?', 'A PDF or PNG at the panel size. Put the real window width and height in the notes.'],
     ],
@@ -348,11 +348,11 @@ export const products = [
       ['Quantity', 'Priced for 50, 100, or 250'],
     ],
     copy: [
-      'Custom packaging is listed with the Stevdan Prints print work, next to business cards, brochures, and corporate marketing materials.',
+      'Custom packaging sits next to cards, brochures, and labels so a brand can match the box, the sticker, and the insert.',
       'Upload a dieline if you have one. If you do not, choose a mailer or a sleeve and put the measurements in the notes. The facility confirms the structure before printing.',
     ],
     faqs: [
-      ['Do you print packaging?', 'Yes. The Google listing for Stevdan Prints includes custom packaging and corporate marketing materials.'],
+      ['Do you print packaging?', 'Yes. Mailers, sleeves, and branded inserts print in Hicksville. Send a dieline or write the size in the notes.'],
       ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Phone (646) 796-8947.'],
       ['Can I upload my own dieline?', 'Yes. PDF is the right file. Name the cut path Cut.'],
     ],
