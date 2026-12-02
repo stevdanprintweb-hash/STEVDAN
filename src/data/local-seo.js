@@ -16,17 +16,17 @@ export const hicksvilleHub = {
   path: '/hicksville.html',
   title: 'Commercial Printing in Hicksville | Stevdan Graphics',
   description:
-    'Commercial printing in Hicksville, NY. Design or upload, approve a proof, then pick up at 459 S Broadway or ship nationwide from Stevdan Graphics.',
+    'Commercial printing at our Hicksville facility. Design or upload, approve a proof, then pick up locally or ship nationwide from Stevdan Graphics.',
   h1: 'Commercial printing in Hicksville',
-  kicker: 'Hicksville print shop',
-  lede: 'Hicksville’s clearest way to design, approve, and print professional business materials. The only Stevdan counter is at 459 S Broadway, Hicksville, NY 11801.',
+  kicker: 'Hicksville printing facility',
+  lede: 'Hicksville’s clearest way to design, approve, and print professional business materials. Pickup at our Hicksville facility: 459 S Broadway, Hicksville, NY 11801.',
   image: '/images/digital/business-cards.webp',
   imageAlt: 'Business cards printed at Stevdan Graphics in Hicksville',
   products: [
     {
       href: '/hicksville/business-cards.html',
       name: 'Business cards in Hicksville',
-      text: '3.5 × 2 in cards with matte, gloss, thick, or spot UV. Pickup when ready.',
+      text: '3.5 × 2 in cards with matte, gloss, thick, or spot UV. Pickup at our Hicksville facility when ready.',
     },
     {
       href: '/hicksville/brochures-flyers.html',
@@ -61,21 +61,21 @@ export const hicksvilleHub = {
     ['Choose the product', 'Open a Hicksville product page or the full shop catalog.'],
     ['Upload or get design help', 'Send a print-ready PDF, PNG, or JPG, or ask for help with the file.'],
     ['See the price', 'Priced products update on the page. Quoted pieces are confirmed before printing.'],
-    ['Approve the proof path', 'Hold for a proof, or print after the shop checks the file.'],
-    ['Pickup or ship', 'Free pickup at 459 S Broadway when the job is ready. Ground ships nationwide.'],
+    ['Approve the proof path', 'Hold for a proof, or print after the facility checks the file.'],
+    ['Pickup or ship', 'Pickup at our Hicksville facility is free when the job is ready. Ground ships nationwide.'],
   ],
   faqs: [
     [
       'Where do I pick up a Hicksville print order?',
-      'Pickup is at Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947 before you drive. Hours are on the Google listing.',
+      'Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, NY 11801. Call (646) 796-8947 before you drive. Hours are on the Google listing.',
     ],
     [
       'Do you have a storefront in New York City?',
-      'No. The only counter is in Hicksville. City orders ship from this shop, or you pick them up on Long Island.',
+      'No. Production and pickup are at the Hicksville printing facility. City orders ship from that facility, or you pick them up on Long Island.',
     ],
     [
       'Can Nassau County businesses get same-day work?',
-      'Rush depends on the product, the file, and the press schedule. Choose faster production on the product page, then call the shop to confirm what is possible for that job.',
+      'Rush depends on the product, the file, and the press schedule. Choose faster production on the product page, then call the facility to confirm what is possible for that job.',
     ],
     [
       'What products are printed in Hicksville?',
@@ -106,7 +106,7 @@ export const hicksvilleProducts = [
     imageAlt: 'Business cards printed in Hicksville by Stevdan Graphics',
     forWho: 'Offices, contractors, agents, salons, and new businesses in Nassau County that need a card people keep.',
     options: 'Finished size 3.5 × 2 in. Front only or both sides. Square or rounded corners. Starting price is on the product page.',
-    process: 'Upload a print-ready PDF with bleed, or start from a layout on the product page. The shop checks the file before the run.',
+    process: 'Upload a print-ready PDF with bleed, or start from a layout on the product page. The facility checks the file before the run.',
     guides: ['business-card-bleed', 'matte-vs-gloss', 'print-quantity-planning'],
     example: {
       label: 'Design example',
@@ -117,7 +117,7 @@ export const hicksvilleProducts = [
     faqs: [
       [
         'Can I pick up business cards in Hicksville?',
-        'Yes. Choose pickup at checkout. The counter is 459 S Broadway, Hicksville, NY 11801.',
+        'Yes. Choose pickup at checkout. Pickup at our Hicksville facility: 459 S Broadway, NY 11801.',
       ],
       [
         'What file do you need?',
@@ -139,12 +139,12 @@ export const hicksvilleProducts = [
       'Brochure and flyer printing in Hicksville for Nassau businesses. Upload artwork, choose paper, then pick up locally or ship the finished stack.',
     h1: 'Brochure and flyer printing in Hicksville',
     kicker: 'Hicksville brochures and flyers',
-    lede: 'Handout sheets and folded service pieces printed at the Hicksville shop for restaurants, agents, contractors, and retailers across Long Island.',
+    lede: 'Handout sheets and folded service pieces printed at the Hicksville facility for restaurants, agents, contractors, and retailers across Long Island.',
     image: '/images/digital/brochures.webp',
     imageAlt: 'Brochures and flyers printed in Hicksville',
     forWho: 'Local promotions, menus, open houses, and service overviews that need a piece people can hold.',
     options: 'Flyer sizes and paper on the flyer page. Folded brochures and booklets are on the digital brochure pages. Put the fold name in the notes.',
-    process: 'Upload the PDF, name the fold if needed, and choose standard or faster production. Pickup stays at the Hicksville counter.',
+    process: 'Upload the PDF, name the fold if needed, and choose standard or faster production. Pickup at our Hicksville facility.',
     guides: ['brochure-folds', 'print-ready-pdf', 'matte-vs-gloss'],
     example: {
       label: 'Design example',
@@ -220,7 +220,7 @@ export const hicksvilleProducts = [
     imageAlt: 'Packaging and labels printed in Hicksville',
     forWho: 'Small brands, retailers, and makers who need a mailer, a label, and a card that match.',
     options: 'Packaging structure is confirmed before printing. Stickers include kiss-cut vinyl and clear options. Name a Cut layer when the shape is custom.',
-    process: 'Send a dieline or write length, width, and depth in the notes. The shop confirms the structure, then prints the run.',
+    process: 'Send a dieline or write length, width, and depth in the notes. The facility confirms the structure, then prints the run.',
     guides: ['print-ready-pdf', 'print-quantity-planning'],
     example: {
       label: 'Design example',
@@ -235,7 +235,7 @@ export const hicksvilleProducts = [
       ],
       [
         'Can I pick up labels in Hicksville?',
-        'Yes. Choose pickup at checkout when the run is ready at 459 S Broadway.',
+        'Yes. Choose pickup at our Hicksville facility when the run is ready at 459 S Broadway.',
       ],
       [
         'Do you print clear labels?',
@@ -286,10 +286,10 @@ export const nassauHub = {
   path: '/nassau-county.html',
   title: 'Nassau County Commercial Printing | Stevdan Graphics',
   description:
-    'Nassau County commercial printing from the Hicksville shop. Pickup at 459 S Broadway or ship cards, signs, menus, packaging, and direct mail.',
+    'Nassau County commercial printing from our Hicksville facility. Pickup locally or ship cards, signs, menus, packaging, and direct mail.',
   h1: 'Commercial printing for Nassau County',
   kicker: 'Nassau County',
-  lede: 'Hicksville is in Nassau County, so this is the county where the press sits. Garden City, Mineola, Hempstead, Levittown, and the rest of Nassau can pick up at the counter or ship the job.',
+  lede: 'Hicksville is in Nassau County, so this is the county where the press sits. Garden City, Mineola, Hempstead, Levittown, and the rest of Nassau can choose pickup at our Hicksville facility or ship the job.',
 }
 
 export const longIslandHubExtra = {
@@ -298,5 +298,5 @@ export const longIslandHubExtra = {
     'Long Island commercial printing from Hicksville. Nassau pickup, Suffolk shipping, design help, and products for contractors, restaurants, and agents.',
   h1: 'Commercial printing on Long Island',
   kicker: 'Long Island',
-  lede: 'One press at 459 S Broadway, Hicksville, serves Nassau and Suffolk. Pick up when you can drive to the counter. Ship when the job needs to go east or off-island.',
+  lede: 'One press at 459 S Broadway, Hicksville, serves Nassau and Suffolk. Pickup at our Hicksville facility when you can drive there. Ship when the job needs to go east or off-island.',
 }

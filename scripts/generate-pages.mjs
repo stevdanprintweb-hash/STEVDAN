@@ -291,7 +291,7 @@ function footer() {
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
     <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
-    <nav aria-label="Explore"><strong>Explore</strong><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville.html">Hicksville shop</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
+    <nav aria-label="Explore"><strong>Explore</strong><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville.html">Hicksville facility</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
@@ -401,7 +401,7 @@ function homeFaqs() {
   return [
     ['Can I upload my own design?', 'Yes. A priced product page accepts a PDF, PNG, or JPG. The photos on the page show the product. Your file is what we print.'],
     ['Do you ship?', 'Yes. Orders ship nationwide in the United States. Ground shipping is $8.95, and it is free when the print total is $75 or more.'],
-    ['Where is the shop?', 'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Instagram is @stevdanprints. Current hours are on the Google listing.'],
+    ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Instagram is @stevdanprints. Current hours are on the Google listing.'],
     ['How is an order paid?', 'Card, Apple Pay, and Google Pay are not connected yet. Until they are, a test order is paid in cash when it is delivered, or in cash at pickup in Hicksville. Cash is removed when card billing is on. The site does not take a card number.'],
   ]
 }
@@ -538,7 +538,7 @@ function quoteForm(name) {
     <label><span>Finish</span><input name="finish" placeholder="Matte, gloss, or none"></label>
     <label><span>Quantity</span><input name="qty" inputmode="numeric" required placeholder="100"></label>
     <label><span>Production time</span><select name="turn"><option>Standard production</option><option>Faster production</option></select></label>
-    <p class="note">Faster production shortens the press schedule. Shipping speed is chosen later. The shop confirms the in-hand date before printing.</p>
+    <p class="note">Faster production shortens the press schedule. Shipping speed is chosen later. The facility confirms the in-hand date before printing.</p>
     <label><span>Proof</span><select name="proof"><option>Print after you confirm the file</option><option>Hold for a proof before the run</option></select></label>
     <label><span>Artwork notes</span><textarea name="notes" maxlength="500" placeholder="File name, colors, or a cut path called Cut"></textarea></label>
     <p class="assume">This product is quoted. The price is confirmed before printing and is not invented on this page. Ground shipping is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected. A confirmed test order is paid in cash on delivery or at pickup until card billing is on.</p>
@@ -628,9 +628,9 @@ function homePage() {
     <p class="lede">${esc(localPromise.support)}</p>
     <div class="actions">
       <a class="button buy" href="/shop.html">Shop products</a>
-      <a class="button ghost" href="/hicksville.html">Hicksville print shop</a>
+      <a class="button ghost" href="/hicksville.html">Hicksville facility</a>
     </div>
-    <p class="trust-line">Real examples · Clear options · Proof before production · Pickup in Hicksville</p>
+    <p class="trust-line">Real examples · Clear options · Proof before production · Pickup at our Hicksville facility</p>
   </div>
   <div class="hero-stage" aria-label="Printed products">
     <img class="float f1" src="/images/digital/business-cards.webp" alt="Business cards">
@@ -664,7 +664,7 @@ function homePage() {
       <li><strong>Upload the artwork</strong><span>Send a PDF, PNG, or JPG, or ask for design help.</span></li>
       <li><strong>See the price</strong><span>Priced products update before they go in the cart. Quoted products are confirmed before printing.</span></li>
       <li><strong>Approve the proof</strong><span>Ask us to hold for a proof, or print after you confirm the file.</span></li>
-      <li><strong>Track the order</strong><span>The ticket stays in this browser. Press updates appear when the shop confirms the job.</span></li>
+      <li><strong>Track the order</strong><span>The ticket stays in this browser. Press updates appear when the facility confirms the job.</span></li>
     </ol>
   </div>
 </section>
@@ -677,7 +677,7 @@ function homePage() {
   <h2 id="local-heading">Printed in Hicksville for Long Island and New York</h2>
   <p>${esc(localPromise.headline)}</p>
   <div class="goal-grid">
-    <a class="goal" href="/hicksville.html"><strong>Hicksville commercial printing</strong><span>The only Stevdan counter. Design, approve, pick up, or ship.</span></a>
+    <a class="goal" href="/hicksville.html"><strong>Hicksville commercial printing</strong><span>Our Hicksville printing facility. Design, approve, pick up, or ship.</span></a>
     <a class="goal" href="/nassau-county.html"><strong>Nassau County</strong><span>Local pickup at 459 S Broadway or ground shipping.</span></a>
     <a class="goal" href="/long-island.html"><strong>Long Island</strong><span>Nassau and Suffolk businesses from one press.</span></a>
     <a class="goal" href="/new-york-city.html"><strong>New York City</strong><span>No city storefront. Printed in Hicksville, then shipped.</span></a>
@@ -802,7 +802,7 @@ function productPage(product) {
         <option value="standard" data-factor="1" selected>Standard production</option>
         <option value="faster" data-factor="1.25">Faster production</option>
       </select></label>
-      <p class="note">Faster production shortens the press schedule and raises the print price. It does not change the shipping method. The shop confirms the in-hand date before printing.</p>
+      <p class="note">Faster production shortens the press schedule and raises the print price. It does not change the shipping method. The facility confirms the in-hand date before printing.</p>
       <p id="ship-estimate" class="note"></p>
       <label><span>Proof</span><select name="proof">
         <option value="page" data-factor="1" selected>Check the file on this page, then print</option>
@@ -962,7 +962,7 @@ write(
   <div><dt>Faster</dt><dd>$18.95 carrier upgrade. Not free at $75.</dd></div>
   <div><dt>Hours</dt><dd><a href="${SHOP.maps}">Current hours are on the Google listing</a>. Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> before a same-day pickup.</dd></div>
 </dl>
-<p>We email tracking when a shipped order leaves, or when a pickup order is ready. Cash on delivery is the test payment, including cash at pickup. Card, Apple Pay, and Google Pay are next. Production starts after the shop reviews the file.</p>
+<p>We email tracking when a shipped order leaves, or when a pickup order is ready. Cash on delivery is the test payment, including cash at pickup. Card, Apple Pay, and Google Pay are next. Production starts after the facility reviews the file.</p>
 <p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/call.html">Ask about shipping</a></p>`,
   }),
 )
@@ -973,7 +973,7 @@ const allFaqs = [
   ['What is bleed?', 'Bleed is extra artwork past the cut line, usually 0.125 in, so a short cut does not leave a white edge. Read the print-ready PDF guide.'],
   ['Can I order die-cut postcards?', 'Yes. Upload a PDF with a closed path named Cut, or describe the outline in the notes.'],
   ['Do you offer pickup?', 'Yes. Pickup is free at 459 S Broadway, Hicksville, NY 11801. Shipping covers the rest of the United States.'],
-  ['How do I get a call back?', 'Open We’ll call you, leave your number, and Send opens an email to the shop. Or dial (646) 796-8947.'],
+  ['How do I get a call back?', 'Open We’ll call you, leave your number, and Send opens an email to the facility. Or dial (646) 796-8947.'],
   ['Where are the long print guides?', 'The print blog and education library have 125 guides on paper, files, banners, packaging, and more.'],
 ]
 write(
@@ -1132,7 +1132,7 @@ write(
     path: '/design.html',
     h1: 'Get design help',
     kicker: 'Design services',
-    body: `<p class="lede">Send a file that is not ready, or describe the piece you need. A person reviews size, bleed, and type before it is printed. This form opens an email to the shop. It does not charge a card.</p>
+    body: `<p class="lede">Send a file that is not ready, or describe the piece you need. A person reviews size, bleed, and type before it is printed. This form opens an email to the facility. It does not charge a card.</p>
 <form id="design-form" class="checkout">
   <label><span>Name</span><input name="name" autocomplete="name" required></label>
   <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
@@ -1153,7 +1153,7 @@ write(
     path: '/samples.html',
     h1: 'Material samples',
     kicker: 'Samples',
-    body: `<p class="lede">Sample kits are requested. They are not sold from a stock list on this page. Tell us the paper, vinyl, or fabric you want to feel before a run. This form opens an email to the shop.</p>
+    body: `<p class="lede">Sample kits are requested. They are not sold from a stock list on this page. Tell us the paper, vinyl, or fabric you want to feel before a run. This form opens an email to the facility.</p>
 <form id="sample-form" class="checkout">
   <label><span>Name</span><input name="name" autocomplete="name" required></label>
   <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
@@ -1222,11 +1222,11 @@ write(
   simplePage({
     title: 'Print Order Status | Stevdan Graphics',
     description:
-      'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the shop confirms the job. Orders ship nationwide.',
+      'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the facility confirms the job. Orders ship nationwide.',
     path: '/order-status.html',
     h1: 'Order status',
     kicker: 'Orders',
-    body: `<p class="lede">This page shows orders saved in this browser. It does not yet follow an order across phones or computers. Press, proof, and carrier steps stay unmarked until the shop confirms them.</p>
+    body: `<p class="lede">This page shows orders saved in this browser. It does not yet follow an order across phones or computers. Press, proof, and carrier steps stay unmarked until the facility confirms them.</p>
 <div id="status-root"></div>`,
   }),
 )
@@ -1246,7 +1246,7 @@ write(
   <li><strong>Shop the catalog</strong><span>Cards, brochures, flyers, signs, stickers, packaging, menus, and direct mail each have a page and a photo.</span></li>
   <li><strong>See the options</strong><span>Priced products show size, material, sides, quantity, production speed, and a price before the cart. Other products are quoted before printing.</span></li>
   <li><strong>Upload artwork</strong><span>A picture up to 40 MB shows large on the product page, in the cart, and at checkout. A PDF is accepted and named on the order.</span></li>
-  <li><strong>Ask for a proof</strong><span>You can ask the shop to hold for a proof, or print after you confirm the file. A proof file with a version number is not sent automatically yet.</span></li>
+  <li><strong>Ask for a proof</strong><span>You can ask the facility to hold for a proof, or print after you confirm the file. A proof file with a version number is not sent automatically yet.</span></li>
   <li><strong>Account on this browser</strong><span>Create an account, sign in, save a design, and reorder. The account and the file do not follow you to another computer.</span></li>
   <li><strong>Welcome email</strong><span>A welcome note is sent to the address on a new account when email delivery is connected.</span></li>
   <li><strong>Shipping and support</strong><span>Ground is $8.95 and free at $75. Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>. A press error is reprinted. <a href="/policies.html">Read the policy</a>.</span></li>
@@ -1257,7 +1257,7 @@ write(
   <li><strong>Google sign-in</strong><span>The button is on the sign-in page. It completes when a Google client ID is connected.</span></li>
   <li><strong>An account on every device</strong><span>Saved designs and orders stay in this browser for now.</span></li>
   <li><strong>A proof you can approve</strong><span>The next proof step is a file with a version number, and a way to approve it or request a change.</span></li>
-  <li><strong>Carrier tracking</strong><span>Order status shows the ticket saved here. Press and shipping steps stay unmarked until the shop confirms them.</span></li>
+  <li><strong>Carrier tracking</strong><span>Order status shows the ticket saved here. Press and shipping steps stay unmarked until the facility confirms them.</span></li>
 </ol>
 <p><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/design.html">Get design help</a></p>`,
   }),
@@ -1369,7 +1369,7 @@ write(
   <li><strong>Education and organizations</strong><span>Programs, booklets, and event banners. <a href="/flyers.html">Flyers</a>, <a href="/banners.html">banners</a>.</span></li>
   <li><strong>Print and design partners</strong><span>Overflow large-format and die-cut work. <a href="/wholesale.html">Wholesale</a>, <a href="/die-cut-postcards.html">die-cut postcards</a>.</span></li>
 </ol>
-<p>The pictures on each product page are shop examples. A finished client project is not shown until the shop has permission to publish it. Read the <a href="/policies.html">proof and reprint policy</a> before you send a file.</p>`,
+<p>The pictures on each product page are facility examples. A finished client project is not shown until the facility has permission to publish it. Read the <a href="/policies.html">proof and reprint policy</a> before you send a file.</p>`,
   }),
 )
 
@@ -1415,7 +1415,7 @@ write(
     <fieldset>
       <legend>Shipping</legend>
       <label class="choice"><input type="radio" name="ship" value="ground" checked> Ground, ships nationwide, $8.95 (free at $75)</label>
-      <label class="choice"><input type="radio" name="ship" value="pickup"> Pickup at the shop, free</label>
+      <label class="choice"><input type="radio" name="ship" value="pickup"> Pickup at our Hicksville facility, free</label>
       <label class="choice"><input type="radio" name="ship" value="faster"> Faster, $18.95</label>
     </fieldset>
     <fieldset id="address-fields">
@@ -1659,7 +1659,7 @@ function tradePage(trade) {
 <ol class="steps">${rows}</ol>
 ${localExtra}
 ${guideLinks ? `<h2>Useful guides</h2><div class="text-links">${guideLinks}</div>` : ''}
-<p>Standard production is the base schedule. Faster production shortens the time on the press and raises the print price. Shipping is chosen at checkout: ground is $8.95 and free at $75, faster shipping is $18.95, and pickup at the Hicksville shop is free. The <a href="/policies.html">proof and reprint policy</a> says what happens if the file or the press is wrong.</p>
+<p>Standard production is the base schedule. Faster production shortens the time on the press and raises the print price. Shipping is chosen at checkout: ground is $8.95 and free at $75, faster shipping is $18.95, and pickup at our Hicksville facility is free. The <a href="/policies.html">proof and reprint policy</a> says what happens if the file or the press is wrong.</p>
 <p><a class="button" href="/hicksville.html">Hicksville commercial printing</a> <a class="button ghost" href="/shop.html">See all products</a></p>`,
   })
 }
@@ -1676,7 +1676,7 @@ write(
     h1: 'Commercial printing for New York City',
     kicker: 'New York City',
     schemas: [orgSchema()],
-    body: `<p class="lede">There is no Stevdan shop in Manhattan, Brooklyn, Queens, the Bronx, or Staten Island. Production is based in Hicksville. A city order ships to the address, or you pick it up on Long Island.</p>
+    body: `<p class="lede">There is no Stevdan facility in Manhattan, Brooklyn, Queens, the Bronx, or Staten Island. Production is based in Hicksville. A city order ships to the address, or you pick it up on Long Island.</p>
 <p>${esc(localPromise.support)}</p>
 <h2>The five boroughs</h2>
 <ul class="steps">
@@ -1697,7 +1697,7 @@ write(
   <li><strong><a href="/contractors.html">Contractors</a></strong><span>Site banners, crew cards, and posters.</span></li>
   <li><strong><a href="/salons.html">Salons</a></strong><span>Appointment cards and front-window film.</span></li>
 </ul>
-<p><a class="button" href="/hicksville.html">Hicksville print shop</a> <a class="button ghost" href="/long-island.html">Long Island hub</a></p>`,
+<p><a class="button" href="/hicksville.html">Hicksville facility</a> <a class="button ghost" href="/long-island.html">Long Island hub</a></p>`,
   }),
 )
 
@@ -1706,19 +1706,19 @@ write(
   simplePage({
     title: 'Printing for New York State | Stevdan Graphics',
     description:
-      'New York State print orders ship from Hicksville on Long Island. Pickup is only at that shop. Ground shipping is $8.95 and free at $75.',
+      'New York State print orders ship from Hicksville on Long Island. Pickup at our Hicksville facility only. Ground shipping is $8.95 and free at $75.',
     path: '/new-york.html',
     h1: 'Printing for New York State',
     kicker: 'New York',
-    body: `<p class="lede">Outside New York City and Long Island, the order still comes from the Hicksville press. There is no second shop upstate. Ground shipping is the same price as a city shipment.</p>
+    body: `<p class="lede">Outside New York City and Long Island, the order still comes from the Hicksville press. There is no second facility upstate. Ground shipping is the same price as a city shipment.</p>
 <h2>How the state is served</h2>
 <ul class="steps">
-  <li><strong>Long Island</strong><span>Nassau and Suffolk can pick up at 459 S Broadway, Hicksville, NY 11801, when the job is ready. That is the only pickup counter. <a href="/long-island.html">Long Island details</a>.</span></li>
+  <li><strong>Long Island</strong><span>Nassau and Suffolk can pick up at 459 S Broadway, Hicksville, NY 11801, when the job is ready. That is the only facility pickup. <a href="/long-island.html">Long Island details</a>.</span></li>
   <li><strong>New York City</strong><span>The five boroughs are shipped. There is no borough counter. <a href="/new-york-city.html">New York City details</a>.</span></li>
   <li><strong>Hudson Valley, Albany, Syracuse, Rochester, and Buffalo</strong><span>These orders ship ground. We do not run a truck to those cities. Faster shipping is $18.95 and is a carrier upgrade, not a local route.</span></li>
 </ul>
-<p>After New York, the same ground service is what reaches the rest of the United States. New York is the first place the press serves because the shop is here.</p>
-<p>Every New York place we spell out is on <a href="/new-york-places.html">the New York list</a>. Hicksville is the shop. The boroughs and the upstate regions ship from there.</p>
+<p>After New York, the same ground service is what reaches the rest of the United States. New York is the first place the press serves because the facility is here.</p>
+<p>Every New York place we spell out is on <a href="/new-york-places.html">the New York list</a>. Hicksville is the facility. The boroughs and the upstate regions ship from there.</p>
 <p><a class="button" href="/shop.html">See the products</a></p>`,
   }),
 )
@@ -1741,7 +1741,7 @@ for (const place of nyPlaces) {
       body: `<p class="lede">${esc(place.lede)}</p>
 <ul class="steps">${points}</ul>
 <p>Order from the <a href="/shop.html">product list</a>. Read the <a href="/policies.html">proof and reprint policy</a>. The shop phone is <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>.</p>
-<p><a href="/new-york-places.html">All New York places</a> · <a href="/hicksville.html">Hicksville shop</a> · <a href="/new-york-city.html">New York City</a> · <a href="/long-island.html">Long Island</a></p>`,
+<p><a href="/new-york-places.html">All New York places</a> · <a href="/hicksville.html">Hicksville facility</a> · <a href="/new-york-city.html">New York City</a> · <a href="/long-island.html">Long Island</a></p>`,
     }),
   )
 }
@@ -1785,7 +1785,7 @@ function hicksvilleHubPage() {
 <h2>How a Hicksville order works</h2>
 <ol class="steps">${process}</ol>
 <h2>Artwork and proofing</h2>
-<p>Upload a print-ready PDF, PNG, or JPG on the product page. Ask to hold for a proof, or print after the shop checks the file. A press error is reprinted. A mistake in the file is a new order. Read the <a href="/policies.html">proof and reprint policy</a>.</p>
+<p>Upload a print-ready PDF, PNG, or JPG on the product page. Ask to hold for a proof, or print after the facility checks the file. A press error is reprinted. A mistake in the file is a new order. Read the <a href="/policies.html">proof and reprint policy</a>.</p>
 <p>Useful guides: <a href="/guides/print-ready-pdf.html">print-ready PDF</a>, <a href="/guides/business-card-bleed.html">business card bleed</a>, <a href="/guides/brochure-folds.html">brochure folds</a>, <a href="/guides/banner-sizes.html">banner sizes</a>.</p>
 <h2>Nearby areas</h2>
 <p>${nearby}</p>
@@ -1847,16 +1847,16 @@ function nassauHubPage() {
     kicker: hub.kicker,
     schemas: [orgSchema()],
     body: `<p class="lede">${esc(hub.lede)}</p>
-<p>Business cards, brochures, flyers, signs, window graphics, packaging, labels, menus, and direct-mail pieces are printed at the Hicksville counter and available for Nassau pickup.</p>
+<p>Business cards, brochures, flyers, signs, window graphics, packaging, labels, menus, and direct-mail pieces are printed at the Hicksville facility and available for Nassau pickup.</p>
 <h2>Start with a Hicksville product page</h2>
 <div class="goal-grid">${hicksvilleHub.products
       .map((item) => `<a class="goal" href="${item.href}"><strong>${esc(item.name)}</strong><span>${esc(item.text)}</span></a>`)
       .join('')}</div>
 <h2>Pickup versus shipping</h2>
 <ul class="steps">
-  <li><strong>Drive to the shop</strong><span>Mineola, Garden City, Westbury, Bethpage, Hicksville, and nearby towns can collect at 459 S Broadway when the ticket is ready.</span></li>
+  <li><strong>Pickup at our Hicksville facility</strong><span>Mineola, Garden City, Westbury, Bethpage, Hicksville, and nearby towns can collect at 459 S Broadway when the ticket is ready.</span></li>
   <li><strong>Ship inside Nassau</strong><span>Ground is $8.95 and free at a $75 print total. Faster shipping is $18.95.</span></li>
-  <li><strong>No town-by-town shop</strong><span>There is one press. A separate thin page for every Nassau village would repeat the same service. Use this hub and the Hicksville product pages.</span></li>
+  <li><strong>One facility</strong><span>There is one printing facility. A separate thin page for every Nassau village would repeat the same service. Use this hub and the Hicksville product pages.</span></li>
 </ul>
 <h2>Industries we print for in Nassau</h2>
 <ul class="steps">${hicksvilleHub.industries
@@ -1876,11 +1876,11 @@ write(
   simplePage({
     title: 'New York Print Places | Stevdan Graphics',
     description:
-      'Hicksville is the shop. Nassau can pick up. Suffolk, New York City, and the rest of New York State are shipped from that press.',
+      'Hicksville is the printing facility. Nassau can pick up there. Suffolk, New York City, and the rest of New York State are shipped from that facility.',
     path: '/new-york-places.html',
     h1: 'New York places we print for',
     kicker: 'New York',
-    body: `<p class="lede">These pages are different because the service is different. Hicksville is the counter. Nassau can drive there. Everywhere else in New York is a shipment from that shop.</p>
+    body: `<p class="lede">These pages are different because the service is different. Hicksville is the facility. Nassau can drive there. Everywhere else in New York is a shipment from that facility.</p>
 <p><a href="/hicksville.html">Commercial printing in Hicksville</a> is the main local landing page. Product pages for Hicksville cards, brochures, signs, packaging, and direct mail live under that hub.</p>
 <div class="text-links answers-index">${placeLinks}<a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/new-york.html">New York State</a></div>`,
   }),
@@ -1915,7 +1915,7 @@ write(
     {
       title: "We'll Call You | Stevdan Graphics",
       description:
-        'Leave your number and Stevdan Graphics calls you back. A person rings you about paper, files, rush jobs, or orders. Or dial the shop now.',
+        'Leave your number and Stevdan Graphics calls you back. A person rings you about paper, files, rush jobs, or orders. Or dial the facility now.',
       path: '/call.html',
     },
     `<section class="call-page wrap">
@@ -1933,7 +1933,7 @@ write(
     </header>
     <div class="call-desk-body">
       <div class="call-desk-bubble">
-        <p>Why wait? We'll call you. Need a paper stock, a rush, a file check, or what's on press tonight? Leave your number. A person at Stevdan Graphics rings you in a minute. Send opens your email to the shop with your details.</p>
+        <p>Why wait? We'll call you. Need a paper stock, a rush, a file check, or what's on press tonight? Leave your number. A person at Stevdan Graphics rings you in a minute. Send opens your email to the facility with your details.</p>
       </div>
       <div class="call-desk-modes" role="group" aria-label="How to reach us">
         <a class="call-desk-mode" href="tel:${SHOP.phoneTel}">Call us now</a>
@@ -1969,7 +1969,7 @@ write(
     kicker: 'Policies',
     body: `<p class="lede">These are the rules for the file, a reprint, and payment.</p>
 <h2>File check</h2>
-<p>After you place the order, we check the file for size, bleed, and a cut path when the product needs one. If the file is not ready, we email you before it goes on press. This is not an online proof you approve in an account. The check is done by the shop.</p>
+<p>After you place the order, we check the file for size, bleed, and a cut path when the product needs one. If the file is not ready, we email you before it goes on press. This is not an online proof you approve in an account. The check is done by the facility.</p>
 <h2>Reprint</h2>
 <p>If the printed piece does not match the file because of a press error, we reprint it. If the file itself has the mistake, such as a wrong phone number, missing bleed, or type in the cut area, that reprint is a new order.</p>
 <h2>Who prints it</h2>
@@ -2524,7 +2524,7 @@ const indexable = [
   ['/', 'Print for Your Business | Stevdan Graphics', 'Shop business cards, brochures, signs, stickers, and packaging from Stevdan Graphics. See the piece, upload a file, and ship it in the United States.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
-  ['/order-status.html', 'Print Order Status | Stevdan Graphics', 'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the shop confirms the job. Orders ship nationwide.'],
+  ['/order-status.html', 'Print Order Status | Stevdan Graphics', 'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the facility confirms the job. Orders ship nationwide.'],
   ['/launch.html', 'What Is Available Now | Stevdan Graphics', 'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, and ship nationwide. Card billing is not connected yet.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
@@ -2533,8 +2533,8 @@ const indexable = [
   ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.'],
   ...trades.map((trade) => [`/${trade.slug}.html`, trade.title, trade.description]),
   ['/new-york-city.html', 'Commercial Printing for New York City | Stevdan Graphics', 'New York City commercial printing from Hicksville. No borough storefront. Cards, signs, menus, and packaging ship to all five boroughs.'],
-  ['/new-york.html', 'Printing for New York State | Stevdan Graphics', 'New York State print orders ship from Hicksville on Long Island. Pickup is only at that shop. Ground shipping is $8.95 and free at $75.'],
-  ['/new-york-places.html', 'New York Print Places | Stevdan Graphics', 'Hicksville is the shop. Nassau can pick up. Suffolk, New York City, and the rest of New York State are shipped from that press.'],
+  ['/new-york.html', 'Printing for New York State | Stevdan Graphics', 'New York State print orders ship from Hicksville on Long Island. Pickup at our Hicksville facility only. Ground shipping is $8.95 and free at $75.'],
+  ['/new-york-places.html', 'New York Print Places | Stevdan Graphics', 'Hicksville is the printing facility. Nassau can pick up there. Suffolk, New York City, and the rest of New York State are shipped from that facility.'],
   [hicksvilleHub.path, hicksvilleHub.title, hicksvilleHub.description],
   [nassauHub.path, nassauHub.title, nassauHub.description],
   ...hicksvilleProducts.map((page) => [page.path, page.title, page.description]),
@@ -2547,7 +2547,7 @@ const indexable = [
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
   ['/policies.html', 'Proof and Reprint Policy | Stevdan Graphics', 'Stevdan Graphics checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
   ['/corporate.html', 'Corporate Print Rep | Stevdan Graphics', 'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.'],
-  ['/call.html', "We'll Call You | Stevdan Graphics", 'Leave your number and Stevdan Graphics calls you back. A person rings you about paper, files, rush jobs, or orders. Or dial the shop now.'],
+  ['/call.html', "We'll Call You | Stevdan Graphics", 'Leave your number and Stevdan Graphics calls you back. A person rings you about paper, files, rush jobs, or orders. Or dial the facility now.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Graphics', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.'],
   ...answerRecords,
