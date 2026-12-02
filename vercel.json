@@ -6,6 +6,8 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "routes": [
+    { "src": "/kits", "dest": "/kits/index.html" },
+    { "src": "/kits/", "dest": "/kits/index.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "status": 404, "dest": "/404.html" }
   ]
