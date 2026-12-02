@@ -29,6 +29,8 @@ import {
   shopCategories,
   shopGoals,
 } from '../src/data/experience.js'
+import { productDepth } from '../src/data/product-depth.js'
+import { facilityExamples, permissionedCases } from '../src/data/cases.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const galleries = JSON.parse(readFileSync(join(root, 'src/data/galleries.json'), 'utf8'))
@@ -103,15 +105,15 @@ function galleryPhotos(slug, primary) {
 
 const pricedCovers = {
   'business-cards': ['business-cards', '/images/digital/business-cards.webp'],
-  postcards: ['thank-you', '/images/products/postcards.svg'],
-  'die-cut-postcards': ['sticker-diecut', '/images/products/die-cut-postcards.svg'],
+  postcards: ['thank-you', '/images/digital/gallery/thank-you-1.webp'],
+  'die-cut-postcards': ['sticker-diecut', '/images/digital/sticker-diecut.webp'],
   flyers: ['flyers', '/images/digital/flyers.webp'],
-  posters: ['tent-card', '/images/products/posters.svg'],
+  posters: ['tent-card', '/images/digital/tent-card.webp'],
   stickers: ['sticker-diecut', '/images/digital/sticker-diecut.webp'],
-  banners: ['door-hanger', '/images/products/banners.svg'],
+  banners: ['door-hanger', '/images/digital/door-hanger.webp'],
   stationery: ['letterheads', '/images/digital/letterheads.webp'],
-  'window-graphics': ['door-hanger', '/images/products/window-graphics.svg'],
-  packaging: ['folders', '/images/products/packaging.svg'],
+  'window-graphics': ['door-hanger', '/images/digital/gallery/door-hanger-2.webp'],
+  packaging: ['folders', '/images/digital/folders.webp'],
 }
 
 function productPhotos(slug) {
@@ -220,7 +222,7 @@ function productMenu() {
     <button type="button" data-mega aria-expanded="false" aria-controls="product-menu">Products</button>
     <div id="product-menu" class="mega-panel" hidden>
       ${columns}
-      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/index.html">Starter kits</a><a href="/industries.html">By industry</a><a href="/c/scarves.html">Scarves</a></div>
+      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/index.html">Starter kits</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">By industry</a><a href="/c/scarves.html">Scarves</a></div>
     </div>
   </div>`
 }
@@ -298,7 +300,7 @@ function footer() {
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
     <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/design.html">Design help</a><a href="/samples.html">Samples</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
-    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville.html">Hicksville facility</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
+    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/hicksville.html">Hicksville facility</a><a href="/nassau-county.html">Nassau County</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
@@ -640,11 +642,11 @@ function homePage() {
 <section class="wrap band" aria-labelledby="shop-heading">
   <h2 id="shop-heading">Shop by product</h2>
   <div class="shop-cards">${shopCategories.map(shopTile).join('')}</div>
-  <p class="band-foot"><a href="/shop.html">See the full catalog</a> · <a href="/industries.html">Shop by industry</a></p>
+  <p class="band-foot"><a href="/shop.html">See the full catalog</a> · <a href="/industries.html">Shop by industry</a> · <a href="/cases/index.html">Work examples</a></p>
 </section>
 <section class="wrap band" aria-labelledby="kit-heading">
   <h2 id="kit-heading">Industry starter kits</h2>
-  <p>These are labeled design examples you can rebuild with your art. They are not published customer case studies.</p>
+  <p>These are labeled design examples you can rebuild with your art. They are not published customer case studies. <a href="/cases/index.html">See facility work examples</a> or request permission to publish a finished job.</p>
   <div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
 </section>
 <section class="process" aria-labelledby="see-heading">
@@ -779,6 +781,27 @@ function productPage(product) {
   const finishNote = ['banners', 'posters', 'window-graphics', 'packaging'].includes(product.slug)
     ? ''
     : `<div class="material-tile"><strong>Square or rounded corners</strong><span>Rounded corners are cut after printing. Keep type out of the corners.</span></div>`
+  const depth = productDepth[product.slug]
+  const depthBlock = depth
+    ? `<section class="depth-band" aria-labelledby="depth-${product.slug}">
+    <h2 id="depth-${product.slug}">${esc(depth.headline)}</h2>
+    <div class="shop-cards finish-grid">${depth.compare
+      .map(
+        (item) => `<div class="shop-card depth-card">
+      <img src="${item.image}" alt="${esc(item.name)}" loading="lazy">
+      <strong>${esc(item.name)}</strong>
+      <span>${esc(item.text)}</span>
+    </div>`,
+      )
+      .join('')}</div>
+    <h3>Common uses</h3>
+    <ul class="steps">${depth.uses
+      .map(([name, text]) => `<li><strong>${esc(name)}</strong><span>${esc(text)}</span></li>`)
+      .join('')}</ul>
+    <h3>File tips</h3>
+    <ul class="steps">${depth.tips.map((tip) => `<li><span>${esc(tip)}</span></li>`).join('')}</ul>
+  </section>`
+    : ''
   const relatedKits = designExamples
     .filter((kit) => kit.products.some(([, href]) => href === path || href === `/${product.slug}.html`))
     .slice(0, 3)
@@ -859,6 +882,7 @@ function productPage(product) {
     <p>Compare what you can select on this product. <a href="/samples.html">Request samples</a> if you want to feel the stock first.</p>
     <div class="material-grid">${materialTiles}${finishNote}</div>
   </section>
+  ${depthBlock}
   ${copy}
   <dl class="specs">${specs}</dl>
   ${kitLinks}
@@ -1509,12 +1533,12 @@ write(
       <label><span>ZIP code</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
     </fieldset>
     <fieldset>
-      <legend>Payment, test phase</legend>
+      <legend>Payment</legend>
       <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery. Testing only. Pay when the order arrives.</span></label>
-      <label class="choice"><input type="radio" name="pay" value="card" disabled> Card. Next billing method.</label>
-      <label class="choice"><input type="radio" name="pay" value="apple" disabled> Apple Pay. Next billing method.</label>
-      <label class="choice"><input type="radio" name="pay" value="google" disabled> Google Pay. Next billing method.</label>
-      <p>Cash is removed when card, Apple Pay, and Google Pay are on.</p>
+      <label class="choice"><input type="radio" name="pay" value="card-test"> Card (browser test). No charge. Marks the ticket for card billing once Stripe is connected.</label>
+      <label class="choice"><input type="radio" name="pay" value="apple" disabled> Apple Pay. Connects with card billing.</label>
+      <label class="choice"><input type="radio" name="pay" value="google" disabled> Google Pay. Connects with card billing.</label>
+      <p id="pay-note" class="note">Card test mode saves the order without charging a card. Live card, Apple Pay, and Google Pay need a Stripe key on the host.</p>
     </fieldset>
     <p id="checkout-total" class="price" aria-live="polite"></p>
     <p id="checkout-due" class="note"></p>
@@ -1812,7 +1836,85 @@ write(
     kicker: 'Design examples',
     body: `<p class="lede">Each kit shows a common set of pieces for one kind of business. These are design examples, not published client projects.</p>
 <div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
-<p><a class="button" href="/shop.html">Shop all products</a> <a class="button ghost" href="/industries.html">Browse industries</a></p>`,
+<p><a class="button" href="/shop.html">Shop all products</a> <a class="button ghost" href="/cases/index.html">See work examples</a></p>`,
+  }),
+)
+
+function facilityExamplePage(example) {
+  const gallery = example.images
+    .map((src, index) => `<img src="${src}" alt="${esc(example.title)} photo ${index + 1}" loading="lazy">`)
+    .join('')
+  const products = example.products
+    .map(([name, href]) => `<a class="shop-card" href="${href}"><strong>${esc(name)}</strong><span>Order this product</span><em class="ready">Open</em></a>`)
+    .join('')
+  return simplePage({
+    title: `${example.title} | Stevdan Graphics`,
+    description: `${example.title}: facility example photos from Stevdan Graphics. Not a named client case study. Order matching products online.`,
+    path: `/cases/${example.slug}.html`,
+    h1: example.title,
+    kicker: example.label,
+    body: `<p class="lede">${esc(example.text)}</p>
+<p class="kit-disclaimer">This is a facility example. It is not a published customer case study. Customer stories appear only after written permission.</p>
+<div class="kit-hero-gallery">${gallery}</div>
+<h2>Order similar pieces</h2>
+<div class="shop-cards">${products}</div>
+<p class="actions"><a class="button buy" href="/cases/index.html">All work examples</a> <a class="button ghost" href="/cases/index.html#permission">Request case-study permission</a></p>`,
+  })
+}
+
+mkdirSync(join(root, 'cases'), { recursive: true })
+for (const example of facilityExamples) write(`cases/${example.slug}.html`, facilityExamplePage(example))
+const permissionedBlock = permissionedCases.length
+  ? `<div class="kit-grid">${permissionedCases
+      .map(
+        (item) => `<a class="kit-card" href="${item.href}">
+      <img src="${item.image}" alt="${esc(item.title)}" loading="lazy">
+      <p class="kicker">Permissioned case study</p>
+      <strong>${esc(item.title)}</strong>
+      <span>${esc(item.text)}</span>
+      <em>Read the story</em>
+    </a>`,
+      )
+      .join('')}</div>`
+  : `<p class="kit-disclaimer">No permissioned customer case studies are published yet. When a customer signs off, the story will appear here with their name and photos.</p>`
+write(
+  'cases/index.html',
+  simplePage({
+    title: 'Print Work Examples | Stevdan Graphics',
+    description:
+      'Facility print examples from Stevdan Graphics in Hicksville. Permissioned customer case studies publish only after written approval.',
+    path: '/cases/index.html',
+    h1: 'Work examples',
+    kicker: 'Portfolio pipeline',
+    body: `<p class="lede">Browse facility examples you can rebuild, or send permission to publish a finished job as a customer case study. We do not invent client stories.</p>
+<h2>Permissioned customer case studies</h2>
+${permissionedBlock}
+<h2>Facility examples</h2>
+<p>These photos show work from the press. They are labeled facility examples, not named client projects.</p>
+<div class="kit-grid">${facilityExamples
+      .map(
+        (item) => `<a class="kit-card" href="/cases/${item.slug}.html">
+      <img src="${item.image}" alt="${esc(item.title)}" loading="lazy">
+      <p class="kicker">${esc(item.label)}</p>
+      <strong>${esc(item.title)}</strong>
+      <span>${esc(item.text)}</span>
+      <em>View example</em>
+    </a>`,
+      )
+      .join('')}</div>
+<section id="permission" class="shop-path-block">
+  <h2>Request permission to publish a job</h2>
+  <p>Finished a print job with us and want it on the site? Send the job details. We only publish after you approve the wording and photos.</p>
+  <form id="case-permission-form" class="checkout">
+    <label><span>Name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    <label><span>Business name (optional)</span><input name="business" autocomplete="organization"></label>
+    <label><span>Order number or job description</span><textarea name="note" rows="4" required placeholder="What we printed, and whether we may show the photos"></textarea></label>
+    <button class="button" type="submit">Email permission request</button>
+  </form>
+</section>
+<p><a class="button ghost" href="/kits/index.html">Browse starter kits</a> <a class="button ghost" href="/shop.html">Shop products</a></p>`,
   }),
 )
 
@@ -2688,6 +2790,12 @@ const indexable = [
     `/kits/${kit.slug}.html`,
     `${kit.title} | Stevdan Graphics`,
     `${kit.title} for ${kit.business.toLowerCase()}. Labeled design example with products you can order from Stevdan Graphics online.`,
+  ]),
+  ['/cases/index.html', 'Print Work Examples | Stevdan Graphics', 'Facility print examples from Stevdan Graphics in Hicksville. Permissioned customer case studies publish only after written approval.'],
+  ...facilityExamples.map((item) => [
+    `/cases/${item.slug}.html`,
+    `${item.title} | Stevdan Graphics`,
+    `${item.title}: facility example photos from Stevdan Graphics. Not a named client case study. Order matching products online.`,
   ]),
   ...trades.map((trade) => [`/${trade.slug}.html`, trade.title, trade.description]),
   ['/new-york-city.html', 'Commercial Printing for New York City | Stevdan Graphics', 'New York City commercial printing from Hicksville. No borough storefront. Cards, signs, menus, and packaging ship to all five boroughs.'],

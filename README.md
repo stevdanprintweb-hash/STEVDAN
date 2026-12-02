@@ -26,7 +26,9 @@ Orders and accounts are stored in the browser today. Card billing is not connect
 - Homepage leads with product visuals, goals, and industry starter kits.
 - `/shop.html` organizes the catalog by product, goal, and industry.
 - `/kits/` holds labeled design-example starter kits (not published client case studies).
-- Product pages include a materials/finishes band tied to the builder options.
+- `/cases/` holds facility work examples plus a permission form for real customer case studies.
+- Top product pages include finish compares, use cases, and materials bands.
+- Checkout supports cash and a no-charge card test mode; proof approve/change stays in the browser until live proofs connect.
 
 ## SEO notes
 

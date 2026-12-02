@@ -569,7 +569,15 @@ function ticketMail(order, copy) {
   return `mailto:${EMAIL}?subject=${encodeURIComponent(`Print order ${order.id}`)}&body=${encodeURIComponent(lines.join('\n'))}`
 }
 
-function paymentCopy(method) {
+function paymentCopy(method, payment = 'cod') {
+  if (payment === 'card-test') {
+    return {
+      label: 'Card (browser test). No charge on this ticket.',
+      due: 'Card test · no charge',
+      ticket:
+        'This ticket is marked for card billing in test mode. No card was charged. Live Stripe billing is not connected on this host yet.',
+    }
+  }
   if (method === 'pickup') {
     return {
       label: 'Cash at pickup. Testing only. Pay when you collect the order.',
@@ -641,10 +649,13 @@ if (checkout) {
     return 'ground'
   }
 
+  const payMethod = () => (checkout.pay?.value === 'card-test' ? 'card-test' : 'cod')
+
   const paintTotal = () => {
     if (!readCart().length) return
     const method = shipMethod()
-    const copy = paymentCopy(method)
+    const payment = payMethod()
+    const copy = paymentCopy(method, payment)
     const goods = subtotal(readCart())
     const shipping = shipCost(goods, method)
     const due = goods + shipping
@@ -654,10 +665,25 @@ if (checkout) {
       input.required = !pickup
       input.disabled = pickup
     }
-    if (codLabel) codLabel.textContent = copy.label
-    checkout.querySelector('button').textContent = pickup ? 'Place cash at pickup order' : 'Place cash on delivery order'
+    if (codLabel && payment === 'cod') codLabel.textContent = copy.label
+    const payNote = document.querySelector('#pay-note')
+    if (payNote) {
+      payNote.textContent =
+        payment === 'card-test'
+          ? 'Card test mode saves the order without charging. Connect Stripe on the host for live card, Apple Pay, and Google Pay.'
+          : 'Card test mode saves the order without charging a card. Live card, Apple Pay, and Google Pay need a Stripe key on the host.'
+    }
+    checkout.querySelector('button').textContent =
+      payment === 'card-test'
+        ? 'Place card-test order'
+        : pickup
+          ? 'Place cash at pickup order'
+          : 'Place cash on delivery order'
     totalNode.textContent = `Print ${money(goods)} + shipping ${money(shipping)} = ${money(due)}`
-    dueNode.textContent = `${copy.due}: ${money(due)}. No card is charged.`
+    dueNode.textContent =
+      payment === 'card-test'
+        ? `${copy.due}. Print + shipping total ${money(due)}.`
+        : `${copy.due}: ${money(due)}. No card is charged.`
   }
   checkout.addEventListener('change', paintTotal)
   paintTotal()
@@ -689,8 +715,9 @@ if (checkout) {
       return
     }
     const data = new FormData(checkout)
-    if (data.get('pay') !== 'cod') {
-      errorNode.textContent = 'Cash on delivery is the test payment. Card billing is not on yet.'
+    const pay = String(data.get('pay') || 'cod')
+    if (pay !== 'cod' && pay !== 'card-test') {
+      errorNode.textContent = 'Choose cash on delivery or card test mode. Live card billing is not connected yet.'
       return
     }
     const customer = {
@@ -723,16 +750,36 @@ if (checkout) {
     }
     const goods = subtotal(current)
     const shipping = shipCost(goods, method)
+    const payment = pay === 'card-test' ? 'card-test' : 'cod'
     const order = {
       id: `SD-${Math.floor(100000 + Math.random() * 900000)}`,
       items: current,
       customer,
       method,
-      payment: 'cod',
-      paymentLabel: method === 'pickup' ? 'Cash at pickup' : 'Cash on delivery',
+      payment,
+      paymentLabel:
+        payment === 'card-test'
+          ? 'Card (browser test) · no charge'
+          : method === 'pickup'
+            ? 'Cash at pickup'
+            : 'Cash on delivery',
       shipping,
       total: Math.round((goods + shipping) * 100) / 100,
       placedAt: new Date().toISOString(),
+      proof: {
+        version: 1,
+        status: current.some((item) => /hold for a proof/i.test(item.proof || '')) ? 'hold' : 'page-check',
+        note: current.some((item) => /hold for a proof/i.test(item.proof || ''))
+          ? 'Hold for a proof before the run.'
+          : 'Customer checked the file on the product page.',
+        updatedAt: new Date().toISOString(),
+      },
+      status: {
+        saved: true,
+        proof: current.some((item) => /hold for a proof/i.test(item.proof || '')) ? 'waiting' : 'page-check',
+        printing: 'waiting',
+        shipped: 'waiting',
+      },
     }
     const button = checkout.querySelector('button')
     button.disabled = true
@@ -770,7 +817,8 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
       timeStyle: 'short',
       timeZone: 'America/New_York',
     }).format(new Date(order.placedAt))
-    const copy = paymentCopy(order.method)
+    const copy = paymentCopy(order.method, order.payment)
+    const proof = order.proof || { version: 1, status: 'page-check', note: 'Proof status is saved on this ticket.' }
     orderRoot.innerHTML = `<p class="kicker">Order placed</p>
       <p class="price">${esc(order.id)}</p>
       <p>Placed ${esc(when)} Eastern.</p>
@@ -783,6 +831,13 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
       <p>${esc(order.paymentLabel || 'Cash on delivery')}</p>
       <p>${esc(copy.ticket)}</p>
       <p class="price">${esc(copy.due)} ${money(order.total)}</p>
+      <h2>Proof</h2>
+      <p>Version ${esc(String(proof.version))} · ${esc(proof.note)}</p>
+      <p class="actions">
+        <button class="button ghost" type="button" data-proof-action="approve" data-order="${esc(order.id)}">Mark proof approved</button>
+        <button class="button ghost" type="button" data-proof-action="change" data-order="${esc(order.id)}">Request a change (v${esc(String(proof.version + 1))})</button>
+      </p>
+      <p id="proof-note" class="note" role="status">Proof actions stay in this browser until the facility connects live proof files.</p>
       <p>${
         order.email?.ok
           ? `Confirmation sent to ${esc(order.customer.email)}${order.email.shop === false ? '. The facility copy was not sent.' : ' and to the facility.'}`
@@ -864,19 +919,73 @@ function statusCard(order) {
     timeStyle: 'short',
     timeZone: 'America/New_York',
   }).format(new Date(order.placedAt))
+  const proof = order.proof || { version: 1, status: 'waiting', note: 'Waiting on the facility.' }
+  const proofDone = proof.status === 'approved' || proof.status === 'page-check'
+  const proofLabel =
+    proof.status === 'approved'
+      ? `Approved · v${proof.version}`
+      : proof.status === 'change'
+        ? `Change requested · next v${proof.version}`
+        : proof.status === 'hold'
+          ? `Hold for proof · v${proof.version}`
+          : proof.status === 'page-check'
+            ? `Checked on product page · v${proof.version}`
+            : `Waiting · v${proof.version}`
   return `<article class="line">
     <p class="kicker">${esc(order.id)}</p>
     <p>Saved ${esc(when)} Eastern. Support: <a href="mailto:${EMAIL}?subject=${encodeURIComponent(`Order ${order.id}`)}">email this order number</a> or call (646) 796-8947.</p>
     <ol class="status-rail">
       <li class="is-done"><strong>Order saved</strong><span>The ticket is in this browser.</span></li>
-      <li><strong>Proof</strong><span>Unmarked until the facility confirms the file.</span></li>
+      <li class="${proofDone ? 'is-done' : ''}"><strong>Proof</strong><span>${esc(proofLabel)}. ${esc(proof.note || '')}</span></li>
       <li><strong>Printing</strong><span>Unmarked until the facility starts the run.</span></li>
       <li><strong>Shipped</strong><span>Unmarked until a carrier update exists.</span></li>
     </ol>
+    <p class="actions">
+      <button class="button ghost" type="button" data-proof-action="approve" data-order="${esc(order.id)}">Mark proof approved</button>
+      <button class="button ghost" type="button" data-proof-action="change" data-order="${esc(order.id)}">Request a change</button>
+    </p>
     ${order.items.map(lineMarkup).join('')}
     <p class="price">${money(order.total)}</p>
     <p><button class="button ghost" type="button" data-reorder="${esc(order.id)}">Reorder this job</button></p>
   </article>`
+}
+
+function writeOrderHistory(orders) {
+  localStorage.setItem('stevdan-orders', JSON.stringify(orders.slice(0, 20)))
+  const latest = orders[0]
+  if (latest) {
+    const saved = JSON.stringify(latest)
+    sessionStorage.setItem(ORDER_KEY, saved)
+    localStorage.setItem(ORDER_KEY, saved)
+  }
+}
+
+function updateProof(orderId, action) {
+  const orders = savedOrders()
+  const index = orders.findIndex((item) => item.id === orderId)
+  if (index < 0) return null
+  const order = { ...orders[index] }
+  const version = Number(order.proof?.version || 1)
+  if (action === 'approve') {
+    order.proof = {
+      version,
+      status: 'approved',
+      note: 'Customer marked the proof approved in this browser.',
+      updatedAt: new Date().toISOString(),
+    }
+    order.status = { ...(order.status || {}), proof: 'approved' }
+  } else {
+    order.proof = {
+      version: version + 1,
+      status: 'change',
+      note: `Customer requested a change. Next proof version is v${version + 1}.`,
+      updatedAt: new Date().toISOString(),
+    }
+    order.status = { ...(order.status || {}), proof: 'change' }
+  }
+  orders[index] = order
+  writeOrderHistory(orders)
+  return order
 }
 
 const statusRoot = document.querySelector('#status-root')
@@ -1089,6 +1198,22 @@ function cartFromItems(items) {
 }
 
 document.addEventListener('click', (event) => {
+  const proofAction = event.target.closest('[data-proof-action]')
+  if (proofAction) {
+    const order = updateProof(proofAction.dataset.order, proofAction.dataset.proofAction)
+    const note = document.querySelector('#proof-note')
+    if (note && order?.proof) note.textContent = order.proof.note
+    if (statusRoot) {
+      const orders = savedOrders()
+      statusRoot.innerHTML = orders.length
+        ? orders.map(statusCard).join('')
+        : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a>.</p>'
+    }
+    if (orderRoot && order && window.location.pathname.endsWith('/order.html')) {
+      window.location.reload()
+    }
+    return
+  }
   const reorder = event.target.closest('[data-reorder]')
   if (reorder) {
     const order = savedOrders().find((item) => item.id === reorder.dataset.reorder)
@@ -1122,6 +1247,11 @@ document.querySelector('#design-form')?.addEventListener('submit', (event) => {
 document.querySelector('#sample-form')?.addEventListener('submit', (event) => {
   event.preventDefault()
   mailDesk(event.currentTarget, 'Material samples')
+})
+
+document.querySelector('#case-permission-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  mailDesk(event.currentTarget, 'Case study permission request')
 })
 
 document.querySelector('#quote-form')?.addEventListener('submit', (event) => {
