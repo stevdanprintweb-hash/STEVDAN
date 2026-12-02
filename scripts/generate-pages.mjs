@@ -611,22 +611,24 @@ function homePage() {
     `<section class="desire-hero" aria-label="Stevdan Graphics">
   <div class="desire-media" aria-hidden="true">
     <img class="desire-bg" src="/images/digital/business-cards.webp" alt="">
-    <div class="desire-collage">
+  </div>
+  <div class="desire-shell">
+    <div class="desire-copy">
+      <p class="brand-lockup">Stevdan Graphics</p>
+      <h1>Print that makes the business look finished.</h1>
+      <p class="lede">Cards, signs, labels, and packaging from our Hicksville facility. Upload the art, see the options, then pick up on Long Island or ship nationwide.</p>
+      <div class="actions">
+        <a class="button buy" href="/shop.html">Shop products</a>
+        <a class="button ghost" href="/kits/index.html">Browse starter kits</a>
+      </div>
+    </div>
+    <div class="desire-collage" aria-hidden="true">
       <img src="/images/digital/brochures.webp" alt="">
       <img src="/images/digital/flyers.webp" alt="">
       <img src="/images/digital/sticker-diecut.webp" alt="">
       <img src="/images/digital/menus.webp" alt="">
       <img src="/images/digital/folders.webp" alt="">
       <img src="/images/digital/door-hanger.webp" alt="">
-    </div>
-  </div>
-  <div class="desire-copy wrap">
-    <p class="brand-lockup">Stevdan Graphics</p>
-    <h1>Print that makes the business look finished.</h1>
-    <p class="lede">Cards, signs, labels, and packaging from our Hicksville facility. Upload the art, see the options, then pick up on Long Island or ship nationwide.</p>
-    <div class="actions">
-      <a class="button buy" href="/shop.html">Shop products</a>
-      <a class="button ghost" href="/kits/index.html">Browse starter kits</a>
     </div>
   </div>
 </section>
@@ -757,13 +759,17 @@ function productPage(product) {
           ? 'Soft look. Easier to write on.'
           : /gloss/i.test(stock.label)
             ? 'Brighter color. More reflection.'
-            : /vinyl|banner/i.test(stock.label)
-              ? 'Outdoor-ready with hem and grommets when ordered as a banner.'
-              : /film|clear/i.test(stock.label)
-                ? 'Shows the glass or surface through the print.'
-                : /kraft|uncoated/i.test(stock.label)
-                  ? 'Natural feel for packaging and tags.'
-                  : 'Choose this stock in the builder above.'
+            : /spot\s*uv|uv/i.test(stock.label)
+              ? 'Shine on a logo or line while the rest stays soft.'
+              : /32\s*pt|thick/i.test(stock.label)
+                ? 'A rigid card people notice in the hand.'
+                : /vinyl|banner/i.test(stock.label)
+                  ? 'Outdoor-ready with hem and grommets when ordered as a banner.'
+                  : /film|clear/i.test(stock.label)
+                    ? 'Shows the glass or surface through the print.'
+                    : /kraft|uncoated/i.test(stock.label)
+                      ? 'Natural feel for packaging and tags.'
+                      : 'Select this option in the builder above.'
       return `<div class="material-tile">
         <strong>${esc(stock.label)}</strong>
         <span>${esc(tip)}</span>
