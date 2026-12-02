@@ -958,6 +958,30 @@ rmSync(join(root, 'services.html'), { force: true })
 rmSync(join(root, 'quote.html'), { force: true })
 
 write('index.html', homePage())
+write(
+  '404.html',
+  shell(
+    {
+      title: 'Page Not Found | Stevdan Graphics',
+      description:
+        'That Stevdan Graphics page was not found. Shop products, open starter kits, or call the Hicksville printing facility.',
+      path: '/404.html',
+      robots: 'noindex, follow',
+    },
+    `<article class="wrap sheet">
+  <p class="kicker">404</p>
+  <h1>That page was not found</h1>
+  <p class="lede">The link may be old, or the page moved. Try the shop, a starter kit, the print blog, or call the Hicksville press.</p>
+  <p class="actions">
+    <a class="button buy" href="/shop.html">Shop products</a>
+    <a class="button ghost" href="/kits/index.html">Browse starter kits</a>
+    <a class="button ghost" href="/blog/index.html">Print blog</a>
+  </p>
+  <p><a href="/">Back to home</a> · <a href="/call.html">We'll call you</a> · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></p>
+</article>`,
+  ),
+)
+rmSync(join(publicDir, '404.html'), { force: true })
 for (const product of products) write(`${product.slug}.html`, productPage(product))
 for (const guide of guides) write(`guides/${guide.slug}.html`, guidePage(guide))
 
