@@ -319,7 +319,7 @@ export const products = [
     ],
     faqs: [
       ['Do you print window graphics?', 'Yes. Stevdan Prints lists custom window graphics, signage, banners, and posters.'],
-      ['Can I pick them up?', 'Yes. The shop is Stevdan Graphics, Inc. at 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947.'],
+      ['Can I pick them up?', 'Yes. Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947.'],
       ['What file should I upload?', 'A PDF or PNG at the panel size. Put the real window width and height in the notes.'],
     ],
   },
@@ -349,11 +349,11 @@ export const products = [
     ],
     copy: [
       'Custom packaging is listed with the Stevdan Prints print work, next to business cards, brochures, and corporate marketing materials.',
-      'Upload a dieline if you have one. If you do not, choose a mailer or a sleeve and put the measurements in the notes. The shop confirms the structure before printing.',
+      'Upload a dieline if you have one. If you do not, choose a mailer or a sleeve and put the measurements in the notes. The facility confirms the structure before printing.',
     ],
     faqs: [
       ['Do you print packaging?', 'Yes. The Google listing for Stevdan Prints includes custom packaging and corporate marketing materials.'],
-      ['Where is the shop?', 'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Phone (646) 796-8947.'],
+      ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Phone (646) 796-8947.'],
       ['Can I upload my own dieline?', 'Yes. PDF is the right file. Name the cut path Cut.'],
     ],
   },

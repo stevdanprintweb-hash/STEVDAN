@@ -417,7 +417,7 @@ if (builder) {
     priceNode.textContent = price.toFixed(2)
     if (shipEstimate) {
       const ground = price >= 75 ? 'Ground shipping is free on this item.' : 'Ground shipping is $8.95 on this item, and free when the print total reaches $75.'
-      shipEstimate.textContent = `${ground} Faster shipping is $18.95. Pickup in Hicksville is free.`
+      shipEstimate.textContent = `${ground} Faster shipping is $18.95. Pickup at our Hicksville facility is free.`
     }
   }
 
@@ -778,17 +778,17 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
       <h2>${order.method === 'pickup' ? 'Pickup' : 'Ship to'}</h2>
       <p>${esc(order.customer.name)}<br>${esc(order.customer.street)}<br>${esc(order.customer.city)}, ${esc(order.customer.state)} ${esc(order.customer.zip)}</p>
       <p>${esc(order.customer.email)} · ${esc(order.customer.phone)}</p>
-      <p>Delivery: ${order.method === 'faster' ? 'Faster' : order.method === 'ground' ? 'Ground' : 'Pickup at the shop'}, ${money(order.shipping)}</p>
+      <p>Delivery: ${order.method === 'faster' ? 'Faster' : order.method === 'ground' ? 'Ground' : 'Pickup at our Hicksville facility'}, ${money(order.shipping)}</p>
       <h2>Payment</h2>
       <p>${esc(order.paymentLabel || 'Cash on delivery')}</p>
       <p>${esc(copy.ticket)}</p>
       <p class="price">${esc(copy.due)} ${money(order.total)}</p>
       <p>${
         order.email?.ok
-          ? `Confirmation sent to ${esc(order.customer.email)}${order.email.shop === false ? '. The shop copy was not sent.' : ' and to the shop.'}`
+          ? `Confirmation sent to ${esc(order.customer.email)}${order.email.shop === false ? '. The facility copy was not sent.' : ' and to the facility.'}`
           : esc(order.email?.error || 'The confirmation email was not sent.')
       }</p>
-      ${order.email?.ok ? '' : `<p><a class="button" href="${ticketMail(order, copy)}">Send this ticket to the shop</a></p>`}
+      ${order.email?.ok ? '' : `<p><a class="button" href="${ticketMail(order, copy)}">Send this ticket to the facility</a></p>`}
       <p><button class="button ghost" type="button" data-reorder="${esc(order.id)}">Reorder this job</button></p>
       <p class="note">Reorder puts the same products and options in the cart. Upload the file again. The file is not stored in this browser.</p>`
   }
@@ -821,7 +821,7 @@ function submitCallForm(form, status) {
     if (status) status.textContent = 'Add a phone number so we can call you.'
     return
   }
-  if (status) status.textContent = 'Opening your email to the shop…'
+  if (status) status.textContent = 'Opening your email to the facility…'
   mailDesk(form, "We'll call you — callback request")
 }
 
@@ -869,8 +869,8 @@ function statusCard(order) {
     <p>Saved ${esc(when)} Eastern. Support: <a href="mailto:${EMAIL}?subject=${encodeURIComponent(`Order ${order.id}`)}">email this order number</a> or call (646) 796-8947.</p>
     <ol class="status-rail">
       <li class="is-done"><strong>Order saved</strong><span>The ticket is in this browser.</span></li>
-      <li><strong>Proof</strong><span>Unmarked until the shop confirms the file.</span></li>
-      <li><strong>Printing</strong><span>Unmarked until the shop starts the run.</span></li>
+      <li><strong>Proof</strong><span>Unmarked until the facility confirms the file.</span></li>
+      <li><strong>Printing</strong><span>Unmarked until the facility starts the run.</span></li>
       <li><strong>Shipped</strong><span>Unmarked until a carrier update exists.</span></li>
     </ol>
     ${order.items.map(lineMarkup).join('')}
