@@ -2561,7 +2561,7 @@ write(
 <h2>Who prints it</h2>
 <p>Stevdan Graphics, Inc. prints the work at 459 S Broadway, Hicksville, NY 11801, and ships it to U.S. addresses. The layouts on each product page are starting points. Your upload replaces them.</p>
 <h2>Payment and delivery</h2>
-<p>Cash on delivery, including cash at pickup, is the test payment. Card, Apple Pay, and Google Pay are next. Cash is removed when those billing methods are on. We email you when a shipped order leaves, or when a pickup order is ready.</p>
+<p>Pay by card through Stripe Checkout when <code>STRIPE_SECRET_KEY</code> is set on the host. Apple Pay and Google Pay appear inside Stripe Checkout when the Stripe account enables them. Cash on delivery and cash at pickup stay available. Stevdan pages never ask for a raw card number. We email you when a shipped order leaves, or when a pickup order is ready.</p>
 <p><a class="button" href="/shop.html">Order now</a></p>`,
   }),
 )
