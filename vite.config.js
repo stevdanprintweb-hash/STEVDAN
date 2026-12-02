@@ -15,32 +15,64 @@ function loadLocalEnv() {
   }
 }
 
+function jsonBody(req) {
+  return new Promise((resolve) => {
+    const chunks = []
+    req.on('data', (chunk) => chunks.push(chunk))
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString() || '{}'))
+      } catch {
+        resolve({})
+      }
+    })
+  })
+}
+
 function welcomeDev() {
   return {
     name: 'welcome-dev',
     configureServer(server) {
       loadLocalEnv()
-      server.middlewares.use('/api/welcome', (req, res) => {
+      server.middlewares.use('/api/welcome', async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405
           res.end(JSON.stringify({ sent: false }))
           return
         }
-        const chunks = []
-        req.on('data', (chunk) => chunks.push(chunk))
-        req.on('end', async () => {
-          let body = {}
-          try {
-            body = JSON.parse(Buffer.concat(chunks).toString() || '{}')
-          } catch {
-            body = {}
-          }
-          const { welcomeResult } = await import('./api/welcome.js')
-          const result = await welcomeResult(body, req.socket?.remoteAddress || '')
-          res.statusCode = result.status
-          res.setHeader('content-type', 'application/json')
-          res.end(JSON.stringify({ sent: result.sent, reason: result.reason || '' }))
-        })
+        const body = await jsonBody(req)
+        const { welcomeResult } = await import('./api/welcome.js')
+        const result = await welcomeResult(body, req.socket?.remoteAddress || '')
+        res.statusCode = result.status
+        res.setHeader('content-type', 'application/json')
+        res.end(JSON.stringify({ sent: result.sent, reason: result.reason || '' }))
+      })
+      server.middlewares.use('/api/checkout', async (req, res) => {
+        if (req.method !== 'POST') {
+          res.statusCode = 405
+          res.end(JSON.stringify({ ok: false }))
+          return
+        }
+        const body = await jsonBody(req)
+        const origin = `http://${req.headers.host || '127.0.0.1:5173'}`
+        const { checkoutResult } = await import('./api/checkout.js')
+        const result = await checkoutResult(body, origin)
+        res.statusCode = result.status
+        res.setHeader('content-type', 'application/json')
+        res.end(JSON.stringify(result))
+      })
+      server.middlewares.use('/api/proof', async (req, res) => {
+        if (req.method !== 'POST') {
+          res.statusCode = 405
+          res.end(JSON.stringify({ ok: false }))
+          return
+        }
+        const body = await jsonBody(req)
+        const { proofResult } = await import('./api/proof.js')
+        const result = await proofResult(body, req.socket?.remoteAddress || '')
+        res.statusCode = result.status
+        res.setHeader('content-type', 'application/json')
+        res.end(JSON.stringify(result))
       })
     },
   }
