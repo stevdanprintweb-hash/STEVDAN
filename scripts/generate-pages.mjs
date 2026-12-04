@@ -659,9 +659,9 @@ function homePage() {
   const faqs = homeFaqs()
   return shell(
     {
-      title: 'Print for Your Business | Stevdan Graphics',
+      title: 'Commercial Printing in Hicksville, NY | Stevdan Graphics',
       description:
-        'Shop business cards, brochures, signs, stickers, and packaging from Stevdan Graphics in Hicksville. Design or upload, then pick up on Long Island or ship nationwide.',
+        'Commercial printing in Hicksville, NY for business cards, brochures, banners, stickers, packaging, and signs. Order online for pickup or nationwide shipping.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
@@ -672,8 +672,8 @@ function homePage() {
   <div class="desire-shell">
     <div class="desire-copy">
       <p class="brand-lockup">Stevdan Graphics</p>
-      <h1>Business cards, signs, labels, and packaging you can order today.</h1>
-      <p class="lede">Product-first printing from our Hicksville facility. Upload the art, see size and stock options, then pick up on Long Island or ship nationwide.</p>
+      <h1>Commercial printing for business cards, signs, labels, and packaging.</h1>
+      <p class="lede">Order commercial printing from our Hicksville, NY facility. Upload artwork, compare stock and size options, then pick up on Long Island or ship nationwide.</p>
       <div class="actions">
         <a class="button buy" href="/shop.html">Shop products</a>
         <a class="button ghost" href="/cases/index.html">See customer work</a>
@@ -3137,7 +3137,7 @@ const indexable = [
   ['/digital-print.html', 'Digital Print and Stationery | Stevdan Graphics', 'Stevdan Graphics prints business stationery, stickers, books, tags, brochures, and event pieces. Send the artwork. We ship nationwide in the United States.'],
   ...digitalRecords,
   ...categoryRecords,
-  ['/', 'Print for Your Business | Stevdan Graphics', 'Shop business cards, brochures, signs, stickers, and packaging from Stevdan Graphics. See the piece, upload a file, and ship it in the United States.'],
+  ['/', 'Commercial Printing in Hicksville, NY | Stevdan Graphics', 'Commercial printing in Hicksville, NY for business cards, brochures, banners, stickers, packaging, and signs. Order online for pickup or nationwide shipping.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Graphics', `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`],

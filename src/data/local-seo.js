@@ -6,7 +6,7 @@ export const LOCAL_GEO = {
 }
 
 export const localPromise = {
-  headline: 'Hicksville’s clearest way to design, approve, and print professional business materials.',
+  headline: 'Commercial printing in Hicksville for business cards, signs, packaging, and direct mail.',
   support:
     'Business cards, brochures, signs, packaging, labels, menus, direct mail, and marketing kits for Long Island, New York City, and businesses nationwide.',
 }
@@ -14,9 +14,9 @@ export const localPromise = {
 export const hicksvilleHub = {
   slug: 'hicksville',
   path: '/hicksville.html',
-  title: 'Commercial Printing in Hicksville | Stevdan Graphics',
+  title: 'Commercial Printing in Hicksville, NY | Stevdan Graphics',
   description:
-    'Commercial printing at our Hicksville facility. Design or upload, approve a proof, then pick up locally or ship nationwide from Stevdan Graphics.',
+    'Commercial printing in Hicksville, NY for business cards, signs, packaging, menus, and direct mail. Pick up locally or ship nationwide from our facility.',
   h1: 'Commercial printing in Hicksville',
   kicker: 'Hicksville printing facility',
   lede: 'Hicksville’s clearest way to design, approve, and print professional business materials. Pickup at our Hicksville facility: 459 S Broadway, Hicksville, NY 11801.',
@@ -96,9 +96,9 @@ export const hicksvilleProducts = [
     slug: 'business-cards',
     path: '/hicksville/business-cards.html',
     productHref: '/business-cards.html',
-    title: 'Business Card Printing in Hicksville | Stevdan Graphics',
+    title: 'Business Card Printing Hicksville, NY | Stevdan Graphics',
     description:
-      'Business card printing in Hicksville, NY. Choose stock and quantity online, upload a file, then pick up at 459 S Broadway or ship the cards.',
+      'Business card printing in Hicksville, NY with matte, gloss, thick, and spot UV options. Upload your file, then pick up locally or ship nationwide.',
     h1: 'Business card printing in Hicksville',
     kicker: 'Hicksville business cards',
     lede: 'Order 3.5 × 2 in cards from the Hicksville press. Matte, gloss, thick stock, and spot UV are available. Pickup is free when the job is ready.',
@@ -134,9 +134,9 @@ export const hicksvilleProducts = [
     path: '/hicksville/brochures-flyers.html',
     productHref: '/flyers.html',
     secondaryHref: '/digital/brochures.html',
-    title: 'Brochure and Flyer Printing in Hicksville | Stevdan Graphics',
+    title: 'Flyer & Brochure Printing Hicksville | Stevdan Graphics',
     description:
-      'Brochure and flyer printing in Hicksville for Nassau businesses. Upload artwork, choose paper, then pick up locally or ship the finished stack.',
+      'Flyer and brochure printing in Hicksville for restaurants, agents, and local businesses. Upload artwork, choose paper, then pick up or ship.',
     h1: 'Brochure and flyer printing in Hicksville',
     kicker: 'Hicksville brochures and flyers',
     lede: 'Handout sheets and folded service pieces printed at the Hicksville facility for restaurants, agents, contractors, and retailers across Long Island.',
@@ -172,9 +172,9 @@ export const hicksvilleProducts = [
     path: '/hicksville/signs.html',
     productHref: '/banners.html',
     secondaryHref: '/window-graphics.html',
-    title: 'Sign and Banner Printing in Hicksville | Stevdan Graphics',
+    title: 'Banner & Sign Printing Hicksville | Stevdan Graphics',
     description:
-      'Signs, banners, and window graphics printed in Hicksville for storefronts and job sites. Hemmed vinyl, posters, and film with local pickup.',
+      'Banner and sign printing in Hicksville for storefronts, events, and job sites. Order vinyl banners, posters, and window graphics with local pickup.',
     h1: 'Signs, banners, and window graphics in Hicksville',
     kicker: 'Hicksville signs',
     lede: 'Vinyl banners with hem and grommets, posters, and window film for Nassau storefronts and Long Island job sites, printed at 459 S Broadway.',
@@ -210,9 +210,9 @@ export const hicksvilleProducts = [
     path: '/hicksville/packaging-labels.html',
     productHref: '/packaging.html',
     secondaryHref: '/stickers.html',
-    title: 'Packaging Labels in Hicksville | Stevdan Graphics',
+    title: 'Packaging & Label Printing Hicksville | Stevdan Graphics',
     description:
-      'Packaging, mailers, and label printing in Hicksville for Long Island brands. Send a dieline or measurements, then pick up or ship the run.',
+      'Packaging and label printing in Hicksville for retail and product brands. Send a dieline or measurements, then pick up locally or ship nationwide.',
     h1: 'Packaging and labels in Hicksville',
     kicker: 'Hicksville packaging',
     lede: 'Mailers, sleeves, and kiss-cut labels for product brands that want the piece printed on Long Island and picked up in Hicksville or shipped.',
@@ -247,9 +247,9 @@ export const hicksvilleProducts = [
     slug: 'direct-mail',
     path: '/hicksville/direct-mail.html',
     productHref: '/postcards.html',
-    title: 'Direct Mail Printing in Hicksville | Stevdan Graphics',
+    title: 'Direct Mail Printing Hicksville | Stevdan Graphics',
     description:
-      'Direct-mail postcard printing in Hicksville for Nassau and Long Island campaigns. Print the stack here, then mail it yourself or with your mail house.',
+      'Direct mail printing in Hicksville for postcard campaigns across Nassau and Long Island. Print the stack locally, then mail it with your list or mail house.',
     h1: 'Direct mail printing in Hicksville',
     kicker: 'Hicksville direct mail',
     lede: 'Print postcards and campaign pieces in Hicksville for local lists and neighborhood drops. Postage and USPS drop are separate from the print price.',
@@ -284,18 +284,18 @@ export const hicksvilleProducts = [
 
 export const nassauHub = {
   path: '/nassau-county.html',
-  title: 'Nassau County Commercial Printing | Stevdan Graphics',
+  title: 'Commercial Printing in Nassau County | Stevdan Graphics',
   description:
-    'Nassau County commercial printing from our Hicksville facility. Pickup locally or ship cards, signs, menus, packaging, and direct mail.',
+    'Commercial printing in Nassau County from our Hicksville facility. Order business cards, signs, menus, packaging, and direct mail for pickup or shipping.',
   h1: 'Commercial printing for Nassau County',
   kicker: 'Nassau County',
   lede: 'Hicksville is in Nassau County, so this is the county where the press sits. Garden City, Mineola, Hempstead, Levittown, and the rest of Nassau can choose pickup at our Hicksville facility or ship the job.',
 }
 
 export const longIslandHubExtra = {
-  title: 'Long Island Commercial Printing | Stevdan Graphics',
+  title: 'Commercial Printing on Long Island | Stevdan Graphics',
   description:
-    'Long Island commercial printing from Hicksville. Nassau pickup, Suffolk shipping, design help, and products for contractors, restaurants, and agents.',
+    'Commercial printing on Long Island from Hicksville, NY. Nassau pickup, Suffolk shipping, and custom print products for businesses, events, and retail brands.',
   h1: 'Commercial printing on Long Island',
   kicker: 'Long Island',
   lede: 'One press at 459 S Broadway, Hicksville, serves Nassau and Suffolk. Pickup at our Hicksville facility when you can drive there. Ship when the job needs to go east or off-island.',
