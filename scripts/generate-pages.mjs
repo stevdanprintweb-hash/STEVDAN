@@ -488,6 +488,102 @@ function digitalItems() {
   )
 }
 
+const nationwideProductContent = {
+  'business-cards': {
+    headline: 'Nationwide business card printing for sales teams and service businesses',
+    intro:
+      'Business cards stay one of the fastest nationwide reorders because the format is small, repeatable, and easy to ship. Teams use this page for owner cards, sales reps, front-desk staff, field technicians, and event handouts when they need a simple order path and clear stock choices.',
+    points: [
+      ['Common buyers', 'Contractors, consultants, restaurants, retail counters, medical offices, and corporate teams that need cards shipped to one or more U.S. locations.'],
+      ['What improves results', 'Choose a stock that matches the brand, keep the file bleed correct, and use rounded corners only when the layout leaves enough safe space.'],
+      ['Best support links', 'Compare finishes first, then use the file guides below before upload so the reorder path stays clean.'],
+    ],
+  },
+  postcards: {
+    headline: 'Nationwide postcard printing for mailers, leave-behinds, and promotions',
+    intro:
+      'Postcards work nationwide because they handle both local handouts and campaign mail pieces without changing the basic order flow. Buyers usually come here when they want a keepable format that travels easily, lands well in direct mail, and still works as a countertop piece.',
+    points: [
+      ['Common buyers', 'Real estate teams, restaurants, home-service companies, nonprofits, retail promotions, and event marketers mailing or handing out cards across the United States.'],
+      ['What improves results', 'Pick the size with postage and rack display in mind, keep fronts visually simple, and reserve the back for offer details or address areas.'],
+      ['Best support links', 'Use the postcard-size and USPS guides below before upload so the artwork and mailing plan agree.'],
+    ],
+  },
+  'die-cut-postcards': {
+    headline: 'Nationwide die-cut postcard printing for custom-shaped campaigns',
+    intro:
+      'Die-cut postcards help brands stand out when a standard rectangle will not carry the message well enough. Nationwide buyers use them for launches, promotions, and shaped leave-behinds that need both print clarity and a reliable cut path.',
+    points: [
+      ['Common buyers', 'Product launches, hospitality brands, event marketers, and agencies building memorable handouts or shaped mail pieces.'],
+      ['What improves results', 'Supply a clean cut path, keep type away from tight corners, and treat the shape as part of the message rather than decoration only.'],
+      ['Best support links', 'Review the dieline and cut-path answers below before upload so the shape is production-ready.'],
+    ],
+  },
+  flyers: {
+    headline: 'Nationwide flyer printing for campaigns, menus, and handouts',
+    intro:
+      'Flyers are often the fastest nationwide marketing piece to launch because they are flexible on quantity, simple to update, and easy to ship. This page fits short-run promotions, office handouts, menus, street-team drops, and sales leave-behinds that need pricing on one screen.',
+    points: [
+      ['Common buyers', 'Restaurants, events, schools, churches, contractors, and local or multi-location businesses promoting services or offers.'],
+      ['What improves results', 'Keep one clear call to action, choose the paper weight for how the flyer will be handled, and size it around racks, counters, or mailers.'],
+      ['Best support links', 'Use the flyer-size, paper-weight, and brochure-vs-flyer answers before uploading artwork.'],
+    ],
+  },
+  posters: {
+    headline: 'Nationwide poster printing for in-store displays and event signage',
+    intro:
+      'Posters give nationwide buyers a large-format option that still stays easy to order and ship. They work well for promotions, price lists, event schedules, branded interiors, and campaign graphics that need more presence than a flyer can deliver.',
+    points: [
+      ['Common buyers', 'Retail stores, salons, restaurants, schools, event planners, and business owners needing readable wall or window-adjacent graphics.'],
+      ['What improves results', 'Match the poster size to viewing distance, use fewer words at larger scale, and prepare files at proper resolution before upload.'],
+      ['Best support links', 'Review poster sizes, bleed, and resolution guidance so the artwork holds up when enlarged.'],
+    ],
+  },
+  stickers: {
+    headline: 'Nationwide sticker and label printing for products, promos, and packaging touchpoints',
+    intro:
+      'Stickers and labels are one of the strongest nationwide categories because they serve both product branding and promotional uses. Buyers come here for clear or white vinyl stickers, roll labels, transfer graphics, and short-run branded applications that need dependable file setup.',
+    points: [
+      ['Common buyers', 'Retail brands, events, product businesses, restaurants, artists, and service companies adding branded labels or giveaway stickers.'],
+      ['What improves results', 'Choose the material for the surface, keep artwork simple at small sizes, and confirm whether the piece is a sticker, a label, or a transfer graphic before ordering.'],
+      ['Best support links', 'Open the sticker-vs-label, white-vs-clear, and cut-style guides below to choose the right path.'],
+    ],
+  },
+  banners: {
+    headline: 'Nationwide banner printing for storefronts, job sites, and events',
+    intro:
+      'Vinyl banners are a high-intent nationwide product because buyers usually need fast visibility and clear specs. This page is built for storefront promotions, job-site signs, event entrances, church or school events, and temporary displays that need hemmed, grommeted vinyl.',
+    points: [
+      ['Common buyers', 'Contractors, schools, churches, event organizers, retail stores, and community groups needing durable signs shipped in the U.S.'],
+      ['What improves results', 'Choose the finished size around viewing distance, keep the headline short, and leave safe margins around grommets and hems.'],
+      ['Best support links', 'Use the banner-size, grommet, and file-resolution answers before upload so the finished sign reads clearly.'],
+    ],
+  },
+  stationery: {
+    headline: 'Nationwide stationery printing for branded office and client communication',
+    intro:
+      'Letterhead and related business stationery reinforce trust when proposals, invoices, welcome packets, or formal correspondence need a stronger brand signal. Nationwide buyers usually need a clean reorder path, dependable writing stock, and consistent layout across office materials.',
+    points: [
+      ['Common buyers', 'Professional services, healthcare offices, legal teams, nonprofits, schools, and established small businesses shipping paperwork or presentation materials.'],
+      ['What improves results', 'Keep margins generous, use a stock that writes well, and make sure logos and contact details stay sharp in print.'],
+      ['Best support links', 'Open the writing-paper and file-setup answers below before upload to avoid avoidable reprints.'],
+    ],
+  },
+}
+
+function nationwideProductSection(product) {
+  const detail = nationwideProductContent[product.slug]
+  if (!detail) return ''
+  return `<section class="proof-band" aria-labelledby="nationwide-${product.slug}">
+    <h2 id="nationwide-${product.slug}">${esc(detail.headline)}</h2>
+    <p>${esc(detail.intro)}</p>
+    <ul class="steps">${detail.points
+      .map(([name, text]) => `<li><strong>${esc(name)}</strong><span>${esc(text)}</span></li>`)
+      .join('')}</ul>
+    <p><a href="/nationwide-printing.html">Nationwide commercial printing</a> · <a href="/shipping.html">Shipping and delivery</a> · <a href="/how-it-works.html">How ordering works</a></p>
+  </section>`
+}
+
 function digitalBlurb(item) {
   let description = `Stevdan Graphics prints ${item.name.toLowerCase()}. ${item.text} Send your artwork. We ship nationwide in the United States.`
   if (description.length < 120) description = `${description} Tell us the size and quantity with the file.`
@@ -1021,6 +1117,7 @@ function productPage(product) {
       <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
     </ul>
   </section>
+  ${nationwideProductSection(product)}
   ${copy}
   <dl class="specs">${specs}</dl>
   ${kitLinks}
