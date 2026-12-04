@@ -536,8 +536,4 @@ export const shopNav = [
   ['/c/marketing.html', 'Marketing'],
   ['/c/signs.html', 'Signs'],
   ['/c/stickers.html', 'Stickers'],
-  ['/c/tags.html', 'Tags'],
-  ['/c/books.html', 'Books'],
-  ['/c/scarves.html', 'Scarves'],
-  ['/c/more.html', 'More'],
 ]
