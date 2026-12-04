@@ -39,6 +39,8 @@ const galleries = JSON.parse(readFileSync(join(root, 'src/data/galleries.json'),
 let educationCache
 const guideDir = join(root, 'guides')
 const publicDir = join(root, 'public')
+const allowedRootProducts = new Set(['business-cards', 'postcards', 'die-cut-postcards', 'flyers', 'posters', 'stickers', 'banners', 'stationery'])
+const noindexRootProducts = new Set(['window-graphics', 'packaging'])
 
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (char) => ({
@@ -201,30 +203,22 @@ function productMenu() {
       ['/business-cards.html', 'Business cards'],
       ['/digital/letterheads.html', 'Letterhead'],
       ['/digital/envelopes.html', 'Envelopes'],
-      ['/c/books.html', 'Forms and books'],
     ]],
     ['Marketing', [
       ['/flyers.html', 'Flyers'],
       ['/digital/brochures.html', 'Brochures'],
       ['/postcards.html', 'Postcards'],
-      ['/digital/menus.html', 'Menus'],
       ['/digital/catalogues.html', 'Booklets'],
     ]],
     ['Signs and displays', [
       ['/banners.html', 'Banners'],
-      ['/window-graphics.html', 'Window graphics'],
       ['/posters.html', 'Posters'],
     ]],
-    ['Packaging and labels', [
+    ['Stickers and labels', [
       ['/stickers.html', 'Stickers'],
-      ['/c/tags.html', 'Hang tags'],
-      ['/packaging.html', 'Mailers and boxes'],
-      ['/digital/folders.html', 'Folders'],
-    ]],
-    ['Direct mail', [
-      ['/postcards.html', 'Postcards'],
-      ['/digital/letterheads.html', 'Letters'],
-      ['/flyers.html', 'Self-mailer sheets'],
+      ['/digital/sticker-paper.html', 'Paper labels'],
+      ['/digital/sticker-roll.html', 'Roll labels'],
+      ['/digital/sticker-uv-dtf.html', 'DTF transfers'],
     ]],
   ]
   const columns = groups
@@ -237,7 +231,7 @@ function productMenu() {
     <button type="button" data-mega aria-expanded="false" aria-controls="product-menu">Products</button>
     <div id="product-menu" class="mega-panel" hidden>
       ${columns}
-      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">By industry</a><a href="/c/scarves.html">Scarves</a></div>
+      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">By industry</a></div>
     </div>
   </div>`
 }
@@ -452,6 +446,7 @@ function write(path, html) {
 
 function storeCards() {
   return products
+    .filter((product) => allowedRootProducts.has(product.slug))
     .map((product) => {
       const { low } = range(product)
       const haystack = `${product.name} ${product.blurb} ${product.slug} ${product.h1} ready-to-order priced`.toLowerCase()
@@ -474,7 +469,7 @@ function digitalCard() {
         <span class="shot"><img src="/images/digital/business-cards.webp" alt="Business cards printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>Digital print</strong>
-          <span>Stationery, stickers, books, tags, brochures, and event pieces.</span>
+          <span>Marketing materials, stationery, stickers, and labels.</span>
           <span class="buy">Order</span>
         </span>
       </a>`
@@ -501,6 +496,7 @@ function digitalBlurb(item) {
 
 const digitalRecords = []
 function writeDigitalProducts() {
+  rmSync(join(root, 'digital'), { recursive: true, force: true })
   mkdirSync(join(root, 'digital'), { recursive: true })
   for (const item of digitalItems()) {
     const path = `/digital/${item.slug}.html`
@@ -661,7 +657,7 @@ function homePage() {
     {
       title: 'Commercial Printing in Hicksville, NY | Stevdan Graphics',
       description:
-        'Commercial printing in Hicksville, NY for business cards, brochures, banners, stickers, packaging, and signs. Order online for pickup or nationwide shipping.',
+        'Commercial printing in Hicksville, NY for business cards, brochures, banners, stickers, stationery, and signs. Order online for pickup or nationwide shipping.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
@@ -672,7 +668,7 @@ function homePage() {
   <div class="desire-shell">
     <div class="desire-copy">
       <p class="brand-lockup">Stevdan Graphics</p>
-      <h1>Commercial printing for business cards, signs, labels, and packaging.</h1>
+      <h1>Commercial printing for business cards, signs, labels, and stationery.</h1>
       <p class="lede">Order commercial printing from our Hicksville, NY facility. Upload artwork, compare stock and size options, then pick up on Long Island or ship nationwide.</p>
       <div class="actions">
         <a class="button buy" href="/shop.html">Shop products</a>
@@ -942,6 +938,7 @@ function productPage(product) {
       title: product.title,
       description: product.description,
       path,
+      robots: noindexRootProducts.has(product.slug) ? 'noindex, follow' : 'index, follow',
       schemas: [crumb.schema, offer, faqSchema(product.faqs)],
     },
     `${crumb.html}
@@ -1017,7 +1014,7 @@ function productPage(product) {
   ${kitLinks}
   <h2>Related products</h2>
   <div class="shop-cards related-grid">${products
-    .filter((item) => item.slug !== product.slug)
+    .filter((item) => item.slug !== product.slug && allowedRootProducts.has(item.slug))
     .slice(0, 4)
     .map((item) => {
       const { low } = range(item)
@@ -1128,6 +1125,7 @@ mkdirSync(guideDir, { recursive: true })
 mkdirSync(publicDir, { recursive: true })
 rmSync(join(root, 'services.html'), { force: true })
 rmSync(join(root, 'quote.html'), { force: true })
+rmSync(join(root, 'c'), { recursive: true, force: true })
 
 write('index.html', homePage())
 write(
@@ -1234,9 +1232,9 @@ writeDigitalProducts()
 write(
   'digital-print.html',
   simplePage({
-    title: 'Digital Print and Stationery | Stevdan Graphics',
+    title: 'Marketing Materials and Stationery | Stevdan Graphics',
     description:
-      'Stevdan Graphics prints business stationery, stickers, books, tags, brochures, and event pieces. Send the artwork. We ship nationwide in the United States.',
+      'Stevdan Graphics prints marketing materials, labels, stickers, brochures, booklets, and business stationery. Send the artwork. We ship nationwide.',
     path: '/digital-print.html',
     h1: 'Digital print and stationery',
     kicker: 'Digital',
@@ -1251,6 +1249,7 @@ write(
     description:
       'Stevdan Graphics prints head scarves, neck scarves, and twill scarves on stretch crepe, silk sensation, or poly cotton. Send your artwork. We ship nationwide.',
     path: '/scarves.html',
+    robots: 'noindex, follow',
     h1: 'Custom head, neck, and twill scarves',
     kicker: 'Scarves',
     schemas: [
@@ -3043,53 +3042,37 @@ const menuCategories = [
     slug: 'cards',
     h1: 'Business cards',
     title: 'Business Cards | Stevdan Graphics',
-    description: 'Choose a business card, postcard, die-cut card, or thank-you card. Each card has its own page. Stevdan Graphics ships nationwide.',
+    description: 'Choose a business card, postcard, or die-cut postcard with nationwide shipping, file upload, and print options tailored to each card product page.',
     note: 'Choose the card, then order that one.',
     items: [
       fromProduct('business-cards', '/images/digital/business-cards.webp'),
       fromProduct('postcards'),
       fromProduct('die-cut-postcards'),
-      fromDigital('thank-you.webp'),
     ],
   },
   {
     slug: 'stationery',
     h1: 'Stationery',
     title: 'Business Stationery | Stevdan Graphics',
-    description: 'Letterheads, envelopes, folders, notepads, notebooks, certificates, and calendars. Pick one, then order it. Stevdan Graphics ships nationwide.',
+    description: 'Letterheads and envelopes for business stationery, with nationwide shipping and product pages built for office ordering, branding, and repeat runs.',
     note: 'Choose the stationery piece, then order that one.',
-    items: [
-      fromDigital('letterheads.webp'),
-      fromDigital('envelopes.webp'),
-      fromDigital('folders.webp'),
-      fromDigital('notepads.webp'),
-      fromDigital('notebooks.webp'),
-      fromDigital('binding.webp'),
-      fromDigital('certificates.webp'),
-      fromDigital('calendars.webp'),
-      fromProduct('stationery'),
-    ],
+    items: [fromDigital('letterheads.webp'), fromDigital('envelopes.webp'), fromProduct('stationery')],
   },
   {
     slug: 'marketing',
     h1: 'Marketing print',
     title: 'Flyers and Brochures | Stevdan Graphics',
-    description: 'Flyers, brochures, booklets, catalogues, and menu cards. Choose one product, then order it. Stevdan Graphics ships nationwide.',
+    description: 'Flyers, brochures, and booklets with nationwide shipping, file upload, and product pages for campaigns, handouts, menus, and sales material.',
     note: 'Choose the piece, then order that one.',
-    items: [
-      fromProduct('flyers', '/images/digital/flyers.webp'),
-      fromDigital('brochures.webp'),
-      fromDigital('catalogues.webp'),
-      fromDigital('menus.webp'),
-    ],
+    items: [fromProduct('flyers', '/images/digital/flyers.webp'), fromDigital('brochures.webp'), fromDigital('catalogues.webp')],
   },
   {
     slug: 'signs',
     h1: 'Signs and displays',
     title: 'Signs and Displays | Stevdan Graphics',
-    description: 'Posters, banners, and window graphics. Choose the sign, then order that one. Stevdan Graphics ships nationwide in the United States.',
+    description: 'Posters and banners with nationwide shipping, file upload, and product pages for storefront signs, events, promotions, and large-format display work.',
     note: 'Choose the sign, then order that one.',
-    items: [fromProduct('posters'), fromProduct('banners'), fromProduct('window-graphics')],
+    items: [fromProduct('posters'), fromProduct('banners')],
   },
   {
     slug: 'stickers',
@@ -3100,57 +3083,6 @@ const menuCategories = [
     items: [
       fromProduct('stickers', '/images/digital/sticker-diecut.webp'),
       ...['sticker-print-cut.webp', 'sticker-uv-dtf.webp', 'sticker-paper.webp', 'sticker-clear.webp', 'sticker-white-pvc.webp', 'sticker-white-ink.webp', 'sticker-epoxy.webp', 'sticker-windshield.webp', 'sticker-stencil.webp', 'sticker-foil.webp', 'sticker-metal.webp', 'sticker-emboss.webp', 'sticker-helmet.webp', 'sticker-hologram.webp', 'sticker-kraft.webp', 'sticker-roll.webp'].map(fromDigital),
-    ],
-  },
-  {
-    slug: 'tags',
-    h1: 'Hang tags',
-    title: 'Hang Tags | Stevdan Graphics',
-    description: 'Shape-cut, folded, kraft, and translucent hang tags. Choose the tag, then order that one. Stevdan Graphics ships nationwide.',
-    note: 'Choose the tag, then order that one.',
-    items: ['tag-shape.webp', 'tag-folded.webp', 'tag-kraft.webp', 'tag-translucent.webp'].map(fromDigital),
-  },
-  {
-    slug: 'books',
-    h1: 'Vouchers and books',
-    title: 'Vouchers and Books | Stevdan Graphics',
-    description: 'Invoice books, vouchers, petty cash books, purchase orders, and delivery books. Choose one, then order it. Stevdan ships nationwide.',
-    note: 'Choose the book, then order that one.',
-    items: ['book-invoice.webp', 'book-payment.webp', 'book-receipt.webp', 'book-petty.webp', 'book-lpo.webp', 'book-delivery.webp'].map(fromDigital),
-  },
-  {
-    slug: 'scarves',
-    h1: 'Scarves',
-    title: 'Custom Scarves | Stevdan Graphics',
-    description: 'Head scarves, neck scarves, twill scarves, and a personalized scarf. Choose one, then order it. Stevdan Graphics ships nationwide.',
-    note: 'Choose the scarf, then order that one.',
-    items: [
-      fromScarf('head', 'Head scarf', 'head-main.webp', 'Worn over the head and shoulders. Set sizes or a size you specify.'),
-      fromScarf('neck', 'Neck scarf', 'neck-silk.webp', 'Worn at the neck or as a headband. Set sizes or a custom size.'),
-      fromScarf('twill', 'Twill scarf', 'twill-1.webp', 'A narrow scarf for a bag, wrist, ponytail, or shoe.'),
-      fromScarf('personalized', 'Personalized scarf', 'personalized.webp', 'Your artwork, on the scarf type, fabric, and size you choose.'),
-    ],
-  },
-  {
-    slug: 'more',
-    h1: 'More print',
-    title: 'Seals, Mats, and Promotions | Stevdan Graphics',
-    description: 'Stamps, seals, car mats, table mats, door hangers, tent cards, and disc printing. Choose one, then order it. We ship nationwide.',
-    note: 'Choose the piece, then order that one.',
-    items: [
-      fromDigital('stamp-self-ink.webp'),
-      fromDigital('seal-wax.webp'),
-      fromDigital('seal-emboss.webp'),
-      fromDigital('car-mat.webp'),
-      fromDigital('table-mat.webp'),
-      fromDigital('compliment.webp'),
-      fromDigital('coupons.webp'),
-      fromDigital('scratch.webp'),
-      fromDigital('door-hanger.webp'),
-      fromDigital('tent-card.webp'),
-      fromDigital('cd.webp'),
-      fromDigital('cd-cover.webp'),
-      fromProduct('packaging'),
     ],
   },
 ]
@@ -3179,12 +3111,11 @@ const categoryRecords = menuCategories.map((category) => {
 })
 
 const indexable = [
-  ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, window graphics, and packaging. Stevdan Graphics ships nationwide.'],
-  ['/scarves.html', 'Custom Scarf Printing | Stevdan Graphics', 'Stevdan Graphics prints head scarves, neck scarves, and twill scarves on stretch crepe, silk sensation, or poly cotton. Send your artwork. We ship nationwide.'],
-  ['/digital-print.html', 'Digital Print and Stationery | Stevdan Graphics', 'Stevdan Graphics prints business stationery, stickers, books, tags, brochures, and event pieces. Send the artwork. We ship nationwide in the United States.'],
+  ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, brochures, and stationery from Stevdan Graphics. We ship nationwide.'],
+  ['/digital-print.html', 'Marketing Materials and Stationery | Stevdan Graphics', 'Stevdan Graphics prints marketing materials, labels, stickers, brochures, booklets, and business stationery. Send the artwork. We ship nationwide.'],
   ...digitalRecords,
   ...categoryRecords,
-  ['/', 'Commercial Printing in Hicksville, NY | Stevdan Graphics', 'Commercial printing in Hicksville, NY for business cards, brochures, banners, stickers, packaging, and signs. Order online for pickup or nationwide shipping.'],
+  ['/', 'Commercial Printing in Hicksville, NY | Stevdan Graphics', 'Commercial printing in Hicksville, NY for business cards, brochures, banners, stickers, stationery, and signs. Order online for pickup or nationwide shipping.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Graphics', `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`],
@@ -3219,7 +3150,7 @@ const indexable = [
   ...nyPlaces
     .filter((place) => place.seoIndex !== false && place.slug !== 'hicksville' && place.slug !== 'nassau-county')
     .map((place) => [`/${place.slug}.html`, place.title, place.description]),
-  ...products.map((product) => [`/${product.slug}.html`, product.title, product.description]),
+  ...products.filter((product) => allowedRootProducts.has(product.slug)).map((product) => [`/${product.slug}.html`, product.title, product.description]),
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],

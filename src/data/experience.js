@@ -22,10 +22,10 @@ export const shopGoals = [
     image: '/images/digital/door-hanger.webp',
   },
   {
-    href: '/packaging.html',
-    name: 'Package the product',
-    text: 'Mailers, labels, and matching cards.',
-    image: '/images/digital/folders.webp',
+    href: '/stickers.html',
+    name: 'Label the product',
+    text: 'Custom stickers, labels, and packaging seals.',
+    image: '/images/digital/sticker-diecut.webp',
   },
   {
     href: '/postcards.html',
@@ -78,10 +78,10 @@ export const shopCategories = [
     ready: 'Priced online',
   },
   {
-    href: '/packaging.html',
-    name: 'Packaging',
-    text: 'Mailers, sleeves, and branded inserts.',
-    image: '/images/digital/folders.webp',
+    href: '/stationery.html',
+    name: 'Letterhead',
+    text: 'Business stationery for quotes and office use.',
+    image: '/images/digital/letterheads.webp',
     ready: 'Priced online',
   },
   {
@@ -92,10 +92,10 @@ export const shopCategories = [
     ready: 'Priced online',
   },
   {
-    href: '/window-graphics.html',
-    name: 'Window graphics',
-    text: 'Clear film or white vinyl for glass.',
-    image: '/images/digital/gallery/door-hanger-2.webp',
+    href: '/digital/catalogues.html',
+    name: 'Booklets',
+    text: 'Multi-page booklets and catalogues.',
+    image: '/images/digital/catalogues.webp',
     ready: 'Priced online',
   },
 ]
@@ -124,12 +124,6 @@ export const materialCompares = [
     name: 'Clear vinyl',
     text: 'The surface shows through the printed art.',
     image: '/images/digital/sticker-clear.webp',
-  },
-  {
-    href: '/digital/tag-kraft.html',
-    name: 'Kraft tags',
-    text: 'Natural board for hang tags and packaging.',
-    image: '/images/digital/tag-kraft.webp',
   },
   {
     href: '/banners.html',
