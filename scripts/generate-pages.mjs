@@ -700,6 +700,20 @@ function homePage() {
   <div class="shop-cards">${shopCategories.map(shopTile).join('')}</div>
   <p class="band-foot"><a href="/shop.html">See the full catalog</a> · <a href="/compare/index.html">Compare stocks and sizes</a> · <a href="/industries.html">Shop by industry</a> · <a href="/cases/index.html">Work examples</a> · <a href="/proofing.html">Proofing</a> · <a href="/reviews.html">Reviews</a></p>
 </section>
+<section class="wrap band" aria-labelledby="learn-heading">
+  <h2 id="learn-heading">Popular buying guides before you order</h2>
+  <p>Use these guides and Q&amp;A pages to choose the right size, material, and file setup before you upload artwork.</p>
+  <div class="text-links">
+    <a href="/guides/business-card-bleed.html">Business card bleed and file size</a>
+    <a href="/guides/postcard-sizes.html">Postcard sizes for USPS mail</a>
+    <a href="/guides/banner-sizes.html">Banner size guide</a>
+    <a href="/guides/brochure-folds.html">Brochure folds and panel layout</a>
+    <a href="/compare/matte-vs-gloss-business-cards.html">Matte vs gloss business cards</a>
+    <a href="/compare/white-vs-clear-vinyl-stickers.html">White vs clear vinyl stickers</a>
+    <a href="/answers/index.html">Printing questions and answers</a>
+    <a href="/education/index.html">Print education library</a>
+  </div>
+</section>
 <section class="wrap band" aria-labelledby="work-heading">
   <h2 id="work-heading">Customer work</h2>
   <p>Facility examples show real press output from Hicksville. We do not invent named case studies or fake customer photos. Permissioned stories publish only after written approval.</p>
@@ -779,6 +793,33 @@ function faqHtml(faqs) {
     .join('')}</div>`
 }
 
+const productAnswerMap = {
+  'business-cards': [
+    'us-business-card-size',
+    'best-paper-for-business-cards',
+    'rounded-corner-business-cards',
+    'do-business-cards-ship-nationwide',
+  ],
+  postcards: [
+    'postcard-size-for-usps',
+    'does-5x7-mail-as-postcard',
+    'postcard-thickness-limit',
+    'do-postcards-ship-nationwide',
+  ],
+  flyers: ['standard-flyer-size', 'flyer-vs-brochure', 'flyer-paper-weight', 'do-flyers-ship-nationwide'],
+  posters: ['poster-sizes', 'poster-resolution', 'satin-vs-gloss-poster', 'poster-shipped-in-a-tube'],
+  stickers: ['what-is-kiss-cut', 'clear-vinyl-stickers', 'sticker-sizes', 'do-stickers-ship-nationwide'],
+  banners: ['what-is-13-oz-vinyl', 'are-grommets-included', 'common-banner-sizes', 'do-banners-ship-nationwide'],
+  stationery: ['what-paper-for-letterhead', 'what-is-uncoated-writing-paper', 'which-addresses-can-you-ship-to'],
+  'window-graphics': [
+    'what-is-window-film',
+    'clear-or-white-window-vinyl',
+    'size-a-window-graphic',
+    'do-window-graphics-ship',
+  ],
+  packaging: ['file-for-custom-packaging', 'what-is-a-dieline', 'mailer-vs-sleeve', 'does-packaging-ship-nationwide'],
+}
+
 function productPage(product) {
   const path = `/${product.slug}.html`
   const { low, high } = range(product)
@@ -806,6 +847,11 @@ function productPage(product) {
     .map((slug) => guides.find((guide) => guide.slug === slug))
     .filter(Boolean)
     .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
+    .join('')
+  const quickAnswers = (productAnswerMap[product.slug] || [])
+    .map((slug) => answers.find(([answerSlug]) => answerSlug === slug))
+    .filter(Boolean)
+    .map(([slug, question]) => `<a href="/answers/${slug}.html">${esc(question)}</a>`)
     .join('')
   const offer = {
     '@context': 'https://schema.org',
@@ -985,6 +1031,7 @@ function productPage(product) {
     .join('')}</div>
   <h2>Questions about ${esc(product.name.toLowerCase())}</h2>
   ${faqHtml(product.faqs)}
+  ${quickAnswers ? `<h2>Quick answers buyers ask</h2><div class="text-links">${quickAnswers}<a href="/answers/">More printing answers</a></div>` : ''}
   <h2>File guides</h2>
   <div class="text-links">${related}</div>
   ${
