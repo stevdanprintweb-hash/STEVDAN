@@ -133,6 +133,16 @@ function jsonLd(data) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
 }
 
+function normalizePublicPath(path) {
+  if (path === '/index.html') return '/'
+  if (path.endsWith('/index.html')) return `${path.slice(0, -'index.html'.length)}`
+  return path
+}
+
+function normalizeHtmlPaths(html) {
+  return html.replace(/\/(answers|blog|cases|compare|education|kits)\/index\.html/g, '/$1/')
+}
+
 function head({
   title,
   description,
@@ -143,7 +153,7 @@ function head({
   ogType = 'website',
   imageAlt = SITE_NAME,
 }) {
-  const url = `${SITE}${path}`
+  const url = `${SITE}${normalizePublicPath(path)}`
   const imageUrl = image.startsWith('http') ? image : `${SITE}${image}`
   return `<!DOCTYPE html>
 <html lang="en-US">
@@ -158,9 +168,12 @@ function head({
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:type" content="${esc(ogType)}">
+  <meta property="og:site_name" content="${esc(SITE_NAME)}">
   <meta property="og:image" content="${esc(imageUrl)}">
   <meta property="og:image:alt" content="${esc(imageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(imageUrl)}">
   <meta name="twitter:image:alt" content="${esc(imageAlt)}">
   <meta property="og:locale" content="en_US">
@@ -310,7 +323,7 @@ function footer() {
 }
 
 function shell(page, body) {
-  return `${head(page)}
+  return `${head({ ...page, schemas: [...(page.schemas || []), webPageSchema(page)] })}
 <body>
 ${header()}
 <main id="main">
@@ -337,7 +350,7 @@ function crumbs(items) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: `${SITE}${item.path}`,
+      item: `${SITE}${normalizePublicPath(item.path)}`,
     })),
   }
   return { html: `<nav class="crumbs" aria-label="Breadcrumb">${visual}</nav>`, schema }
@@ -417,10 +430,24 @@ function homeFaqs() {
   ]
 }
 
+function webPageSchema(page) {
+  const publicPath = normalizePublicPath(page.path)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: page.title,
+    description: page.description,
+    url: `${SITE}${publicPath}`,
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE },
+    about: { '@type': 'PrintShop', name: SITE_NAME, url: SITE },
+    inLanguage: 'en-US',
+  }
+}
+
 function write(path, html) {
   const file = join(root, path)
   mkdirSync(dirname(file), { recursive: true })
-  writeFileSync(file, html)
+  writeFileSync(file, normalizeHtmlPaths(html))
 }
 
 function storeCards() {
@@ -1411,6 +1438,7 @@ write(
     description:
       'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the facility confirms the job. Orders ship nationwide.',
     path: '/order-status.html',
+    robots: 'noindex, follow',
     h1: 'Order status',
     kicker: 'Orders',
     body: `<p class="lede">This page shows orders saved in this browser. It does not yet follow an order across phones or computers. Press, proof, and carrier steps stay unmarked until the facility confirms them.</p>
@@ -1445,6 +1473,7 @@ write(
     description:
       'Shot list for facility, product, staff, finishing, packaging, and pickup photography. A brief for building the Stevdan Graphics asset library — not fake photos.',
     path: '/photo-brief.html',
+    robots: 'noindex, follow',
     h1: 'Photography brief',
     kicker: 'Asset library',
     body: `<p class="lede">This page is a production brief for real photography. It is not a gallery of invented customer jobs. Use it when shooting the facility and finished product library.</p>
@@ -1492,6 +1521,7 @@ write(
     description:
       'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, pay by card when Stripe is connected, and ship nationwide.',
     path: '/launch.html',
+    robots: 'noindex, follow',
     h1: 'What is available now',
     kicker: 'Launch status',
     body: `<p class="lede">Stevdan Graphics prints in New York and ships nationwide. This page says what the site can do today, and what still needs a live key or cloud database on the host.</p>
@@ -3110,10 +3140,7 @@ const indexable = [
   ['/', 'Print for Your Business | Stevdan Graphics', 'Shop business cards, brochures, signs, stickers, and packaging from Stevdan Graphics. See the piece, upload a file, and ship it in the United States.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
-  ['/order-status.html', 'Print Order Status | Stevdan Graphics', 'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the facility confirms the job. Orders ship nationwide.'],
-  ['/launch.html', 'What Is Available Now | Stevdan Graphics', 'See what you can do on Stevdan Graphics today and what comes next. Shop, upload artwork, pay by card when Stripe is connected, and ship nationwide.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Graphics', `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`],
-  ['/photo-brief.html', 'Photography Brief for Print Assets | Stevdan Graphics', 'Shot list for facility, product, staff, finishing, packaging, and pickup photography. A brief for building the Stevdan Graphics asset library — not fake photos.'],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. See which products each press supports and what ships from Hicksville.'],
@@ -3171,10 +3198,11 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable
     .map(([path]) => {
       const edu = educationRecords.find((item) => item[0] === path)
+      const publicPath = normalizePublicPath(path)
       const imageXml = edu
         ? `\n    <image:image><image:loc>${SITE}${edu[3]}</image:loc><image:title>${esc(edu[1])}</image:title><image:caption>${esc(edu[4])}</image:caption></image:image>`
         : ''
-      return `  <url><loc>${SITE}${path === '/' ? '/' : path}</loc><lastmod>${sitemapDay}</lastmod>${imageXml}</url>`
+      return `  <url><loc>${SITE}${publicPath}</loc><lastmod>${sitemapDay}</lastmod>${imageXml}</url>`
     })
     .join('\n')}\n</urlset>\n`,
 )
@@ -3183,7 +3211,7 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${educationRecords
     .map(
       ([path, title, , image, imageAlt]) =>
-        `  <url><loc>${SITE}${path}</loc><image:image><image:loc>${SITE}${image}</image:loc><image:title>${esc(title)}</image:title><image:caption>${esc(imageAlt)}</image:caption></image:image></url>`,
+        `  <url><loc>${SITE}${normalizePublicPath(path)}</loc><image:image><image:loc>${SITE}${image}</image:loc><image:title>${esc(title)}</image:title><image:caption>${esc(imageAlt)}</image:caption></image:image></url>`,
     )
     .join('\n')}\n</urlset>\n`,
 )
