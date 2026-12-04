@@ -22,9 +22,9 @@ export const products = [
     slug: 'business-cards',
     name: 'Business cards',
     h1: 'Business card printing, shipped nationwide',
-    title: 'Business Cards, Ships Nationwide | Stevdan Graphics',
+    title: 'Business Card Printing | Stevdan Graphics',
     description:
-      'Order business card printing and ship nationwide. Choose a design or upload your file, then pick the stock and quantity.',
+      'Order custom business card printing online. Choose matte, gloss, thick, or spot UV cards, upload your file, and ship or pick up in Hicksville.',
     blurb: '3.5 × 2 in cards with a design on the page or your own file.',
     color: '#1d4e89',
     sizes: [
@@ -57,9 +57,9 @@ export const products = [
     slug: 'postcards',
     name: 'Postcards',
     h1: 'Postcard printing, shipped nationwide',
-    title: 'Postcards, Ships Nationwide | Stevdan Graphics',
+    title: 'Postcard Printing | Stevdan Graphics',
     description:
-      'Order postcard printing online. Choose 4 × 6 or 5 × 7, use a design or upload your file, then ship the finished cards in the U.S.',
+      'Order custom postcard printing online in 4 × 6 or 5 × 7 sizes. Upload your file or start with a layout, then ship nationwide or pick up locally.',
     blurb: '4 × 6 and 5 × 7 postcards, including a size that can qualify for USPS card postage.',
     color: '#c4310c',
     sizes: [
@@ -91,9 +91,9 @@ export const products = [
     slug: 'die-cut-postcards',
     name: 'Die-cut postcards',
     h1: 'Die-cut postcard printing, shipped nationwide',
-    title: 'Die-Cut Postcards, Ships Nationwide | Stevdan Graphics',
+    title: 'Die-Cut Postcard Printing | Stevdan Graphics',
     description:
-      'Order die-cut postcard printing. Upload a file with a cut path, or start from a layout, then ship the finished cards in the U.S.',
+      'Order die-cut postcard printing with a custom shape. Upload a file with a cut path or start from a layout, then ship nationwide or pick up locally.',
     blurb: 'A custom outline. Put the cut on its own path named Cut.',
     color: '#9d2458',
     sizes: [
@@ -125,9 +125,9 @@ export const products = [
     slug: 'flyers',
     name: 'Flyers',
     h1: 'Flyer printing, shipped nationwide',
-    title: 'Flyers, Ships Nationwide | Stevdan Graphics',
+    title: 'Flyer Printing | Stevdan Graphics',
     description:
-      'Order flyer printing online. Choose half-letter or letter size, start from a design or upload your file, and ship them in the U.S.',
+      'Order custom flyer printing online in half-letter or letter size. Upload your file or start from a layout, then ship nationwide or pick up locally.',
     blurb: 'Half-letter and letter flyers for an event, a menu, or a sale.',
     color: '#0f6e56',
     sizes: [
@@ -159,9 +159,9 @@ export const products = [
     slug: 'posters',
     name: 'Posters',
     h1: 'Poster printing, shipped nationwide',
-    title: 'Posters, Ships Nationwide | Stevdan Graphics',
+    title: 'Poster Printing | Stevdan Graphics',
     description:
-      'Order poster printing in 18 × 24 or 24 × 36 in. Upload a large file or start from a layout, then ship the poster in the U.S.',
+      'Order custom poster printing in 18 × 24 or 24 × 36 sizes. Upload a large file or start from a layout, then ship nationwide or pick up locally.',
     blurb: '18 × 24 and 24 × 36 in posters, priced by size and quantity.',
     color: '#8a6408',
     sizes: [
@@ -193,9 +193,9 @@ export const products = [
     slug: 'stickers',
     name: 'Stickers',
     h1: 'Sticker printing, shipped nationwide',
-    title: 'Stickers, Ships Nationwide | Stevdan Graphics',
+    title: 'Sticker Printing | Stevdan Graphics',
     description:
-      'Order sticker printing online. Choose 2 × 2 or 3 × 3 in, upload art or use a layout, and ship kiss-cut stickers in the U.S.',
+      'Order custom sticker printing online on white or clear vinyl. Upload artwork for kiss-cut stickers, then ship nationwide or pick up in Hicksville.',
     blurb: 'Kiss-cut stickers at 2 × 2 or 3 × 3 in.',
     color: '#0c7c86',
     sizes: [
@@ -227,9 +227,9 @@ export const products = [
     slug: 'banners',
     name: 'Banners',
     h1: 'Banner printing, shipped nationwide',
-    title: 'Banners, Ships Nationwide | Stevdan Graphics',
+    title: 'Vinyl Banner Printing | Stevdan Graphics',
     description:
-      'Order vinyl banner printing in 2 × 4 or 3 × 6 ft. Upload a wide file or start from a layout, and ship the banner in the U.S.',
+      'Order vinyl banner printing in 2 × 4 or 3 × 6 sizes with hems and grommets. Upload your file, then ship nationwide or pick up in Hicksville.',
     blurb: '2 × 4 ft and 3 × 6 ft vinyl banners with hems and grommets.',
     color: '#3f4d22',
     sizes: [
@@ -260,9 +260,9 @@ export const products = [
     slug: 'stationery',
     name: 'Stationery',
     h1: 'Stationery printing, shipped nationwide',
-    title: 'Stationery, Ships Nationwide | Stevdan Graphics',
+    title: 'Letterhead Printing | Stevdan Graphics',
     description:
-      'Order stationery printing for letterhead. Choose a layout or upload your own file, then we print it and ship it in the U.S.',
+      'Order custom letterhead printing online on business writing paper. Upload your file or start from a layout, then ship nationwide or pick up locally.',
     blurb: 'Letterhead on 8.5 × 11 in, with a layout or your file.',
     color: '#5c4a3a',
     sizes: [
@@ -293,9 +293,9 @@ export const products = [
     slug: 'window-graphics',
     name: 'Window graphics',
     h1: 'Window graphics, shipped nationwide',
-    title: 'Window Graphics, Ships Nationwide | Stevdan Graphics',
+    title: 'Window Graphic Printing | Stevdan Graphics',
     description:
-      'Order custom window graphics and ship them nationwide. Upload the art or start from a layout for storefront film and vinyl.',
+      'Order custom window graphic printing for storefront glass. Upload artwork for clear film or white vinyl, then ship nationwide or pick up locally.',
     blurb: 'Storefront and window graphics, printed for the glass.',
     color: '#243b8f',
     sizes: [
@@ -327,9 +327,9 @@ export const products = [
     slug: 'packaging',
     name: 'Packaging',
     h1: 'Custom packaging, shipped nationwide',
-    title: 'Custom Packaging, Ships Nationwide | Stevdan Graphics',
+    title: 'Custom Packaging Printing | Stevdan Graphics',
     description:
-      'Order custom packaging and ship nationwide. Upload a dieline or start from a layout for mailers, sleeves, and branded boxes.',
+      'Order custom packaging printing for mailers, sleeves, and branded boxes. Upload a dieline or measurements, then ship nationwide or pick up locally.',
     blurb: 'Custom packaging and corporate marketing pieces.',
     color: '#6b3f1f',
     sizes: [

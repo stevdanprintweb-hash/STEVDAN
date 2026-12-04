@@ -4,9 +4,9 @@ export const nyPlaces = [
   {
     slug: 'hicksville',
     seoIndex: true,
-    title: 'Hicksville Printing Facility | Stevdan Graphics',
+    title: 'Printing Facility in Hicksville, NY | Stevdan Graphics',
     description:
-      'The Stevdan Graphics printing facility is at 459 S Broadway, Hicksville, NY 11801. Pickup at our Hicksville facility is free when the job is ready. Cards, banners, and signs are printed here.',
+      'Our printing facility in Hicksville, NY is at 459 S Broadway. Pick up business cards, banners, signs, and other commercial print orders when ready.',
     h1: 'The Hicksville printing facility',
     kicker: 'Hicksville',
     lede: 'This is the Stevdan printing facility. The building is at 459 S Broadway, Hicksville, NY 11801. ZIP code 11801. Pickup at our Hicksville facility is free when the job is ready. Every other New York order is printed in this facility and then shipped.',
@@ -20,9 +20,9 @@ export const nyPlaces = [
   {
     slug: 'nassau-county',
     seoIndex: true,
-    title: 'Nassau County Printing | Stevdan Graphics',
+    title: 'Commercial Printing in Nassau County | Stevdan Graphics',
     description:
-      'Nassau County printing is done at the Hicksville facility. Garden City, Mineola, Hempstead, and Levittown can pick up there or have the job shipped.',
+      'Commercial printing in Nassau County from our Hicksville facility. Garden City, Mineola, Hempstead, and Levittown can pick up locally or have jobs shipped.',
     h1: 'Printing for Nassau County',
     kicker: 'Nassau County',
     lede: 'Hicksville is in Nassau County, so this is the county where the press actually sits. A Nassau order can be picked up at 459 S Broadway or shipped to the business.',
@@ -36,9 +36,9 @@ export const nyPlaces = [
   {
     slug: 'suffolk-county',
     seoIndex: true,
-    title: 'Suffolk County Printing | Stevdan Graphics',
+    title: 'Commercial Printing in Suffolk County | Stevdan Graphics',
     description:
-      'Suffolk County orders are printed in Hicksville and shipped east. Pickup means driving to Nassau. There is no Suffolk facility.',
+      'Commercial printing in Suffolk County ships from our Hicksville facility. Order banners, cards, menus, and signs for delivery across Long Island.',
     h1: 'Printing for Suffolk County',
     kicker: 'Suffolk County',
     lede: 'Suffolk is the eastern half of Long Island. The press is west of here, in Hicksville. Most Suffolk jobs ship. Pickup means driving to Nassau.',
@@ -52,9 +52,9 @@ export const nyPlaces = [
   {
     slug: 'queens',
     seoIndex: true,
-    title: 'Queens Printing from Hicksville | Stevdan Graphics',
+    title: 'Commercial Printing for Queens, NY | Stevdan Graphics',
     description:
-      'Queens is the closest New York City borough to the Hicksville press. Orders still ship unless you drive to 459 S Broadway for pickup.',
+      'Commercial printing for Queens, NY from our Hicksville facility. Order cards, menus, posters, and window graphics for shipping or optional pickup.',
     h1: 'Printing for Queens',
     kicker: 'Queens',
     lede: 'Queens shares a border with Nassau, so it is the closest borough to the facility. That does not make it a same-day bicycle delivery. The piece is printed in Hicksville and shipped, or you pick it up.',
@@ -68,9 +68,9 @@ export const nyPlaces = [
   {
     slug: 'brooklyn',
     seoIndex: true,
-    title: 'Brooklyn Printing from Hicksville | Stevdan Graphics',
+    title: 'Commercial Printing for Brooklyn, NY | Stevdan Graphics',
     description:
-      'Brooklyn print jobs are made in Hicksville and shipped to Brooklyn. There is no Brooklyn facility. Ground shipping is $8.95 and free at $75.',
+      'Commercial printing for Brooklyn, NY from Hicksville. Order cards, menus, banners, and window graphics with ground shipping or facility pickup.',
     h1: 'Printing for Brooklyn',
     kicker: 'Brooklyn',
     lede: 'Brooklyn orders are printed on Long Island and shipped across the borough line. There is no Stevdan press in Williamsburg, Downtown Brooklyn, or Flatbush.',
@@ -84,9 +84,9 @@ export const nyPlaces = [
   {
     slug: 'manhattan',
     seoIndex: true,
-    title: 'Manhattan Printing from Hicksville | Stevdan Graphics',
+    title: 'Commercial Printing for Manhattan, NY | Stevdan Graphics',
     description:
-      'Manhattan print jobs ship from the Hicksville facility. There is no Manhattan store and no same-day courier. Cards, menus, and banners go by carrier.',
+      'Commercial printing for Manhattan, NY from Hicksville. Order business cards, menus, banners, and window film for shipping or pickup on Long Island.',
     h1: 'Printing for Manhattan',
     kicker: 'Manhattan',
     lede: 'A Manhattan order is not picked up in Midtown. It is printed in Hicksville and shipped to the building. We do not run a same-day courier in the borough.',
