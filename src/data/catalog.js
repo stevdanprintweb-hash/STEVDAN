@@ -45,7 +45,8 @@ export const products = [
     ],
     copy: [
       'Business card printing at STEVDAN starts with a finished size of 3.5 × 2 inches. Choose one of three press layouts and type your details, or upload a print-ready file.',
-      'The price on this page is the print price for the quantity and stock you select. Shipping is added in the order, and ground shipping is free at $75.',
+      'This page is built for small businesses, contractors, salons, agents, restaurants, and office teams that need custom business cards without waiting on a quote. The price updates as you choose stock, sides, corners, and quantity.',
+      'The price on this page is the print price for the quantity and stock you select. Shipping is added in the order, and ground shipping is free at $75. If you are local, you can also pick the cards up in Hicksville.',
     ],
     faqs: [
       ['Can I upload my own business card design?', 'Yes. Upload a PDF, PNG, or JPG. A card file with bleed is 3.75 × 2.25 in. You can also start from a layout on this page.'],
@@ -79,6 +80,7 @@ export const products = [
     ],
     copy: [
       'Postcard printing is sold in two finished sizes. A 4 × 6 card matches the USPS First-Class Mail card maximum of 4.25 in high by 6 in long. A 5 × 7 card is a large mailer and does not qualify for postcard postage.',
+      'Use postcards for real-estate drops, grand openings, restaurant offers, event reminders, and handout cards that need more room than a business card. Front and back printing lets the offer live on one side while the details live on the other.',
       'Thickness matters. Card-price mail must be from 0.007 to 0.016 inch thick. If you need that postage, say so in the order notes and we will confirm the stock before printing.',
     ],
     faqs: [
@@ -147,6 +149,7 @@ export const products = [
     ],
     copy: [
       'Flyer printing covers a half-letter handout and a full letter sheet. Pick a layout or upload the file, then set the quantity. The price updates before you add the job.',
+      'These flyers work for restaurant specials, contractor leave-behinds, local campaigns, listing sheets, event handouts, and retail counter pieces. When you need more panels than a flat sheet can hold, use the brochure path linked from this page.',
       'Use 0.125 in bleed and keep headlines inside a 0.25 in margin. Thin text on a photo is hard to read in print, so check contrast before you upload.',
     ],
     faqs: [
@@ -215,6 +218,7 @@ export const products = [
     ],
     copy: [
       'Sticker printing here is a kiss-cut square on white or clear vinyl. The cut is the square you select. Extend the artwork slightly past that square so the edge stays filled.',
+      'Use these stickers for product labels, packaging seals, giveaways, promo handouts, jars, bags, and short-run brand applications that need a clean peel-and-apply finish.',
       'For a shape that is not a square, use the order notes and upload a PDF with a path named Cut. The price shown is for the square sizes.',
     ],
     faqs: [
@@ -248,6 +252,7 @@ export const products = [
     ],
     copy: [
       'Banner printing is 13 oz vinyl with a hem and grommets. A 2 × 4 ft banner is the smaller size. 3 × 6 ft is the larger one. Keep type 1 in inside the edge so the hem does not cut through letters.',
+      'This page fits contractor site banners, storefront promotions, church and school events, grand openings, and trade or festival signage that has to read from a distance and ship anywhere in the U.S.',
       'Upload a PDF or a wide JPG. 100 pixels per inch at full size is enough for a banner people see from a few feet away.',
     ],
     faqs: [
@@ -315,6 +320,7 @@ export const products = [
     ],
     copy: [
       'Window graphics ship nationwide: custom film and vinyl for storefront glass, plus signage and posters.',
+      'Use them for store hours, temporary promotions, privacy bands, salon branding, office logos, and seasonal offers that need to install directly on the glass instead of behind it.',
       'Upload the artwork or start from a layout. Ground shipping is $8.95, and free when the print total is $75 or more.',
     ],
     faqs: [
@@ -349,6 +355,7 @@ export const products = [
     ],
     copy: [
       'Custom packaging sits next to cards, brochures, and labels so a brand can match the box, the sticker, and the insert.',
+      'Use this page for mailer boxes, sleeves, branded inserts, launch kits, retail sets, and repeat runs that need the packaging and the supporting print pieces to look like one system.',
       'Upload a dieline if you have one. If you do not, choose a mailer or a sleeve and put the measurements in the notes. The facility confirms the structure before printing.',
     ],
     faqs: [
