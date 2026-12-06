@@ -239,10 +239,10 @@ function productMenu() {
 
 function header() {
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="promise">Ships nationwide · Free ground shipping at $75 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></div>
+<div class="promise">Nationwide online print store · Free U.S. ground shipping at $75 · Order from anywhere in the United States · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></div>
 <header class="mast">
   <div class="bar">
-    <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Your vision. Our print.</small></span></a>
+    <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Nationwide commercial printing</small></span></a>
     <nav id="site-nav" aria-label="Shop">${productMenu()}<a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
     <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
@@ -766,44 +766,61 @@ function homePage() {
   <div class="desire-shell">
     <div class="desire-copy">
       <p class="brand-lockup">Stevdan Graphics</p>
-      <h1>Nationwide commercial printing for marketing materials, signs, stickers, and stationery.</h1>
-      <p class="lede">Order from our Hicksville, NY facility with nationwide U.S. shipping, live product pricing, file upload, and focused print options for business cards, brochures, labels, posters, banners, and stationery.</p>
+      <h1>Order print online. Ship anywhere in the U.S.</h1>
+      <p class="lede">A focused nationwide print store for business cards, brochures, stickers, stationery, posters, and banners — with live pricing, file upload, and shipping from Hicksville, NY.</p>
       <div class="actions">
-        <a class="button buy" href="/shop.html">Shop products</a>
-        <a class="button ghost" href="/cases/index.html">See customer work</a>
-        <a class="button ghost" href="/kits/index.html">Browse starter kits</a>
+        <a class="button buy" href="/shop.html">Shop the catalog</a>
+        <a class="button ghost" href="/how-it-works.html">How ordering works</a>
       </div>
     </div>
-    <div class="desire-collage" aria-hidden="true">
-      <img src="/images/digital/brochures.webp" alt="">
-      <img src="/images/digital/flyers.webp" alt="">
-      <img src="/images/digital/sticker-diecut.webp" alt="">
-      <img src="/images/digital/posters.webp" alt="">
-      <img src="/images/digital/letterheads.webp" alt="">
-      <img src="/images/digital/banners.webp" alt="">
-    </div>
   </div>
+</section>
+<section class="platform-rail" aria-label="Nationwide storefront strengths">
+  <div class="wrap platform-rail-grid">
+    <p><strong>Upload your file</strong><span>PDF, PNG, or JPG on every product page.</span></p>
+    <p><strong>Live product pricing</strong><span>See the print price before it goes in the cart.</span></p>
+    <p><strong>U.S. shipping</strong><span>Ground is $8.95 and free at $75.</span></p>
+    <p><strong>Proof before press</strong><span>Hold for a PDF proof or design review.</span></p>
+  </div>
+</section>
+<section class="wrap band" aria-labelledby="shop-heading">
+  <h2 id="shop-heading">Shop the nationwide catalog</h2>
+  <p>Start with the products buyers order most. Every item below can ship to a U.S. address.</p>
+  <div class="shop-cards">${shopCategories.map(shopTile).join('')}</div>
+  <p class="band-foot"><a href="/shop.html">Open the full store</a> · <a href="/nationwide-printing.html">Nationwide printing</a> · <a href="/markets/index.html">U.S. markets</a> · <a href="/compare/index.html">Compare options</a> · <a href="/reviews.html">Reviews</a></p>
 </section>
 <section class="wrap band" aria-labelledby="goal-heading">
   <h2 id="goal-heading">Start with what you need done</h2>
   <p>Pick a goal. Each path opens the products that usually finish that job.</p>
   <div class="goal-grid">${shopGoals.map(goalTile).join('')}</div>
 </section>
-<section class="wrap band" aria-labelledby="shop-heading">
-  <h2 id="shop-heading">Shop by product</h2>
-  <div class="shop-cards">${shopCategories.map(shopTile).join('')}</div>
-  <p class="band-foot"><a href="/shop.html">See the full catalog</a> · <a href="/nationwide-printing.html">Nationwide commercial printing</a> · <a href="/compare/index.html">Compare stocks and sizes</a> · <a href="/industries.html">Shop by industry</a> · <a href="/cases/index.html">Work examples</a> · <a href="/proofing.html">Proofing</a> · <a href="/reviews.html">Reviews</a></p>
-</section>
-<section class="wrap band" aria-labelledby="nationwide-heading">
-  <h2 id="nationwide-heading">Built to serve nationwide print orders</h2>
-  <p>Stevdan Graphics is based in Hicksville, New York, but the storefront is organized for nationwide buyers who need clear ordering, strong file prep guidance, and dependable shipping.</p>
-  <dl class="specs">
-    <div><dt>Approved catalog</dt><dd>Business cards, postcards, flyers, brochures, booklets, stickers, labels, posters, banners, letterheads, and envelopes.</dd></div>
-    <div><dt>U.S. shipping</dt><dd>Ground shipping is $8.95 and free when the print total reaches $75. Faster carrier shipping is available at checkout.</dd></div>
-    <div><dt>Order flow</dt><dd>Choose a product, upload a PDF, PNG, or JPG, review the options, and place the order from one page.</dd></div>
-    <div><dt>Trust signals</dt><dd>Proofing, print answers, material comparisons, and facility information are linked across the site to support decision-making before purchase.</dd></div>
-  </dl>
-  <p><a class="button" href="/nationwide-printing.html">See nationwide printing details</a> <a class="button ghost" href="/shipping.html">Review shipping</a></p>
+<section class="wrap band platform-band" aria-labelledby="nationwide-heading">
+  <h2 id="nationwide-heading">Built like a nationwide print store</h2>
+  <p>Stevdan Graphics is based in Hicksville, New York, and organized for buyers across the United States: one catalog, clear shipping, and support pages next to the products they need.</p>
+  <div class="platform-points">
+    <div>
+      <strong>Focused catalog</strong>
+      <p>Business cards, postcards, flyers, brochures, booklets, stickers, labels, posters, banners, letterheads, and envelopes.</p>
+    </div>
+    <div>
+      <strong>National order path</strong>
+      <p>Choose a product, upload artwork, set the options, and ship to any U.S. street address.</p>
+    </div>
+    <div>
+      <strong>City coverage pages</strong>
+      <p>Market pages help buyers in major U.S. cities understand shipping from one production facility.</p>
+    </div>
+  </div>
+  <div class="text-links">
+    <a href="/markets/los-angeles.html">Los Angeles</a>
+    <a href="/markets/chicago.html">Chicago</a>
+    <a href="/markets/houston.html">Houston</a>
+    <a href="/markets/miami.html">Miami</a>
+    <a href="/markets/atlanta.html">Atlanta</a>
+    <a href="/markets/dallas.html">Dallas</a>
+    <a href="/markets/index.html">All U.S. markets</a>
+  </div>
+  <p><a class="button" href="/nationwide-printing.html">See nationwide printing details</a> <a class="button ghost" href="/shipping.html">Review shipping</a> <a class="button ghost" href="/shop.html">Shop the store</a></p>
 </section>
 <section class="wrap band" aria-labelledby="learn-heading">
   <h2 id="learn-heading">Popular buying guides before you order</h2>
@@ -1498,14 +1515,22 @@ ${faqHtml([
 write(
   'shop.html',
   simplePage({
-    title: 'Print Products, Ships Nationwide | Stevdan Graphics',
+    title: 'Nationwide Print Store | Stevdan Graphics',
     description:
-      'Shop business cards, postcards, flyers, posters, stickers, banners, brochures, and stationery from Stevdan Graphics. We ship nationwide.',
+      'Shop the Stevdan Graphics nationwide print store for business cards, flyers, brochures, stickers, posters, banners, and stationery.',
     path: '/shop.html',
-    h1: 'Print products, shipped nationwide',
+    h1: 'Nationwide print store',
     kicker: 'Shop',
-    body: `<p class="lede">Start by product, by goal, or by industry. Ready-to-order products show the print price before they go in the cart. Quote-led products confirm the price before printing.</p>
-<p><a href="/nationwide-printing.html">See nationwide commercial printing details</a> · <a href="/shipping.html">Review shipping</a> · <a href="/how-it-works.html">How ordering works</a></p>
+    body: `<p class="lede">Shop the focused Stevdan Graphics catalog online. Ready-to-order products show the print price before checkout. Quote-led products confirm pricing before the press run. Every product can ship nationwide in the United States.</p>
+<div class="platform-rail shop-rail" aria-label="Store ordering strengths">
+  <div class="platform-rail-grid">
+    <p><strong>Order from anywhere</strong><span>U.S. shipping from Hicksville, NY.</span></p>
+    <p><strong>Upload artwork</strong><span>PDF, PNG, or JPG on the product page.</span></p>
+    <p><strong>Compare before you buy</strong><span>Stocks, sizes, and production options.</span></p>
+    <p><strong>Proofing built in</strong><span>Hold for a PDF proof when you need it.</span></p>
+  </div>
+</div>
+<p><a href="/nationwide-printing.html">Nationwide commercial printing</a> · <a href="/markets/index.html">U.S. markets</a> · <a href="/shipping.html">Shipping</a> · <a href="/how-it-works.html">How ordering works</a></p>
 <nav class="shop-paths" aria-label="Shop paths">
   <a href="#by-product">By product</a>
   <a href="#by-goal">By goal</a>
@@ -3374,7 +3399,7 @@ const categoryRecords = menuCategories.map((category) => {
 })
 
 const indexable = [
-  ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, brochures, and stationery from Stevdan Graphics. We ship nationwide.'],
+  ['/shop.html', 'Nationwide Print Store | Stevdan Graphics', 'Shop the Stevdan Graphics nationwide print store for business cards, flyers, brochures, stickers, posters, banners, and stationery.'],
   ['/nationwide-printing.html', 'Nationwide Commercial Printing | Stevdan Graphics', 'Order business cards, brochures, stickers, stationery, posters, banners, and labels with nationwide U.S. shipping from Stevdan Graphics.'],
   ['/markets/index.html', 'U.S. Print Market Pages | Stevdan Graphics', 'Browse major U.S. market pages for nationwide commercial printing from Stevdan Graphics. Every market ships from Hicksville, New York.'],
   ...usMarkets.map((market) => [`/markets/${market.slug}.html`, market.title, market.description]),
