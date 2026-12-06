@@ -18,11 +18,13 @@ Checkout posts orders to `/api/orders`. Accounts, proof actions, file uploads, a
 | Env var | Purpose |
 |---|---|
 | `KV_REST_API_URL` + `KV_REST_API_TOKEN` | Durable order/account database (Vercel KV / Upstash) |
-| `BLOB_READ_WRITE_TOKEN` | Artwork / proof file storage (Vercel Blob) |
+| `BLOB_READ_WRITE_TOKEN` | Artwork, proof files, and admin product/homepage image uploads (Vercel Blob) |
 | `RESEND_API_KEY` | Facility and customer email notifications |
 | `ADMIN_USERNAME` + `ADMIN_PASSWORD` | Admin dashboard login at `/admin.html` (password min 8 chars) |
 | `STAFF_API_KEY` | Optional API fallback / simple ops console (`/ops.html`) |
 | `STRIPE_SECRET_KEY` | Live card checkout |
+
+Live storefront overlays come from `GET /api/cms` (homepage + product name/blurb/image/enabled) and `GET /api/prices` (qty bases + shipping).
 
 `GET /api/health` reports readiness. `/platform.html` shows the same checks in the UI. Until KV is connected, the API still accepts orders in an ephemeral process store and the browser keeps a backup ticket.
 
@@ -40,7 +42,7 @@ Checkout posts orders to `/api/orders`. Accounts, proof actions, file uploads, a
 - `/shop.html` organizes the catalog by product, goal, and industry.
 - `/kits/` holds labeled design-example starter kits (not published client case studies).
 - `/cases/` holds facility work examples plus a permission form for real customer case studies.
-- `/admin.html` is the full facility dashboard — sign in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` (orders, confirm/cancel, prices, shipping).
+- `/admin.html` is the facility CMS — sign in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` to manage orders, products, pictures, homepage copy, prices, and shipping.
 - `/platform.html` covers cloud backend status; `/ops.html` is a simple optional staff-key form.
 - Local intent pages: Hicksville pickup, faster Long Island printing, NYC commercial shipping.
 

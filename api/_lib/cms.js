@@ -1,0 +1,259 @@
+import { products } from '../../src/data/catalog.js'
+import { putBlob, storeGet, storeSet, storeMode, listIds } from './store.js'
+import { cleanText, token } from './security.js'
+
+export const DEFAULT_COVERS = {
+  'business-cards': '/images/digital/business-cards.webp',
+  postcards: '/images/digital/gallery/thank-you-1.webp',
+  'die-cut-postcards': '/images/digital/sticker-diecut.webp',
+  flyers: '/images/digital/flyers.webp',
+  posters: '/images/digital/tent-card.webp',
+  stickers: '/images/digital/sticker-diecut.webp',
+  banners: '/images/digital/door-hanger.webp',
+  stationery: '/images/digital/letterheads.webp',
+  'window-graphics': '/images/digital/gallery/door-hanger-2.webp',
+  packaging: '/images/digital/folders.webp',
+}
+
+function decodeDataUrl(dataUrl) {
+  const match = String(dataUrl || '').match(/^data:([^;]+);base64,(.+)$/)
+  if (!match) return null
+  return { contentType: match[1], buffer: Buffer.from(match[2], 'base64') }
+}
+
+export function catalogDefaults() {
+  return products.map((product) => ({
+    slug: product.slug,
+    name: product.name,
+    h1: product.h1,
+    title: product.title,
+    description: product.description,
+    blurb: product.blurb,
+    copy: [...(product.copy || [])],
+    base: { ...product.base },
+    enabled: true,
+    imageUrl: DEFAULT_COVERS[product.slug] || '',
+    galleryUrls: [],
+  }))
+}
+
+export async function readSiteCms() {
+  const saved = (await storeGet('cms:site')) || {}
+  return {
+    heroBrand: saved.heroBrand || 'Stevdan Graphics',
+    heroHeadline: saved.heroHeadline || 'Print your next campaign with confidence.',
+    heroLede:
+      saved.heroLede || 'Professional business printing, made simple. Printed in New York. Shipped nationwide.',
+    heroImage: saved.heroImage || '/images/digital/business-cards.webp',
+    heroCtaLabel: saved.heroCtaLabel || 'Start a print job',
+    heroCtaHref: saved.heroCtaHref || '/shop.html',
+    heroSecondaryLabel: saved.heroSecondaryLabel || 'Get business help',
+    heroSecondaryHref: saved.heroSecondaryHref || '/wholesale.html',
+    catalogKicker: saved.catalogKicker || 'Reorder-ready products',
+    catalogHeading: saved.catalogHeading || 'What businesses print again and again',
+    catalogLede:
+      saved.catalogLede || 'A focused commercial catalog — not a gift mall. Start with the products teams reorder.',
+    updatedAt: saved.updatedAt || null,
+  }
+}
+
+export async function saveSiteCms(body = {}, username = 'admin') {
+  const current = await readSiteCms()
+  const next = {
+    heroBrand: cleanText(body.heroBrand ?? current.heroBrand, 80),
+    heroHeadline: cleanText(body.heroHeadline ?? current.heroHeadline, 160),
+    heroLede: cleanText(body.heroLede ?? current.heroLede, 280),
+    heroImage: cleanText(body.heroImage ?? current.heroImage, 400),
+    heroCtaLabel: cleanText(body.heroCtaLabel ?? current.heroCtaLabel, 60),
+    heroCtaHref: cleanText(body.heroCtaHref ?? current.heroCtaHref, 120) || '/shop.html',
+    heroSecondaryLabel: cleanText(body.heroSecondaryLabel ?? current.heroSecondaryLabel, 60),
+    heroSecondaryHref: cleanText(body.heroSecondaryHref ?? current.heroSecondaryHref, 120) || '/wholesale.html',
+    catalogKicker: cleanText(body.catalogKicker ?? current.catalogKicker, 80),
+    catalogHeading: cleanText(body.catalogHeading ?? current.catalogHeading, 160),
+    catalogLede: cleanText(body.catalogLede ?? current.catalogLede, 280),
+    updatedAt: new Date().toISOString(),
+    updatedBy: cleanText(username, 80),
+  }
+  await storeSet('cms:site', next)
+  return next
+}
+
+export async function readProductCms(slug) {
+  const id = cleanText(slug, 60)
+  if (!id) return null
+  const defaults = catalogDefaults().find((item) => item.slug === id)
+  if (!defaults) return null
+  const saved = (await storeGet(`cms:product:${id}`)) || {}
+  const book = (await storeGet('pricebook')) || {}
+  const base = { ...defaults.base, ...(book.bases?.[id] || {}), ...(saved.base || {}) }
+  return {
+    ...defaults,
+    ...saved,
+    slug: id,
+    base,
+    enabled: saved.enabled !== false,
+    imageUrl: saved.imageUrl || defaults.imageUrl,
+    galleryUrls: Array.isArray(saved.galleryUrls) ? saved.galleryUrls : [],
+    copy: Array.isArray(saved.copy) && saved.copy.length ? saved.copy : defaults.copy,
+  }
+}
+
+export async function listProductCms() {
+  const items = []
+  for (const product of catalogDefaults()) {
+    items.push(await readProductCms(product.slug))
+  }
+  return items
+}
+
+export async function saveProductCms(body = {}, username = 'admin') {
+  const slug = cleanText(body.slug, 60)
+  const current = await readProductCms(slug)
+  if (!current) return { ok: false, reason: 'Unknown product slug.' }
+
+  const copy = Array.isArray(body.copy)
+    ? body.copy.map((line) => cleanText(line, 600)).filter(Boolean).slice(0, 8)
+    : String(body.copyText || '')
+        .split(/\n+/)
+        .map((line) => cleanText(line, 600))
+        .filter(Boolean)
+        .slice(0, 8)
+
+  const base = {}
+  const incomingBase = body.base && typeof body.base === 'object' ? body.base : current.base
+  for (const [qty, value] of Object.entries(incomingBase || {})) {
+    const amount = Number(value)
+    if (!Number.isFinite(amount) || amount < 0) continue
+    base[String(qty)] = Math.round(amount * 100) / 100
+  }
+
+  const next = {
+    slug,
+    enabled: body.enabled !== false && body.enabled !== 'false',
+    name: cleanText(body.name ?? current.name, 80) || current.name,
+    h1: cleanText(body.h1 ?? current.h1, 160) || current.h1,
+    title: cleanText(body.title ?? current.title, 160) || current.title,
+    description: cleanText(body.description ?? current.description, 220) || current.description,
+    blurb: cleanText(body.blurb ?? current.blurb, 220) || current.blurb,
+    copy: copy.length ? copy : current.copy,
+    imageUrl: cleanText(body.imageUrl ?? current.imageUrl, 400) || current.imageUrl,
+    galleryUrls: Array.isArray(body.galleryUrls)
+      ? body.galleryUrls.map((url) => cleanText(url, 400)).filter(Boolean).slice(0, 8)
+      : current.galleryUrls,
+    base,
+    updatedAt: new Date().toISOString(),
+    updatedBy: cleanText(username, 80),
+  }
+  await storeSet(`cms:product:${slug}`, next)
+
+  // Keep live pricebook qty bases in sync with product edits.
+  const book = (await storeGet('pricebook')) || {}
+  const bases = { ...(book.bases || {}), [slug]: base }
+  await storeSet('pricebook', {
+    ...book,
+    bases,
+    shipping: book.shipping || { ground: 8.95, faster: 18.95, freeAt: 75 },
+    updatedAt: next.updatedAt,
+    updatedBy: username,
+  })
+
+  return { ok: true, product: next }
+}
+
+export async function listMedia() {
+  const list = await listIds('cms:media')
+  return Array.isArray(list) ? list : []
+}
+
+export async function uploadCmsMedia(body = {}, username = 'admin') {
+  const fileName = cleanText(body.fileName || 'image.bin', 120) || 'image.bin'
+  const decoded = decodeDataUrl(body.dataUrl || body.preview || '')
+  if (!decoded) return { ok: false, reason: 'Send a base64 image data URL (JPG, PNG, or WebP).' }
+  if (!/^image\//i.test(decoded.contentType)) {
+    return { ok: false, reason: 'Only image uploads are allowed for site media.' }
+  }
+  if (decoded.buffer.length > 4.5 * 1024 * 1024) {
+    return { ok: false, reason: 'Image max is 4.5 MB.' }
+  }
+
+  const fileId = token(10)
+  const pathname = `cms/media/${fileId}-${fileName.replace(/[^\w.-]+/g, '_')}`
+  const blob = await putBlob(pathname, decoded.buffer, decoded.contentType)
+  let url = blob.url
+  if (!url) {
+    if (decoded.buffer.length > 400 * 1024) {
+      return {
+        ok: false,
+        reason: 'Connect BLOB_READ_WRITE_TOKEN for durable image uploads over 400 KB.',
+      }
+    }
+    url = `data:${decoded.contentType};base64,${decoded.buffer.toString('base64')}`
+  }
+
+  const record = {
+    id: fileId,
+    fileName,
+    contentType: decoded.contentType,
+    bytes: decoded.buffer.length,
+    url,
+    mode: blob.ok ? blob.mode : 'inline',
+    uploadedAt: new Date().toISOString(),
+    uploadedBy: cleanText(username, 80),
+    alt: cleanText(body.alt || fileName, 160),
+  }
+
+  const media = await listMedia()
+  media.unshift(record)
+  await storeSet('cms:media', media.slice(0, 80))
+  await storeSet(`cms:media:${fileId}`, record)
+
+  if (body.assignSlug) {
+    const product = await readProductCms(body.assignSlug)
+    if (product) {
+      await saveProductCms(
+        {
+          ...product,
+          imageUrl: url,
+          galleryUrls: [url, ...(product.galleryUrls || []).filter((item) => item !== url)].slice(0, 8),
+        },
+        username,
+      )
+    }
+  }
+  if (body.assignSite === 'hero') {
+    await saveSiteCms({ heroImage: url }, username)
+  }
+
+  return {
+    ok: true,
+    media: record,
+    mode: storeMode(),
+    reason: blob.ok
+      ? 'Image uploaded to cloud storage.'
+      : 'Image saved inline for this environment. Connect Blob for durable hosting.',
+  }
+}
+
+export async function publicCms() {
+  const [site, productList, media] = await Promise.all([readSiteCms(), listProductCms(), listMedia()])
+  return {
+    status: 200,
+    ok: true,
+    mode: storeMode(),
+    site,
+    products: productList.map((product) => ({
+      slug: product.slug,
+      enabled: product.enabled !== false,
+      name: product.name,
+      h1: product.h1,
+      blurb: product.blurb,
+      description: product.description,
+      copy: product.copy,
+      imageUrl: product.imageUrl,
+      galleryUrls: product.galleryUrls,
+      base: product.base,
+    })),
+    mediaCount: media.length,
+    updatedAt: site.updatedAt || null,
+  }
+}

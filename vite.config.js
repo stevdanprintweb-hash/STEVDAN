@@ -137,6 +137,11 @@ function welcomeDev() {
         const { pricesResult } = await import('./api/prices.js')
         sendJson(res, await pricesResult(queryOf(req)))
       })
+      server.middlewares.use('/api/cms', async (req, res) => {
+        if (req.method !== 'GET') return sendJson(res, { status: 405, ok: false })
+        const { cmsResult } = await import('./api/cms.js')
+        sendJson(res, await cmsResult())
+      })
       server.middlewares.use('/api/admin', async (req, res) => {
         const fakeReq = { method: req.method, headers: req.headers, query: queryOf(req) }
         const { adminResult } = await import('./api/admin.js')

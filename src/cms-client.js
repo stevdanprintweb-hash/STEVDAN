@@ -1,0 +1,112 @@
+const esc = (value) =>
+  String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[char])
+
+function setText(selector, value) {
+  if (value == null || value === '') return
+  document.querySelectorAll(selector).forEach((node) => {
+    node.textContent = value
+  })
+}
+
+function setHref(selector, value) {
+  if (!value) return
+  document.querySelectorAll(selector).forEach((node) => {
+    node.setAttribute('href', value)
+  })
+}
+
+function setSrc(selector, value) {
+  if (!value) return
+  document.querySelectorAll(selector).forEach((node) => {
+    node.setAttribute('src', value)
+  })
+}
+
+function applySite(site) {
+  if (!site) return
+  setText('[data-cms="hero.brand"]', site.heroBrand)
+  setText('[data-cms="hero.headline"]', site.heroHeadline)
+  setText('[data-cms="hero.lede"]', site.heroLede)
+  setSrc('[data-cms="hero.image"]', site.heroImage)
+  setText('[data-cms="hero.cta"]', site.heroCtaLabel)
+  setHref('[data-cms="hero.cta"]', site.heroCtaHref)
+  setText('[data-cms="hero.secondary"]', site.heroSecondaryLabel)
+  setHref('[data-cms="hero.secondary"]', site.heroSecondaryHref)
+  setText('[data-cms="catalog.kicker"]', site.catalogKicker)
+  setText('[data-cms="catalog.heading"]', site.catalogHeading)
+  setText('[data-cms="catalog.lede"]', site.catalogLede)
+}
+
+function applyProductCard(product) {
+  const cards = document.querySelectorAll(`[data-product-slug="${product.slug}"]`)
+  cards.forEach((card) => {
+    if (product.enabled === false) {
+      card.hidden = true
+      card.style.display = 'none'
+      return
+    }
+    card.hidden = false
+    card.style.display = ''
+    const strong = card.querySelector('strong')
+    const blurb = card.querySelector('.info > span:not(.ready-badge):not(.price-note):not(.buy), .shop-card > span')
+    const img = card.querySelector('img')
+    if (strong && product.name) strong.textContent = product.name
+    if (blurb && product.blurb) blurb.textContent = product.blurb
+    if (img && product.imageUrl) img.src = product.imageUrl
+  })
+}
+
+function applyProductPage(product) {
+  const root = document.querySelector(`[data-cms-product="${product.slug}"]`)
+  if (!root) return
+  if (product.enabled === false) {
+    const note = document.createElement('p')
+    note.className = 'note'
+    note.textContent = 'This product is currently hidden from the shop. Sign in to admin to re-enable it.'
+    root.prepend(note)
+  }
+  const h1 = root.querySelector('h1')
+  if (h1 && product.h1) h1.textContent = product.h1
+  if (product.imageUrl) {
+    const main = root.querySelector('.photo-main')
+    if (main) main.src = product.imageUrl
+  }
+  if (Array.isArray(product.copy) && product.copy.length) {
+    const copyNodes = root.querySelectorAll('[data-cms-copy]')
+    if (copyNodes.length) {
+      copyNodes.forEach((node, index) => {
+        if (product.copy[index]) node.textContent = product.copy[index]
+      })
+    }
+  }
+  const builder = document.querySelector('#builder')
+  if (builder && product.name) builder.dataset.name = product.name
+}
+
+export async function applyCms() {
+  try {
+    const response = await fetch('/api/cms')
+    const data = await response.json()
+    if (!data?.ok) return data
+    applySite(data.site)
+    for (const product of data.products || []) {
+      applyProductCard(product)
+      applyProductPage(product)
+    }
+    return data
+  } catch {
+    return null
+  }
+}
+
+export function cmsProductOptionHtml(products) {
+  return (products || [])
+    .map((product) => `<option value="${esc(product.slug)}">${esc(product.name)}</option>`)
+    .join('')
+}

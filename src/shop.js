@@ -1,5 +1,6 @@
 import { EMAIL, products } from './data/catalog.js'
 import { digitalCatalog } from './data/digital.js'
+import { applyCms } from './cms-client.js'
 
 const CART_KEY = 'stevdan-cart'
 const ORDER_KEY = 'stevdan-order'
@@ -1961,3 +1962,5 @@ document.querySelector('#quote-form')?.addEventListener('submit', (event) => {
   const form = event.currentTarget
   mailDesk(form, `Quote: ${form.dataset.product || 'Print'}`)
 })
+
+applyCms()

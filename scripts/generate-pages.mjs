@@ -466,7 +466,7 @@ function storeCards() {
                 : ['stationery'].includes(product.slug)
                   ? 'stationery'
                   : 'more'
-      return `<a class="store-card" href="/${product.slug}.html" data-ready="ready" data-family="${family}" data-search="${esc(haystack)}">
+      return `<a class="store-card" href="/${product.slug}.html" data-product-slug="${product.slug}" data-ready="ready" data-family="${family}" data-search="${esc(haystack)}">
         <span class="shot">${productShot(product)}<span class="sample-label">Product sample</span></span>
         <span class="info">
           <span class="ready-badge">Live pricing</span>
@@ -738,7 +738,11 @@ function caseStudy({ title, business, product, job, visual, options, href }) {
 }
 
 function shopTile({ href, name, text, image, ready }) {
-  return `<a class="shop-card" href="${href}">
+  const slug = String(href || '')
+    .replace(/^\//, '')
+    .replace(/\.html$/, '')
+  const slugAttr = slug && !slug.includes('/') ? ` data-product-slug="${esc(slug)}"` : ''
+  return `<a class="shop-card" href="${href}"${slugAttr}>
       <img src="${image}" alt="${esc(name)} printed by Stevdan Graphics" loading="lazy">
       <strong>${esc(name)}</strong>
       <span>${esc(text)}</span>
@@ -774,18 +778,18 @@ function homePage() {
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
-    `<section class="desire-hero home-giant" aria-label="Stevdan Graphics">
+    `<section class="desire-hero home-giant" aria-label="Stevdan Graphics" data-cms-home>
   <div class="desire-media" aria-hidden="true">
-    <img class="desire-bg" src="/images/digital/business-cards.webp" alt="">
+    <img class="desire-bg" data-cms="hero.image" src="/images/digital/business-cards.webp" alt="">
   </div>
   <div class="desire-shell">
     <div class="desire-copy">
-      <p class="brand-lockup">Stevdan Graphics</p>
-      <h1>Print your next campaign with confidence.</h1>
-      <p class="lede">Professional business printing, made simple. Printed in New York. Shipped nationwide.</p>
+      <p class="brand-lockup" data-cms="hero.brand">Stevdan Graphics</p>
+      <h1 data-cms="hero.headline">Print your next campaign with confidence.</h1>
+      <p class="lede" data-cms="hero.lede">Professional business printing, made simple. Printed in New York. Shipped nationwide.</p>
       <div class="actions">
-        <a class="button buy" href="/shop.html">Start a print job</a>
-        <a class="button ghost" href="/wholesale.html">Get business help</a>
+        <a class="button buy" data-cms="hero.cta" href="/shop.html">Start a print job</a>
+        <a class="button ghost" data-cms="hero.secondary" href="/wholesale.html">Get business help</a>
       </div>
     </div>
   </div>
@@ -801,9 +805,9 @@ function homePage() {
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
   <div class="home-section-head">
     <div>
-      <p class="kicker">Reorder-ready products</p>
-      <h2 id="shop-heading">What businesses print again and again</h2>
-      <p class="home-catalog-lede">A focused commercial catalog — not a gift mall. Start with the products teams reorder.</p>
+      <p class="kicker" data-cms="catalog.kicker">Reorder-ready products</p>
+      <h2 id="shop-heading" data-cms="catalog.heading">What businesses print again and again</h2>
+      <p class="home-catalog-lede" data-cms="catalog.lede">A focused commercial catalog — not a gift mall. Start with the products teams reorder.</p>
     </div>
     <a class="button ghost" href="/shop.html">Browse the store</a>
   </div>
@@ -988,7 +992,7 @@ function productPage(product) {
   const specs = product.specs
     .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
     .join('')
-  const copy = product.copy.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')
+  const copy = product.copy.map((paragraph) => `<p data-cms-copy>${esc(paragraph)}</p>`).join('')
   const relatedSlugs = productGuideMap[product.slug] || guides.slice(0, 3).map((guide) => guide.slug)
   const related = relatedSlugs
     .map((slug) => guides.find((guide) => guide.slug === slug))
@@ -1093,7 +1097,7 @@ function productPage(product) {
       schemas: [crumb.schema, offer, faqSchema(product.faqs)],
     },
     `${crumb.html}
-<article class="wrap product" style="--accent:${product.color}">
+<article class="wrap product" style="--accent:${product.color}" data-cms-product="${product.slug}">
   <p class="kicker">Custom printing · Nationwide shipping</p>
   <h1>${esc(product.h1)}</h1>
   <div class="product-trust" aria-label="Why buyers order this product online">
