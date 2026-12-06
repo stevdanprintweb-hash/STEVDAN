@@ -432,23 +432,63 @@ if (builder) {
   const errorNode = document.querySelector('#form-error')
   const fileInput = document.querySelector('#file')
   const fileNote = document.querySelector('#file-note')
+  const fileCheck = document.querySelector('#file-check')
   const preview = document.querySelector('#preview')
   const sizeNote = document.querySelector('#size-note')
+  const customSize = document.querySelector('#custom-size')
+  const customW = document.querySelector('#custom-w')
+  const customH = document.querySelector('#custom-h')
+  const unit = builder.dataset.unit || 'in'
+  const baseW = Number(builder.dataset.baseW || 0)
+  const baseH = Number(builder.dataset.baseH || 0)
+  const maxW = Number(builder.dataset.maxW || 0)
+  const maxH = Number(builder.dataset.maxH || 0)
+  let studioDesignData = null
+  let studioImage = null
 
   const factorOf = (select) => Number(select?.selectedOptions?.[0]?.dataset.factor || 1)
+  const firstSizeId = Object.keys(prices)[0]
+  const customAreaFactor = () => {
+    const width = Number(customW?.value)
+    const height = Number(customH?.value)
+    if (!width || !height || !baseW || !baseH) return 1.15
+    const area = (width * height) / (baseW * baseH)
+    return Math.max(1.08, Math.round(area * 1.12 * 100) / 100)
+  }
   const selectedPrice = () => {
-    const base = Number(prices[form.size.value][form.stock.value][form.qty.value])
-    const next = base * factorOf(form.sides) * factorOf(form.corners) * factorOf(form.turn) * factorOf(form.proof)
+    const sizeId = form.size.value === 'custom' ? firstSizeId : form.size.value
+    const base = Number(prices[sizeId][form.stock.value][form.qty.value])
+    const area = form.size.value === 'custom' ? customAreaFactor() : 1
+    const next = base * area * factorOf(form.sides) * factorOf(form.corners) * factorOf(form.turn) * factorOf(form.proof)
     return Math.round(next * 100) / 100
+  }
+  const sizeLabel = () => {
+    if (form.size.value !== 'custom') return form.size.selectedOptions[0].textContent
+    const width = Number(customW?.value)
+    const height = Number(customH?.value)
+    if (!width || !height) return `Custom size (${unit})`
+    return `Custom ${width} × ${height} ${unit}`
   }
 
   const shipEstimate = document.querySelector('#ship-estimate')
   const shipZip = document.querySelector('#ship-zip')
   const turnNote = document.querySelector('#turn-note')
   const stage = document.querySelector('#stage')
+  const addBusinessDays = (start, days) => {
+    const date = new Date(start)
+    let left = days
+    while (left > 0) {
+      date.setDate(date.getDate() + 1)
+      const day = date.getDay()
+      if (day !== 0 && day !== 6) left -= 1
+    }
+    return date
+  }
+  const formatDay = (date) =>
+    date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
   const transitDaysForZip = (zip) => {
     const prefix = Number(String(zip).slice(0, 3))
-    if (!Number.isFinite(prefix)) return null
+    if (!Number.isFinite(prefix)) return [3, 5]
     if (prefix >= 100 && prefix <= 149) return [1, 2]
     if (prefix >= 150 && prefix <= 299) return [2, 3]
     if (prefix >= 300 && prefix <= 399) return [2, 4]
@@ -460,15 +500,34 @@ if (builder) {
   const paintShipEstimate = () => {
     if (!shipEstimate) return
     const price = Number(selectedPrice())
-    const turn = form.turn?.value === 'faster' ? '1–2 business days production' : '3–5 business days production'
+    const fasterTurn = form.turn?.value === 'faster'
+    const prodLow = fasterTurn ? 1 : 3
+    const prodHigh = fasterTurn ? 2 : 5
+    const method = form.querySelector('input[name="shipEstimateMethod"]:checked')?.value || 'ground'
     const ground = price >= 75 ? 'Ground shipping free on this item' : 'Ground shipping $8.95'
     const zipDigits = String(shipZip?.value || '').replace(/\D/g, '').slice(0, 5)
-    if (zipDigits.length === 5) {
-      const [low, high] = transitDaysForZip(zipDigits)
-      shipEstimate.textContent = `ZIP ${zipDigits}: about ${turn} after approval, then roughly ${low}–${high} business days ground transit from Hicksville. ${ground}. Faster shipping $18.95. Facility confirms the in-hand date before press.`
+    const start = new Date()
+    if (method === 'pickup') {
+      const readyLow = addBusinessDays(start, prodLow)
+      const readyHigh = addBusinessDays(start, prodHigh)
+      shipEstimate.textContent = `Pickup estimate after approval: ${formatDay(readyLow)} – ${formatDay(readyHigh)}. Free at the Hicksville facility when ready.`
       return
     }
-    shipEstimate.textContent = `${turn} after approval. ${ground}. Faster shipping $18.95. Pickup in Hicksville is free. Enter a ZIP above for a transit estimate.`
+    const transit = method === 'faster' ? [1, 2] : zipDigits.length === 5 ? transitDaysForZip(zipDigits) : [3, 5]
+    const arriveLow = addBusinessDays(start, prodLow + transit[0])
+    const arriveHigh = addBusinessDays(start, prodHigh + transit[1])
+    const shipLine = method === 'faster' ? 'Faster shipping $18.95' : ground
+    const zipLine = zipDigits.length === 5 ? `ZIP ${zipDigits}: ` : ''
+    shipEstimate.textContent = `${zipLine}Estimated arrival ${formatDay(arriveLow)} – ${formatDay(arriveHigh)} after approval (${prodLow}–${prodHigh} production + ${transit[0]}–${transit[1]} transit). ${shipLine}. Facility confirms the in-hand date before press.`
+  }
+  const syncCustomSize = () => {
+    const custom = form.size.value === 'custom'
+    if (customSize) customSize.hidden = !custom
+    if (sizeNote) {
+      sizeNote.textContent = custom
+        ? `Enter width and height in ${unit}. Price scales from ${baseW} × ${baseH} ${unit}.`
+        : form.size.selectedOptions[0].dataset.note || ''
+    }
   }
   const paintPrice = () => {
     const price = Number(selectedPrice())
@@ -483,18 +542,34 @@ if (builder) {
   }
 
   form.size.addEventListener('change', () => {
-    sizeNote.textContent = form.size.selectedOptions[0].dataset.note || ''
+    syncCustomSize()
     paintPrice()
   })
   ;['stock', 'sides', 'corners', 'turn', 'qty', 'proof'].forEach((name) => {
     form[name]?.addEventListener('change', paintPrice)
   })
+  customW?.addEventListener('input', paintPrice)
+  customH?.addEventListener('input', paintPrice)
   shipZip?.addEventListener('input', paintShipEstimate)
+  form.querySelectorAll('input[name="shipEstimateMethod"]').forEach((input) => {
+    input.addEventListener('change', paintShipEstimate)
+  })
+  syncCustomSize()
   paintPrice()
 
   const showStage = (node) => {
     if (!stage || !node) return
     stage.replaceChildren(node)
+  }
+
+  const renderFileCheck = (rows) => {
+    if (!fileCheck) return
+    fileCheck.hidden = !rows.length
+    fileCheck.innerHTML = rows.length
+      ? `<p class="file-check-title">Automatic artwork review</p><ul>${rows
+          .map((row) => `<li data-state="${esc(row.state)}"><strong>${esc(row.label)}</strong><span>${esc(row.detail)}</span></li>`)
+          .join('')}</ul>`
+      : ''
   }
 
   builder.querySelectorAll('.design').forEach((button) => {
@@ -503,7 +578,9 @@ if (builder) {
         other.setAttribute('aria-pressed', String(other === button))
       })
       fileInput.value = ''
+      studioDesignData = null
       fileNote.textContent = ''
+      renderFileCheck([])
       preview.replaceChildren()
       errorNode.textContent = ''
       const piece = button.querySelector('.piece')
@@ -514,14 +591,32 @@ if (builder) {
   fileInput.addEventListener('change', () => {
     const file = fileInput.files?.[0]
     preview.replaceChildren()
-    if (!file) return
+    studioDesignData = null
+    if (!file) {
+      renderFileCheck([])
+      return
+    }
     if (file.size > 40 * 1024 * 1024) {
       fileInput.value = ''
       fileNote.textContent = 'That file is over 40 MB. Export a smaller PDF and try again.'
+      renderFileCheck([
+        { state: 'fail', label: 'File size', detail: 'Over 40 MB. Compress or export a leaner PDF.' },
+      ])
       return
     }
     builder.querySelectorAll('.design').forEach((button) => button.setAttribute('aria-pressed', 'false'))
     errorNode.textContent = ''
+    const rows = [
+      { state: 'pass', label: 'Format', detail: `${file.name} accepted for upload.` },
+      {
+        state: file.size > 20 * 1024 * 1024 ? 'warn' : 'pass',
+        label: 'File size',
+        detail: `${(file.size / (1024 * 1024)).toFixed(1)} MB of 40 MB max.`,
+      },
+      { state: 'warn', label: 'Bleed', detail: 'Extend art 0.125 in past trim when the product needs bleed.' },
+      { state: 'warn', label: 'Safe margin', detail: 'Keep critical type and logos 0.125 in inside trim.' },
+      { state: 'pass', label: 'Facility review', detail: 'A person still checks size, bleed, and cut paths before press.' },
+    ]
     if (file.type.startsWith('image/')) {
       const image = document.createElement('img')
       image.alt = `Your artwork, ${file.name}`
@@ -529,34 +624,148 @@ if (builder) {
       image.src = url
       image.onload = () => {
         const shortSide = Math.min(image.naturalWidth, image.naturalHeight)
-        const tips = [`${file.name} attached (${image.naturalWidth}×${image.naturalHeight} px).`]
-        if (shortSide < 1000) {
-          tips.push('Resolution looks low for commercial print. Prefer 300 dpi at final size, or upload a PDF.')
-        } else {
-          tips.push('Keep 0.125 in bleed past trim when the product needs it. Facility still checks the file before press.')
-        }
-        fileNote.textContent = tips.join(' ')
+        const dpiGuess = baseW ? shortSide / Math.min(baseW, baseH || baseW) : shortSide / 2
+        rows.splice(2, 0, {
+          state: dpiGuess < 200 ? 'fail' : dpiGuess < 280 ? 'warn' : 'pass',
+          label: 'Resolution',
+          detail: `${image.naturalWidth}×${image.naturalHeight} px (~${Math.round(dpiGuess)} ppi vs finished size). Prefer ~300 ppi or a PDF.`,
+        })
+        renderFileCheck(rows)
+        fileNote.textContent = `${file.name} attached. Review the checklist above before adding to cart.`
         URL.revokeObjectURL(url)
       }
       preview.append(image)
       showStage(image.cloneNode(true))
     } else if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
-      fileNote.textContent = `${file.name} attached. PDF preferred for type and trim. Include 0.125 in bleed when needed, outline or embed fonts, and keep critical type inside the safe margin. Facility preflight still runs before press.`
+      rows.splice(2, 0, {
+        state: 'pass',
+        label: 'PDF preferred',
+        detail: 'Outline or embed fonts. Keep a Cut path for die-cut jobs.',
+      })
+      renderFileCheck(rows)
+      fileNote.textContent = `${file.name} attached. PDF preferred for type and trim. Facility preflight still runs before press.`
     } else {
-      fileNote.textContent = `${file.name} is attached. Use PDF, PNG, or JPG for the most reliable print path.`
+      rows[0] = { state: 'warn', label: 'Format', detail: 'Use PDF, PNG, or JPG for the most reliable print path.' }
+      renderFileCheck(rows)
+      fileNote.textContent = `${file.name} is attached. Use PDF, PNG, or JPG when possible.`
     }
   })
+
+  const studioCanvas = document.querySelector('#studio-canvas')
+  const studioHeadline = document.querySelector('#studio-headline')
+  const studioSub = document.querySelector('#studio-sub')
+  const studioBg = document.querySelector('#studio-bg')
+  const studioInk = document.querySelector('#studio-ink')
+  const studioImageInput = document.querySelector('#studio-image')
+  const studioNote = document.querySelector('#studio-note')
+  const paintStudio = () => {
+    if (!studioCanvas) return
+    const ctx = studioCanvas.getContext('2d')
+    const w = studioCanvas.width
+    const h = studioCanvas.height
+    const bleed = 18
+    const safe = 36
+    ctx.clearRect(0, 0, w, h)
+    ctx.fillStyle = studioBg?.value || '#1d4e89'
+    ctx.fillRect(0, 0, w, h)
+    if (studioImage) {
+      const scale = Math.min(w / studioImage.width, h / studioImage.height)
+      const dw = studioImage.width * scale
+      const dh = studioImage.height * scale
+      ctx.globalAlpha = 0.35
+      ctx.drawImage(studioImage, (w - dw) / 2, (h - dh) / 2, dw, dh)
+      ctx.globalAlpha = 1
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'
+    ctx.setLineDash([6, 6])
+    ctx.strokeRect(bleed, bleed, w - bleed * 2, h - bleed * 2)
+    ctx.strokeStyle = 'rgba(255,220,120,0.7)'
+    ctx.strokeRect(safe, safe, w - safe * 2, h - safe * 2)
+    ctx.setLineDash([])
+    ctx.fillStyle = studioInk?.value || '#ffffff'
+    ctx.font = '700 42px Georgia, serif'
+    ctx.fillText(studioHeadline?.value || 'Your headline', safe + 8, safe + 52)
+    ctx.font = '400 22px system-ui, sans-serif'
+    ctx.fillText(studioSub?.value || 'Supporting line', safe + 8, safe + 92)
+    ctx.font = '12px system-ui, sans-serif'
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'
+    ctx.fillText('Dashed white = bleed · gold = safe area', safe + 8, h - 18)
+  }
+  ;[studioHeadline, studioSub, studioBg, studioInk].forEach((input) => {
+    input?.addEventListener('input', paintStudio)
+  })
+  studioImageInput?.addEventListener('change', () => {
+    const file = studioImageInput.files?.[0]
+    if (!file) {
+      studioImage = null
+      paintStudio()
+      return
+    }
+    const image = new Image()
+    const url = URL.createObjectURL(file)
+    image.onload = () => {
+      studioImage = image
+      URL.revokeObjectURL(url)
+      paintStudio()
+    }
+    image.src = url
+  })
+  document.querySelector('#studio-clear')?.addEventListener('click', () => {
+    if (studioHeadline) studioHeadline.value = ''
+    if (studioSub) studioSub.value = ''
+    if (studioImageInput) studioImageInput.value = ''
+    studioImage = null
+    paintStudio()
+    if (studioNote) studioNote.textContent = 'Canvas cleared.'
+  })
+  document.querySelector('#studio-apply')?.addEventListener('click', () => {
+    if (!studioCanvas) return
+    paintStudio()
+    studioDesignData = studioCanvas.toDataURL('image/jpeg', 0.92)
+    fileInput.value = ''
+    builder.querySelectorAll('.design').forEach((button) => button.setAttribute('aria-pressed', 'false'))
+    preview.replaceChildren()
+    const image = document.createElement('img')
+    image.alt = 'Browser design for this order'
+    image.src = studioDesignData
+    preview.append(image)
+    showStage(image.cloneNode(true))
+    renderFileCheck([
+      { state: 'pass', label: 'Browser design', detail: 'Layout applied with bleed and safe guides shown.' },
+      { state: 'warn', label: 'Proof tip', detail: 'Hold for a free PDF proof if placement must match exactly.' },
+      { state: 'pass', label: 'Facility review', detail: 'A person still checks the file before press.' },
+    ])
+    fileNote.textContent = 'Browser design applied. You can still upload a PDF later to replace it.'
+    if (studioNote) studioNote.textContent = 'Design applied to this order.'
+    errorNode.textContent = ''
+  })
+  paintStudio()
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
     const design = builder.querySelector('.design[aria-pressed="true"]')
     const file = fileInput.files?.[0]
-    if (!design && !file) {
-      errorNode.textContent = 'Upload a PDF, PNG, or JPG.'
+    if (form.size.value === 'custom') {
+      const width = Number(customW?.value)
+      const height = Number(customH?.value)
+      if (!width || !height) {
+        errorNode.textContent = `Enter custom width and height in ${unit}.`
+        return
+      }
+      if ((maxW && width > maxW) || (maxH && height > maxH)) {
+        errorNode.textContent = `Custom size max is ${maxW} × ${maxH} ${unit}.`
+        return
+      }
+    }
+    if (!design && !file && !studioDesignData) {
+      errorNode.textContent = 'Upload a PDF, PNG, or JPG — or apply a browser design.'
       return
     }
-    const item = currentItem(file ? `File: ${file.name}` : design.dataset.designName)
+    const item = currentItem(
+      file ? `File: ${file.name}` : studioDesignData ? 'Browser design' : design.dataset.designName,
+    )
     if (file?.type.startsWith('image/')) item.preview = await artworkPreview(file)
+    else if (studioDesignData) item.preview = studioDesignData
     const items = readCart()
     items.push(item)
     try {
@@ -573,7 +782,7 @@ if (builder) {
     slug: builder.dataset.slug,
     name: builder.dataset.name,
     design: designName,
-    size: form.size.selectedOptions[0].textContent,
+    size: sizeLabel(),
     stock: form.stock.selectedOptions[0].textContent,
     sides: form.sides?.selectedOptions?.[0]?.textContent || 'Front only',
     corners: form.corners?.selectedOptions?.[0]?.textContent || '',
@@ -585,13 +794,14 @@ if (builder) {
   })
 
   document.querySelector('#save-design')?.addEventListener('click', () => {
-    const saved = currentItem('Saved design. Upload the file again.')
+    const saved = currentItem(studioDesignData ? 'Browser design (saved)' : 'Saved design. Upload the file again.')
+    if (studioDesignData) saved.preview = studioDesignData
     saved.savedAt = new Date().toISOString()
     const list = readDesigns()
     list.unshift(saved)
     writeDesigns(list.slice(0, 30))
     const note = document.querySelector('#save-note')
-    if (note) note.textContent = 'Saved in this browser. Open Sign in to order it again. The file is not stored.'
+    if (note) note.textContent = 'Saved in this browser. Open Sign in to order it again. Uploaded files are not stored.'
   })
 }
 
@@ -871,7 +1081,7 @@ if (checkout) {
       placedAt: new Date().toISOString(),
       proof: (() => {
         const wantsDesign = current.some((item) => /design review/i.test(item.proof || ''))
-        const wantsHold = current.some((item) => /pdf proof|hold for a proof/i.test(item.proof || ''))
+        const wantsHold = current.some((item) => /pdf proof|hold for approval|hold for a proof/i.test(item.proof || ''))
         if (wantsDesign) {
           return {
             version: 1,
@@ -884,14 +1094,14 @@ if (checkout) {
           return {
             version: 1,
             status: 'hold',
-            note: 'Hold for a PDF proof before the run.',
+            note: 'Free PDF proof held. Approve on /proof-approval.html before press.',
             updatedAt: new Date().toISOString(),
           }
         }
         return {
           version: 1,
           status: 'page-check',
-          note: 'No separate proof. Facility checks the file, then prints.',
+          note: 'Free artwork check. Facility checks the file, then prints.',
           updatedAt: new Date().toISOString(),
         }
       })(),
@@ -899,7 +1109,7 @@ if (checkout) {
         saved: true,
         proof: current.some((item) => /design review/i.test(item.proof || ''))
           ? 'waiting'
-          : current.some((item) => /pdf proof|hold for a proof/i.test(item.proof || ''))
+          : current.some((item) => /pdf proof|hold for approval|hold for a proof/i.test(item.proof || ''))
             ? 'waiting'
             : 'page-check',
         printing: 'waiting',
@@ -1224,6 +1434,40 @@ if (statusRoot) {
     : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a> or <a href="/account.html">import a sync code</a>.</p>'
 }
 
+function proofApprovalCard(order) {
+  const proof = order.proof || {}
+  const waiting = proof.status === 'hold' || proof.status === 'design' || proof.status === 'change' || proof.status === 'waiting'
+  return `<article class="line proof-approval-card">
+    <p class="kicker">${esc(order.id)}</p>
+    <h2>${waiting ? 'Proof waiting on you' : 'Proof already handled'}</h2>
+    <p>${esc(proof.note || 'No proof note yet.')}</p>
+    <p>Status: <strong>${esc(proof.status || 'unknown')}</strong> · version ${esc(String(proof.version || 1))}</p>
+    ${order.items.map(lineMarkup).join('')}
+    ${
+      waiting
+        ? `<p class="actions">
+      <button class="button buy" type="button" data-proof-action="approve" data-order="${esc(order.id)}">Approve free PDF proof</button>
+      <button class="button ghost" type="button" data-proof-action="change" data-order="${esc(order.id)}">Request a change</button>
+    </p>`
+        : '<p class="note">Production can start after facility confirmation.</p>'
+    }
+  </article>`
+}
+
+function paintProofApproval() {
+  const root = document.querySelector('#proof-approval-root')
+  if (!root) return
+  const held = savedOrders().filter((order) => {
+    const status = order.proof?.status
+    return status === 'hold' || status === 'design' || status === 'change' || status === 'waiting' || status === 'approved'
+  })
+  root.innerHTML = held.length
+    ? held.map(proofApprovalCard).join('')
+    : '<p>No held proofs in this browser yet. Choose <strong>Free PDF proof</strong> on a product page, place the order, then return here.</p>'
+}
+
+paintProofApproval()
+
 function paintAccountHome() {
   const session = readSession()
   const gate = document.querySelector('#account-gate')
@@ -1483,6 +1727,7 @@ document.addEventListener('click', (event) => {
           ? orders.map(statusCard).join('')
           : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a>.</p>'
       }
+      paintProofApproval()
       if (orderRoot && order && window.location.pathname.endsWith('/order.html')) {
         window.location.reload()
       }
