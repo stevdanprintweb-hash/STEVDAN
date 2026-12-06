@@ -789,11 +789,20 @@ function homePage() {
     </div>
   </div>
 </section>
+<section class="home-assure" aria-label="Why order with Stevdan">
+  <div class="wrap home-assure-grid">
+    <p><strong>Free artwork check</strong><span>Every file is reviewed for size, bleed, and cut paths before press.</span></p>
+    <p><strong>Live pricing</strong><span>See the print price update as you set size, stock, quantity, and speed.</span></p>
+    <p><strong>Proof control</strong><span>Print after facility check, or hold for a free PDF proof.</span></p>
+    <p><strong>NY press, U.S. ship</strong><span>Produced in Hicksville. Ground from $8.95 · free at $75.</span></p>
+  </div>
+</section>
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
   <div class="home-section-head">
     <div>
       <p class="kicker">Reorder-ready products</p>
       <h2 id="shop-heading">What businesses print again and again</h2>
+      <p class="home-catalog-lede">A focused commercial catalog — not a gift mall. Start with the products teams reorder.</p>
     </div>
     <a class="button ghost" href="/shop.html">Browse the store</a>
   </div>
@@ -806,7 +815,7 @@ function homePage() {
     <ol class="home-flow-steps">
       <li><strong>Choose the product</strong><span>Cards, flyers, brochures, signs, stickers, postcards, menus, or kits.</span></li>
       <li><strong>Configure and upload</strong><span>Set size, paper, quantity, finish, and turnaround. Upload PDF, PNG, or JPG.</span></li>
-      <li><strong>Proof and ship</strong><span>Hold for a PDF proof when you need it, then ship nationwide or pick up in Hicksville.</span></li>
+      <li><strong>Proof and ship</strong><span>Free artwork check on every order. Hold for a PDF proof when you need it, then ship nationwide or pick up in Hicksville.</span></li>
     </ol>
     <div class="actions">
       <a class="button buy" href="/shop.html">Start a print job</a>
@@ -1065,25 +1074,31 @@ function productPage(product) {
   <h1>${esc(product.h1)}</h1>
   <div class="product-trust" aria-label="Why buyers order this product online">
     <p><strong>Live pricing</strong><span>From $${money(low)}. Updates as you change options.</span></p>
-    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 business days after file approval.</span></p>
-    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster shipping $18.95.</span></p>
-    <p><strong>Samples &amp; reorder</strong><span><a href="/samples.html">Request samples</a> · <a href="/answers/how-to-reorder-the-same-print-job.html">Reorder the same job</a></span></p>
+    <p><strong>Free artwork check</strong><span>Size, bleed, and cut paths reviewed before press.</span></p>
+    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
+    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
   </div>
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
     <div>
       ${photos.length ? `<p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p>${photoSet(photos, `${product.name} product sample printed by Stevdan Graphics`)}` : `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`}
-      <p class="note">${photos.length ? 'These photos are product samples. Upload your file, up to 40 MB. A picture of your art shows large here and again at checkout.' : 'Upload a PDF, PNG, or JPG up to 40 MB. A picture shows large here and again at checkout.'}</p>
-      <label class="upload">
-        <span>Upload a PDF, PNG, or JPG</span>
-        <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
-      </label>
-      <p id="file-note" class="note" aria-live="polite"></p>
-      <div id="preview"></div>
-      <p><a href="/design.html">Get design help</a> if the file is not ready.</p>
+      <div class="upload-panel">
+        <p class="upload-kicker">Three ways to start</p>
+        <ol class="upload-ways">
+          <li><strong>Upload artwork</strong><span>PDF, PNG, or JPG. Free artwork check on every file.</span></li>
+          <li><strong>Use a page layout</strong><span>Pick a starting layout below, then replace it with your file.</span></li>
+          <li><strong>Get design help</strong><span><a href="/design.html">Ask the desk</a> when the file is not press-ready.</span></li>
+        </ol>
+        <label class="upload">
+          <span>Upload a PDF, PNG, or JPG</span>
+          <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+        </label>
+        <p id="file-note" class="note" aria-live="polite">${photos.length ? 'Product sample photos are examples only. Upload your file up to 40 MB.' : 'Upload a PDF, PNG, or JPG up to 40 MB.'}</p>
+        <div id="preview"></div>
+      </div>
     </div>
     <form class="options order-panel" id="options">
       <h2>Build this order</h2>
-      <p class="order-panel-note">Fast path: choose options → see live price → upload file → add to cart.</p>
+      <p class="order-panel-note">Fast path: set specs → live price → upload → free file check → proof if you want → cart.</p>
       <label><span>Size</span><select name="size">${sizeOptions}</select></label>
       <p id="size-note" class="note">${esc(product.sizes[0].note)}</p>
       <label><span>Paper or material</span><select name="stock">${stockOptions}</select></label>
@@ -1101,13 +1116,18 @@ function productPage(product) {
         <option value="faster" data-factor="1.25" data-turn-note="Faster production is typically 1–2 business days after the file is approved and raises the print price.">Faster · typically 1–2 business days</option>
       </select></label>
       <p id="turn-note" class="note">Standard production is typically 3–5 business days after the file is approved. Faster production shortens the press schedule and raises the print price. Shipping is separate, and the facility confirms the in-hand date before printing.</p>
-      <p id="ship-estimate" class="note timing-estimate" aria-live="polite"></p>
+      <div class="ship-zip-box">
+        <label><span>Estimate arrival by ZIP</span>
+          <input id="ship-zip" name="shipZip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="e.g. 90210">
+        </label>
+        <p id="ship-estimate" class="note timing-estimate" aria-live="polite">Enter a U.S. ZIP to estimate production + ground transit from Hicksville.</p>
+      </div>
       <label><span>Proof</span><select name="proof">
-        <option value="page" data-factor="1" selected>No separate proof — print after the facility checks the file</option>
-        <option value="hold" data-factor="1">PDF proof — hold for a proof file before the run</option>
+        <option value="page" data-factor="1" selected>Free artwork check — print after facility review</option>
+        <option value="hold" data-factor="1">Free PDF proof — hold for approval before the run</option>
         <option value="design" data-factor="1.08">Design review — a person reviews layout before printing</option>
       </select></label>
-      <p class="note"><a href="/proofing.html">How proofing works</a>: what we check, who approves, and when production starts.</p>
+      <p class="note">Artwork check is free on every order. PDF proof is free when you hold the job. <a href="/proofing.html">How proofing works</a>.</p>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
