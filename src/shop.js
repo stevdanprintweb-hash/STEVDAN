@@ -298,6 +298,7 @@ const query = new URLSearchParams(window.location.search).get('q')?.trim() || ''
 if (searchBox && query) searchBox.value = query
 
 let readinessFilter = 'all'
+let familyFilter = 'all'
 
 function filterCards(term) {
   const cards = [...document.querySelectorAll('.store-card')]
@@ -307,12 +308,18 @@ function filterCards(term) {
     const name = card.querySelector('strong')?.textContent || ''
     const haystack = (card.dataset.search || card.textContent || '').toLowerCase()
     const readiness = card.dataset.ready || (haystack.includes('quote-led') ? 'quote' : 'ready')
+    const family = card.dataset.family || 'more'
     const readyOk = readinessFilter === 'all' || readiness === readinessFilter
-    const show = readyOk && (!term.trim() || matches(haystack, term, name))
+    const familyOk = familyFilter === 'all' || family === familyFilter
+    const show = readyOk && familyOk && (!term.trim() || matches(haystack, term, name))
     card.hidden = !show
     if (show) visible += 1
   }
-  if (searchEmpty) searchEmpty.hidden = visible > 0 || (!term.trim() && readinessFilter === 'all')
+  const shopCount = document.querySelector('#shop-count')
+  if (shopCount) shopCount.textContent = visible ? `${visible} product${visible === 1 ? '' : 's'} shown` : 'No products shown'
+  if (searchEmpty) {
+    searchEmpty.hidden = visible > 0 || (!term.trim() && readinessFilter === 'all' && familyFilter === 'all')
+  }
   return visible
 }
 
@@ -320,6 +327,16 @@ document.querySelectorAll('[data-ready-filter]').forEach((button) => {
   button.addEventListener('click', () => {
     readinessFilter = button.dataset.readyFilter || 'all'
     document.querySelectorAll('[data-ready-filter]').forEach((node) => {
+      node.setAttribute('aria-pressed', String(node === button))
+    })
+    filterCards(searchBox?.value || query || '')
+  })
+})
+
+document.querySelectorAll('[data-family-filter]').forEach((button) => {
+  button.addEventListener('click', () => {
+    familyFilter = button.dataset.familyFilter || 'all'
+    document.querySelectorAll('[data-family-filter]').forEach((node) => {
       node.setAttribute('aria-pressed', String(node === button))
     })
     filterCards(searchBox?.value || query || '')
@@ -359,6 +376,7 @@ function syncSearch(term, { suggest = true } = {}) {
 }
 
 if (query) syncSearch(query, { suggest: false })
+else if (document.querySelector('.store-grid .store-card')) filterCards('')
 
 searchBox?.addEventListener('input', () => {
   const term = searchBox.value

@@ -335,16 +335,24 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
 .store-grid { display: grid; gap: 1rem; }
 .store-card {
   display: grid;
-  grid-template-rows: 180px auto;
+  grid-template-rows: 200px auto;
   text-decoration: none;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 0;
   overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.store-card:hover {
+  transform: translateY(-4px);
+  border-color: #c9bfdf;
+  box-shadow: 0 16px 30px rgba(21, 19, 29, 0.1);
 }
 .store-card .shot { display: block; position: relative; background: #f3f3f5; overflow: hidden; }
-.store-card .info { display: grid; gap: 0.25rem; padding: 0.85rem 0.95rem 1rem; align-content: start; }
+.store-card .shot img { transition: transform 0.35s ease; }
+.store-card:hover .shot img { transform: scale(1.04); }
+.store-card .info { display: grid; gap: 0.25rem; padding: 0.95rem 1rem 1.05rem; align-content: start; }
 .sample-label {
   position: absolute;
   left: 0.55rem;
@@ -401,16 +409,16 @@ h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 0 0 0.7rem; }
 .cat-card strong { display: block; }
 .cat-card p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.6rem; margin: 0.8rem 0 1.2rem; }
-.gallery img, .store-card .shot img { width: 100%; height: 180px; object-fit: cover; display: block; background: #f3f3f5; }
+.gallery img, .store-card .shot img { width: 100%; height: 200px; object-fit: cover; display: block; background: #f3f3f5; }
 .store-card .buy {
-  margin-top: 0.45rem;
-  min-height: 40px;
+  margin-top: 0.55rem;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--yellow);
   color: var(--ink);
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 700;
   font-size: 0.95rem;
 }
@@ -1097,6 +1105,90 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   color: #fff;
 }
 .shop-path-block { margin: 0 0 2rem; scroll-margin-top: 6rem; }
+.nav-shop {
+  font-weight: 700 !important;
+  color: var(--yellow) !important;
+}
+.storefront-hero {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0 0 1.2rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(84, 38, 163, 0.08), rgba(255, 216, 77, 0.18)),
+    #fff;
+}
+.storefront-hero .lede { margin: 0; max-width: 46rem; }
+.storefront-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.shop-dock {
+  position: sticky;
+  top: 4.6rem;
+  z-index: 3;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.3rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 249, 240, 0.94);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(21, 19, 29, 0.06);
+}
+.category-chips,
+.family-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.category-chips a {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.category-chips a:hover { border-color: var(--violet); color: var(--violet); }
+.shop-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: end;
+  margin-bottom: 0.85rem;
+}
+.shop-section-head p { margin: 0.25rem 0 0; color: var(--muted); }
+.shop-count {
+  margin: 0;
+  font-weight: 700;
+  color: var(--press);
+}
+.storefront-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+  margin: 0.4rem 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.storefront-help a { font-weight: 600; color: var(--press); }
+.order-panel {
+  position: sticky;
+  top: 5.2rem;
+  align-self: start;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  padding: 1rem;
+  box-shadow: 0 14px 28px rgba(21, 19, 29, 0.06);
+}
+.order-panel-note {
+  margin: -0.35rem 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
 .materials-band { margin: 1.6rem 0 2rem; }
 .material-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 .material-tile {

@@ -243,10 +243,10 @@ function header() {
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Nationwide commercial printing</small></span></a>
-    <nav id="site-nav" aria-label="Shop">${productMenu()}<a href="/design.html">Design services</a><a href="/wholesale.html">Business solutions</a><a href="/samples.html">Samples</a><a href="/blog/index.html">Blog</a></nav>
+    <nav id="site-nav" aria-label="Shop"><a class="nav-shop" href="/shop.html">Shop</a>${productMenu()}<a href="/how-it-works.html">How it works</a><a href="/samples.html">Samples</a><a href="/design.html">Design help</a><a href="/blog/index.html">Blog</a></nav>
     <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
+      <input id="q" name="q" type="search" placeholder="Search cards, flyers, stickers, banners..." autocomplete="off" enterkeyhint="search">
       <button class="find-go" type="submit" aria-label="Search products">Go</button>
       <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
@@ -452,15 +452,27 @@ function storeCards() {
     .map((product) => {
       const { low } = range(product)
       const haystack = `${product.name} ${product.blurb} ${product.slug} ${product.h1} ready-to-order priced`.toLowerCase()
-      return `<a class="store-card" href="/${product.slug}.html" data-ready="ready" data-search="${esc(haystack)}">
+      const family =
+        ['business-cards', 'postcards', 'die-cut-postcards'].includes(product.slug)
+          ? 'cards'
+          : ['flyers'].includes(product.slug)
+            ? 'marketing'
+            : ['posters', 'banners'].includes(product.slug)
+              ? 'signs'
+              : ['stickers'].includes(product.slug)
+                ? 'stickers'
+                : ['stationery'].includes(product.slug)
+                  ? 'stationery'
+                  : 'more'
+      return `<a class="store-card" href="/${product.slug}.html" data-ready="ready" data-family="${family}" data-search="${esc(haystack)}">
         <span class="shot">${productShot(product)}<span class="sample-label">Product sample</span></span>
         <span class="info">
           <span class="ready-badge">Live pricing</span>
           <strong>${esc(product.name)}</strong>
           <span>${esc(product.blurb)}</span>
           <em>From $${money(low)}</em>
-          <span class="price-note">Price updates with size, stock, and quantity</span>
-          <span class="buy">Order online</span>
+          <span class="price-note">Instant options · U.S. shipping</span>
+          <span class="buy">Start order</span>
         </span>
       </a>`
     })
@@ -1090,8 +1102,9 @@ function productPage(product) {
       <div id="preview"></div>
       <p><a href="/design.html">Get design help</a> if the file is not ready.</p>
     </div>
-    <form class="options" id="options">
+    <form class="options order-panel" id="options">
       <h2>Build this order</h2>
+      <p class="order-panel-note">Fast path: choose options → see live price → upload file → add to cart.</p>
       <label><span>Size</span><select name="size">${sizeOptions}</select></label>
       <p id="size-note" class="note">${esc(product.sizes[0].note)}</p>
       <label><span>Paper or material</span><select name="stock">${stockOptions}</select></label>
@@ -1540,57 +1553,79 @@ write(
     path: '/shop.html',
     h1: 'Nationwide print store',
     kicker: 'Shop',
-    body: `<p class="lede">Shop the focused Stevdan Graphics catalog online. Ready-to-order products show the print price before checkout. Quote-led products confirm pricing before the press run. Every product can ship nationwide in the United States.</p>
-<div class="platform-rail shop-rail" aria-label="Store ordering strengths">
-  <div class="platform-rail-grid">
-    <p><strong>Order from anywhere</strong><span>U.S. shipping from Hicksville, NY.</span></p>
-    <p><strong>Upload artwork</strong><span>PDF, PNG, or JPG on the product page.</span></p>
-    <p><strong>Compare before you buy</strong><span>Stocks, sizes, and production options.</span></p>
-    <p><strong>Proofing built in</strong><span>Hold for a PDF proof when you need it.</span></p>
+    body: `<div class="storefront-hero">
+  <p class="lede">A fast nationwide print store: live pricing, file upload, and shipping to any U.S. address. Pick a product, set options, and order online.</p>
+  <div class="storefront-actions">
+    <a class="button buy" href="#by-product">Browse products</a>
+    <a class="button ghost" href="/how-it-works.html">3-step ordering</a>
+    <a class="button ghost" href="/samples.html">Request samples</a>
   </div>
 </div>
-<p><a href="/nationwide-printing.html">Nationwide commercial printing</a> · <a href="/markets/index.html">U.S. markets</a> · <a href="/shipping.html">Shipping</a> · <a href="/how-it-works.html">How ordering works</a></p>
-<nav class="shop-paths" aria-label="Shop paths">
-  <a href="#by-product">By product</a>
-  <a href="#by-goal">By goal</a>
-  <a href="#by-industry">By industry</a>
-  <a href="/kits/index.html">Starter kits</a>
-  <a href="/compare/index.html">Compare options</a>
-  <a href="/proofing.html">Proofing</a>
-</nav>
-<section id="by-goal" class="shop-path-block" aria-labelledby="goal-shop-heading">
-  <h2 id="goal-shop-heading">Shop by goal</h2>
-  <div class="goal-grid">${shopGoals.map(goalTile).join('')}</div>
-</section>
-<section id="by-industry" class="shop-path-block" aria-labelledby="industry-shop-heading">
-  <h2 id="industry-shop-heading">Shop by industry</h2>
-  <div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
-</section>
-<section id="by-product" class="shop-path-block" aria-labelledby="product-shop-heading">
-  <h2 id="product-shop-heading">All products</h2>
-  <p>Ready-to-order items have online pricing. Quote-led items use a request form. Photos below are product samples, not named customer jobs.</p>
+<div class="shop-dock" aria-label="Store shortcuts">
+  <nav class="category-chips" aria-label="Product families">
+    <a href="/c/cards.html">Cards</a>
+    <a href="/c/marketing.html">Marketing</a>
+    <a href="/c/signs.html">Signs</a>
+    <a href="/c/stickers.html">Stickers</a>
+    <a href="/c/stationery.html">Stationery</a>
+  </nav>
   <div class="ready-filters" role="group" aria-label="Filter by order readiness">
     <button type="button" class="ready-filter" data-ready-filter="all" aria-pressed="true">All</button>
-    <button type="button" class="ready-filter" data-ready-filter="ready" aria-pressed="false">Ready to order</button>
-    <button type="button" class="ready-filter" data-ready-filter="quote" aria-pressed="false">Quote-led</button>
+    <button type="button" class="ready-filter" data-ready-filter="ready" aria-pressed="false">Live pricing</button>
+    <button type="button" class="ready-filter" data-ready-filter="quote" aria-pressed="false">Fast quote</button>
+  </div>
+  <div class="family-filters" role="group" aria-label="Filter by category">
+    <button type="button" class="ready-filter" data-family-filter="all" aria-pressed="true">Every category</button>
+    <button type="button" class="ready-filter" data-family-filter="cards" aria-pressed="false">Cards</button>
+    <button type="button" class="ready-filter" data-family-filter="marketing" aria-pressed="false">Marketing</button>
+    <button type="button" class="ready-filter" data-family-filter="signs" aria-pressed="false">Signs</button>
+    <button type="button" class="ready-filter" data-family-filter="stickers" aria-pressed="false">Stickers</button>
+    <button type="button" class="ready-filter" data-family-filter="stationery" aria-pressed="false">Stationery</button>
+  </div>
+</div>
+<section id="by-product" class="shop-path-block" aria-labelledby="product-shop-heading">
+  <div class="shop-section-head">
+    <div>
+      <h2 id="product-shop-heading">Shop products</h2>
+      <p>Live-pricing products show the print price instantly. Fast-quote products confirm pricing before press. Photos are product samples.</p>
+    </div>
+    <p class="shop-count" id="shop-count" aria-live="polite"></p>
   </div>
   <p class="search-empty" id="search-empty" hidden>No products match that search. Try <button type="button" data-clear-search>clearing the search</button>, or browse cards, flyers, banners, and stickers below.</p>
   <div class="store-grid">${storeCards()}${digitalItems()
     .filter((item) => !['business-cards', 'flyers'].includes(item.slug))
     .map((item) => {
       const haystack = `${item.name} ${item.category} ${item.text} ${item.slug} quote-led`.toLowerCase()
-      return `<a class="store-card" href="/digital/${item.slug}.html" data-ready="quote" data-search="${esc(haystack)}">
+      return `<a class="store-card" href="/digital/${item.slug}.html" data-ready="quote" data-family="${/sticker|label/i.test(item.slug + item.category) ? 'stickers' : /letterhead|envelope|stationery/i.test(item.slug + item.category) ? 'stationery' : /brochure|catalogue|booklet|flyer/i.test(item.slug + item.category) ? 'marketing' : 'more'}" data-search="${esc(haystack)}">
         <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy"><span class="sample-label">Product sample</span></span>
         <span class="info">
-          <span class="ready-badge quote">Quote-led</span>
+          <span class="ready-badge quote">Fast quote</span>
           <strong>${esc(item.name)}</strong>
           <span>${esc(item.category)}. ${esc(item.text)}</span>
-          <span class="buy">Request a quote</span>
+          <span class="price-note">Upload artwork · confirm price before press</span>
+          <span class="buy">Request quote</span>
         </span>
       </a>`
     })
     .join('')}</div>
-</section>`,
+</section>
+<section id="by-goal" class="shop-path-block" aria-labelledby="goal-shop-heading">
+  <h2 id="goal-shop-heading">Shop by goal</h2>
+  <p>Need a job done fast? Start with the outcome, then open the matching products.</p>
+  <div class="goal-grid">${shopGoals.map(goalTile).join('')}</div>
+</section>
+<section id="by-industry" class="shop-path-block" aria-labelledby="industry-shop-heading">
+  <h2 id="industry-shop-heading">Shop by industry kit</h2>
+  <p>Use a starter kit when you want a matching set instead of one product.</p>
+  <div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
+</section>
+<div class="storefront-help">
+  <a href="/how-it-works.html">How ordering works</a>
+  <a href="/shipping.html">Shipping</a>
+  <a href="/proofing.html">Proofing</a>
+  <a href="/compare/index.html">Compare options</a>
+  <a href="/nationwide-printing.html">Nationwide printing</a>
+</div>`,
   }),
 )
 
