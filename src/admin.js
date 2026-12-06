@@ -73,17 +73,49 @@ if (!root) {
     })
   }
 
+  const NAV = [
+    { id: 'overview', label: 'Dashboard', group: 'Work' },
+    { id: 'orders', label: 'Orders', group: 'Work' },
+    { id: 'products', label: 'Products', group: 'Catalog' },
+    { id: 'prices', label: 'Prices', group: 'Catalog' },
+    { id: 'media', label: 'Pictures', group: 'Catalog' },
+    { id: 'homepage', label: 'Homepage', group: 'Website' },
+    { id: 'shipping', label: 'Shipping', group: 'Website' },
+    { id: 'health', label: 'Settings', group: 'Website' },
+  ]
+
+  const PAGE = {
+    overview: { title: 'Dashboard', kicker: 'Today at the facility' },
+    orders: { title: 'Orders', kicker: 'Confirm, proof, and ship' },
+    products: { title: 'Products', kicker: 'Names, pictures, and prices' },
+    homepage: { title: 'Homepage', kicker: 'Hero and catalog copy' },
+    media: { title: 'Pictures', kicker: 'Upload once, use anywhere' },
+    prices: { title: 'Prices', kicker: 'Quantity price book' },
+    shipping: { title: 'Shipping', kicker: 'Ground, faster, free threshold' },
+    health: { title: 'Settings', kicker: 'Account and connections' },
+  }
+
   function renderLogin() {
-    root.innerHTML = `<section class="admin-login wrap">
-      <h1>Stevdan admin</h1>
-      <p class="lede">Sign in to manage the whole site: orders, products, prices, pictures, and homepage copy.</p>
-      <form id="admin-login-form" class="checkout">
-        <label><span>Username</span><input name="username" autocomplete="username" required value="${esc(state.username)}"></label>
-        <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
-        <button class="button" type="submit">Sign in</button>
-      </form>
-      <p class="note">First-time setup: add <code>ADMIN_USERNAME</code> and <code>ADMIN_PASSWORD</code> in Vercel, redeploy, then sign in here.</p>
-      <p id="admin-note" class="note" role="status"></p>
+    root.innerHTML = `<section class="admin-login-screen">
+      <aside class="admin-login-brand" aria-hidden="true">
+        <div class="admin-login-mark">S</div>
+        <h1>Run the whole print shop from one calm screen.</h1>
+        <p>Orders, products, pictures, prices, and homepage — simple enough for every shift.</p>
+      </aside>
+      <div class="admin-login-panel">
+        <div class="admin-login-card">
+          <p class="kicker">Stevdan Graphics</p>
+          <h1>Welcome back</h1>
+          <p class="lede">Sign in to manage the storefront like a normal shop admin.</p>
+          <form id="admin-login-form">
+            <label><span>Username</span><input name="username" autocomplete="username" required value="${esc(state.username)}"></label>
+            <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+            <button class="button" type="submit">Sign in</button>
+          </form>
+          <p class="note">Use the username and password saved in Vercel.</p>
+          <p id="admin-note" class="admin-toast" role="status"></p>
+        </div>
+      </div>
     </section>`
     document.querySelector('#admin-login-form')?.addEventListener('submit', async (event) => {
       event.preventDefault()
@@ -114,31 +146,73 @@ if (!root) {
     })
   }
 
-  function tabs() {
-    return ['overview', 'orders', 'products', 'homepage', 'media', 'prices', 'shipping', 'health']
-      .map(
-        (tab) =>
-          `<button type="button" class="admin-tab${state.tab === tab ? ' is-active' : ''}" data-tab="${tab}">${tab}</button>`,
-      )
-      .join('')
+  function navBadge(id) {
+    const stats = state.overview?.stats || {}
+    if (id === 'orders' && stats.openOrders) return `<small>${esc(stats.openOrders)}</small>`
+    if (id === 'overview' && stats.proofQueue) return `<small>${esc(stats.proofQueue)} proof</small>`
+    return ''
+  }
+
+  function sidebarNav(mobile = false) {
+    if (mobile) {
+      return `<nav class="admin-mobile-nav" aria-label="Admin sections">
+        ${NAV.map(
+          (item) =>
+            `<button type="button" class="admin-nav-item${state.tab === item.id ? ' is-active' : ''}" data-tab="${item.id}">${esc(item.label)}${navBadge(item.id)}</button>`,
+        ).join('')}
+      </nav>`
+    }
+    const groups = [...new Set(NAV.map((item) => item.group))]
+    return `<nav class="admin-nav" aria-label="Admin sections">
+      ${groups
+        .map((group) => {
+          const items = NAV.filter((item) => item.group === group)
+          return `<div class="admin-nav-group">
+            <p class="admin-nav-label">${esc(group)}</p>
+            ${items
+              .map(
+                (item) =>
+                  `<button type="button" class="admin-nav-item${state.tab === item.id ? ' is-active' : ''}" data-tab="${item.id}"><span>${esc(item.label)}</span>${navBadge(item.id)}</button>`,
+              )
+              .join('')}
+          </div>`
+        })
+        .join('')}
+    </nav>`
   }
 
   function renderShell(body) {
+    const page = PAGE[state.tab] || PAGE.overview
     root.innerHTML = `<div class="admin-shell">
-      <header class="admin-top">
-        <div>
-          <p class="kicker">Facility console · ${esc(state.username || 'admin')}</p>
-          <h1>Admin dashboard</h1>
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <div class="admin-brand-mark" aria-hidden="true">S</div>
+          <div>
+            <strong>Stevdan Admin</strong>
+            <span>${esc(state.username || 'admin')}</span>
+          </div>
         </div>
-        <div class="actions">
-          <a class="button ghost" href="/" target="_blank" rel="noopener">View site</a>
-          <button class="button ghost" type="button" id="admin-refresh">Refresh</button>
-          <button class="button ghost" type="button" id="admin-logout">Sign out</button>
+        ${sidebarNav(false)}
+        ${sidebarNav(true)}
+        <div class="admin-sidebar-foot">
+          <p>Need the public site?</p>
+          <a class="button" href="/" target="_blank" rel="noopener">Open storefront</a>
+          <button class="button" type="button" id="admin-logout">Sign out</button>
         </div>
-      </header>
-      <nav class="admin-tabs" aria-label="Admin sections">${tabs()}</nav>
-      <p id="admin-note" class="note" role="status">${esc(state.note)}</p>
-      <div class="admin-body">${body}</div>
+      </aside>
+      <div class="admin-main">
+        <header class="admin-top">
+          <div>
+            <p class="kicker">${esc(page.kicker)}</p>
+            <h1>${esc(page.title)}</h1>
+          </div>
+          <div class="actions">
+            <button class="button ghost" type="button" id="admin-refresh">Refresh</button>
+          </div>
+        </header>
+        <p id="admin-note" class="admin-toast" role="status">${esc(state.note)}</p>
+        <div class="admin-body">${body}</div>
+      </div>
     </div>`
     root.querySelectorAll('[data-tab]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -163,33 +237,50 @@ if (!root) {
   function overviewView() {
     const stats = state.overview?.stats || {}
     return `<section class="admin-stats">
-      <article><strong>${esc(stats.totalOrders || 0)}</strong><span>Total orders</span></article>
-      <article><strong>${esc(stats.openOrders || 0)}</strong><span>Open</span></article>
-      <article><strong>${esc(stats.proofQueue || 0)}</strong><span>Proof queue</span></article>
-      <article><strong>${esc(stats.confirmed || 0)}</strong><span>Confirmed</span></article>
-      <article><strong>${esc(stats.canceled || 0)}</strong><span>Canceled</span></article>
-      <article><strong>${money(stats.revenue)}</strong><span>Revenue (non-canceled)</span></article>
+      <article class="admin-stat-all"><span class="admin-stat-label">All orders</span><strong>${esc(stats.totalOrders || 0)}</strong><span class="admin-stat-hint">Lifetime</span></article>
+      <article class="admin-stat-open"><span class="admin-stat-label">Open</span><strong>${esc(stats.openOrders || 0)}</strong><span class="admin-stat-hint">Need action</span></article>
+      <article class="admin-stat-proof"><span class="admin-stat-label">Proof queue</span><strong>${esc(stats.proofQueue || 0)}</strong><span class="admin-stat-hint">Waiting review</span></article>
+      <article class="admin-stat-ok"><span class="admin-stat-label">Confirmed</span><strong>${esc(stats.confirmed || 0)}</strong><span class="admin-stat-hint">Ready for press</span></article>
+      <article class="admin-stat-warn"><span class="admin-stat-label">Canceled</span><strong>${esc(stats.canceled || 0)}</strong><span class="admin-stat-hint">Closed</span></article>
+      <article class="admin-stat-money"><span class="admin-stat-label">Revenue</span><strong>${money(stats.revenue)}</strong><span class="admin-stat-hint">Non-canceled</span></article>
     </section>
     <section class="admin-grid">
-      <div>
-        <h2>Recent orders</h2>
+      <div class="admin-panel">
+        <div class="admin-panel-head">
+          <div>
+            <h2>Recent orders</h2>
+            <p>Jump straight into the latest tickets.</p>
+          </div>
+          <button type="button" class="button ghost" data-tab="orders">View all</button>
+        </div>
         ${orderTable(state.overview?.recent || [])}
       </div>
-      <div>
-        <h2>Site shortcuts</h2>
-        <ul class="steps">
-          <li><strong>Products</strong><span>Edit names, blurbs, prices, show/hide, and cover images.</span></li>
-          <li><strong>Homepage</strong><span>Change hero headline, image, and catalog section copy.</span></li>
-          <li><strong>Media</strong><span>Upload pictures and assign them to products or the hero.</span></li>
-        </ul>
-        <h2>Proof queue</h2>
+      <div class="admin-panel">
+        <div class="admin-panel-head">
+          <div>
+            <h2>Do this next</h2>
+            <p>Common store tasks in one tap.</p>
+          </div>
+        </div>
+        <div class="admin-quick-grid">
+          <button type="button" class="admin-quick" data-tab="orders"><strong>Manage orders</strong><span>Confirm, cancel, proof, tracking</span></button>
+          <button type="button" class="admin-quick" data-tab="products"><strong>Edit a product</strong><span>Name, picture, price, show/hide</span></button>
+          <button type="button" class="admin-quick" data-tab="homepage"><strong>Update homepage</strong><span>Hero text and cover image</span></button>
+          <button type="button" class="admin-quick" data-tab="media"><strong>Upload pictures</strong><span>Add photos for products or hero</span></button>
+        </div>
+        <div class="admin-panel-head" style="margin-top:1.2rem">
+          <div>
+            <h2>Proof queue</h2>
+            <p>Jobs waiting on artwork review.</p>
+          </div>
+        </div>
         ${orderTable(state.overview?.proofQueue || [])}
       </div>
     </section>`
   }
 
   function orderTable(orders) {
-    if (!orders.length) return '<p class="note">No orders in this list yet.</p>'
+    if (!orders.length) return '<div class="admin-empty">No orders here yet. New checkouts will show up automatically.</div>'
     return `<div class="admin-table-wrap"><table class="admin-table">
       <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th></th></tr></thead>
       <tbody>
@@ -200,7 +291,7 @@ if (!root) {
               <td>${esc(order.customer?.name || '')}<br><small>${esc(order.customer?.email || '')}</small></td>
               <td>${money(order.total)}</td>
               <td><span class="admin-badge admin-badge-${badge(order)}">${esc(badge(order))}</span><br><small>proof ${esc(order.proof?.status || '—')} · print ${esc(order.status?.printing || '—')}</small></td>
-              <td><button type="button" class="button ghost" data-open-order="${esc(order.id)}">Manage</button></td>
+              <td><button type="button" class="button ghost" data-open-order="${esc(order.id)}">Open</button></td>
             </tr>`,
           )
           .join('')}
@@ -210,23 +301,25 @@ if (!root) {
 
   function ordersView() {
     if (state.selected) return orderDetail(state.selected)
-    return `<section class="admin-toolbar">
-      <form id="admin-order-filter" class="admin-filter">
-        <label><span>Search</span><input name="q" value="${esc(state.q)}" placeholder="id, email, name, tracking"></label>
-        <label><span>Filter</span><select name="filter">
-          ${['all', 'open', 'proof', 'confirmed', 'canceled', 'shipped']
-            .map((item) => `<option value="${item}"${state.filter === item ? ' selected' : ''}>${item}</option>`)
-            .join('')}
-        </select></label>
-        <button class="button" type="submit">Apply</button>
-      </form>
-    </section>
-    ${orderTable(state.orders)}`
+    return `<section class="admin-panel">
+      <div class="admin-toolbar">
+        <form id="admin-order-filter" class="admin-filter">
+          <label><span>Search</span><input name="q" value="${esc(state.q)}" placeholder="Order id, email, name, tracking"></label>
+          <label><span>Filter</span><select name="filter">
+            ${['all', 'open', 'proof', 'confirmed', 'canceled', 'shipped']
+              .map((item) => `<option value="${item}"${state.filter === item ? ' selected' : ''}>${item}</option>`)
+              .join('')}
+          </select></label>
+          <button class="button" type="submit">Find</button>
+        </form>
+      </div>
+      ${orderTable(state.orders)}
+    </section>`
   }
 
   function orderDetail(order) {
-    return `<section class="admin-detail">
-      <div class="actions">
+    return `<section class="admin-panel admin-detail">
+      <div class="actions admin-actions">
         <button class="button ghost" type="button" id="back-orders">Back to list</button>
       </div>
       <h2>${esc(order.id)}</h2>
@@ -284,8 +377,13 @@ if (!root) {
   function productsView() {
     if (state.product) return productDetail(state.product)
     const products = state.cms?.products || []
-    return `<section>
-      <p class="note">Edit any priced product: name, description, cover image, show/hide, and quantity prices. Changes go live on the next page load.</p>
+    return `<section class="admin-panel">
+      <div class="admin-panel-head">
+        <div>
+          <h2>Catalog</h2>
+          <p>Edit any priced product. Changes go live on the next page load.</p>
+        </div>
+      </div>
       <div class="admin-table-wrap"><table class="admin-table">
         <thead><tr><th>Image</th><th>Product</th><th>Status</th><th>From</th><th></th></tr></thead>
         <tbody>
@@ -314,8 +412,8 @@ if (!root) {
         </label>`,
       )
       .join('')
-    return `<section class="admin-detail">
-      <div class="actions">
+    return `<section class="admin-panel admin-detail">
+      <div class="actions admin-actions">
         <button class="button ghost" type="button" id="back-products">Back to products</button>
         <a class="button ghost" href="/${esc(product.slug)}.html" target="_blank" rel="noopener">Open product page</a>
       </div>
@@ -353,8 +451,13 @@ if (!root) {
 
   function homepageView() {
     const site = state.cms?.site || {}
-    return `<section>
-      <p class="note">Homepage hero and catalog section update live after save. Open the homepage in another tab to check.</p>
+    return `<section class="admin-panel">
+      <div class="admin-panel-head">
+        <div>
+          <h2>Homepage content</h2>
+          <p>Hero and catalog section update live after save.</p>
+        </div>
+      </div>
       <form id="admin-site-form" class="checkout admin-edit">
         <label><span>Brand lockup</span><input name="heroBrand" value="${esc(site.heroBrand || '')}"></label>
         <label><span>Hero headline</span><input name="heroHeadline" value="${esc(site.heroHeadline || '')}"></label>
@@ -381,8 +484,13 @@ if (!root) {
   function mediaView() {
     const media = state.cms?.media || []
     const products = state.cms?.products || []
-    return `<section>
-      <p class="note">Upload site pictures, then assign them to a product cover or the homepage hero. Connect <code>BLOB_READ_WRITE_TOKEN</code> for durable cloud image hosting.</p>
+    return `<section class="admin-panel">
+      <div class="admin-panel-head">
+        <div>
+          <h2>Media library</h2>
+          <p>Upload once, then assign to a product cover or the homepage hero.</p>
+        </div>
+      </div>
       <form id="admin-media-upload" class="checkout admin-edit">
         <label><span>Image file</span><input name="file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
         <label><span>Assign to</span>
@@ -419,8 +527,13 @@ if (!root) {
   function pricesView() {
     const catalog = state.prices?.catalog || []
     const bases = state.prices?.bases || {}
-    return `<section>
-      <p class="note">Quick qty price editor. Product tab also saves these bases when you edit an item.</p>
+    return `<section class="admin-panel">
+      <div class="admin-panel-head">
+        <div>
+          <h2>Quantity prices</h2>
+          <p>Quick price book. Product edit also saves these bases.</p>
+        </div>
+      </div>
       <form id="admin-prices-form" class="admin-prices">
         ${catalog
           .map((product) => {
@@ -448,7 +561,13 @@ if (!root) {
 
   function shippingView() {
     const ship = state.prices?.shipping || { ground: 8.95, faster: 18.95, freeAt: 75 }
-    return `<section>
+    return `<section class="admin-panel">
+      <div class="admin-panel-head">
+        <div>
+          <h2>Shipping rates</h2>
+          <p>Shown at checkout on the live storefront.</p>
+        </div>
+      </div>
       <form id="admin-shipping-form" class="checkout">
         <label><span>Ground shipping</span><input name="ground" type="number" step="0.01" value="${esc(ship.ground)}"></label>
         <label><span>Faster shipping</span><input name="faster" type="number" step="0.01" value="${esc(ship.faster)}"></label>
@@ -460,21 +579,38 @@ if (!root) {
 
   function healthView() {
     const checks = state.overview?.health || {}
-    return `<ul class="steps">
-      <li><strong>Signed in</strong><span>${esc(state.overview?.adminName || state.username || 'admin')}</span></li>
-      <li><strong>Store mode</strong><span>${esc(state.overview?.mode || 'unknown')}</span></li>
-      <li><strong>KV</strong><span>${checks.kv ? 'connected' : 'missing'}</span></li>
-      <li><strong>Blob</strong><span>${checks.blob ? 'connected' : 'missing — needed for durable product photos'}</span></li>
-      <li><strong>Email</strong><span>${checks.email ? 'connected' : 'missing'}</span></li>
-      <li><strong>Stripe</strong><span>${checks.stripe ? 'connected' : 'optional'}</span></li>
-    </ul>
-    <h2>Change password</h2>
-    <form id="admin-password-form" class="checkout">
-      <label><span>Current password</span><input name="currentPassword" type="password" autocomplete="current-password" required minlength="8"></label>
-      <label><span>New password</span><input name="nextPassword" type="password" autocomplete="new-password" required minlength="8"></label>
-      <button class="button" type="submit">Update password</button>
-    </form>
-    <p><a class="button ghost" href="/platform.html">Public platform status</a></p>`
+    return `<section class="admin-grid">
+      <div class="admin-panel">
+        <div class="admin-panel-head">
+          <div>
+            <h2>Connections</h2>
+            <p>What the store needs to stay online.</p>
+          </div>
+        </div>
+        <ul class="steps">
+          <li><strong>Signed in</strong><span>${esc(state.overview?.adminName || state.username || 'admin')}</span></li>
+          <li><strong>Store mode</strong><span>${esc(state.overview?.mode || 'unknown')}</span></li>
+          <li><strong>Database (KV)</strong><span>${checks.kv ? 'connected' : 'missing'}</span></li>
+          <li><strong>Pictures (Blob)</strong><span>${checks.blob ? 'connected' : 'missing — needed for durable product photos'}</span></li>
+          <li><strong>Email</strong><span>${checks.email ? 'connected' : 'missing'}</span></li>
+          <li><strong>Stripe</strong><span>${checks.stripe ? 'connected' : 'optional'}</span></li>
+        </ul>
+        <p><a class="button ghost" href="/platform.html">Public platform status</a></p>
+      </div>
+      <div class="admin-panel">
+        <div class="admin-panel-head">
+          <div>
+            <h2>Change password</h2>
+            <p>Keeps the admin login private.</p>
+          </div>
+        </div>
+        <form id="admin-password-form" class="checkout">
+          <label><span>Current password</span><input name="currentPassword" type="password" autocomplete="current-password" required minlength="8"></label>
+          <label><span>New password</span><input name="nextPassword" type="password" autocomplete="new-password" required minlength="8"></label>
+          <button class="button" type="submit">Update password</button>
+        </form>
+      </div>
+    </section>`
   }
 
   function bindOrderHandlers() {
