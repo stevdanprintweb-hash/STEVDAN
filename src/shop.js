@@ -317,17 +317,17 @@ const searchIndex = [
     name: 'Scarves',
     href: '/scarves.html',
     blurb: 'Head, neck, and twill scarves printed with your artwork.',
-    haystack: 'scarves scarf head neck twill printed fabric apparel',
+    haystack: 'scarves scarf head neck twill printed fabric apparel ready-to-order priced',
   },
   ...digitalCatalog.flatMap((group) =>
     group.items
-      .map(([file, name, text]) => {
-        const slug = file.replace(/\.webp$/, '')
+      .map((item) => {
+        const slug = String(item.file || '').replace(/\.webp$/, '')
         return {
-          name,
+          name: item.name,
           href: `/digital/${slug}.html`,
-          blurb: `${group.category}. ${text}`,
-          haystack: `${name} ${group.category} ${text} ${slug.replace(/-/g, ' ')}`.toLowerCase(),
+          blurb: `${group.category}. ${item.text}`,
+          haystack: `${item.name} ${group.category} ${item.text} ${slug.replace(/-/g, ' ')} ready-to-order priced`.toLowerCase(),
         }
       })
       .filter((item) => !['business-cards', 'flyers'].includes(item.href.split('/').pop().replace(/\.html$/, ''))),
