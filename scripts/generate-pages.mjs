@@ -608,7 +608,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
-    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/studio.html">Browser design tool</a><a href="/proofing.html">Proofing</a><a href="/proof-approval.html">Proof approval</a><a href="/platform.html">Cloud backend</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/seo-ops.html">SEO ops checklist</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/stevdan-graphics-printing.html">Stevdan Graphics printing</a><a href="/about.html">About Stevdan Graphics</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/studio.html">Browser design tool</a><a href="/proofing.html">Proofing</a><a href="/proof-approval.html">Proof approval</a><a href="/platform.html">Cloud backend</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/seo-ops.html">SEO ops checklist</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">Call Stevdan Graphics</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
     <!-- Staff: /admin.html -->
     <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/markets/index.html">U.S. market pages</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/wholesale.html">Business accounts</a><a href="/corporate.html">Corporate rep</a><a href="/launch.html">Orders open Feb 1, 2027</a></nav>
   </div>
@@ -654,16 +654,51 @@ function crumbs(items) {
 function orgSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'PrintShop',
+    '@type': ['PrintShop', 'LocalBusiness', 'Organization'],
+    '@id': `${SITE}/#organization`,
     name: 'Stevdan Graphics',
+    alternateName: [
+      'Stevdan',
+      'Stevdan Prints',
+      'Stevdan Graphics printing',
+      'Stevdan Graphics Hicksville',
+      'Stevdan Stationers',
+    ],
     legalName: SHOP.legalName,
+    slogan: 'Professional business printing, made simple. Printed in New York. Shipped nationwide.',
     url: SITE,
     email: EMAIL,
     telephone: SHOP.phoneTel,
-    image: `${SITE}/og/mark.svg`,
+    image: `${SITE}/images/digital/business-cards.webp`,
     logo: `${SITE}/favicon.svg`,
-    sameAs: [SHOP.instagram],
+    sameAs: [SHOP.instagram, SHOP.maps],
     priceRange: '$$',
+    foundingDate: '1980',
+    knowsAbout: [
+      'commercial printing',
+      'business card printing',
+      'flyer printing',
+      'banner printing',
+      'sticker printing',
+      'nationwide print shipping',
+      'Hicksville NY print shop',
+    ],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: SHOP.phoneTel,
+        contactType: 'customer service',
+        areaServed: 'US',
+        availableLanguage: ['English'],
+      },
+      {
+        '@type': 'ContactPoint',
+        telephone: SHOP.phoneTel,
+        contactType: 'sales',
+        areaServed: 'US',
+        availableLanguage: ['English'],
+      },
+    ],
     address: {
       '@type': 'PostalAddress',
       streetAddress: SHOP.street,
@@ -686,7 +721,7 @@ function orgSchema() {
       { '@type': 'City', name: 'New York' },
     ],
     description:
-      'Stevdan Graphics is a Hicksville commercial printer for Long Island, New York City, and nationwide shipping. Design or upload, approve the file, then pick up or ship.',
+      'Stevdan Graphics is the Hicksville, New York commercial printer behind stevdanprints.com. Call (646) 796-8947 for business cards, flyers, banners, stickers, and nationwide shipping.',
   }
 }
 
@@ -694,8 +729,11 @@ function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
     name: SITE_NAME,
+    alternateName: ['Stevdan Prints', 'Stevdan Graphics printing'],
     url: SITE,
+    publisher: { '@id': `${SITE}/#organization` },
     potentialAction: {
       '@type': 'SearchAction',
       target: `${SITE}/shop.html?q={search_term_string}`,
@@ -718,6 +756,14 @@ function faqSchema(faqs) {
 
 function homeFaqs() {
   return [
+    [
+      'What is Stevdan Graphics?',
+      'Stevdan Graphics is a commercial print shop in Hicksville, New York. The official website is stevdanprints.com. Call (646) 796-8947 for orders, proofs, pickup, or nationwide shipping.',
+    ],
+    [
+      'How do I call Stevdan Graphics for printing?',
+      'Call (646) 796-8947. That is the only public phone for Stevdan Graphics, Inc. at 459 S Broadway, Hicksville, NY 11801. You can also leave a number on the We’ll call you page.',
+    ],
     ['Can I upload my own design?', 'Yes. A priced product page accepts a PDF, PNG, or JPG. The photos on the page show the product. Your file is what we print.'],
     ['Do you ship nationwide?', 'Yes. Orders ship across the United States from Hicksville, New York. Ground shipping is $8.95, and free when the print total is $75 or more.'],
     ['Which products should I start with?', 'Business cards, flyers, brochures, signs and banners, stickers and labels, postcards, menus, packaging inserts, and multi-location print kits.'],
@@ -1230,9 +1276,9 @@ function homePage() {
   const faqs = homeFaqs()
   return shell(
     {
-      title: 'Business Printing Made Simple | Stevdan Graphics',
+      title: 'Stevdan Graphics | Business Printing Shipped Nationwide',
       description:
-        'Professional business printing, made simple. Printed in New York. Shipped nationwide. Order cards, flyers, signs, stickers, and more.',
+        'Stevdan Graphics is a Hicksville commercial printer. Call (646) 796-8947 or order cards, flyers, banners, and stickers online for nationwide shipping.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
@@ -1243,11 +1289,11 @@ function homePage() {
   <div class="desire-shell">
     <div class="desire-copy">
       <p class="brand-lockup" data-cms="hero.brand">Stevdan Graphics</p>
-      <h1 data-cms="hero.headline">Print your next campaign with confidence.</h1>
-      <p class="lede" data-cms="hero.lede">Professional business printing, made simple. Printed in New York. Shipped nationwide.</p>
+      <h1 data-cms="hero.headline">Stevdan Graphics printing for campaigns that have to land.</h1>
+      <p class="lede" data-cms="hero.lede">Call (646) 796-8947 or order online. Professional business printing from Hicksville, New York — shipped nationwide.</p>
       <div class="actions">
         <a class="button buy" data-cms="hero.cta" href="/shop.html">Start a print job</a>
-        <a class="button ghost" data-cms="hero.secondary" href="/wholesale.html">Get business help</a>
+        <a class="button ghost" data-cms="hero.secondary" href="/call.html">Call Stevdan Graphics</a>
       </div>
     </div>
   </div>
@@ -2291,7 +2337,7 @@ write(
   simplePage({
     title: 'SEO Ops Checklist | Stevdan Graphics',
     description:
-      'Internal Stevdan Graphics checklist for Google Business Profile, citations, review requests, and permissioned case studies before organic growth.',
+      'Stevdan Graphics checklist for brand-name SEO, Google Business Profile, citations, Merchant feeds, reviews, and case studies before organic growth.',
     path: '/seo-ops.html',
     robots: 'noindex, follow',
     h1: 'SEO ops checklist',
@@ -2403,7 +2449,19 @@ ${SHOP.phoneDisplay}</textarea></label>
   <li><strong>Brand vs non-brand</strong><span>If most queries are branded, push GBP, reviews, and citations. If product queries appear at position 40–60, improve those product pages and earn links.</span></li>
   <li><strong>Near-term targets</strong><span>Raise CTR above 2% on top impression queries, move average position under 30 on core product terms, and grow review count in parallel.</span></li>
 </ol>
-<h2 id="merchant">8. Google Merchant Center product feed</h2>
+<h2 id="brand">8. Brand name SEO — get found when people search “Stevdan”</h2>
+<p>Organic product pages alone will not fix brand-name search. Google needs one clear entity: the same name, phone, website, and address everywhere.</p>
+<ol class="steps">
+  <li><strong>Official brand page</strong><span>Share <a href="/stevdan-graphics-printing.html">/stevdan-graphics-printing.html</a> as the named landing page for “Stevdan Graphics printing.”</span></li>
+  <li><strong>Correct the phone</strong><span>Public phone is <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> only. Reject directories still showing (917) 669-6481 or other numbers.</span></li>
+  <li><strong>Correct the spelling</strong><span>Canonical spelling is Stevdan (not Stevedan). Ask directories to fix misspellings.</span></li>
+  <li><strong>Correct the website</strong><span>Canonical site is stevdanprints.com. Retire or redirect old domains such as stevdangraphics.com when you control them.</span></li>
+  <li><strong>Google Business Profile</strong><span>Primary name “Stevdan Graphics.” Website field = stevdanprints.com. Phone = ${SHOP.phoneDisplay}. Categories include Print shop / Commercial printer.</span></li>
+  <li><strong>Ask for branded reviews and mentions</strong><span>Customers should write “Stevdan Graphics” in Google reviews and on LinkedIn/Facebook posts so the name attaches to printing.</span></li>
+</ol>
+<p><a class="button buy" href="/stevdan-graphics-printing.html">Open brand hub</a> <a class="button ghost" href="${SHOP.maps}" rel="noopener">Google listing</a> <a class="button ghost" href="/about.html">About page</a></p>
+
+<h2 id="merchant">9. Google Merchant Center product feed</h2>
 <p>Every live-priced product is exported for Merchant Center submission. Custom print items use <code>identifier_exists=no</code>, condition <code>new</code>, availability <code>in_stock</code>, brand Stevdan Graphics, and U.S. ground/faster shipping.</p>
 <ol class="steps">
   <li><strong>Feed URL</strong><span>Primary: <a href="/merchant-feed.xml">/merchant-feed.xml</a>. Tab backup: <a href="/merchant-feed.tsv">/merchant-feed.tsv</a>.</span></li>
@@ -2660,20 +2718,44 @@ write(
 `,
 )
 
+const aboutBrandFaqs = [
+  [
+    'Is Stevdan Graphics the same as Stevdan Prints?',
+    'Yes. Stevdan Graphics is the print shop name. Stevdan Prints and stevdanprints.com are the same business ordering site.',
+  ],
+  [
+    'What phone number is correct for Stevdan Graphics?',
+    'Call (646) 796-8947. Ignore older directory listings that show a different number or misspell the name as Stevedan.',
+  ],
+  [
+    'Where is Stevdan Graphics located?',
+    'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Pickup is at that facility. Orders also ship nationwide.',
+  ],
+]
 write(
   'about.html',
   simplePage({
-    title: 'About Stevdan Graphics',
+    title: 'Stevdan Graphics Printing | About the Hicksville Printer',
     description:
-      'Stevdan Graphics is a nationwide commercial printer based in Hicksville, NY, with more than 40 years of heritage through Stevdan Stationers.',
+      'Stevdan Graphics is a Hicksville, NY commercial printer. Call (646) 796-8947 for nationwide business printing, pickup, and production from stevdanprints.com.',
     path: '/about.html',
-    h1: 'Who we are',
-    kicker: 'Introduction',
-    body: `<p class="lede">Stevdan Graphics is a nationwide commercial printing company based at 459 S Broadway, Hicksville, NY 11801. Buyers across the United States order online; production and pickup stay in Hicksville.</p>
-<p>The business carries more than 40 years of heritage through Stevdan Stationers, a family-owned shop in Greenwich Village, Manhattan. That heritage grew into today's commercial printing operation: digital color, large-format UVgel, vinyl cutting, finishing, and U.S. shipping from one facility.</p>
-<p><strong>Canonical public identity:</strong> Stevdan Graphics, Inc. · 459 S Broadway, Hicksville, NY 11801 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a>. Use this name, address, and phone everywhere — website, Google Business Profile, Instagram, Facebook, and directories.</p>
+    h1: 'Stevdan Graphics printing',
+    kicker: 'Brand identity',
+    schemas: [faqSchema(aboutBrandFaqs), orgSchema()],
+    body: `<p class="lede">Stevdan Graphics is the name to call for commercial printing from Hicksville, New York. The website is stevdanprints.com. The phone is <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>.</p>
+<p>Buyers across the United States order online; production and pickup stay at 459 S Broadway, Hicksville, NY 11801. If a directory lists a different phone, website, or spelling such as “Stevedan,” use this page as the source of truth.</p>
+<p><strong>Canonical public identity:</strong> Stevdan Graphics, Inc. · 459 S Broadway, Hicksville, NY 11801 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${SITE}">stevdanprints.com</a>.</p>
+<h2>Names people search</h2>
+<ul class="steps">
+  <li><strong>Stevdan Graphics</strong><span>Legal and public business name for the print shop.</span></li>
+  <li><strong>Stevdan / Stevdan Prints</strong><span>Short names for the same company and website.</span></li>
+  <li><strong>Stevdan Graphics printing</strong><span>Brand + service phrase for Google and Google Business Profile.</span></li>
+  <li><strong>Stevdan Stationers</strong><span>Heritage name from the family shop history in Greenwich Village.</span></li>
+</ul>
+<h2>Heritage</h2>
+<p>The business carries more than 40 years of heritage through Stevdan Stationers. That background grew into today's commercial printing operation: digital color, large-format UVgel, vinyl cutting, finishing, and U.S. shipping from one Hicksville facility.</p>
 <h2>Vision</h2>
-<p>To be trusted for quality, clear turnaround, and reliable nationwide delivery in commercial printing and visual communications — including wholesale and recurring business accounts.</p>
+<p>To be the named printer people trust for quality, clear turnaround, and reliable nationwide delivery — including wholesale and recurring business accounts.</p>
 <h2>Mission</h2>
 <p>Deliver high-quality printing, signage, and custom graphics through production technology, creative work, and dependable service for buyers anywhere in the United States.</p>
 <h2>Core values</h2>
@@ -2683,7 +2765,49 @@ write(
   <li><strong>Innovation and growth.</strong> Modern presses and methods as the work changes.</li>
   <li><strong>Client partnerships.</strong> Flexible production for one project or a recurring account.</li>
 </ul>
-<p><a class="button" href="/operations.html">Capacity and turnaround</a> <a class="button ghost" href="/wholesale.html">Business accounts</a> <a class="button ghost" href="/nationwide-printing.html">Nationwide printing</a></p>`,
+${faqHtml(aboutBrandFaqs)}
+<p><a class="button" href="/stevdan-graphics-printing.html">Stevdan Graphics brand hub</a> <a class="button ghost" href="/call.html">Call Stevdan Graphics</a> <a class="button ghost" href="/shop.html">Shop products</a></p>
+<p><a href="/operations.html">Capacity and turnaround</a> · <a href="/wholesale.html">Business accounts</a> · <a href="/nationwide-printing.html">Nationwide printing</a> · <a href="/seo-ops.html#brand">Brand SEO checklist</a></p>`,
+  }),
+)
+
+write(
+  'stevdan-graphics-printing.html',
+  simplePage({
+    title: 'Stevdan Graphics Printing | Call the Hicksville Print Shop',
+    description:
+      'Find Stevdan Graphics printing online. Official site stevdanprints.com, phone (646) 796-8947, Hicksville NY facility, and nationwide commercial print orders.',
+    path: '/stevdan-graphics-printing.html',
+    h1: 'Stevdan Graphics printing',
+    kicker: 'Official brand page',
+    schemas: [faqSchema(aboutBrandFaqs), orgSchema()],
+    body: `<p class="lede">Looking for <strong>Stevdan Graphics</strong> by name? This is the official page for Stevdan Graphics printing — the Hicksville print shop behind stevdanprints.com.</p>
+<dl class="specs">
+  <div><dt>Business name</dt><dd>Stevdan Graphics, Inc.</dd></div>
+  <div><dt>Also known as</dt><dd>Stevdan · Stevdan Prints · Stevdan Graphics printing</dd></div>
+  <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></dd></div>
+  <div><dt>Website</dt><dd><a href="${SITE}">stevdanprints.com</a></dd></div>
+  <div><dt>Address</dt><dd>459 S Broadway, Hicksville, NY 11801</dd></div>
+  <div><dt>Google listing</dt><dd><a href="${SHOP.maps}" rel="noopener">Open the live Google Business Profile</a></dd></div>
+</dl>
+<h2>Why this page exists</h2>
+<p>People searching “Stevdan,” “Stevdan Graphics,” or “Stevdan printing” should land on the real shop — not outdated directories that misspell the name, show an old phone, or point to a retired website. Use the details above everywhere you mention the company.</p>
+<h2>What to order from Stevdan Graphics</h2>
+<div class="text-links">
+  <a href="/business-cards.html">Business card printing</a>
+  <a href="/flyers.html">Flyer printing</a>
+  <a href="/digital/brochures.html">Brochure printing</a>
+  <a href="/stickers.html">Sticker printing</a>
+  <a href="/banners.html">Banner printing</a>
+  <a href="/postcards.html">Postcard printing</a>
+  <a href="/stationery.html">Letterhead printing</a>
+  <a href="/shop.html">Full product shop</a>
+</div>
+<h2>Talk to the shop</h2>
+<p>Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> for a file check, rush question, pickup time, or wholesale account. Prefer a callback? Use <a href="/call.html">We’ll call you</a>.</p>
+${faqHtml(aboutBrandFaqs)}
+<p><a class="button buy" href="/shop.html">Shop Stevdan Graphics</a> <a class="button ghost" href="/about.html">About the company</a> <a class="button ghost" href="${SHOP.maps}" rel="noopener">Google listing</a></p>
+<p><a href="/nationwide-printing.html">Nationwide printing</a> · <a href="/hicksville.html">Hicksville facility</a> · <a href="/reviews.html">Reviews</a> · <a href="/seo-ops.html#brand">Fix wrong directory listings</a></p>`,
   }),
 )
 
@@ -3824,18 +3948,19 @@ write(
   'call.html',
   shell(
     {
-      title: "We'll Call You | Stevdan Graphics",
+      title: 'Call Stevdan Graphics | (646) 796-8947 Print Shop',
       description:
-        'Leave your number and Stevdan Graphics calls you back. A person rings you about paper, files, rush jobs, or orders. Or dial the facility now.',
+        'Call Stevdan Graphics at (646) 796-8947 for printing help, or leave your number for a callback about files, rush jobs, pickup, and nationwide orders.',
       path: '/call.html',
+      schemas: [orgSchema()],
     },
     `<section class="call-page wrap">
   <article class="call-desk-panel call-page-panel">
     <header class="call-desk-hero">
       <span class="call-desk-icon" aria-hidden="true">☎</span>
-      <p class="call-desk-eyebrow">A person · not a bot</p>
-      <h1>Why wait? We'll call you.</h1>
-      <p class="call-desk-lead">Need something cleared up? Leave your number. We ring you within a minute during shop hours.</p>
+      <p class="call-desk-eyebrow">Stevdan Graphics · Hicksville</p>
+      <h1>Call Stevdan Graphics for printing.</h1>
+      <p class="call-desk-lead">Dial <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>, or leave your number. A person rings you within a minute during shop hours.</p>
       <div class="call-desk-pills">
         <span>No hold</span>
         <span>Phone or email</span>
@@ -4381,11 +4506,12 @@ const indexable = [
   ['/digital-print.html', 'Marketing Materials and Stationery | Stevdan Graphics', 'Stevdan Graphics prints marketing materials, labels, stickers, brochures, booklets, and business stationery. Send the artwork. We ship nationwide.'],
   ...digitalRecords,
   ...categoryRecords,
-  ['/', 'Business Printing Made Simple | Stevdan Graphics', 'Professional business printing, made simple. Printed in New York. Shipped nationwide. Order cards, flyers, signs, stickers, and more.'],
+  ['/', 'Stevdan Graphics | Business Printing Shipped Nationwide', 'Stevdan Graphics is a Hicksville commercial printer. Call (646) 796-8947 or order cards, flyers, banners, and stickers online for nationwide shipping.'],
+  ['/stevdan-graphics-printing.html', 'Stevdan Graphics Printing | Call the Hicksville Print Shop', 'Find Stevdan Graphics printing online. Official site stevdanprints.com, phone (646) 796-8947, Hicksville NY facility, and nationwide commercial print orders.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper, vinyl, and finish samples from Stevdan Graphics before a large nationwide run. Compare stocks, then order online.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Graphics', `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`],
-  ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a nationwide commercial printer based in Hicksville, NY, with more than 40 years of heritage through Stevdan Stationers.'],
+  ['/about.html', 'Stevdan Graphics Printing | About the Hicksville Printer', 'Stevdan Graphics is a Hicksville, NY commercial printer. Call (646) 796-8947 for nationwide business printing, pickup, and production from stevdanprints.com.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. See which products each press supports and what ships from Hicksville.'],
   ['/operations.html', 'Capacity, QC, and Turnaround | Stevdan Graphics', 'See Stevdan Graphics production equipment, quality checks, typical turnaround, rush options, reprint handling, and how nationwide orders run from Hicksville.'],
@@ -4427,7 +4553,7 @@ const indexable = [
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
   ['/policies.html', 'Proof and Reprint Policy | Stevdan Graphics', 'Stevdan Graphics checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
   ['/corporate.html', 'Corporate Print Rep | Stevdan Graphics', 'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.'],
-  ['/call.html', "We'll Call You | Stevdan Graphics", 'Leave your number and Stevdan Graphics calls you back. A person rings you about paper, files, rush jobs, or orders. Or dial the facility now.'],
+  ['/call.html', 'Call Stevdan Graphics | (646) 796-8947 Print Shop', 'Call Stevdan Graphics at (646) 796-8947 for printing help, or leave your number for a callback about files, rush jobs, pickup, and nationwide orders.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Graphics', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.'],
   ...answerRecords,
