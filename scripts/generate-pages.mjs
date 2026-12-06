@@ -14,7 +14,15 @@ import {
   products,
   shopNav,
 } from '../src/data/catalog.js'
-import { digitalCatalog, digitalProducts, scarfProduct } from '../src/data/digital.js'
+import { digitalCatalog, digitalProducts, scarfProduct, allSellableProducts } from '../src/data/digital.js'
+import {
+  MERCHANT_CANONICAL_OVERRIDES,
+  MERCHANT_SHIPPING,
+  digitalAnswerMap,
+  digitalGuideMap,
+  merchantMeta,
+  productFamilyPath,
+} from '../src/data/merchant.js'
 import {
   LOCAL_GEO,
   hicksvilleHub,
@@ -41,8 +49,47 @@ const galleries = JSON.parse(readFileSync(join(root, 'src/data/galleries.json'),
 let educationCache
 const guideDir = join(root, 'guides')
 const publicDir = join(root, 'public')
-const allowedRootProducts = new Set(['business-cards', 'postcards', 'die-cut-postcards', 'flyers', 'posters', 'stickers', 'banners', 'stationery'])
-const noindexRootProducts = new Set(['window-graphics', 'packaging'])
+const allowedRootProducts = new Set([
+  'business-cards',
+  'postcards',
+  'die-cut-postcards',
+  'flyers',
+  'posters',
+  'stickers',
+  'banners',
+  'stationery',
+  'window-graphics',
+  'packaging',
+])
+const noindexRootProducts = new Set()
+const digitalGuideLinks = digitalGuideMap()
+const digitalAnswerLinks = digitalAnswerMap()
+const productAnswerMap = {
+  'business-cards': [
+    'us-business-card-size',
+    'best-paper-for-business-cards',
+    'rounded-corner-business-cards',
+    'do-business-cards-ship-nationwide',
+  ],
+  postcards: [
+    'postcard-size-for-usps',
+    'does-5x7-mail-as-postcard',
+    'postcard-thickness-limit',
+    'do-postcards-ship-nationwide',
+  ],
+  flyers: ['standard-flyer-size', 'flyer-vs-brochure', 'flyer-paper-weight', 'do-flyers-ship-nationwide'],
+  posters: ['poster-sizes', 'poster-resolution', 'satin-vs-gloss-poster', 'poster-shipped-in-a-tube'],
+  stickers: ['what-is-kiss-cut', 'clear-vinyl-stickers', 'sticker-sizes', 'do-stickers-ship-nationwide'],
+  banners: ['what-is-13-oz-vinyl', 'are-grommets-included', 'common-banner-sizes', 'do-banners-ship-nationwide'],
+  stationery: ['what-paper-for-letterhead', 'what-is-uncoated-writing-paper', 'which-addresses-can-you-ship-to'],
+  'window-graphics': [
+    'what-is-window-film',
+    'clear-or-white-window-vinyl',
+    'size-a-window-graphic',
+    'do-window-graphics-ship',
+  ],
+  packaging: ['file-for-custom-packaging', 'what-is-a-dieline', 'mailer-vs-sleeve', 'does-packaging-ship-nationwide'],
+}
 
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (char) => ({
@@ -85,6 +132,257 @@ function range(product) {
     }
   }
   return { low: Math.min(...values), high: Math.max(...values) }
+}
+
+function productImageUrl(product) {
+  if (product.slug === 'scarves') return `${SITE}/images/scarves/head-main.webp`
+  if (product.file) return `${SITE}/images/digital/${product.file}`
+  const photos = productPhotos(product.slug)
+  if (photos[0]) return `${SITE}${photos[0]}`
+  return `${SITE}/images/digital/business-cards.webp`
+}
+
+function productPublicPath(product) {
+  if (product.slug === 'scarves') return '/scarves.html'
+  if (product.path) return product.path
+  return `/${product.slug}.html`
+}
+
+function productSchema(product, { path, description, low, high } = {}) {
+  const publicPath = path || productPublicPath(product)
+  const { low: rangeLow, high: rangeHigh } = range(product)
+  const lowPrice = money(low ?? rangeLow)
+  const highPrice = money(high ?? rangeHigh)
+  const meta = merchantMeta(product.slug)
+  const image = productImageUrl(product)
+  const qtyKeys = Object.keys(product.base)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.h1 || product.name,
+    description: description || product.description || product.blurb,
+    sku: product.slug,
+    mpn: `STEVDAN-${product.slug.toUpperCase()}`,
+    brand: { '@type': 'Brand', name: SITE_NAME },
+    url: `${SITE}${publicPath}`,
+    image: [image],
+    category: meta.productType,
+    material: product.stocks?.[0]?.label,
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'USD',
+      lowPrice,
+      highPrice,
+      offerCount: qtyKeys.length * product.sizes.length * product.stocks.length,
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      url: `${SITE}${publicPath}`,
+      seller: { '@type': 'Organization', name: SITE_NAME },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: String(MERCHANT_SHIPPING.ground),
+          currency: 'USD',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'US',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 3,
+            maxValue: 5,
+            unitCode: 'd',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 6,
+            unitCode: 'd',
+          },
+        },
+      },
+    },
+  }
+}
+
+function relatedProductCards(currentSlug, limit = 6) {
+  const pool = [
+    ...products.filter((item) => allowedRootProducts.has(item.slug)),
+    ...digitalProducts().filter((item) => item.slug !== 'flyers'),
+    scarfProduct,
+  ].filter((item) => item.slug !== currentSlug)
+  const family = productFamilyPath(currentSlug)
+  const ranked = pool.sort((a, b) => {
+    const aFamily = productFamilyPath(a.slug, a.category).href === family.href ? 0 : 1
+    const bFamily = productFamilyPath(b.slug, b.category).href === family.href ? 0 : 1
+    return aFamily - bFamily
+  })
+  return `<div class="shop-cards related-grid">${ranked
+    .slice(0, limit)
+    .map((item) => {
+      const { low } = range(item)
+      const href = productPublicPath(item)
+      const shot = item.file
+        ? `<img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy">`
+        : item.slug === 'scarves'
+          ? `<img src="/images/scarves/head-main.webp" alt="Printed scarf product sample" loading="lazy">`
+          : productShot(item)
+      return `<a class="shop-card" href="${href}">
+      ${shot}
+      <strong>${esc(item.name)}</strong>
+      <span>${esc(item.blurb || item.text || '')}</span>
+      <span class="ready">From $${money(low)}</span>
+    </a>`
+    })
+    .join('')}</div>`
+}
+
+function supportLinkBlock(product) {
+  const guideSlugs = productGuideMap[product.slug] || digitalGuideLinks[product.slug] || []
+  const answerSlugs = productAnswerMap[product.slug] || digitalAnswerLinks[product.slug] || []
+  const guideLinks = guideSlugs
+    .map((slug) => guides.find((guide) => guide.slug === slug))
+    .filter(Boolean)
+    .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
+    .join('')
+  const answerLinks = answerSlugs
+    .map((slug) => answers.find(([answerSlug]) => answerSlug === slug))
+    .filter(Boolean)
+    .map(([slug, question]) => `<a href="/answers/${slug}.html">${esc(question)}</a>`)
+    .join('')
+  const family = productFamilyPath(product.slug, product.category)
+  return `${
+    answerLinks
+      ? `<h2>Quick answers buyers ask</h2><div class="text-links">${answerLinks}<a href="/answers/">More printing answers</a></div>`
+      : ''
+  }
+  <h2>File guides</h2>
+  <div class="text-links">${guideLinks || guides
+    .slice(0, 3)
+    .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
+    .join('')}<a href="/guides/print-ready-pdf.html">All file guides</a></div>
+  <h2>Keep exploring</h2>
+  <div class="text-links">
+    <a href="${family.href}">${esc(family.name)} category</a>
+    <a href="/shop.html">Full print shop</a>
+    <a href="/digital-print.html">Digital print catalog</a>
+    <a href="/nationwide-printing.html">Nationwide commercial printing</a>
+    <a href="/shipping.html">Shipping and delivery</a>
+    <a href="/how-it-works.html">How ordering works</a>
+    <a href="/wholesale.html">Business accounts</a>
+    <a href="/kits/index.html">Industry starter kits</a>
+    <a href="/compare/index.html">Compare options</a>
+    <a href="/markets/index.html">U.S. market pages</a>
+  </div>`
+}
+
+function xmlEsc(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function merchantFeedItems() {
+  const sellable = allSellableProducts(products)
+  return sellable.filter((product) => {
+    if (product.path?.startsWith('/digital/') && MERCHANT_CANONICAL_OVERRIDES[product.slug]?.excludeDigital) return false
+    return true
+  })
+}
+
+function writeMerchantFeed() {
+  const items = merchantFeedItems()
+  const rssItems = items
+    .map((product) => {
+      const { low } = range(product)
+      const meta = merchantMeta(product.slug)
+      const path = productPublicPath(product)
+      const image = productImageUrl(product)
+      const title = `${product.name} printing | Stevdan Graphics`
+      const description = product.description || product.blurb || product.text || title
+      return `    <item>
+      <g:id>${xmlEsc(product.slug)}</g:id>
+      <g:title>${xmlEsc(title)}</g:title>
+      <g:description>${xmlEsc(description)}</g:description>
+      <g:link>${SITE}${path}</g:link>
+      <g:image_link>${xmlEsc(image)}</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>${money(low)} USD</g:price>
+      <g:brand>${xmlEsc(SITE_NAME)}</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>STEVDAN-${xmlEsc(product.slug.toUpperCase())}</g:mpn>
+      <g:google_product_category>${xmlEsc(meta.googleProductCategory)}</g:google_product_category>
+      <g:product_type>${xmlEsc(meta.productType)}</g:product_type>
+      <g:custom_label_0>live-pricing</g:custom_label_0>
+      <g:custom_label_1>${xmlEsc(product.category || productFamilyPath(product.slug).name)}</g:custom_label_1>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Ground</g:service>
+        <g:price>${MERCHANT_SHIPPING.ground.toFixed(2)} USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Faster</g:service>
+        <g:price>${MERCHANT_SHIPPING.faster.toFixed(2)} USD</g:price>
+      </g:shipping>
+    </item>`
+    })
+    .join('\n')
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
+  <channel>
+    <title>${xmlEsc(SITE_NAME)} product feed</title>
+    <link>${SITE}/</link>
+    <description>Live-priced commercial print products from Stevdan Graphics for Google Merchant Center.</description>
+${rssItems}
+  </channel>
+</rss>
+`
+  writeFileSync(join(publicDir, 'merchant-feed.xml'), xml)
+  const tsvHeader = [
+    'id',
+    'title',
+    'description',
+    'link',
+    'image_link',
+    'availability',
+    'price',
+    'brand',
+    'condition',
+    'identifier_exists',
+    'mpn',
+    'google_product_category',
+    'product_type',
+  ].join('\t')
+  const tsvRows = items.map((product) => {
+    const { low } = range(product)
+    const meta = merchantMeta(product.slug)
+    const cells = [
+      product.slug,
+      `${product.name} printing | Stevdan Graphics`,
+      (product.description || product.blurb || product.text || product.name).replace(/\t|\n/g, ' '),
+      `${SITE}${productPublicPath(product)}`,
+      productImageUrl(product),
+      'in_stock',
+      `${money(low)} USD`,
+      SITE_NAME,
+      'new',
+      'no',
+      `STEVDAN-${product.slug.toUpperCase()}`,
+      meta.googleProductCategory,
+      meta.productType,
+    ]
+    return cells.join('\t')
+  })
+  writeFileSync(join(publicDir, 'merchant-feed.tsv'), `${tsvHeader}\n${tsvRows.join('\n')}\n`)
+  return items.length
 }
 
 function photoSet(srcs, alt) {
@@ -710,8 +1008,10 @@ function writeDigitalProducts() {
     const title = item.title || `${item.name} | Stevdan Graphics`
     const description = digitalBlurb(item)
     const { low, high } = range(item)
+    const family = productFamilyPath(item.slug, item.category)
     const crumb = crumbs([
       { name: 'Home', path: '/' },
+      { name: family.name, path: family.href },
       { name: 'Digital print', path: '/digital-print.html' },
       { name: item.name, path },
     ])
@@ -740,31 +1040,19 @@ function writeDigitalProducts() {
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('')
     const faqs = item.faqs?.length ? faqHtml(item.faqs) : ''
-    const offer = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: item.h1 || item.name,
-      description,
-      brand: { '@type': 'Brand', name: SITE_NAME },
-      url: `${SITE}${path}`,
-      image: `${SITE}/images/digital/${item.file}`,
-      offers: {
-        '@type': 'AggregateOffer',
-        priceCurrency: 'USD',
-        lowPrice: money(low),
-        highPrice: money(high),
-        offerCount: Object.keys(item.base).length * item.sizes.length * item.stocks.length,
-        availability: 'https://schema.org/PreOrder',
-        url: `${SITE}${path}`,
-      },
-    }
+    const offer = productSchema(item, { path, description, low, high })
+    const canonicalOverride = MERCHANT_CANONICAL_OVERRIDES[item.slug]
+    const robots = canonicalOverride?.excludeDigital ? 'noindex, follow' : 'index, follow'
+    const headPath = canonicalOverride?.path || path
     write(
       `digital/${item.slug}.html`,
       shell(
         {
           title,
           description,
-          path,
+          path: headPath,
+          robots,
+          image: `${SITE}/images/digital/${item.file}`,
           schemas: [crumb.schema, offer, ...(item.faqs?.length ? [faqSchema(item.faqs)] : [])],
         },
         `${crumb.html}
@@ -777,6 +1065,11 @@ function writeDigitalProducts() {
     <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
     <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
   </div>
+  ${
+    canonicalOverride?.excludeDigital
+      ? `<p class="note">Looking for the main flyer order page? <a href="/flyers.html">Open flyer printing with live pricing</a>.</p>`
+      : ''
+  }
   <div class="builder" ${digitalBuilderAttrs(item).attr}>
     <div>
       <p class="sample-banner"><span class="sample-label">Product sample</span> Design example photo. Not a named customer project.</p>
@@ -798,10 +1091,13 @@ function writeDigitalProducts() {
   ${specs ? `<h2>Specs</h2><dl class="specs">${specs}</dl>` : ''}
   ${faqs ? `<h2>Questions about ${esc(item.name.toLowerCase())}</h2>${faqs}` : ''}
   ${depthBlock}
+  <h2>Related products</h2>
+  ${relatedProductCards(item.slug, 6)}
+  ${supportLinkBlock(item)}
 </article>`,
       ),
     )
-    digitalRecords.push([path, title, description])
+    if (!canonicalOverride?.excludeDigital) digitalRecords.push([path, title, description])
   }
 }
 
@@ -813,7 +1109,8 @@ function digitalPageBody() {
           const slug = item.file.replace(/\.webp$/, '')
           const product = digitalItems().find((entry) => entry.slug === slug)
           const { low } = range(product)
-          return `<a class="cat-card" href="/digital/${slug}.html">
+          const href = MERCHANT_CANONICAL_OVERRIDES[slug]?.path || `/digital/${slug}.html`
+          return `<a class="cat-card" href="${href}">
         <img src="/images/digital/${item.file}" alt="${esc(item.name)} from Stevdan Graphics">
         <div><strong>${esc(item.name)}</strong><p>${esc(item.text)}</p><em>From $${money(low)}</em><span class="buy">Start order</span></div>
       </a>`
@@ -823,7 +1120,24 @@ function digitalPageBody() {
     })
     .join('')
   return `<p class="lede">Each product has its own page, photo, and live price. Digital printing fits a short run or a job that may change. Offset printing fits a large run that should match from the first piece to the last. Choose options on the product page. We ship nationwide in the United States.</p>
-${blocks}`
+${blocks}
+<section class="proof-band" aria-labelledby="digital-next">
+  <h2 id="digital-next">Next steps for buyers and partners</h2>
+  <div class="text-links">
+    <a href="/shop.html">Shop every live-priced product</a>
+    <a href="/business-cards.html">Business cards</a>
+    <a href="/flyers.html">Flyers</a>
+    <a href="/stickers.html">Stickers</a>
+    <a href="/stationery.html">Letterhead</a>
+    <a href="/scarves.html">Custom scarves</a>
+    <a href="/nationwide-printing.html">Nationwide commercial printing</a>
+    <a href="/wholesale.html">Open a business account</a>
+    <a href="/kits/index.html">Industry starter kits</a>
+    <a href="/markets/index.html">U.S. market pages</a>
+    <a href="/shipping.html">Shipping</a>
+    <a href="/how-it-works.html">How ordering works</a>
+  </div>
+</section>`
 }
 
 function scarfCard() {
@@ -1065,33 +1379,6 @@ function faqHtml(faqs) {
     .join('')}</div>`
 }
 
-const productAnswerMap = {
-  'business-cards': [
-    'us-business-card-size',
-    'best-paper-for-business-cards',
-    'rounded-corner-business-cards',
-    'do-business-cards-ship-nationwide',
-  ],
-  postcards: [
-    'postcard-size-for-usps',
-    'does-5x7-mail-as-postcard',
-    'postcard-thickness-limit',
-    'do-postcards-ship-nationwide',
-  ],
-  flyers: ['standard-flyer-size', 'flyer-vs-brochure', 'flyer-paper-weight', 'do-flyers-ship-nationwide'],
-  posters: ['poster-sizes', 'poster-resolution', 'satin-vs-gloss-poster', 'poster-shipped-in-a-tube'],
-  stickers: ['what-is-kiss-cut', 'clear-vinyl-stickers', 'sticker-sizes', 'do-stickers-ship-nationwide'],
-  banners: ['what-is-13-oz-vinyl', 'are-grommets-included', 'common-banner-sizes', 'do-banners-ship-nationwide'],
-  stationery: ['what-paper-for-letterhead', 'what-is-uncoated-writing-paper', 'which-addresses-can-you-ship-to'],
-  'window-graphics': [
-    'what-is-window-film',
-    'clear-or-white-window-vinyl',
-    'size-a-window-graphic',
-    'do-window-graphics-ship',
-  ],
-  packaging: ['file-for-custom-packaging', 'what-is-a-dieline', 'mailer-vs-sleeve', 'does-packaging-ship-nationwide'],
-}
-
 function parseSizeDims(size) {
   const match = String(size?.id || size?.label || '').match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)/i)
   return match ? { w: Number(match[1]), h: Number(match[2]) } : { w: 0, h: 0 }
@@ -1119,9 +1406,11 @@ function productPage(product) {
   const unit = productUnit(product)
   const baseDims = parseSizeDims(product.sizes[0])
   const customMax = customSizeMax(product)
+  const family = productFamilyPath(product.slug)
   const crumb = crumbs([
     { name: 'Home', path: '/' },
-    { name: product.h1, path },
+    { name: family.name, path: family.href },
+    { name: product.name, path },
   ])
   const sizeOptions = product.sizes
     .map((size, index) => `<option value="${size.id}" data-note="${esc(size.note)}"${index === 0 ? ' selected' : ''}>${esc(size.label)}</option>`)
@@ -1137,35 +1426,7 @@ function productPage(product) {
     .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
     .join('')
   const copy = product.copy.map((paragraph) => `<p data-cms-copy>${esc(paragraph)}</p>`).join('')
-  const relatedSlugs = productGuideMap[product.slug] || guides.slice(0, 3).map((guide) => guide.slug)
-  const related = relatedSlugs
-    .map((slug) => guides.find((guide) => guide.slug === slug))
-    .filter(Boolean)
-    .map((guide) => `<a href="/guides/${guide.slug}.html">${esc(guide.h1)}</a>`)
-    .join('')
-  const quickAnswers = (productAnswerMap[product.slug] || [])
-    .map((slug) => answers.find(([answerSlug]) => answerSlug === slug))
-    .filter(Boolean)
-    .map(([slug, question]) => `<a href="/answers/${slug}.html">${esc(question)}</a>`)
-    .join('')
-  const offer = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.h1,
-    description: product.description,
-    brand: { '@type': 'Brand', name: SITE_NAME },
-    url: `${SITE}${path}`,
-    image: `${SITE}/og/mark.svg`,
-    offers: {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'USD',
-      lowPrice: money(low),
-      highPrice: money(high),
-      offerCount: Object.keys(product.base).length * product.sizes.length * product.stocks.length,
-      availability: 'https://schema.org/PreOrder',
-      url: `${SITE}${path}`,
-    },
-  }
+  const offer = productSchema(product, { path, description: product.description, low, high })
   const defaultPrice = money(priceFor(product, product.sizes[0].id, product.stocks[0].id, Object.keys(product.base)[0]))
   const materialTiles = product.stocks
     .map((stock) => {
@@ -1374,24 +1635,10 @@ function productPage(product) {
   <dl class="specs">${specs}</dl>
   ${kitLinks}
   <h2>Related products</h2>
-  <div class="shop-cards related-grid">${products
-    .filter((item) => item.slug !== product.slug && allowedRootProducts.has(item.slug))
-    .slice(0, 4)
-    .map((item) => {
-      const { low } = range(item)
-      return `<a class="shop-card" href="/${item.slug}.html">
-      ${productShot(item)}
-      <strong>${esc(item.name)}</strong>
-      <span>${esc(item.blurb)}</span>
-      <span class="ready">From $${money(low)}</span>
-    </a>`
-    })
-    .join('')}</div>
+  ${relatedProductCards(product.slug, 6)}
   <h2>Questions about ${esc(product.name.toLowerCase())}</h2>
   ${faqHtml(product.faqs)}
-  ${quickAnswers ? `<h2>Quick answers buyers ask</h2><div class="text-links">${quickAnswers}<a href="/answers/">More printing answers</a></div>` : ''}
-  <h2>File guides</h2>
-  <div class="text-links">${related}</div>
+  ${supportLinkBlock(product)}
   ${
     comparisons.some((item) => item.product === path)
       ? `<h2>Compare options before you order</h2>
@@ -1667,28 +1914,18 @@ write(
     title: scarfProduct.title,
     description: scarfProduct.description,
     path: '/scarves.html',
-    robots: 'noindex, follow',
+    robots: 'index, follow',
     h1: scarfProduct.h1,
     kicker: 'Scarves · Live pricing',
+    image: `${SITE}/images/scarves/head-main.webp`,
     schemas: [
       faqSchema(scarfProduct.faqs),
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: scarfProduct.h1,
+      productSchema(scarfProduct, {
+        path: '/scarves.html',
         description: scarfProduct.description,
-        brand: { '@type': 'Brand', name: SITE_NAME },
-        url: `${SITE}/scarves.html`,
-        offers: {
-          '@type': 'AggregateOffer',
-          priceCurrency: 'USD',
-          lowPrice: money(range(scarfProduct).low),
-          highPrice: money(range(scarfProduct).high),
-          offerCount: Object.keys(scarfProduct.base).length * scarfProduct.sizes.length * scarfProduct.stocks.length,
-          availability: 'https://schema.org/PreOrder',
-          url: `${SITE}/scarves.html`,
-        },
-      },
+        low: range(scarfProduct).low,
+        high: range(scarfProduct).high,
+      }),
     ],
     body: `<p class="lede">Stevdan Graphics prints scarves for fashion labels, boutiques, events, and companies. Live pricing starts at $${money(range(scarfProduct).low)}. Choose a head scarf, neck scarf, or twill scarf, pick fabric and quantity, then upload artwork.</p>
 <article class="product" style="--accent:${scarfProduct.color}" data-cms-product="scarves">
@@ -1707,6 +1944,9 @@ write(
   </div>
   ${digitalOrderForm(scarfProduct)}
 </div>
+<h2>Related products</h2>
+${relatedProductCards('scarves', 6)}
+${supportLinkBlock(scarfProduct)}
 </article>
 <h2 id="head">Head scarf</h2>
 <p>A head scarf is worn over the head and shoulders. Set sizes are 90 by 90 cm square, 180 by 30 cm, 180 by 70 cm, and 190 by 65 cm. Any other size can be made. The square suits a folded head covering. The longer sizes drape over the shoulders. Modest fashion labels and boutiques order it when they need a printed headscarf in their own pattern.</p>
@@ -1853,6 +2093,11 @@ write(
   <a href="/proofing.html">Proofing</a>
   <a href="/compare/index.html">Compare options</a>
   <a href="/nationwide-printing.html">Nationwide printing</a>
+  <a href="/digital-print.html">Digital catalog</a>
+  <a href="/wholesale.html">Business accounts</a>
+  <a href="/kits/index.html">Starter kits</a>
+  <a href="/markets/index.html">U.S. markets</a>
+  <a href="/answers/index.html">Printing answers</a>
 </div>`,
   }),
 )
@@ -2158,6 +2403,17 @@ ${SHOP.phoneDisplay}</textarea></label>
   <li><strong>Brand vs non-brand</strong><span>If most queries are branded, push GBP, reviews, and citations. If product queries appear at position 40–60, improve those product pages and earn links.</span></li>
   <li><strong>Near-term targets</strong><span>Raise CTR above 2% on top impression queries, move average position under 30 on core product terms, and grow review count in parallel.</span></li>
 </ol>
+<h2 id="merchant">8. Google Merchant Center product feed</h2>
+<p>Every live-priced product is exported for Merchant Center submission. Custom print items use <code>identifier_exists=no</code>, condition <code>new</code>, availability <code>in_stock</code>, brand Stevdan Graphics, and U.S. ground/faster shipping.</p>
+<ol class="steps">
+  <li><strong>Feed URL</strong><span>Primary: <a href="/merchant-feed.xml">/merchant-feed.xml</a>. Tab backup: <a href="/merchant-feed.tsv">/merchant-feed.tsv</a>.</span></li>
+  <li><strong>Fetch schedule</strong><span>In Merchant Center → Products → Feeds, add a scheduled fetch of the XML URL daily after deploys.</span></li>
+  <li><strong>Shipping rules</strong><span>Match site policy: ground $8.95, free at $75 print total, faster $18.95, Hicksville pickup free.</span></li>
+  <li><strong>Duplicate control</strong><span>Digital flyers canonicalize to <a href="/flyers.html">/flyers.html</a> so only one flyer SKU is submitted.</span></li>
+  <li><strong>On-page SEO</strong><span>Each product page has Product schema (sku/mpn, InStock, NewCondition, shippingDetails), category breadcrumbs, related products, guides, and answers links.</span></li>
+  <li><strong>Client acquisition links</strong><span>Push equity through <a href="/shop.html">shop</a>, <a href="/digital-print.html">digital catalog</a>, <a href="/nationwide-printing.html">nationwide printing</a>, <a href="/markets/index.html">U.S. markets</a>, <a href="/kits/index.html">kits</a>, <a href="/wholesale.html">wholesale</a>, and industry pages.</span></li>
+</ol>
+<p><a class="button buy" href="/merchant-feed.xml">Open merchant feed</a> <a class="button ghost" href="/shop.html">Shop all products</a> <a class="button ghost" href="/wholesale.html">Business accounts</a></p>
 <p><a class="button buy" href="/launch.html">Launch plan (Feb 1, 2027)</a> <a class="button ghost" href="/reviews.html">Reviews page</a> <a class="button ghost" href="/operations.html">Operations</a></p>`,
   }),
 )
@@ -4162,6 +4418,7 @@ const indexable = [
     .filter((place) => place.seoIndex !== false && place.slug !== 'hicksville' && place.slug !== 'nassau-county')
     .map((place) => [`/${place.slug}.html`, place.title, place.description]),
   ...products.filter((product) => allowedRootProducts.has(product.slug)).map((product) => [`/${product.slug}.html`, product.title, product.description]),
+  ['/scarves.html', scarfProduct.title, scarfProduct.description],
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
   ['/studio.html', 'Browser Print Design Tool | Stevdan Graphics', 'Design simple print layouts in your browser with trim, bleed, and safe guides. Apply the art on a Stevdan product page, then hold for a free PDF proof.'],
@@ -4181,9 +4438,10 @@ const indexable = [
 for (const [path, title, description] of indexable) remember(title, description, path)
 
 const sitemapDay = new Date().toISOString().slice(0, 10)
+const merchantCount = writeMerchantFeed()
 writeFileSync(
   join(publicDir, 'robots.txt'),
-  `User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /order.html\nDisallow: /account.html\nDisallow: /admin.html\nDisallow: /ops.html\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-images.xml\n`,
+  `User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /order.html\nDisallow: /account.html\nDisallow: /admin.html\nDisallow: /ops.html\nDisallow: /seo-ops.html\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-images.xml\n# Google Merchant Center feed\n# ${SITE}/merchant-feed.xml\n# ${SITE}/merchant-feed.tsv\n`,
 )
 writeFileSync(
   join(publicDir, 'sitemap.xml'),
@@ -4233,3 +4491,4 @@ if (problems.length) {
   process.exit(1)
 }
 console.log(`\nGenerated ${lengths.length} indexable pages.`)
+console.log(`Merchant feed items: ${merchantCount} → /merchant-feed.xml and /merchant-feed.tsv`)

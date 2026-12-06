@@ -6,6 +6,10 @@ Disallow: /order.html
 Disallow: /account.html
 Disallow: /admin.html
 Disallow: /ops.html
+Disallow: /seo-ops.html
 
 Sitemap: https://stevdanprints.com/sitemap.xml
 Sitemap: https://stevdanprints.com/sitemap-images.xml
+# Google Merchant Center feed
+# https://stevdanprints.com/merchant-feed.xml
+# https://stevdanprints.com/merchant-feed.tsv
