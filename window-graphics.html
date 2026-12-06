@@ -104,9 +104,9 @@
   <h1>Window graphics, shipped nationwide</h1>
   <div class="product-trust" aria-label="Why buyers order this product online">
     <p><strong>Live pricing</strong><span>From $41.40. Updates as you change options.</span></p>
-    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 business days after file approval.</span></p>
-    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster shipping $18.95.</span></p>
-    <p><strong>Samples &amp; reorder</strong><span><a href="/samples.html">Request samples</a> · <a href="/answers/how-to-reorder-the-same-print-job.html">Reorder the same job</a></span></p>
+    <p><strong>Free artwork check</strong><span>Size, bleed, and cut paths reviewed before press.</span></p>
+    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
+    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
   </div>
   <div class="builder" id="builder" data-slug="window-graphics" data-name="Window graphics" data-prices='{"24x36":{"clear":{"1":45,"2":80,"4":140},"white":{"1":41.4,"2":73.6,"4":128.8}},"48x36":{"clear":{"1":81,"2":144,"4":252},"white":{"1":74.52,"2":132.48,"4":231.84}}}'>
     <div>
@@ -114,18 +114,24 @@
     <img class="photo-main" src="/images/digital/gallery/door-hanger-2.webp" alt="Window graphics product sample printed by Stevdan Graphics">
     <div class="photo-thumbs"><button type="button" data-src="/images/digital/gallery/door-hanger-2.webp" aria-pressed="true" aria-label="Photo 1 of 6"><img src="/images/digital/gallery/door-hanger-2.webp" alt=""></button><button type="button" data-src="/images/digital/gallery/door-hanger-1.webp" aria-pressed="false" aria-label="Photo 2 of 6"><img src="/images/digital/gallery/door-hanger-1.webp" alt=""></button><button type="button" data-src="/images/digital/gallery/door-hanger-3.webp" aria-pressed="false" aria-label="Photo 3 of 6"><img src="/images/digital/gallery/door-hanger-3.webp" alt=""></button><button type="button" data-src="/images/digital/gallery/door-hanger-4.webp" aria-pressed="false" aria-label="Photo 4 of 6"><img src="/images/digital/gallery/door-hanger-4.webp" alt=""></button><button type="button" data-src="/images/digital/gallery/door-hanger-5.webp" aria-pressed="false" aria-label="Photo 5 of 6"><img src="/images/digital/gallery/door-hanger-5.webp" alt=""></button><button type="button" data-src="/images/digital/gallery/door-hanger-6.webp" aria-pressed="false" aria-label="Photo 6 of 6"><img src="/images/digital/gallery/door-hanger-6.webp" alt=""></button></div>
   </div>
-      <p class="note">These photos are product samples. Upload your file, up to 40 MB. A picture of your art shows large here and again at checkout.</p>
-      <label class="upload">
-        <span>Upload a PDF, PNG, or JPG</span>
-        <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
-      </label>
-      <p id="file-note" class="note" aria-live="polite"></p>
-      <div id="preview"></div>
-      <p><a href="/design.html">Get design help</a> if the file is not ready.</p>
+      <div class="upload-panel">
+        <p class="upload-kicker">Three ways to start</p>
+        <ol class="upload-ways">
+          <li><strong>Upload artwork</strong><span>PDF, PNG, or JPG. Free artwork check on every file.</span></li>
+          <li><strong>Use a page layout</strong><span>Pick a starting layout below, then replace it with your file.</span></li>
+          <li><strong>Get design help</strong><span><a href="/design.html">Ask the desk</a> when the file is not press-ready.</span></li>
+        </ol>
+        <label class="upload">
+          <span>Upload a PDF, PNG, or JPG</span>
+          <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+        </label>
+        <p id="file-note" class="note" aria-live="polite">Product sample photos are examples only. Upload your file up to 40 MB.</p>
+        <div id="preview"></div>
+      </div>
     </div>
     <form class="options order-panel" id="options">
       <h2>Build this order</h2>
-      <p class="order-panel-note">Fast path: choose options → see live price → upload file → add to cart.</p>
+      <p class="order-panel-note">Fast path: set specs → live price → upload → free file check → proof if you want → cart.</p>
       <label><span>Size</span><select name="size"><option value="24x36" data-note="One panel. Say the window size in the notes if it is different." selected>24 × 36 in panel</option><option value="48x36" data-note="A wider storefront panel.">48 × 36 in panel</option></select></label>
       <p id="size-note" class="note">One panel. Say the window size in the notes if it is different.</p>
       <label><span>Paper or material</span><select name="stock"><option value="clear" selected>Clear window film</option><option value="white">White vinyl</option></select></label>
@@ -140,13 +146,18 @@
         <option value="faster" data-factor="1.25" data-turn-note="Faster production is typically 1–2 business days after the file is approved and raises the print price.">Faster · typically 1–2 business days</option>
       </select></label>
       <p id="turn-note" class="note">Standard production is typically 3–5 business days after the file is approved. Faster production shortens the press schedule and raises the print price. Shipping is separate, and the facility confirms the in-hand date before printing.</p>
-      <p id="ship-estimate" class="note timing-estimate" aria-live="polite"></p>
+      <div class="ship-zip-box">
+        <label><span>Estimate arrival by ZIP</span>
+          <input id="ship-zip" name="shipZip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="e.g. 90210">
+        </label>
+        <p id="ship-estimate" class="note timing-estimate" aria-live="polite">Enter a U.S. ZIP to estimate production + ground transit from Hicksville.</p>
+      </div>
       <label><span>Proof</span><select name="proof">
-        <option value="page" data-factor="1" selected>No separate proof — print after the facility checks the file</option>
-        <option value="hold" data-factor="1">PDF proof — hold for a proof file before the run</option>
+        <option value="page" data-factor="1" selected>Free artwork check — print after facility review</option>
+        <option value="hold" data-factor="1">Free PDF proof — hold for approval before the run</option>
         <option value="design" data-factor="1.08">Design review — a person reviews layout before printing</option>
       </select></label>
-      <p class="note"><a href="/proofing.html">How proofing works</a>: what we check, who approves, and when production starts.</p>
+      <p class="note">Artwork check is free on every order. PDF proof is free when you hold the job. <a href="/proofing.html">How proofing works</a>.</p>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">45.00</span></p>

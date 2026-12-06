@@ -810,7 +810,49 @@ legend { font-weight: 700; padding: 0 0.3rem; }
 .price, .line-price { font-family: var(--serif); font-size: 2rem; margin: 0.4rem 0; }
 .note, .error { color: var(--muted); }
 .error:not(:empty) { color: var(--press); }
-.upload { border: 1px dashed var(--ink); padding: 0.8rem; margin-top: 0.8rem; }
+.upload-panel {
+  margin-top: 1rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.upload-kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+.upload-ways {
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.upload-ways li {
+  display: grid;
+  gap: 0.1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+.upload-ways strong { font-family: var(--serif); font-size: 1.05rem; }
+.upload-ways span { color: var(--muted); font-size: 0.94rem; }
+.upload { border: 1px dashed var(--ink); padding: 0.8rem; margin-top: 0.8rem; display: grid; gap: 0.45rem; }
+.ship-zip-box {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.7rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.ship-zip-box input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+}
 #preview { margin: 0.8rem 0 1.75rem; }
 #preview img, .art-preview { width: 100%; max-height: 520px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .steps { display: grid; gap: 0.8rem; padding: 0; margin: 0; list-style: none; counter-reset: step; }
@@ -1090,6 +1132,32 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   font-size: 1.35rem;
 }
 .home-support-grid span { color: var(--muted); }
+.home-assure {
+  background: #17131f;
+  color: #fff9f0;
+  border-bottom: 1px solid #2a2436;
+}
+.home-assure-grid {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem 0;
+}
+.home-assure-grid p {
+  margin: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+.home-assure-grid strong {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: #fff;
+}
+.home-assure-grid span { color: #d9d2e6; }
+.home-catalog-lede {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  max-width: 36rem;
+}
 .home-trust-strip {
   display: flex;
   flex-wrap: wrap;
@@ -1285,7 +1353,7 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
 .shop-cards, .kit-grid { display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .shop-card, .kit-card { display: grid; text-decoration: none; color: inherit; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .shop-card:hover, .kit-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(21, 19, 29, 0.08); }
-.shop-card img, .kit-card img { width: 100%; height: 210px; object-fit: cover; background: var(--lavender); }
+.shop-card img, .kit-card img { width: 100%; height: 230px; object-fit: cover; background: #1a1622; }
 .shop-card strong, .kit-card strong { padding: 0.75rem 0.9rem 0; font-family: var(--serif); font-size: 1.45rem; }
 .shop-card span, .kit-card span { padding: 0.2rem 0.9rem 0.9rem; color: var(--muted); }
 .shop-card .ready, .kit-card em { font-style: normal; margin: 0 0.9rem 0.95rem; justify-self: start; background: var(--yellow); color: var(--ink); font-weight: 700; border-radius: 8px; padding: 0.35rem 0.7rem; }
@@ -1581,6 +1649,7 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   .home-split { grid-template-columns: 1.1fr 0.9fr; gap: 2rem; }
   .home-contact-grid { grid-template-columns: repeat(4, 1fr); }
   .home-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-assure-grid { grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
   .platform-band .platform-points { grid-template-columns: repeat(3, 1fr); }
   .billboard-grid { grid-template-columns: 1.4fr 0.6fr; }
   .press-floor { grid-template-columns: 1fr 1fr; }

@@ -443,8 +443,33 @@ if (builder) {
   }
 
   const shipEstimate = document.querySelector('#ship-estimate')
+  const shipZip = document.querySelector('#ship-zip')
   const turnNote = document.querySelector('#turn-note')
   const stage = document.querySelector('#stage')
+  const transitDaysForZip = (zip) => {
+    const prefix = Number(String(zip).slice(0, 3))
+    if (!Number.isFinite(prefix)) return null
+    if (prefix >= 100 && prefix <= 149) return [1, 2]
+    if (prefix >= 150 && prefix <= 299) return [2, 3]
+    if (prefix >= 300 && prefix <= 399) return [2, 4]
+    if (prefix >= 400 && prefix <= 599) return [3, 5]
+    if (prefix >= 600 && prefix <= 799) return [3, 5]
+    if (prefix >= 800 && prefix <= 999) return [4, 6]
+    return [3, 5]
+  }
+  const paintShipEstimate = () => {
+    if (!shipEstimate) return
+    const price = Number(selectedPrice())
+    const turn = form.turn?.value === 'faster' ? '1–2 business days production' : '3–5 business days production'
+    const ground = price >= 75 ? 'Ground shipping free on this item' : 'Ground shipping $8.95'
+    const zipDigits = String(shipZip?.value || '').replace(/\D/g, '').slice(0, 5)
+    if (zipDigits.length === 5) {
+      const [low, high] = transitDaysForZip(zipDigits)
+      shipEstimate.textContent = `ZIP ${zipDigits}: about ${turn} after approval, then roughly ${low}–${high} business days ground transit from Hicksville. ${ground}. Faster shipping $18.95. Facility confirms the in-hand date before press.`
+      return
+    }
+    shipEstimate.textContent = `${turn} after approval. ${ground}. Faster shipping $18.95. Pickup in Hicksville is free. Enter a ZIP above for a transit estimate.`
+  }
   const paintPrice = () => {
     const price = Number(selectedPrice())
     priceNode.textContent = price.toFixed(2)
@@ -454,11 +479,7 @@ if (builder) {
         turnOption.dataset.turnNote ||
         'Standard production is typically 3–5 business days after the file is approved. Faster production shortens the press schedule and raises the print price. Shipping is separate, and the facility confirms the in-hand date before printing.'
     }
-    if (shipEstimate) {
-      const turn = form.turn?.value === 'faster' ? 'Faster production typically takes 1–2 business days after approval.' : 'Standard production typically takes 3–5 business days after approval.'
-      const ground = price >= 75 ? 'Ground shipping is free on this item.' : 'Ground shipping is $8.95 on this item, and free when the print total reaches $75.'
-      shipEstimate.textContent = `${turn} ${ground} Faster shipping is $18.95. Pickup at our Hicksville facility is free. The facility confirms the in-hand date before printing.`
-    }
+    paintShipEstimate()
   }
 
   form.size.addEventListener('change', () => {
@@ -468,6 +489,7 @@ if (builder) {
   ;['stock', 'sides', 'corners', 'turn', 'qty', 'proof'].forEach((name) => {
     form[name]?.addEventListener('change', paintPrice)
   })
+  shipZip?.addEventListener('input', paintShipEstimate)
   paintPrice()
 
   const showStage = (node) => {
