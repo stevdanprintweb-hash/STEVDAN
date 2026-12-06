@@ -36,7 +36,8 @@ export const products = [
       { id: '32pt', label: '32 pt thick', factor: 1.7 },
       { id: 'spot-uv', label: 'Spot UV', factor: 1.55 },
     ],
-    base: { 100: 22, 250: 36, 500: 54, 1000: 89 },
+    // Benchmarked near UPrinting/VistaPrint standard 14–16 pt 2-sided cards.
+    base: { 100: 21, 250: 34, 500: 42, 1000: 54 },
     specs: [
       ['Finished size', '3.5 × 2 in'],
       ['File with bleed', '3.75 × 2.25 in'],
@@ -71,7 +72,8 @@ export const products = [
       { id: '14pt-matte', label: '14 pt matte', factor: 1 },
       { id: '16pt-gloss', label: '16 pt gloss', factor: 1.12 },
     ],
-    base: { 100: 32, 250: 48, 500: 69, 1000: 112 },
+    // Mid market between VistaPrint promo and UPrinting commercial 4×6.
+    base: { 100: 29, 250: 48, 500: 68, 1000: 92 },
     specs: [
       ['Sizes', '4 × 6 in or 5 × 7 in'],
       ['Bleed', 'Add 0.125 in on each edge'],
@@ -106,7 +108,8 @@ export const products = [
       { id: '16pt-matte', label: '16 pt matte', factor: 1 },
       { id: '16pt-gloss', label: '16 pt gloss', factor: 1.1 },
     ],
-    base: { 100: 58, 250: 92, 500: 146 },
+    // Premium vs rectangle postcards; aligned with UPrinting die-cut tiers.
+    base: { 100: 55, 250: 85, 500: 128 },
     specs: [
       ['Cut path', 'Vector path named Cut'],
       ['Bleed', '0.125 in past the cut'],
@@ -140,7 +143,8 @@ export const products = [
       { id: '100lb-matte', label: '100 lb text matte', factor: 1 },
       { id: '100lb-gloss', label: '100 lb text gloss', factor: 1.06 },
     ],
-    base: { 50: 28, 100: 42, 250: 68, 500: 98 },
+    // Letter 8.5×11 near VistaPrint/UPrinting 100 lb text market.
+    base: { 50: 38, 100: 55, 250: 98, 500: 135, 1000: 165 },
     specs: [
       ['Sizes', '5.5 × 8.5 in or 8.5 × 11 in'],
       ['Bleed', '0.125 in'],
@@ -175,7 +179,8 @@ export const products = [
       { id: 'satin', label: 'Satin poster', factor: 1 },
       { id: 'gloss', label: 'Gloss poster', factor: 1.05 },
     ],
-    base: { 1: 24, 5: 95, 10: 170, 25: 390 },
+    // Large-format poster ladder near UPrinting custom poster short runs.
+    base: { 1: 26, 5: 90, 10: 160, 25: 360 },
     specs: [
       ['Sizes', '18 × 24 in or 24 × 36 in'],
       ['Resolution', '150–300 ppi at finished size'],
@@ -209,7 +214,8 @@ export const products = [
       { id: 'white-vinyl', label: 'White vinyl', factor: 1 },
       { id: 'clear', label: 'Clear vinyl', factor: 1.25 },
     ],
-    base: { 50: 24, 100: 36, 250: 72, 500: 120 },
+    // Kiss-cut vinyl singles near UPrinting ~$0.35 at 100.
+    base: { 50: 22, 100: 34, 250: 65, 500: 105 },
     specs: [
       ['Sizes', '2 × 2 in or 3 × 3 in'],
       ['Cut', 'Kiss-cut on a backing sheet'],
@@ -243,7 +249,8 @@ export const products = [
     stocks: [
       { id: '13oz', label: '13 oz vinyl', factor: 1 },
     ],
-    base: { 1: 32, 2: 58, 5: 130 },
+    // 13 oz vinyl with hem/grommets near UPrinting 2×4 / 3×6.
+    base: { 1: 22, 2: 42, 5: 98 },
     specs: [
       ['Sizes', '2 × 4 ft or 3 × 6 ft'],
       ['Material', '13 oz vinyl'],
@@ -277,7 +284,8 @@ export const products = [
       { id: '70lb', label: '70 lb writing', factor: 1 },
       { id: '24lb', label: '24 lb writing', factor: 0.9 },
     ],
-    base: { 100: 40, 250: 72, 500: 118 },
+    // Letterhead writing stock near national online stationery rates.
+    base: { 100: 38, 250: 68, 500: 112 },
     specs: [
       ['Size', '8.5 × 11 in'],
       ['Stock', '70 lb or 24 lb writing'],
@@ -311,7 +319,8 @@ export const products = [
       { id: 'clear', label: 'Clear window film', factor: 1 },
       { id: 'white', label: 'White vinyl', factor: 0.92 },
     ],
-    base: { 1: 45, 2: 80, 4: 140 },
+    // Single-panel window film near national large-format panel quotes.
+    base: { 1: 42, 2: 76, 4: 135 },
     specs: [
       ['Shipping', 'Nationwide in the United States'],
       ['Use', 'Storefront and window graphics'],
@@ -346,7 +355,8 @@ export const products = [
       { id: 'c1s', label: 'Coated board', factor: 1 },
       { id: 'kraft', label: 'Kraft board', factor: 1.05 },
     ],
-    base: { 50: 90, 100: 150, 250: 280 },
+    // Short-run mailers/sleeves near UPrinting custom packaging entry tiers.
+    base: { 50: 88, 100: 145, 250: 265 },
     specs: [
       ['Shipping', 'Nationwide in the United States'],
       ['Products', 'Custom packaging and corporate print'],
