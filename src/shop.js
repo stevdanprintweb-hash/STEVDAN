@@ -34,6 +34,57 @@ function writeCart(items) {
   paintCount(items)
 }
 
+async function cloudSaveOrder(order) {
+  try {
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(order),
+    })
+    const result = await response.json()
+    if (result?.order) {
+      order.accessToken = result.order.accessToken || order.accessToken
+      order.cloud = {
+        ok: Boolean(result.ok),
+        mode: result.mode || 'unknown',
+        reason: result.reason || '',
+      }
+      order.status = { ...(order.status || {}), cloud: true }
+      if (Array.isArray(result.order.history)) order.history = result.order.history
+    } else {
+      order.cloud = { ok: false, mode: 'offline', reason: result?.reason || 'Cloud order API did not accept the ticket.' }
+    }
+    const preview = order.items?.find((item) => typeof item.preview === 'string' && item.preview.startsWith('data:image'))
+    if (preview?.preview && order.accessToken) {
+      fetch('/api/files', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          orderId: order.id,
+          email: order.customer?.email,
+          accessToken: order.accessToken,
+          fileName: `${order.items[0]?.slug || 'art'}-preview.jpg`,
+          dataUrl: preview.preview,
+        }),
+      }).catch(() => {})
+    }
+  } catch {
+    order.cloud = { ok: false, mode: 'offline', reason: 'Cloud order API unreachable. Browser ticket kept as backup.' }
+  }
+  return order
+}
+
+async function cloudFetchOrders(email) {
+  if (!email) return []
+  try {
+    const response = await fetch(`/api/orders?email=${encodeURIComponent(email)}`)
+    const result = await response.json()
+    return Array.isArray(result?.orders) ? result.orders : []
+  } catch {
+    return []
+  }
+}
+
 function paintCount(items = readCart()) {
   document.querySelectorAll('[data-cart-count]').forEach((node) => {
     node.textContent = String(items.length)
@@ -1133,6 +1184,13 @@ if (checkout) {
     }
     history.unshift(order)
     localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
+    errorNode.textContent = 'Saving order to the cloud…'
+    await cloudSaveOrder(order)
+    history[0] = order
+    const synced = JSON.stringify(order)
+    sessionStorage.setItem(ORDER_KEY, synced)
+    localStorage.setItem(ORDER_KEY, synced)
+    localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
 
     if (payment === 'card') {
       try {
@@ -1231,7 +1289,10 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
         <button class="button ghost" type="button" data-proof-action="approve" data-order="${esc(order.id)}">Mark proof approved</button>
         <button class="button ghost" type="button" data-proof-action="change" data-order="${esc(order.id)}">Request a change (v${esc(String(proof.version + 1))})</button>
       </p>
-      <p id="proof-note" class="note" role="status">Proof actions stay in this browser until the facility connects live proof files.</p>
+      <p id="proof-note" class="note" role="status">Proof actions update the cloud order when connected, with browser backup.</p>
+      <h2>Cloud ticket</h2>
+      <p>${esc(order.cloud?.reason || (order.accessToken ? 'Cloud access token saved on this ticket.' : 'Browser backup only until the cloud API accepts the order.'))}</p>
+      ${order.accessToken ? `<p class="note">Access token: <code>${esc(order.accessToken)}</code> · keep with the order email for multi-device lookup.</p>` : ''}
       <p>${
         order.email?.ok
           ? `Confirmation sent to ${esc(order.customer.email)}${order.email.shop === false ? '. The facility copy was not sent.' : ' and to the facility.'}`
@@ -1426,13 +1487,48 @@ async function updateProof(orderId, action) {
 }
 
 const statusRoot = document.querySelector('#status-root')
-if (statusRoot) {
-  const orders = savedOrders()
-  statusRoot.innerHTML = orders.length
-    ? `${orders.map(statusCard).join('')}
-      <p class="note">Need this ticket on another phone? Open your <a href="/account.html">account</a> and copy a sync code.</p>`
-    : '<p>No order is saved in this browser. <a href="/shop.html">Shop products</a> or <a href="/account.html">import a sync code</a>.</p>'
+async function paintStatusRoot() {
+  if (!statusRoot) return
+  let orders = savedOrders()
+  const session = readSession()
+  if (session?.email) {
+    const cloudOrders = await cloudFetchOrders(session.email)
+    if (cloudOrders.length) {
+      const byId = new Map(orders.map((item) => [item.id, item]))
+      for (const item of cloudOrders) byId.set(item.id, { ...byId.get(item.id), ...item })
+      orders = [...byId.values()].sort((a, b) => String(b.placedAt || '').localeCompare(String(a.placedAt || '')))
+      writeOrderHistory(orders)
+    }
+  }
+  const lookup = `<form id="cloud-order-lookup" class="checkout" style="margin:0 0 1.2rem">
+    <p class="note">Look up a cloud order from any device with the order email.</p>
+    <label><span>Order email</span><input name="email" type="email" autocomplete="email" required value="${esc(session?.email || '')}"></label>
+    <button class="button ghost" type="submit">Load cloud orders</button>
+    <p id="cloud-lookup-note" class="note" aria-live="polite"></p>
+  </form>`
+  statusRoot.innerHTML = `${lookup}${
+    orders.length
+      ? `${orders.map(statusCard).join('')}
+      <p class="note">Cloud sync keeps tickets available across phones when KV is connected. Browser backup remains as fallback.</p>`
+      : '<p>No order is saved here yet. Place an order or load cloud orders with the email above.</p>'
+  }`
+  document.querySelector('#cloud-order-lookup')?.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    const email = new FormData(event.currentTarget).get('email')
+    const note = document.querySelector('#cloud-lookup-note')
+    if (note) note.textContent = 'Loading…'
+    const cloudOrders = await cloudFetchOrders(String(email || ''))
+    if (!cloudOrders.length) {
+      if (note) note.textContent = 'No cloud orders for that email yet.'
+      return
+    }
+    const byId = new Map(savedOrders().map((item) => [item.id, item]))
+    for (const item of cloudOrders) byId.set(item.id, { ...byId.get(item.id), ...item })
+    writeOrderHistory([...byId.values()])
+    paintStatusRoot()
+  })
 }
+paintStatusRoot()
 
 function proofApprovalCard(order) {
   const proof = order.proof || {}
@@ -1554,6 +1650,52 @@ accountForm?.addEventListener('submit', async (event) => {
   if (password.length < 8) {
     status.textContent = 'Use a password of at least 8 characters.'
     return
+  }
+  status.textContent = creating ? 'Creating cloud account…' : 'Signing in…'
+  try {
+    const response = await fetch('/api/accounts', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        action: creating ? 'register' : 'signin',
+        name,
+        email,
+        password,
+      }),
+    })
+    const result = await response.json()
+    if (result?.ok && result.session) {
+      writeSession({
+        name: result.session.name,
+        email: result.session.email,
+        token: result.session.token,
+        cloud: result.mode,
+      })
+      if (Array.isArray(result.orders) && result.orders.length) {
+        const byId = new Map(savedOrders().map((item) => [item.id, item]))
+        for (const item of result.orders) byId.set(item.id, { ...byId.get(item.id), ...item })
+        writeOrderHistory([...byId.values()])
+      }
+      if (creating) {
+        const secret = await hashPassword(password)
+        saveAccount({ name: result.session.name, email, salt: secret.salt, hash: secret.hash, cloud: true })
+        await finishAccount({ name: result.session.name, email, welcome: true })
+      } else {
+        await finishAccount({ name: result.session.name, email, welcome: false })
+      }
+      setAccountNote(
+        result.mode === 'cloud'
+          ? `Signed in with cloud account (${email}).`
+          : `Signed in. ${result.reason || 'Connect KV for durable multi-device accounts.'}`,
+      )
+      return
+    }
+    if (result?.reason && response.status !== 404) {
+      status.textContent = result.reason
+      if (response.status === 409 || response.status === 401) return
+    }
+  } catch {
+    // Fall through to browser-local accounts.
   }
   if (creating) {
     if (name.length < 2) {

@@ -1,13 +1,5 @@
-const recent = new Map()
-
-function limited(key) {
-  const now = Date.now()
-  const hits = (recent.get(key) || []).filter((time) => now - time < 60 * 60 * 1000)
-  if (hits.length >= 8) return true
-  hits.push(now)
-  recent.set(key, hits)
-  return false
-}
+import { storeGet, storeMode, storeSet } from './_lib/store.js'
+import { cleanText, rateLimited } from './_lib/security.js'
 
 export async function proofResult(body, ip = '') {
   const orderId = String(body?.orderId || '').trim().slice(0, 40)
@@ -19,8 +11,44 @@ export async function proofResult(body, ip = '') {
   if (!['approve', 'change', 'request'].includes(action)) {
     return { status: 400, ok: false, reason: 'Choose approve, change, or request.' }
   }
-  if (limited(`${ip}:${orderId}:${action}`)) {
+  if (rateLimited(`${ip}:${orderId}:${action}`, 8)) {
     return { status: 429, ok: false, reason: 'Too many proof updates for this order. Wait and try again.' }
+  }
+
+  const order = await storeGet(`order:${orderId}`)
+  if (order) {
+    const now = new Date().toISOString()
+    if (action === 'approve') {
+      order.proof = {
+        version,
+        status: 'approved',
+        note: note || 'Customer approved the PDF proof in the cloud order record.',
+        updatedAt: now,
+      }
+      order.status = { ...(order.status || {}), proof: 'approved' }
+    } else if (action === 'change') {
+      order.proof = {
+        version: version + 1,
+        status: 'change',
+        note: note || `Customer requested a change. Next proof version is v${version + 1}.`,
+        updatedAt: now,
+      }
+      order.status = { ...(order.status || {}), proof: 'change' }
+    } else {
+      order.proof = {
+        version,
+        status: 'hold',
+        note: note || 'PDF proof requested.',
+        updatedAt: now,
+      }
+      order.status = { ...(order.status || {}), proof: 'waiting' }
+    }
+    order.updatedAt = now
+    order.history = [
+      { at: now, event: `proof-${action}`, note: order.proof.note },
+      ...(order.history || []),
+    ].slice(0, 40)
+    await storeSet(`order:${orderId}`, order)
   }
 
   const key = process.env.RESEND_API_KEY
@@ -29,8 +57,11 @@ export async function proofResult(body, ip = '') {
     return {
       status: 200,
       ok: true,
-      mode: 'local',
-      reason: 'Proof action saved in this browser. Facility email is not connected on this host yet.',
+      mode: storeMode(),
+      cloud: Boolean(order),
+      reason: order
+        ? 'Proof action saved in the cloud order record. Facility email is not connected yet.'
+        : 'Proof action saved in this browser. Connect KV and Resend for cloud + email.',
     }
   }
 
@@ -40,11 +71,12 @@ export async function proofResult(body, ip = '') {
       : action === 'change'
         ? `Proof change requested · ${orderId} · next v${version}`
         : `PDF proof requested · ${orderId}`
-  const html = `<p>Order <strong>${orderId}</strong></p>
+  const html = `<p>Order <strong>${cleanText(orderId, 40)}</strong></p>
 <p>Action: <strong>${action}</strong></p>
 <p>Version: ${version}</p>
 <p>Customer email: ${email || 'not provided'}</p>
 <p>Note: ${note || 'none'}</p>
+<p>Cloud store mode: ${storeMode()}</p>
 <p>This message was sent from the Stevdan proof controls.</p>`
 
   const response = await fetch('https://api.resend.com/emails', {
@@ -59,9 +91,21 @@ export async function proofResult(body, ip = '') {
     }),
   })
   if (!response.ok) {
-    return { status: 502, ok: false, reason: 'Proof notice did not send. The browser ticket still updated.' }
+    return {
+      status: 502,
+      ok: false,
+      mode: storeMode(),
+      cloud: Boolean(order),
+      reason: 'Proof notice did not send. The cloud/browser ticket still updated.',
+    }
   }
-  return { status: 200, ok: true, mode: 'email', reason: 'Facility notified.' }
+  return {
+    status: 200,
+    ok: true,
+    mode: 'email',
+    cloud: Boolean(order),
+    reason: order ? 'Cloud order updated and facility notified.' : 'Facility notified.',
+  }
 }
 
 export default async function handler(req, res) {
