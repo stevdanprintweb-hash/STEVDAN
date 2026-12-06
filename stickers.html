@@ -100,8 +100,14 @@
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Sticker printing, shipped nationwide</span></nav>
 <article class="wrap product" style="--accent:#0c7c86">
-  <p class="kicker">Custom printing</p>
+  <p class="kicker">Custom printing · Nationwide shipping</p>
   <h1>Sticker printing, shipped nationwide</h1>
+  <div class="product-trust" aria-label="Why buyers order this product online">
+    <p><strong>Live pricing</strong><span>From $24.00. Updates as you change options.</span></p>
+    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 business days after file approval.</span></p>
+    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster shipping $18.95.</span></p>
+    <p><strong>Samples &amp; reorder</strong><span><a href="/samples.html">Request samples</a> · <a href="/answers/how-to-reorder-the-same-print-job.html">Reorder the same job</a></span></p>
+  </div>
   <div class="builder" id="builder" data-slug="stickers" data-name="Stickers" data-prices='{"2x2":{"white-vinyl":{"50":24,"100":36,"250":72,"500":120},"clear":{"50":30,"100":45,"250":90,"500":150}},"3x3":{"white-vinyl":{"50":34.8,"100":52.2,"250":104.4,"500":174},"clear":{"50":43.5,"100":65.25,"250":130.5,"500":217.5}}}'>
     <div>
       <p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p><div class="photo-set" data-photo-set>
@@ -132,11 +138,11 @@
       </select></label>
       <label><span>Quantity</span><select name="qty"><option value="50" selected>50</option><option value="100">100</option><option value="250">250</option><option value="500">500</option></select></label>
       <label><span>Production time</span><select name="turn">
-        <option value="standard" data-factor="1" selected>Standard production</option>
-        <option value="faster" data-factor="1.25">Faster production</option>
+        <option value="standard" data-factor="1" data-turn-note="Standard production is typically 3–5 business days after the file is approved." selected>Standard · typically 3–5 business days</option>
+        <option value="faster" data-factor="1.25" data-turn-note="Faster production is typically 1–2 business days after the file is approved and raises the print price.">Faster · typically 1–2 business days</option>
       </select></label>
-      <p class="note">Faster production shortens the press schedule and raises the print price. It does not change the shipping method. The facility confirms the in-hand date before printing.</p>
-      <p id="ship-estimate" class="note"></p>
+      <p id="turn-note" class="note">Standard production is typically 3–5 business days after the file is approved. Faster production shortens the press schedule and raises the print price. Shipping is separate, and the facility confirms the in-hand date before printing.</p>
+      <p id="ship-estimate" class="note timing-estimate" aria-live="polite"></p>
       <label><span>Proof</span><select name="proof">
         <option value="page" data-factor="1" selected>No separate proof — print after the facility checks the file</option>
         <option value="hold" data-factor="1">PDF proof — hold for a proof file before the run</option>
@@ -144,14 +150,16 @@
       </select></label>
       <p class="note"><a href="/proofing.html">How proofing works</a>: what we check, who approves, and when production starts.</p>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
+      <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">24.00</span></p>
-      <p class="assume">This is the print price for the size, material, sides, finish, production speed, and quantity selected. Shipping is added at checkout. Ground is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected. A test order is paid in cash on delivery or at pickup until card billing is on.</p>
+      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected yet. A test order is paid in cash on delivery or at pickup until card billing is on.</p>
       <p id="form-error" class="error" role="alert"></p>
       <div class="actions">
         <button class="button" id="add-to-order" type="submit">Add to cart</button>
-        <button class="button ghost" id="save-design" type="button">Save this design</button>
+        <button class="button ghost" id="save-design" type="button">Save for reorder</button>
       </div>
       <p id="save-note" class="note" aria-live="polite"></p>
+      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/answers/how-to-reorder-the-same-print-job.html">reorder the same print job</a> or <a href="/order-status.html">order status</a>.</p>
     </form>
   </div>
   <section class="materials-band" aria-labelledby="materials-stickers">
@@ -184,6 +192,16 @@
     <ul class="steps"><li><strong>Product labels</strong><span>Jars, bags, and sample packs.</span></li><li><strong>Packaging seals</strong><span>Close a mailer with a brand mark.</span></li><li><strong>Event giveaways</strong><span>Small squares people stick on a laptop or bottle.</span></li></ul>
     <h3>File tips</h3>
     <ul class="steps"><li><span>Extend art 0.0625 in past the cut so the edge stays filled.</span></li><li><span>For a custom shape, name a PDF path Cut and note it on the order.</span></li><li><span>Clear vinyl needs a transparent background in the file.</span></li></ul>
+  </section>
+  <section class="proof-band timing-band" aria-labelledby="timing-stickers">
+    <h2 id="timing-stickers">Turnaround and delivery</h2>
+    <ul class="steps">
+      <li><strong>Standard production</strong><span>Typically 3–5 business days after the file is approved for press.</span></li>
+      <li><strong>Faster production</strong><span>Typically 1–2 business days after approval. Raises the print price and shortens the press schedule only.</span></li>
+      <li><strong>Shipping is separate</strong><span>Ground is $8.95 and free at $75. Faster shipping is $18.95. Pickup at the Hicksville facility is free when ready.</span></li>
+      <li><strong>In-hand date</strong><span>The facility confirms the expected in-hand date before printing when the schedule is tight.</span></li>
+    </ul>
+    <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
   </section>
   <section class="proof-band" aria-labelledby="proof-stickers">
     <h2 id="proof-stickers">Proofing for this product</h2>

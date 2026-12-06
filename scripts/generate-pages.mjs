@@ -455,11 +455,12 @@ function storeCards() {
       return `<a class="store-card" href="/${product.slug}.html" data-ready="ready" data-search="${esc(haystack)}">
         <span class="shot">${productShot(product)}<span class="sample-label">Product sample</span></span>
         <span class="info">
-          <span class="ready-badge">Ready to order</span>
+          <span class="ready-badge">Live pricing</span>
           <strong>${esc(product.name)}</strong>
           <span>${esc(product.blurb)}</span>
           <em>From $${money(low)}</em>
-          <span class="buy">Order</span>
+          <span class="price-note">Price updates with size, stock, and quantity</span>
+          <span class="buy">Order online</span>
         </span>
       </a>`
     })
@@ -1069,8 +1070,14 @@ function productPage(product) {
     },
     `${crumb.html}
 <article class="wrap product" style="--accent:${product.color}">
-  <p class="kicker">Custom printing</p>
+  <p class="kicker">Custom printing · Nationwide shipping</p>
   <h1>${esc(product.h1)}</h1>
+  <div class="product-trust" aria-label="Why buyers order this product online">
+    <p><strong>Live pricing</strong><span>From $${money(low)}. Updates as you change options.</span></p>
+    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 business days after file approval.</span></p>
+    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster shipping $18.95.</span></p>
+    <p><strong>Samples &amp; reorder</strong><span><a href="/samples.html">Request samples</a> · <a href="/answers/how-to-reorder-the-same-print-job.html">Reorder the same job</a></span></p>
+  </div>
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
     <div>
       ${photos.length ? `<p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p>${photoSet(photos, `${product.name} product sample printed by Stevdan Graphics`)}` : `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`}
@@ -1098,11 +1105,11 @@ function productPage(product) {
       </select></label>`}
       <label><span>Quantity</span><select name="qty">${qtyOptions}</select></label>
       <label><span>Production time</span><select name="turn">
-        <option value="standard" data-factor="1" selected>Standard production</option>
-        <option value="faster" data-factor="1.25">Faster production</option>
+        <option value="standard" data-factor="1" data-turn-note="Standard production is typically 3–5 business days after the file is approved." selected>Standard · typically 3–5 business days</option>
+        <option value="faster" data-factor="1.25" data-turn-note="Faster production is typically 1–2 business days after the file is approved and raises the print price.">Faster · typically 1–2 business days</option>
       </select></label>
-      <p class="note">Faster production shortens the press schedule and raises the print price. It does not change the shipping method. The facility confirms the in-hand date before printing.</p>
-      <p id="ship-estimate" class="note"></p>
+      <p id="turn-note" class="note">Standard production is typically 3–5 business days after the file is approved. Faster production shortens the press schedule and raises the print price. Shipping is separate, and the facility confirms the in-hand date before printing.</p>
+      <p id="ship-estimate" class="note timing-estimate" aria-live="polite"></p>
       <label><span>Proof</span><select name="proof">
         <option value="page" data-factor="1" selected>No separate proof — print after the facility checks the file</option>
         <option value="hold" data-factor="1">PDF proof — hold for a proof file before the run</option>
@@ -1110,14 +1117,16 @@ function productPage(product) {
       </select></label>
       <p class="note"><a href="/proofing.html">How proofing works</a>: what we check, who approves, and when production starts.</p>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
+      <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
-      <p class="assume">This is the print price for the size, material, sides, finish, production speed, and quantity selected. Shipping is added at checkout. Ground is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected. A test order is paid in cash on delivery or at pickup until card billing is on.</p>
+      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Card, Apple Pay, and Google Pay are not connected yet. A test order is paid in cash on delivery or at pickup until card billing is on.</p>
       <p id="form-error" class="error" role="alert"></p>
       <div class="actions">
         <button class="button" id="add-to-order" type="submit">Add to cart</button>
-        <button class="button ghost" id="save-design" type="button">Save this design</button>
+        <button class="button ghost" id="save-design" type="button">Save for reorder</button>
       </div>
       <p id="save-note" class="note" aria-live="polite"></p>
+      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/answers/how-to-reorder-the-same-print-job.html">reorder the same print job</a> or <a href="/order-status.html">order status</a>.</p>
     </form>
   </div>
   <section class="materials-band" aria-labelledby="materials-${product.slug}">
@@ -1126,6 +1135,16 @@ function productPage(product) {
     <div class="material-grid">${materialTiles}${finishNote}</div>
   </section>
   ${depthBlock}
+  <section class="proof-band timing-band" aria-labelledby="timing-${product.slug}">
+    <h2 id="timing-${product.slug}">Turnaround and delivery</h2>
+    <ul class="steps">
+      <li><strong>Standard production</strong><span>Typically 3–5 business days after the file is approved for press.</span></li>
+      <li><strong>Faster production</strong><span>Typically 1–2 business days after approval. Raises the print price and shortens the press schedule only.</span></li>
+      <li><strong>Shipping is separate</strong><span>Ground is $8.95 and free at $75. Faster shipping is $18.95. Pickup at the Hicksville facility is free when ready.</span></li>
+      <li><strong>In-hand date</strong><span>The facility confirms the expected in-hand date before printing when the schedule is tight.</span></li>
+    </ul>
+    <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
+  </section>
   <section class="proof-band" aria-labelledby="proof-${product.slug}">
     <h2 id="proof-${product.slug}">Proofing for this product</h2>
     <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a>.</p>
@@ -1601,18 +1620,34 @@ write(
   simplePage({
     title: 'Material Samples for Print | Stevdan Graphics',
     description:
-      'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.',
+      'Request paper, vinyl, and finish samples from Stevdan Graphics before a large nationwide run. Compare stocks, then order online.',
     path: '/samples.html',
-    h1: 'Material samples',
+    h1: 'Material samples before you order',
     kicker: 'Samples',
-    body: `<p class="lede">Sample kits are requested. They are not sold from a stock list on this page. Tell us the paper, vinyl, or fabric you want to feel before a run. This form opens an email to the facility.</p>
+    body: `<p class="lede">Feel the stock before a large nationwide order. Sample requests help you compare paper, vinyl, and finishes so the first full run matches what you expected.</p>
+<div class="platform-rail shop-rail" aria-label="Sample ordering path">
+  <div class="platform-rail-grid">
+    <p><strong>Request the stocks</strong><span>Tell us which papers or vinyls you want to feel.</span></p>
+    <p><strong>Compare finishes</strong><span>Matte, gloss, thick card, and banner stocks.</span></p>
+    <p><strong>Then order online</strong><span>Use live pricing on the product pages.</span></p>
+    <p><strong>Reorder later</strong><span>Keep the approved file for matching reprints.</span></p>
+  </div>
+</div>
+<h2>Popular sample requests</h2>
+<ul class="steps">
+  <li><strong>Business card stocks</strong><span>16 pt matte, 16 pt gloss, 32 pt thick, and spot UV examples.</span></li>
+  <li><strong>Marketing papers</strong><span>Flyer and postcard stocks before a campaign run.</span></li>
+  <li><strong>Sticker and label materials</strong><span>White vinyl, clear vinyl, and paper label options.</span></li>
+  <li><strong>Banner vinyl</strong><span>13 oz vinyl feel before a large outdoor or event order.</span></li>
+</ul>
 <form id="sample-form" class="checkout">
   <label><span>Name</span><input name="name" autocomplete="name" required></label>
   <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
   <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
-  <label><span>What should we send?</span><textarea name="note" rows="4" required placeholder="16 pt matte, 13 oz vinyl, stretch crepe"></textarea></label>
+  <label><span>What should we send?</span><textarea name="note" rows="4" required placeholder="16 pt matte and gloss cards, 13 oz banner vinyl, clear sticker stock"></textarea></label>
   <button class="button" type="submit">Email a sample request</button>
-</form>`,
+</form>
+<p>After samples, open the <a href="/shop.html">nationwide print store</a>, or jump to <a href="/business-cards.html">business cards</a>, <a href="/flyers.html">flyers</a>, <a href="/stickers.html">stickers</a>, or <a href="/banners.html">banners</a>. For matching reprints later, read <a href="/answers/how-to-reorder-the-same-print-job.html">how to reorder the same print job</a>.</p>`,
   }),
 )
 
@@ -3408,7 +3443,7 @@ const indexable = [
   ...categoryRecords,
   ['/', 'Nationwide Commercial Printing | Stevdan Graphics', 'Nationwide commercial printing for business cards, brochures, stickers, stationery, posters, and banners. Order online from Stevdan Graphics.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
-  ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
+  ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper, vinyl, and finish samples from Stevdan Graphics before a large nationwide run. Compare stocks, then order online.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Graphics', `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`],
   ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
