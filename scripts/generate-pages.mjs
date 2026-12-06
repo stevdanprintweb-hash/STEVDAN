@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { answers } from '../src/data/answers.js'
 import { nyPlaces } from '../src/data/ny-places.js'
+import { usMarkets } from '../src/data/us-markets.js'
 import {
   EMAIL,
   SHOP,
@@ -309,7 +310,7 @@ function footer() {
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
     <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/design.html">Design help</a><a href="/proofing.html">Proofing</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
-    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
+    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/markets/index.html">U.S. market pages</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
@@ -1359,6 +1360,9 @@ write(
   <a href="/compare/index.html">Compare stocks and sizes</a>
   <a href="/education/index.html">Education library</a>
 </div>
+<h2>Major U.S. markets we ship to</h2>
+<p>These market pages explain how nationwide ordering works for major cities. Every page ships from Hicksville. None of them are local storefronts.</p>
+<div class="text-links">${usMarkets.map((market) => `<a href="/markets/${market.slug}.html">${esc(market.city)}, ${esc(market.region)}</a>`).join('')}<a href="/markets/index.html">All U.S. market pages</a></div>
 ${faqHtml(nationwideFaqs)}
 <p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/shipping.html">Review shipping</a> <a class="button ghost" href="/call.html">Talk to the facility</a></p>`,
   }),
@@ -2711,6 +2715,92 @@ write(
   }),
 )
 
+
+function marketPage(market) {
+  const path = `/markets/${market.slug}.html`
+  const uses = market.uses
+    .map(([name, text]) => `<li><strong>${esc(name)}</strong><span>${esc(text)}</span></li>`)
+    .join('')
+  const related = usMarkets
+    .filter((item) => item.slug !== market.slug)
+    .slice(0, 6)
+    .map((item) => `<a href="/markets/${item.slug}.html">${esc(item.city)}, ${esc(item.region)}</a>`)
+    .join('')
+  return simplePage({
+    title: market.title,
+    description: market.description,
+    path,
+    h1: market.h1,
+    kicker: `${market.city}, ${market.region}`,
+    schemas: [faqSchema(market.faqs)],
+    body: `<p class="lede">${esc(market.lede)}</p>
+<p>${esc(market.angle)}</p>
+<dl class="specs">
+  <div><dt>Production</dt><dd>Printed at Stevdan Graphics in Hicksville, New York. There is no local storefront in ${esc(market.city)}.</dd></div>
+  <div><dt>Shipping</dt><dd>Ground shipping is $8.95 nationwide and free when the print total reaches $75. Faster shipping is $18.95.</dd></div>
+  <div><dt>Catalog</dt><dd>Business cards, postcards, flyers, brochures, booklets, stickers, labels, posters, banners, letterhead, and envelopes.</dd></div>
+  <div><dt>Ordering</dt><dd>Choose a product, upload a PDF, PNG, or JPG, set the options, and ship to a U.S. address.</dd></div>
+</dl>
+<h2>What ${esc(market.city)} buyers usually order</h2>
+<ul class="steps">${uses}</ul>
+<h2>Start with a product</h2>
+<div class="text-links">
+  <a href="/business-cards.html">Business cards</a>
+  <a href="/flyers.html">Flyers</a>
+  <a href="/postcards.html">Postcards</a>
+  <a href="/digital/brochures.html">Brochures</a>
+  <a href="/stickers.html">Stickers and labels</a>
+  <a href="/posters.html">Posters</a>
+  <a href="/banners.html">Banners</a>
+  <a href="/stationery.html">Letterhead</a>
+</div>
+<h2>Support before you upload</h2>
+<div class="text-links">
+  <a href="/nationwide-printing.html">Nationwide commercial printing</a>
+  <a href="/shipping.html">Shipping details</a>
+  <a href="/how-it-works.html">How ordering works</a>
+  <a href="/proofing.html">Proofing</a>
+  <a href="/answers/index.html">Printing answers</a>
+</div>
+${faqHtml(market.faqs)}
+<h2>Other U.S. markets</h2>
+<div class="text-links">${related}<a href="/markets/index.html">All market pages</a></div>
+<p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/nationwide-printing.html">Nationwide printing</a> <a class="button ghost" href="/call.html">Talk to the facility</a></p>`,
+  })
+}
+
+mkdirSync(join(root, 'markets'), { recursive: true })
+for (const market of usMarkets) write(`markets/${market.slug}.html`, marketPage(market))
+
+write(
+  'markets/index.html',
+  simplePage({
+    title: 'U.S. Print Market Pages | Stevdan Graphics',
+    description:
+      'Browse major U.S. market pages for nationwide commercial printing from Stevdan Graphics. Every market ships from Hicksville, New York.',
+    path: '/markets/index.html',
+    h1: 'U.S. markets we ship commercial print to',
+    kicker: 'Nationwide markets',
+    body: `<p class="lede">These pages help buyers in major U.S. cities understand how nationwide ordering works. Production stays in Hicksville, New York. There is no second facility network.</p>
+<p>Use a market page when you need city-specific shipping context, then open a product page to upload artwork and place the order.</p>
+<div class="text-links answers-index">${usMarkets
+      .map((market) => `<a href="/markets/${market.slug}.html">${esc(market.city)}, ${esc(market.region)}</a>`)
+      .join('')}</div>
+<h2>Core products for every market</h2>
+<div class="text-links">
+  <a href="/business-cards.html">Business cards</a>
+  <a href="/flyers.html">Flyers</a>
+  <a href="/postcards.html">Postcards</a>
+  <a href="/digital/brochures.html">Brochures</a>
+  <a href="/stickers.html">Stickers and labels</a>
+  <a href="/posters.html">Posters</a>
+  <a href="/banners.html">Banners</a>
+  <a href="/stationery.html">Letterhead</a>
+</div>
+<p><a class="button" href="/nationwide-printing.html">Nationwide commercial printing</a> <a class="button ghost" href="/shop.html">Shop products</a> <a class="button ghost" href="/shipping.html">Shipping</a></p>`,
+  }),
+)
+
 write(
   'corporate.html',
   simplePage({
@@ -3266,7 +3356,17 @@ const categoryRecords = menuCategories.map((category) => {
   <p class="kicker">Category</p>
   <h1>${esc(category.h1)}</h1>
   <p class="lede">${esc(category.note)}</p>
+  <p>This category is part of the focused nationwide catalog. Choose one product below, upload artwork, and ship to a U.S. address from the Hicksville facility.</p>
   <div class="store-grid">${category.items.map(categoryCard).join('')}</div>
+  <h2>Why this category helps nationwide buyers</h2>
+  <p>${esc(category.description)}</p>
+  <div class="text-links">
+    <a href="/nationwide-printing.html">Nationwide commercial printing</a>
+    <a href="/markets/index.html">U.S. market pages</a>
+    <a href="/shipping.html">Shipping</a>
+    <a href="/how-it-works.html">How ordering works</a>
+    <a href="/answers/index.html">Printing answers</a>
+  </div>
 </article>`,
     ),
   )
@@ -3276,10 +3376,12 @@ const categoryRecords = menuCategories.map((category) => {
 const indexable = [
   ['/shop.html', 'Print Products, Ships Nationwide | Stevdan Graphics', 'Shop business cards, postcards, flyers, posters, stickers, banners, brochures, and stationery from Stevdan Graphics. We ship nationwide.'],
   ['/nationwide-printing.html', 'Nationwide Commercial Printing | Stevdan Graphics', 'Order business cards, brochures, stickers, stationery, posters, banners, and labels with nationwide U.S. shipping from Stevdan Graphics.'],
+  ['/markets/index.html', 'U.S. Print Market Pages | Stevdan Graphics', 'Browse major U.S. market pages for nationwide commercial printing from Stevdan Graphics. Every market ships from Hicksville, New York.'],
+  ...usMarkets.map((market) => [`/markets/${market.slug}.html`, market.title, market.description]),
   ['/digital-print.html', 'Marketing Materials and Stationery | Stevdan Graphics', 'Stevdan Graphics prints marketing materials, labels, stickers, brochures, booklets, and business stationery. Send the artwork. We ship nationwide.'],
   ...digitalRecords,
   ...categoryRecords,
-  ['/', 'Commercial Printing in Hicksville, NY | Stevdan Graphics', 'Commercial printing in Hicksville, NY for business cards, brochures, banners, stickers, stationery, and signs. Order online for pickup or nationwide shipping.'],
+  ['/', 'Nationwide Commercial Printing | Stevdan Graphics', 'Nationwide commercial printing for business cards, brochures, stickers, stationery, posters, and banners. Order online from Stevdan Graphics.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper and material samples from Stevdan Graphics before a large run. Say which stock you want to feel. Finished jobs ship nationwide.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Graphics', `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`],
