@@ -36,6 +36,10 @@ Live storefront overlays come from `GET /api/cms` (homepage + product name/blurb
 4. Checkout with cash on delivery, pickup, or Stripe when connected.
 5. Keep the job ticket on `/order.html` and track it on `/order-status.html`.
 
+## Pricing
+
+Live qty bases in `src/data/catalog.js` are benchmarked against UPrinting and VistaPrint market rates for standard stocks (business cards, postcards, flyers, banners, stickers, and the rest of the priced catalog). Admin can still override them from `/admin.html`.
+
 ## Shop paths
 
 - Homepage leads with product visuals, goals, and industry starter kits.
