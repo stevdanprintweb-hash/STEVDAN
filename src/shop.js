@@ -425,13 +425,21 @@ if (builder) {
   }
 
   const shipEstimate = document.querySelector('#ship-estimate')
+  const turnNote = document.querySelector('#turn-note')
   const stage = document.querySelector('#stage')
   const paintPrice = () => {
     const price = Number(selectedPrice())
     priceNode.textContent = price.toFixed(2)
+    const turnOption = form.turn?.selectedOptions?.[0]
+    if (turnNote && turnOption) {
+      turnNote.textContent =
+        turnOption.dataset.turnNote ||
+        'Standard production is typically 3–5 business days after the file is approved. Faster production shortens the press schedule and raises the print price. Shipping is separate, and the facility confirms the in-hand date before printing.'
+    }
     if (shipEstimate) {
+      const turn = form.turn?.value === 'faster' ? 'Faster production typically takes 1–2 business days after approval.' : 'Standard production typically takes 3–5 business days after approval.'
       const ground = price >= 75 ? 'Ground shipping is free on this item.' : 'Ground shipping is $8.95 on this item, and free when the print total reaches $75.'
-      shipEstimate.textContent = `${ground} Faster shipping is $18.95. Pickup at our Hicksville facility is free.`
+      shipEstimate.textContent = `${turn} ${ground} Faster shipping is $18.95. Pickup at our Hicksville facility is free. The facility confirms the in-hand date before printing.`
     }
   }
 
