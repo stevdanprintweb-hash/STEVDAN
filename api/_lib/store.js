@@ -73,6 +73,15 @@ export async function listPush(key, value, max = 50) {
   return next
 }
 
+export async function listIds(key) {
+  const list = (await storeGet(key)) || []
+  return Array.isArray(list) ? list : []
+}
+
+export function memoryKeys(prefix = '') {
+  return [...memory.keys()].filter((key) => String(key).startsWith(prefix))
+}
+
 export async function putBlob(pathname, body, contentType = 'application/octet-stream') {
   const token = process.env.BLOB_READ_WRITE_TOKEN
   if (!token) {

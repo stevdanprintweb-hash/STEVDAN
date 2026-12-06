@@ -311,6 +311,7 @@ function footer() {
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
     <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/studio.html">Browser design tool</a><a href="/proofing.html">Proofing</a><a href="/proof-approval.html">Proof approval</a><a href="/platform.html">Cloud backend</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/seo-ops.html">SEO ops checklist</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
+    <!-- Staff: /admin.html -->
     <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/markets/index.html">U.S. market pages</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/wholesale.html">Business accounts</a><a href="/corporate.html">Corporate rep</a><a href="/launch.html">Orders open Feb 1, 2027</a></nav>
   </div>
 </footer>
@@ -2102,7 +2103,7 @@ write(
   <li><strong>Proof + status</strong><span><code>POST /api/proof</code> and staff <code>/api/status</code> update the same cloud record.</span></li>
   <li><strong>Health</strong><span><code>GET /api/health</code> reports KV, Blob, Stripe, email, and staff-key readiness.</span></li>
 </ul>
-<p><a class="button buy" href="/ops.html">Open ops console</a> <a class="button ghost" href="/order-status.html">Order status</a> <a class="button ghost" href="/launch.html">Launch plan</a></p>
+<p><a class="button buy" href="/admin.html">Open admin dashboard</a> <a class="button ghost" href="/ops.html">Simple ops form</a> <a class="button ghost" href="/order-status.html">Order status</a></p>
 <script>
 (() => {
   const root = document.querySelector('#platform-health')
@@ -2204,6 +2205,27 @@ write(
 })()
 </script>`,
   }),
+)
+
+write(
+  'admin.html',
+  `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Stevdan Graphics</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Stevdan Graphics facility admin dashboard for orders, proofs, prices, and shipping.">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body class="admin-page">
+  <a class="skip" href="#admin-app">Skip to admin</a>
+  <main id="admin-app" class="wrap band"></main>
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>
+`,
 )
 
 write(
@@ -3983,7 +4005,7 @@ for (const [path, title, description] of indexable) remember(title, description,
 const sitemapDay = new Date().toISOString().slice(0, 10)
 writeFileSync(
   join(publicDir, 'robots.txt'),
-  `User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /order.html\nDisallow: /account.html\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-images.xml\n`,
+  `User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /order.html\nDisallow: /account.html\nDisallow: /admin.html\nDisallow: /ops.html\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-images.xml\n`,
 )
 writeFileSync(
   join(publicDir, 'sitemap.xml'),
