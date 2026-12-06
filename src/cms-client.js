@@ -62,21 +62,52 @@ function applyProductCard(product) {
   })
 }
 
+function productImages(product) {
+  return [...new Set([product.imageUrl, ...(product.galleryUrls || [])].filter(Boolean))]
+}
+
+function applyProductGallery(root, product) {
+  const images = productImages(product)
+  if (!images.length) return
+  const set = root.querySelector('[data-photo-set]')
+  const main = root.querySelector('.photo-main')
+  if (main) main.src = images[0]
+  if (!set) return
+  let thumbs = set.querySelector('.photo-thumbs')
+  if (!thumbs) {
+    thumbs = document.createElement('div')
+    thumbs.className = 'photo-thumbs'
+    set.appendChild(thumbs)
+  }
+  thumbs.innerHTML = images
+    .map(
+      (url, index) =>
+        `<button type="button" data-src="${esc(url)}" aria-pressed="${index === 0 ? 'true' : 'false'}"><img src="${esc(url)}" alt=""></button>`,
+    )
+    .join('')
+  thumbs.querySelectorAll('button').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (main) main.src = button.dataset.src
+      thumbs.querySelectorAll('button').forEach((other) => {
+        other.setAttribute('aria-pressed', String(other === button))
+      })
+    })
+  })
+}
+
 function applyProductPage(product) {
   const root = document.querySelector(`[data-cms-product="${product.slug}"]`)
   if (!root) return
-  if (product.enabled === false) {
+  if (product.enabled === false && !root.querySelector('[data-cms-hidden-note]')) {
     const note = document.createElement('p')
     note.className = 'note'
+    note.dataset.cmsHiddenNote = '1'
     note.textContent = 'This product is currently hidden from the shop. Sign in to admin to re-enable it.'
     root.prepend(note)
   }
   const h1 = root.querySelector('h1')
   if (h1 && product.h1) h1.textContent = product.h1
-  if (product.imageUrl) {
-    const main = root.querySelector('.photo-main')
-    if (main) main.src = product.imageUrl
-  }
+  applyProductGallery(root, product)
   if (Array.isArray(product.copy) && product.copy.length) {
     const copyNodes = root.querySelectorAll('[data-cms-copy]')
     if (copyNodes.length) {

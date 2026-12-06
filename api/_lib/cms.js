@@ -138,7 +138,7 @@ export async function saveProductCms(body = {}, username = 'admin') {
     copy: copy.length ? copy : current.copy,
     imageUrl: cleanText(body.imageUrl ?? current.imageUrl, 400) || current.imageUrl,
     galleryUrls: Array.isArray(body.galleryUrls)
-      ? body.galleryUrls.map((url) => cleanText(url, 400)).filter(Boolean).slice(0, 8)
+      ? body.galleryUrls.map((url) => cleanText(url, 400)).filter(Boolean).slice(0, 12)
       : current.galleryUrls,
     base,
     updatedAt: new Date().toISOString(),
@@ -207,17 +207,21 @@ export async function uploadCmsMedia(body = {}, username = 'admin') {
   await storeSet('cms:media', media.slice(0, 80))
   await storeSet(`cms:media:${fileId}`, record)
 
+  let product = null
   if (body.assignSlug) {
-    const product = await readProductCms(body.assignSlug)
-    if (product) {
-      await saveProductCms(
+    const current = await readProductCms(body.assignSlug)
+    if (current) {
+      const mode = String(body.assignMode || 'cover').toLowerCase()
+      const gallery = [url, ...(current.galleryUrls || []).filter((item) => item !== url)].slice(0, 12)
+      const saved = await saveProductCms(
         {
-          ...product,
-          imageUrl: url,
-          galleryUrls: [url, ...(product.galleryUrls || []).filter((item) => item !== url)].slice(0, 8),
+          ...current,
+          imageUrl: mode === 'gallery' && current.imageUrl ? current.imageUrl : url,
+          galleryUrls: gallery,
         },
         username,
       )
+      product = saved.product || null
     }
   }
   if (body.assignSite === 'hero') {
@@ -227,11 +231,52 @@ export async function uploadCmsMedia(body = {}, username = 'admin') {
   return {
     ok: true,
     media: record,
+    product,
     mode: storeMode(),
     reason: blob.ok
       ? 'Image uploaded to cloud storage.'
       : 'Image saved inline for this environment. Connect Blob for durable hosting.',
   }
+}
+
+export async function removeProductImage(slug, imageUrl, username = 'admin') {
+  const product = await readProductCms(slug)
+  if (!product) return { ok: false, reason: 'Unknown product.' }
+  const target = cleanText(imageUrl, 400)
+  if (!target) return { ok: false, reason: 'Missing image URL.' }
+  let gallery = (product.galleryUrls || []).filter((item) => item !== target)
+  let cover = product.imageUrl
+  if (cover === target) {
+    cover = gallery[0] || DEFAULT_COVERS[product.slug] || ''
+  }
+  gallery = gallery.filter((item) => item !== cover)
+  if (cover) gallery = [cover, ...gallery].slice(0, 12)
+  const saved = await saveProductCms(
+    {
+      ...product,
+      imageUrl: cover,
+      galleryUrls: gallery,
+    },
+    username,
+  )
+  return { ok: true, product: saved.product, reason: 'Picture removed from this product.' }
+}
+
+export async function setProductCover(slug, imageUrl, username = 'admin') {
+  const product = await readProductCms(slug)
+  if (!product) return { ok: false, reason: 'Unknown product.' }
+  const cover = cleanText(imageUrl, 400)
+  if (!cover) return { ok: false, reason: 'Missing image URL.' }
+  const gallery = [cover, ...(product.galleryUrls || []).filter((item) => item !== cover)].slice(0, 12)
+  const saved = await saveProductCms(
+    {
+      ...product,
+      imageUrl: cover,
+      galleryUrls: gallery,
+    },
+    username,
+  )
+  return { ok: true, product: saved.product, reason: 'Cover picture updated.' }
 }
 
 export async function publicCms() {

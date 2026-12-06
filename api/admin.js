@@ -16,8 +16,10 @@ import {
   publicCms,
   readProductCms,
   readSiteCms,
+  removeProductImage,
   saveProductCms,
   saveSiteCms,
+  setProductCover,
   uploadCmsMedia,
 } from './_lib/cms.js'
 
@@ -361,6 +363,27 @@ export async function adminResult(req, body = {}, query = {}) {
         ok: result.ok,
         mode: result.mode || storeMode(),
         media: result.media,
+        product: result.product,
+        reason: result.reason,
+      }
+    }
+    if (action === 'remove-product-image') {
+      const result = await removeProductImage(body.slug, body.imageUrl, auth.username)
+      return {
+        status: result.ok ? 200 : 400,
+        ok: result.ok,
+        mode: storeMode(),
+        product: result.product,
+        reason: result.reason,
+      }
+    }
+    if (action === 'set-product-cover') {
+      const result = await setProductCover(body.slug, body.imageUrl, auth.username)
+      return {
+        status: result.ok ? 200 : 400,
+        ok: result.ok,
+        mode: storeMode(),
+        product: result.product,
         reason: result.reason,
       }
     }
