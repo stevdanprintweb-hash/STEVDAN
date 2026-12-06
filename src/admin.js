@@ -404,12 +404,39 @@ if (!root) {
     </section>`
   }
 
+  function productGallery(product) {
+    const cover = product.imageUrl || ''
+    const urls = [...new Set([cover, ...(product.galleryUrls || [])].filter(Boolean))]
+    if (!urls.length) return '<div class="admin-empty">No pictures yet. Upload one below.</div>'
+    return `<div class="admin-gallery-grid">
+      ${urls
+        .map(
+          (url) => `<article class="admin-gallery-card${url === cover ? ' is-cover' : ''}">
+            <img src="${esc(url)}" alt="">
+            <p>${url === cover ? '<strong>Cover</strong>' : '<strong>Gallery</strong>'}</p>
+            <div class="admin-actions">
+              ${
+                url === cover
+                  ? ''
+                  : `<button type="button" class="button ghost" data-set-cover="${esc(url)}">Make cover</button>`
+              }
+              <button type="button" class="button ghost" data-remove-image="${esc(url)}">Remove</button>
+            </div>
+          </article>`,
+        )
+        .join('')}
+    </div>`
+  }
+
   function productDetail(product) {
-    const qtyFields = Object.keys(product.base || {})
+    const qtyEntries = Object.entries(product.base || {})
+    const qtyFields = qtyEntries
       .map(
-        (qty) => `<label><span>Qty ${esc(qty)}</span>
-          <input name="qty:${esc(qty)}" type="number" step="0.01" min="0" value="${esc(product.base[qty])}">
-        </label>`,
+        ([qty, price]) => `<div class="admin-qty-row">
+          <label><span>Quantity</span><input name="qtyKey:${esc(qty)}" value="${esc(qty)}" inputmode="numeric"></label>
+          <label><span>Price ($)</span><input name="qtyVal:${esc(qty)}" type="number" step="0.01" min="0" value="${esc(price)}"></label>
+          <button type="button" class="button ghost" data-remove-qty="${esc(qty)}">Remove</button>
+        </div>`,
       )
       .join('')
     return `<section class="admin-panel admin-detail">
@@ -424,7 +451,34 @@ if (!root) {
           <p class="note">${esc(product.slug)} · last update ${esc(product.updatedAt || 'never')}</p>
         </div>
       </div>
+
+      <div class="admin-panel-head">
+        <div>
+          <h2>Pictures</h2>
+          <p>Add or remove photos. Cover shows first on the product page and shop cards.</p>
+        </div>
+      </div>
+      ${productGallery(product)}
+      <form id="admin-product-gallery" class="checkout admin-edit">
+        <label><span>Add pictures (JPG, PNG, or WebP)</span>
+          <input name="files" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        </label>
+        <label><span>Add as</span>
+          <select name="assignMode">
+            <option value="gallery">Extra gallery photos</option>
+            <option value="cover">New cover photo</option>
+          </select>
+        </label>
+        <button class="button" type="submit">Upload pictures</button>
+      </form>
+
       <form id="admin-product-form" class="checkout admin-edit">
+        <div class="admin-panel-head">
+          <div>
+            <h2>Details &amp; prices</h2>
+            <p>Change the name, copy, and every quantity price.</p>
+          </div>
+        </div>
         <label><span>Show on site</span>
           <select name="enabled">
             <option value="true"${product.enabled !== false ? ' selected' : ''}>Live</option>
@@ -437,14 +491,20 @@ if (!root) {
         <label><span>SEO description</span><textarea name="description" rows="3">${esc(product.description || '')}</textarea></label>
         <label><span>Page title</span><input name="title" value="${esc(product.title || '')}"></label>
         <label><span>Body copy (one paragraph per line)</span><textarea name="copyText" rows="6">${esc((product.copy || []).join('\n'))}</textarea></label>
-        <label><span>Cover image URL</span><input name="imageUrl" value="${esc(product.imageUrl || '')}"></label>
-        <div class="admin-price-grid">${qtyFields}</div>
+        <input type="hidden" name="imageUrl" value="${esc(product.imageUrl || '')}">
+        <div class="admin-panel-head">
+          <div>
+            <h3>Quantity prices</h3>
+            <p>Edit, remove, or add quantity breaks. Saved prices update the live storefront.</p>
+          </div>
+        </div>
+        <div id="admin-qty-list" class="admin-qty-list">${qtyFields}</div>
+        <div class="admin-qty-add">
+          <label><span>New quantity</span><input id="new-qty-key" inputmode="numeric" placeholder="2500"></label>
+          <label><span>Price ($)</span><input id="new-qty-val" type="number" step="0.01" min="0" placeholder="120"></label>
+          <button type="button" class="button ghost" id="add-qty-row">Add price</button>
+        </div>
         <button class="button" type="submit">Save product</button>
-      </form>
-      <h3>Replace cover image</h3>
-      <form id="admin-product-image" class="checkout">
-        <label><span>Upload JPG, PNG, or WebP</span><input name="file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-        <button class="button ghost" type="submit">Upload and set cover</button>
       </form>
     </section>`
   }
@@ -497,7 +557,13 @@ if (!root) {
           <select name="assign">
             <option value="">Library only</option>
             <option value="hero">Homepage hero</option>
-            ${products.map((product) => `<option value="product:${esc(product.slug)}">${esc(product.name)} cover</option>`).join('')}
+            ${products
+              .map(
+                (product) =>
+                  `<option value="cover:${esc(product.slug)}">${esc(product.name)} cover</option>
+                   <option value="gallery:${esc(product.slug)}">${esc(product.name)} gallery</option>`,
+              )
+              .join('')}
           </select>
         </label>
         <button class="button" type="submit">Upload image</button>
@@ -709,8 +775,12 @@ if (!root) {
       const form = new FormData(event.currentTarget)
       const base = {}
       for (const [key, value] of form.entries()) {
-        if (!key.startsWith('qty:')) continue
-        base[key.slice(4)] = Number(value)
+        if (!key.startsWith('qtyKey:')) continue
+        const oldKey = key.slice('qtyKey:'.length)
+        const qty = String(value || '').trim()
+        const price = Number(form.get(`qtyVal:${oldKey}`))
+        if (!qty || !Number.isFinite(price) || price < 0) continue
+        base[qty] = price
       }
       try {
         setNote('Saving product…')
@@ -723,7 +793,8 @@ if (!root) {
           description: form.get('description'),
           title: form.get('title'),
           copyText: form.get('copyText'),
-          imageUrl: form.get('imageUrl'),
+          imageUrl: form.get('imageUrl') || state.product.imageUrl,
+          galleryUrls: state.product.galleryUrls || [],
           base,
         })
         state.product = result.product
@@ -734,25 +805,89 @@ if (!root) {
         setNote(error.message)
       }
     })
-    document.querySelector('#admin-product-image')?.addEventListener('submit', async (event) => {
+    document.querySelector('#add-qty-row')?.addEventListener('click', () => {
+      const qty = String(document.querySelector('#new-qty-key')?.value || '').trim()
+      const price = Number(document.querySelector('#new-qty-val')?.value)
+      if (!qty || !Number.isFinite(price) || price < 0) {
+        setNote('Enter a quantity and price to add.')
+        return
+      }
+      state.product = {
+        ...state.product,
+        base: { ...(state.product.base || {}), [qty]: price },
+      }
+      setNote(`Added qty ${qty}. Click Save product to keep it.`)
+      render()
+    })
+    root.querySelectorAll('[data-remove-qty]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const next = { ...(state.product.base || {}) }
+        delete next[button.dataset.removeQty]
+        state.product = { ...state.product, base: next }
+        setNote('Quantity removed. Click Save product to keep the change.')
+        render()
+      })
+    })
+    document.querySelector('#admin-product-gallery')?.addEventListener('submit', async (event) => {
       event.preventDefault()
-      const file = event.currentTarget.file?.files?.[0]
-      if (!file) return
+      const form = event.currentTarget
+      const files = [...(form.files?.files || [])]
+      if (!files.length) return
+      const assignMode = form.assignMode?.value || 'gallery'
       try {
-        setNote('Uploading cover…')
-        const dataUrl = await fileToDataUrl(file)
-        const result = await api('upload-media', {
-          fileName: file.name,
-          dataUrl,
-          assignSlug: state.product.slug,
-        })
+        setNote(`Uploading ${files.length} picture${files.length > 1 ? 's' : ''}…`)
+        let last = null
+        for (const file of files.slice(0, 8)) {
+          const dataUrl = await fileToDataUrl(file)
+          last = await api('upload-media', {
+            fileName: file.name,
+            dataUrl,
+            assignSlug: state.product.slug,
+            assignMode,
+          })
+          if (last.product) state.product = last.product
+        }
         state.product = (await api('product-cms', { slug: state.product.slug })).product
         state.cms = await api('products-cms')
-        setNote(result.reason || 'Cover updated.')
+        setNote(last?.reason || 'Pictures uploaded.')
         render()
       } catch (error) {
         setNote(error.message)
       }
+    })
+    root.querySelectorAll('[data-remove-image]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          setNote('Removing picture…')
+          const result = await api('remove-product-image', {
+            slug: state.product.slug,
+            imageUrl: button.dataset.removeImage,
+          })
+          state.product = result.product
+          state.cms = await api('products-cms')
+          setNote(result.reason || 'Picture removed.')
+          render()
+        } catch (error) {
+          setNote(error.message)
+        }
+      })
+    })
+    root.querySelectorAll('[data-set-cover]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          setNote('Updating cover…')
+          const result = await api('set-product-cover', {
+            slug: state.product.slug,
+            imageUrl: button.dataset.setCover,
+          })
+          state.product = result.product
+          state.cms = await api('products-cms')
+          setNote(result.reason || 'Cover updated.')
+          render()
+        } catch (error) {
+          setNote(error.message)
+        }
+      })
     })
     document.querySelector('#admin-site-form')?.addEventListener('submit', async (event) => {
       event.preventDefault()
@@ -787,13 +922,24 @@ if (!root) {
       const form = new FormData(event.currentTarget)
       const file = form.get('file')
       if (!(file instanceof File) || !file.size) return
-      const assign = String(form.get('assign') || '')
+        const assign = String(form.get('assign') || '')
       try {
         setNote('Uploading…')
         const dataUrl = await fileToDataUrl(file)
         const payload = { fileName: file.name, dataUrl }
         if (assign === 'hero') payload.assignSite = 'hero'
-        if (assign.startsWith('product:')) payload.assignSlug = assign.slice('product:'.length)
+        if (assign.startsWith('cover:')) {
+          payload.assignSlug = assign.slice('cover:'.length)
+          payload.assignMode = 'cover'
+        }
+        if (assign.startsWith('gallery:')) {
+          payload.assignSlug = assign.slice('gallery:'.length)
+          payload.assignMode = 'gallery'
+        }
+        if (assign.startsWith('product:')) {
+          payload.assignSlug = assign.slice('product:'.length)
+          payload.assignMode = 'cover'
+        }
         const result = await api('upload-media', payload)
         state.cms = await api('products-cms')
         setNote(result.reason || 'Uploaded.')
