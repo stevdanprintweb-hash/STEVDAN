@@ -1047,6 +1047,11 @@ document.querySelector('#corporate-form')?.addEventListener('submit', (event) =>
   mailDesk(event.currentTarget, 'Corporate print rep request')
 })
 
+document.querySelector('#wholesale-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  mailDesk(event.currentTarget, 'Business account / wholesale request')
+})
+
 function savedOrders() {
   try {
     const list = JSON.parse(localStorage.getItem('stevdan-orders') || '[]')
