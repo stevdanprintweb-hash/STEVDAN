@@ -499,16 +499,29 @@ if (builder) {
       return
     }
     builder.querySelectorAll('.design').forEach((button) => button.setAttribute('aria-pressed', 'false'))
-    fileNote.textContent = `${file.name} is attached for this order. Refreshing the page clears the file.`
     errorNode.textContent = ''
     if (file.type.startsWith('image/')) {
       const image = document.createElement('img')
       image.alt = `Your artwork, ${file.name}`
-      image.src = URL.createObjectURL(file)
+      const url = URL.createObjectURL(file)
+      image.src = url
+      image.onload = () => {
+        const shortSide = Math.min(image.naturalWidth, image.naturalHeight)
+        const tips = [`${file.name} attached (${image.naturalWidth}×${image.naturalHeight} px).`]
+        if (shortSide < 1000) {
+          tips.push('Resolution looks low for commercial print. Prefer 300 dpi at final size, or upload a PDF.')
+        } else {
+          tips.push('Keep 0.125 in bleed past trim when the product needs it. Facility still checks the file before press.')
+        }
+        fileNote.textContent = tips.join(' ')
+        URL.revokeObjectURL(url)
+      }
       preview.append(image)
       showStage(image.cloneNode(true))
+    } else if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+      fileNote.textContent = `${file.name} attached. PDF preferred for type and trim. Include 0.125 in bleed when needed, outline or embed fonts, and keep critical type inside the safe margin. Facility preflight still runs before press.`
     } else {
-      fileNote.textContent = `${file.name} is attached. A PDF is not shown as a picture. It is still the file for this order.`
+      fileNote.textContent = `${file.name} is attached. Use PDF, PNG, or JPG for the most reliable print path.`
     }
   })
 

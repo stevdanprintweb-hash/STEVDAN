@@ -34,7 +34,7 @@ export const facilityExamples = [
       '/images/digital/gallery/flyers-2.webp',
     ],
     products: [
-      ['Menus', '/digital/menus.html'],
+      ['Menus', '/flyers.html'],
       ['Flyers', '/flyers.html'],
       ['Tent cards', '/digital/tent-card.html'],
     ],
