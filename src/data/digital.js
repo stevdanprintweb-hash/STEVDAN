@@ -337,7 +337,7 @@ export const scarfProduct = {
   h1: 'Custom head, neck, and twill scarves',
   title: 'Custom Scarf Printing | Stevdan Graphics',
   description:
-    'Order custom printed head, neck, and twill scarves. Choose fabric and size, upload artwork, and ship nationwide.',
+    'Order custom printed head, neck, and twill scarves online. Choose fabric and size, upload artwork, then ship nationwide from Hicksville.',
   blurb: 'Head, neck, and twill scarves printed with your artwork.',
   color: '#9d174d',
   sizes: [
