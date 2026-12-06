@@ -10,6 +10,16 @@ import {
 } from './_lib/admin-auth.js'
 import { catalogSnapshot, readPriceBook } from './prices.js'
 import { healthResult } from './health.js'
+import {
+  listMedia,
+  listProductCms,
+  publicCms,
+  readProductCms,
+  readSiteCms,
+  saveProductCms,
+  saveSiteCms,
+  uploadCmsMedia,
+} from './_lib/cms.js'
 
 function unauthorized() {
   return {
@@ -292,6 +302,28 @@ export async function adminResult(req, body = {}, query = {}) {
     const book = await readPriceBook()
     return { status: 200, ok: true, ...book }
   }
+  if (action === 'cms' || action === 'site-cms') {
+    const data = await publicCms()
+    return { ...data, signedInAs: auth.username }
+  }
+  if (action === 'products-cms') {
+    return {
+      status: 200,
+      ok: true,
+      mode: storeMode(),
+      products: await listProductCms(),
+      media: await listMedia(),
+      site: await readSiteCms(),
+    }
+  }
+  if (action === 'product-cms') {
+    const product = await readProductCms((req.method === 'GET' ? query : body).slug)
+    if (!product) return { status: 404, ok: false, reason: 'Product not found.' }
+    return { status: 200, ok: true, mode: storeMode(), product }
+  }
+  if (action === 'media-cms') {
+    return { status: 200, ok: true, mode: storeMode(), media: await listMedia() }
+  }
   if (action === 'health') {
     return {
       status: 200,
@@ -308,6 +340,30 @@ export async function adminResult(req, body = {}, query = {}) {
   if (req.method === 'POST') {
     if (['confirm', 'cancel', 'reopen', 'update'].includes(action)) return updateOrder(body)
     if (action === 'save-prices') return savePrices(body)
+    if (action === 'save-site') {
+      const site = await saveSiteCms(body, auth.username)
+      return { status: 200, ok: true, mode: storeMode(), site, reason: 'Homepage content saved. Live site updates on next page load.' }
+    }
+    if (action === 'save-product') {
+      const result = await saveProductCms(body, auth.username)
+      return {
+        status: result.ok ? 200 : 400,
+        ok: result.ok,
+        mode: storeMode(),
+        product: result.product,
+        reason: result.ok ? 'Product saved. Storefront and prices update on next load.' : result.reason,
+      }
+    }
+    if (action === 'upload-media') {
+      const result = await uploadCmsMedia(body, auth.username)
+      return {
+        status: result.ok ? 200 : 400,
+        ok: result.ok,
+        mode: result.mode || storeMode(),
+        media: result.media,
+        reason: result.reason,
+      }
+    }
     return { status: 400, ok: false, reason: 'Unknown admin action.' }
   }
 

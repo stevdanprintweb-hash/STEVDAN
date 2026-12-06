@@ -21,7 +21,9 @@ if (!root) {
     filter: 'all',
     q: '',
     selected: null,
+    product: null,
     prices: null,
+    cms: null,
     note: '',
   }
 
@@ -62,10 +64,19 @@ if (!root) {
     sessionStorage.removeItem(USER)
   }
 
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(reader.result)
+      reader.onerror = () => reject(new Error('Could not read that image.'))
+      reader.readAsDataURL(file)
+    })
+  }
+
   function renderLogin() {
     root.innerHTML = `<section class="admin-login wrap">
       <h1>Stevdan admin</h1>
-      <p class="lede">Sign in with your facility username and password to manage orders, proofs, prices, and shipping.</p>
+      <p class="lede">Sign in to manage the whole site: orders, products, prices, pictures, and homepage copy.</p>
       <form id="admin-login-form" class="checkout">
         <label><span>Username</span><input name="username" autocomplete="username" required value="${esc(state.username)}"></label>
         <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
@@ -104,7 +115,7 @@ if (!root) {
   }
 
   function tabs() {
-    return ['overview', 'orders', 'prices', 'shipping', 'health']
+    return ['overview', 'orders', 'products', 'homepage', 'media', 'prices', 'shipping', 'health']
       .map(
         (tab) =>
           `<button type="button" class="admin-tab${state.tab === tab ? ' is-active' : ''}" data-tab="${tab}">${tab}</button>`,
@@ -120,6 +131,7 @@ if (!root) {
           <h1>Admin dashboard</h1>
         </div>
         <div class="actions">
+          <a class="button ghost" href="/" target="_blank" rel="noopener">View site</a>
           <button class="button ghost" type="button" id="admin-refresh">Refresh</button>
           <button class="button ghost" type="button" id="admin-logout">Sign out</button>
         </div>
@@ -132,7 +144,8 @@ if (!root) {
       button.addEventListener('click', () => {
         state.tab = button.dataset.tab
         state.selected = null
-        render()
+        state.product = null
+        loadTab()
       })
     })
     document.querySelector('#admin-refresh')?.addEventListener('click', () => loadTab(true))
@@ -163,6 +176,12 @@ if (!root) {
         ${orderTable(state.overview?.recent || [])}
       </div>
       <div>
+        <h2>Site shortcuts</h2>
+        <ul class="steps">
+          <li><strong>Products</strong><span>Edit names, blurbs, prices, show/hide, and cover images.</span></li>
+          <li><strong>Homepage</strong><span>Change hero headline, image, and catalog section copy.</span></li>
+          <li><strong>Media</strong><span>Upload pictures and assign them to products or the hero.</span></li>
+        </ul>
         <h2>Proof queue</h2>
         ${orderTable(state.overview?.proofQueue || [])}
       </div>
@@ -262,11 +281,146 @@ if (!root) {
     </section>`
   }
 
+  function productsView() {
+    if (state.product) return productDetail(state.product)
+    const products = state.cms?.products || []
+    return `<section>
+      <p class="note">Edit any priced product: name, description, cover image, show/hide, and quantity prices. Changes go live on the next page load.</p>
+      <div class="admin-table-wrap"><table class="admin-table">
+        <thead><tr><th>Image</th><th>Product</th><th>Status</th><th>From</th><th></th></tr></thead>
+        <tbody>
+          ${products
+            .map((product) => {
+              const firstQty = Object.keys(product.base || {})[0]
+              return `<tr>
+                <td><img class="admin-thumb" src="${esc(product.imageUrl || '')}" alt=""></td>
+                <td><strong>${esc(product.name)}</strong><br><small>${esc(product.slug)}</small><br><span>${esc(product.blurb || '')}</span></td>
+                <td>${product.enabled === false ? '<span class="admin-badge admin-badge-canceled">hidden</span>' : '<span class="admin-badge admin-badge-confirmed">live</span>'}</td>
+                <td>${firstQty ? money(product.base[firstQty]) : '—'}</td>
+                <td><button type="button" class="button ghost" data-open-product="${esc(product.slug)}">Edit</button></td>
+              </tr>`
+            })
+            .join('')}
+        </tbody>
+      </table></div>
+    </section>`
+  }
+
+  function productDetail(product) {
+    const qtyFields = Object.keys(product.base || {})
+      .map(
+        (qty) => `<label><span>Qty ${esc(qty)}</span>
+          <input name="qty:${esc(qty)}" type="number" step="0.01" min="0" value="${esc(product.base[qty])}">
+        </label>`,
+      )
+      .join('')
+    return `<section class="admin-detail">
+      <div class="actions">
+        <button class="button ghost" type="button" id="back-products">Back to products</button>
+        <a class="button ghost" href="/${esc(product.slug)}.html" target="_blank" rel="noopener">Open product page</a>
+      </div>
+      <div class="admin-product-hero">
+        <img class="admin-product-image" src="${esc(product.imageUrl || '')}" alt="">
+        <div>
+          <h2>${esc(product.name)}</h2>
+          <p class="note">${esc(product.slug)} · last update ${esc(product.updatedAt || 'never')}</p>
+        </div>
+      </div>
+      <form id="admin-product-form" class="checkout admin-edit">
+        <label><span>Show on site</span>
+          <select name="enabled">
+            <option value="true"${product.enabled !== false ? ' selected' : ''}>Live</option>
+            <option value="false"${product.enabled === false ? ' selected' : ''}>Hidden</option>
+          </select>
+        </label>
+        <label><span>Name</span><input name="name" required value="${esc(product.name || '')}"></label>
+        <label><span>Page headline (H1)</span><input name="h1" value="${esc(product.h1 || '')}"></label>
+        <label><span>Short blurb</span><textarea name="blurb" rows="2">${esc(product.blurb || '')}</textarea></label>
+        <label><span>SEO description</span><textarea name="description" rows="3">${esc(product.description || '')}</textarea></label>
+        <label><span>Page title</span><input name="title" value="${esc(product.title || '')}"></label>
+        <label><span>Body copy (one paragraph per line)</span><textarea name="copyText" rows="6">${esc((product.copy || []).join('\n'))}</textarea></label>
+        <label><span>Cover image URL</span><input name="imageUrl" value="${esc(product.imageUrl || '')}"></label>
+        <div class="admin-price-grid">${qtyFields}</div>
+        <button class="button" type="submit">Save product</button>
+      </form>
+      <h3>Replace cover image</h3>
+      <form id="admin-product-image" class="checkout">
+        <label><span>Upload JPG, PNG, or WebP</span><input name="file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <button class="button ghost" type="submit">Upload and set cover</button>
+      </form>
+    </section>`
+  }
+
+  function homepageView() {
+    const site = state.cms?.site || {}
+    return `<section>
+      <p class="note">Homepage hero and catalog section update live after save. Open the homepage in another tab to check.</p>
+      <form id="admin-site-form" class="checkout admin-edit">
+        <label><span>Brand lockup</span><input name="heroBrand" value="${esc(site.heroBrand || '')}"></label>
+        <label><span>Hero headline</span><input name="heroHeadline" value="${esc(site.heroHeadline || '')}"></label>
+        <label><span>Hero supporting line</span><textarea name="heroLede" rows="3">${esc(site.heroLede || '')}</textarea></label>
+        <label><span>Hero image URL</span><input name="heroImage" value="${esc(site.heroImage || '')}"></label>
+        <label><span>Primary button label</span><input name="heroCtaLabel" value="${esc(site.heroCtaLabel || '')}"></label>
+        <label><span>Primary button link</span><input name="heroCtaHref" value="${esc(site.heroCtaHref || '')}"></label>
+        <label><span>Secondary button label</span><input name="heroSecondaryLabel" value="${esc(site.heroSecondaryLabel || '')}"></label>
+        <label><span>Secondary button link</span><input name="heroSecondaryHref" value="${esc(site.heroSecondaryHref || '')}"></label>
+        <label><span>Catalog kicker</span><input name="catalogKicker" value="${esc(site.catalogKicker || '')}"></label>
+        <label><span>Catalog heading</span><input name="catalogHeading" value="${esc(site.catalogHeading || '')}"></label>
+        <label><span>Catalog lede</span><textarea name="catalogLede" rows="3">${esc(site.catalogLede || '')}</textarea></label>
+        <button class="button" type="submit">Save homepage</button>
+      </form>
+      <h3>Upload new hero image</h3>
+      <form id="admin-hero-image" class="checkout">
+        <label><span>Upload image</span><input name="file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <button class="button ghost" type="submit">Upload and set hero</button>
+      </form>
+      ${site.heroImage ? `<p><img class="admin-hero-preview" src="${esc(site.heroImage)}" alt="Current hero"></p>` : ''}
+    </section>`
+  }
+
+  function mediaView() {
+    const media = state.cms?.media || []
+    const products = state.cms?.products || []
+    return `<section>
+      <p class="note">Upload site pictures, then assign them to a product cover or the homepage hero. Connect <code>BLOB_READ_WRITE_TOKEN</code> for durable cloud image hosting.</p>
+      <form id="admin-media-upload" class="checkout admin-edit">
+        <label><span>Image file</span><input name="file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <label><span>Assign to</span>
+          <select name="assign">
+            <option value="">Library only</option>
+            <option value="hero">Homepage hero</option>
+            ${products.map((product) => `<option value="product:${esc(product.slug)}">${esc(product.name)} cover</option>`).join('')}
+          </select>
+        </label>
+        <button class="button" type="submit">Upload image</button>
+      </form>
+      <div class="admin-media-grid">
+        ${
+          media.length
+            ? media
+                .map(
+                  (item) => `<article class="admin-media-card">
+                    <img src="${esc(item.url)}" alt="${esc(item.alt || item.fileName || '')}">
+                    <p><strong>${esc(item.fileName || item.id)}</strong><br><small>${esc(item.uploadedAt || '')}</small></p>
+                    <p class="note" style="word-break:break-all">${esc(item.url)}</p>
+                    <div class="admin-actions">
+                      <button type="button" class="button ghost" data-copy-url="${esc(item.url)}">Copy URL</button>
+                      <button type="button" class="button ghost" data-use-hero="${esc(item.url)}">Use as hero</button>
+                    </div>
+                  </article>`,
+                )
+                .join('')
+            : '<p class="note">No uploaded media yet.</p>'
+        }
+      </div>
+    </section>`
+  }
+
   function pricesView() {
     const catalog = state.prices?.catalog || []
     const bases = state.prices?.bases || {}
     return `<section>
-      <p class="note">Edit base quantity prices. The live storefront scales the product matrix from these values on next load.</p>
+      <p class="note">Quick qty price editor. Product tab also saves these bases when you edit an item.</p>
       <form id="admin-prices-form" class="admin-prices">
         ${catalog
           .map((product) => {
@@ -310,7 +464,7 @@ if (!root) {
       <li><strong>Signed in</strong><span>${esc(state.overview?.adminName || state.username || 'admin')}</span></li>
       <li><strong>Store mode</strong><span>${esc(state.overview?.mode || 'unknown')}</span></li>
       <li><strong>KV</strong><span>${checks.kv ? 'connected' : 'missing'}</span></li>
-      <li><strong>Blob</strong><span>${checks.blob ? 'connected' : 'missing'}</span></li>
+      <li><strong>Blob</strong><span>${checks.blob ? 'connected' : 'missing — needed for durable product photos'}</span></li>
       <li><strong>Email</strong><span>${checks.email ? 'connected' : 'missing'}</span></li>
       <li><strong>Stripe</strong><span>${checks.stripe ? 'connected' : 'optional'}</span></li>
     </ul>
@@ -395,6 +549,148 @@ if (!root) {
     })
   }
 
+  function bindCmsHandlers() {
+    root.querySelectorAll('[data-open-product]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          setNote('Loading product…')
+          const data = await api('product-cms', { slug: button.dataset.openProduct })
+          state.product = data.product
+          state.tab = 'products'
+          setNote('')
+          render()
+        } catch (error) {
+          setNote(error.message)
+        }
+      })
+    })
+    document.querySelector('#back-products')?.addEventListener('click', () => {
+      state.product = null
+      render()
+    })
+    document.querySelector('#admin-product-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const form = new FormData(event.currentTarget)
+      const base = {}
+      for (const [key, value] of form.entries()) {
+        if (!key.startsWith('qty:')) continue
+        base[key.slice(4)] = Number(value)
+      }
+      try {
+        setNote('Saving product…')
+        const result = await api('save-product', {
+          slug: state.product.slug,
+          enabled: form.get('enabled') === 'true',
+          name: form.get('name'),
+          h1: form.get('h1'),
+          blurb: form.get('blurb'),
+          description: form.get('description'),
+          title: form.get('title'),
+          copyText: form.get('copyText'),
+          imageUrl: form.get('imageUrl'),
+          base,
+        })
+        state.product = result.product
+        state.cms = await api('products-cms')
+        setNote(result.reason || 'Product saved.')
+        render()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+    document.querySelector('#admin-product-image')?.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const file = event.currentTarget.file?.files?.[0]
+      if (!file) return
+      try {
+        setNote('Uploading cover…')
+        const dataUrl = await fileToDataUrl(file)
+        const result = await api('upload-media', {
+          fileName: file.name,
+          dataUrl,
+          assignSlug: state.product.slug,
+        })
+        state.product = (await api('product-cms', { slug: state.product.slug })).product
+        state.cms = await api('products-cms')
+        setNote(result.reason || 'Cover updated.')
+        render()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+    document.querySelector('#admin-site-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const data = Object.fromEntries(new FormData(event.currentTarget).entries())
+      try {
+        setNote('Saving homepage…')
+        const result = await api('save-site', data)
+        state.cms = { ...(state.cms || {}), site: result.site, products: state.cms?.products || [], media: state.cms?.media || [] }
+        setNote(result.reason || 'Homepage saved.')
+        render()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+    document.querySelector('#admin-hero-image')?.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const file = event.currentTarget.file?.files?.[0]
+      if (!file) return
+      try {
+        setNote('Uploading hero…')
+        const dataUrl = await fileToDataUrl(file)
+        const result = await api('upload-media', { fileName: file.name, dataUrl, assignSite: 'hero' })
+        state.cms = await api('products-cms')
+        setNote(result.reason || 'Hero image updated.')
+        render()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+    document.querySelector('#admin-media-upload')?.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const form = new FormData(event.currentTarget)
+      const file = form.get('file')
+      if (!(file instanceof File) || !file.size) return
+      const assign = String(form.get('assign') || '')
+      try {
+        setNote('Uploading…')
+        const dataUrl = await fileToDataUrl(file)
+        const payload = { fileName: file.name, dataUrl }
+        if (assign === 'hero') payload.assignSite = 'hero'
+        if (assign.startsWith('product:')) payload.assignSlug = assign.slice('product:'.length)
+        const result = await api('upload-media', payload)
+        state.cms = await api('products-cms')
+        setNote(result.reason || 'Uploaded.')
+        render()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+    root.querySelectorAll('[data-copy-url]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyUrl)
+          setNote('Image URL copied.')
+        } catch {
+          setNote(button.dataset.copyUrl)
+        }
+      })
+    })
+    root.querySelectorAll('[data-use-hero]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          setNote('Updating hero…')
+          await api('save-site', { heroImage: button.dataset.useHero })
+          state.cms = await api('products-cms')
+          setNote('Hero image updated.')
+          render()
+        } catch (error) {
+          setNote(error.message)
+        }
+      })
+    })
+  }
+
   function bindAccountHandlers() {
     document.querySelector('#admin-password-form')?.addEventListener('submit', async (event) => {
       event.preventDefault()
@@ -474,6 +770,9 @@ if (!root) {
       if ((state.tab === 'prices' || state.tab === 'shipping') && (!state.prices || force)) {
         state.prices = await api('prices')
       }
+      if (['products', 'homepage', 'media'].includes(state.tab) && (!state.cms || force)) {
+        state.cms = await api('products-cms')
+      }
       setNote(force ? 'Refreshed.' : state.note)
       render()
     } catch (error) {
@@ -492,13 +791,20 @@ if (!root) {
         ? overviewView()
         : state.tab === 'orders'
           ? ordersView()
-          : state.tab === 'prices'
-            ? pricesView()
-            : state.tab === 'shipping'
-              ? shippingView()
-              : healthView()
+          : state.tab === 'products'
+            ? productsView()
+            : state.tab === 'homepage'
+              ? homepageView()
+              : state.tab === 'media'
+                ? mediaView()
+                : state.tab === 'prices'
+                  ? pricesView()
+                  : state.tab === 'shipping'
+                    ? shippingView()
+                    : healthView()
     renderShell(body)
     bindOrderHandlers()
+    bindCmsHandlers()
     bindPriceHandlers()
     bindAccountHandlers()
   }
