@@ -1,5 +1,13 @@
 import { listIds, storeGet, storeMode, storeSet } from './_lib/store.js'
-import { cleanText, staffAuthorized } from './_lib/security.js'
+import { cleanText, rateLimited } from './_lib/security.js'
+import {
+  adminAuthorized,
+  changeAdminPassword,
+  createAdminSession,
+  destroyAdminSession,
+  sessionFromReq,
+  verifyAdminCredentials,
+} from './_lib/admin-auth.js'
 import { catalogSnapshot, readPriceBook } from './prices.js'
 import { healthResult } from './health.js'
 
@@ -7,7 +15,29 @@ function unauthorized() {
   return {
     status: 401,
     ok: false,
-    reason: 'Staff key required. Set STAFF_API_KEY and send x-staff-key.',
+    reason: 'Sign in with your admin username and password.',
+  }
+}
+
+async function loginAdmin(body, ip = '') {
+  if (rateLimited(`admin-login:${ip}`, 12)) {
+    return { status: 429, ok: false, reason: 'Too many login attempts. Wait and try again.' }
+  }
+  const user = await verifyAdminCredentials(body?.username, body?.password)
+  if (!user) {
+    return {
+      status: 401,
+      ok: false,
+      reason: 'Username or password is wrong. Set ADMIN_USERNAME and ADMIN_PASSWORD in Vercel if this is the first login.',
+    }
+  }
+  const sessionToken = await createAdminSession(user)
+  return {
+    status: 200,
+    ok: true,
+    mode: storeMode(),
+    session: { token: sessionToken, username: user.username, name: user.name },
+    reason: 'Signed in.',
   }
 }
 
@@ -238,30 +268,46 @@ async function savePrices(body) {
 }
 
 export async function adminResult(req, body = {}, query = {}) {
-  if (!staffAuthorized(req)) return unauthorized()
   const action = String(body.action || query.action || 'overview').toLowerCase()
 
-  if (req.method === 'GET' || action === 'overview') {
-    if (action === 'orders') return listOrders(query)
-    if (action === 'order') return getOrder(query.orderId || query.id)
-    if (action === 'prices') {
-      const book = await readPriceBook()
-      return { status: 200, ok: true, ...book }
-    }
-    if (action === 'health') return { status: 200, ok: true, ...healthResult() }
-    return overview()
+  if (req.method === 'POST' && action === 'login') {
+    return loginAdmin(body, req.headers?.['x-forwarded-for'] || '')
+  }
+  if (req.method === 'POST' && action === 'logout') {
+    await destroyAdminSession(sessionFromReq(req))
+    return { status: 200, ok: true, reason: 'Signed out.' }
   }
 
+  const auth = await adminAuthorized(req)
+  if (!auth.ok) return unauthorized()
+
+  if (req.method === 'POST' && action === 'change-password') {
+    const result = await changeAdminPassword(auth.username, body.currentPassword, body.nextPassword)
+    return { status: result.ok ? 200 : 400, ...result, mode: storeMode() }
+  }
+
+  if (action === 'orders') return listOrders(req.method === 'GET' ? query : body)
+  if (action === 'order') return getOrder((req.method === 'GET' ? query : body).orderId || (req.method === 'GET' ? query : body).id)
+  if (action === 'prices') {
+    const book = await readPriceBook()
+    return { status: 200, ok: true, ...book }
+  }
+  if (action === 'health') {
+    return {
+      status: 200,
+      ok: true,
+      ...healthResult(),
+      adminUser: Boolean(process.env.ADMIN_USERNAME),
+      signedInAs: auth.username,
+    }
+  }
+  if (action === 'overview') {
+    const data = await overview()
+    return { ...data, signedInAs: auth.username, adminName: auth.name || auth.username }
+  }
   if (req.method === 'POST') {
-    if (action === 'orders') return listOrders(body)
-    if (action === 'order') return getOrder(body.orderId || body.id)
     if (['confirm', 'cancel', 'reopen', 'update'].includes(action)) return updateOrder(body)
     if (action === 'save-prices') return savePrices(body)
-    if (action === 'prices') {
-      const book = await readPriceBook()
-      return { status: 200, ok: true, ...book }
-    }
-    if (action === 'overview') return overview()
     return { status: 400, ok: false, reason: 'Unknown admin action.' }
   }
 

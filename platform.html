@@ -106,8 +106,8 @@
   <li><strong>Orders API</strong><span><code>POST /api/orders</code> creates a cloud ticket with access token and status history.</span></li>
   <li><strong>Accounts API</strong><span><code>POST /api/accounts</code> registers or signs in and returns cloud orders for that email.</span></li>
   <li><strong>Files API</strong><span><code>POST /api/files</code> stores artwork previews in Vercel Blob when connected.</span></li>
-  <li><strong>Proof + status</strong><span><code>POST /api/proof</code> and staff <code>/api/status</code> update the same cloud record.</span></li>
-  <li><strong>Health</strong><span><code>GET /api/health</code> reports KV, Blob, Stripe, email, and staff-key readiness.</span></li>
+  <li><strong>Proof + status</strong><span><code>POST /api/proof</code> and admin/status updates keep the same cloud record.</span></li>
+  <li><strong>Health</strong><span><code>GET /api/health</code> reports KV, Blob, Stripe, email, and admin-login readiness.</span></li>
 </ul>
 <p><a class="button buy" href="/admin.html">Open admin dashboard</a> <a class="button ghost" href="/ops.html">Simple ops form</a> <a class="button ghost" href="/order-status.html">Order status</a></p>
 <script>
@@ -125,7 +125,7 @@
         row('KV database', data.checks && data.checks.kv, data.checks && data.checks.kv ? 'Connected' : 'Set KV_REST_API_URL + token') +
         row('Blob files', data.checks && data.checks.blob, data.checks && data.checks.blob ? 'Connected' : 'Set BLOB_READ_WRITE_TOKEN') +
         row('Email', data.checks && data.checks.email, data.checks && data.checks.email ? 'Resend connected' : 'Set RESEND_API_KEY') +
-        row('Staff key', data.checks && data.checks.staff, data.checks && data.checks.staff ? 'Ready' : 'Set STAFF_API_KEY') +
+        row('Admin login', data.checks && data.checks.adminLogin, data.checks && data.checks.adminLogin ? 'ADMIN_USERNAME + ADMIN_PASSWORD set' : 'Set ADMIN_USERNAME + ADMIN_PASSWORD') +
         row('Stripe', data.checks && data.checks.stripe, data.checks && data.checks.stripe ? 'Connected' : 'Optional until card checkout goes live') +
         '</ul><p class="note">' + (data.reason || '') + '</p>'
     })

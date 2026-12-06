@@ -2072,14 +2072,14 @@ write(
   <li><strong>Cloud order API</strong><span>Checkout posts to <code>/api/orders</code>. Durable storage turns on when Vercel KV is connected; browser backup remains.</span></li>
   <li><strong>Proof approve or change</strong><span>Updates the cloud order record and emails the desk when Resend is connected. <a href="/proof-approval.html">Proof approval</a>.</span></li>
   <li><strong>Account + status APIs</strong><span>Cloud sign-in and multi-device order lookup when KV is connected. <a href="/platform.html">Backend status</a>.</span></li>
-  <li><strong>Staff status updates</strong><span>Facility can mark proof, printing, and shipped states with a staff key. <a href="/ops.html">Ops console</a>.</span></li>
+  <li><strong>Admin dashboard</strong><span>Sign in with username and password at <a href="/admin.html">/admin.html</a> to confirm orders, edit prices, and update shipping.</span></li>
 </ol>
 <h2>Connect before national ads</h2>
 <ol class="steps">
   <li><strong>KV / Redis</strong><span>Set <code>KV_REST_API_URL</code> and <code>KV_REST_API_TOKEN</code> for durable orders and accounts.</span></li>
   <li><strong>Blob storage</strong><span>Set <code>BLOB_READ_WRITE_TOKEN</code> for artwork and proof file storage.</span></li>
-  <li><strong>Email + staff key</strong><span>Set <code>RESEND_API_KEY</code> and <code>STAFF_API_KEY</code> for notifications and facility updates.</span></li>
-  <li><strong>Monitoring</strong><span>Watch <code>/api/health</code> for store, blob, Stripe, and email readiness.</span></li>
+  <li><strong>Email + admin login</strong><span>Set <code>RESEND_API_KEY</code>, <code>ADMIN_USERNAME</code>, and <code>ADMIN_PASSWORD</code> (min 8 characters) for notifications and the admin dashboard.</span></li>
+  <li><strong>Monitoring</strong><span>Watch <code>/api/health</code> for store, blob, Stripe, email, and admin-login readiness.</span></li>
 </ol>
 <p><a class="button buy" href="/shop.html">Browse products</a> <a class="button ghost" href="/platform.html">Backend status</a> <a class="button ghost" href="/">Back to home</a></p>`,
   }),
@@ -2100,8 +2100,8 @@ write(
   <li><strong>Orders API</strong><span><code>POST /api/orders</code> creates a cloud ticket with access token and status history.</span></li>
   <li><strong>Accounts API</strong><span><code>POST /api/accounts</code> registers or signs in and returns cloud orders for that email.</span></li>
   <li><strong>Files API</strong><span><code>POST /api/files</code> stores artwork previews in Vercel Blob when connected.</span></li>
-  <li><strong>Proof + status</strong><span><code>POST /api/proof</code> and staff <code>/api/status</code> update the same cloud record.</span></li>
-  <li><strong>Health</strong><span><code>GET /api/health</code> reports KV, Blob, Stripe, email, and staff-key readiness.</span></li>
+  <li><strong>Proof + status</strong><span><code>POST /api/proof</code> and admin/status updates keep the same cloud record.</span></li>
+  <li><strong>Health</strong><span><code>GET /api/health</code> reports KV, Blob, Stripe, email, and admin-login readiness.</span></li>
 </ul>
 <p><a class="button buy" href="/admin.html">Open admin dashboard</a> <a class="button ghost" href="/ops.html">Simple ops form</a> <a class="button ghost" href="/order-status.html">Order status</a></p>
 <script>
@@ -2119,7 +2119,7 @@ write(
         row('KV database', data.checks && data.checks.kv, data.checks && data.checks.kv ? 'Connected' : 'Set KV_REST_API_URL + token') +
         row('Blob files', data.checks && data.checks.blob, data.checks && data.checks.blob ? 'Connected' : 'Set BLOB_READ_WRITE_TOKEN') +
         row('Email', data.checks && data.checks.email, data.checks && data.checks.email ? 'Resend connected' : 'Set RESEND_API_KEY') +
-        row('Staff key', data.checks && data.checks.staff, data.checks && data.checks.staff ? 'Ready' : 'Set STAFF_API_KEY') +
+        row('Admin login', data.checks && data.checks.adminLogin, data.checks && data.checks.adminLogin ? 'ADMIN_USERNAME + ADMIN_PASSWORD set' : 'Set ADMIN_USERNAME + ADMIN_PASSWORD') +
         row('Stripe', data.checks && data.checks.stripe, data.checks && data.checks.stripe ? 'Connected' : 'Optional until card checkout goes live') +
         '</ul><p class="note">' + (data.reason || '') + '</p>'
     })
@@ -2141,7 +2141,7 @@ write(
     robots: 'noindex, follow',
     h1: 'Facility ops console',
     kicker: 'Staff only',
-    body: `<p class="lede">Update cloud order statuses from the facility. Requires <code>STAFF_API_KEY</code>. Do not publish this key.</p>
+    body: `<p class="lede">Quick status form for one order. Prefer the <a href="/admin.html">admin dashboard</a> with username/password. This page still accepts an optional <code>STAFF_API_KEY</code> for simple API updates — do not publish that key.</p>
 <form id="ops-form" class="checkout">
   <label><span>Staff key</span><input name="staffKey" type="password" autocomplete="off" required></label>
   <label><span>Order id</span><input name="orderId" required placeholder="SD-123456"></label>

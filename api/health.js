@@ -9,6 +9,7 @@ export function healthResult() {
     stripe: Boolean(process.env.STRIPE_SECRET_KEY),
     email: Boolean(process.env.RESEND_API_KEY),
     staff: Boolean(process.env.STAFF_API_KEY),
+    adminLogin: Boolean(process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD),
   }
   const readyForNationalAds = checks.kv && checks.blob && checks.email
   return {
@@ -20,7 +21,7 @@ export function healthResult() {
     readyForNationalAds,
     reason: readyForNationalAds
       ? 'Cloud order database, file storage, and email notifications are connected.'
-      : 'API is live. Connect KV, Blob, and Resend before national advertising.',
+      : 'API is live. Connect KV, Blob, Resend, and ADMIN_USERNAME/ADMIN_PASSWORD before national advertising.',
   }
 }
 
