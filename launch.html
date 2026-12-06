@@ -124,14 +124,14 @@
   <li><strong>Cloud order API</strong><span>Checkout posts to <code>/api/orders</code>. Durable storage turns on when Vercel KV is connected; browser backup remains.</span></li>
   <li><strong>Proof approve or change</strong><span>Updates the cloud order record and emails the desk when Resend is connected. <a href="/proof-approval.html">Proof approval</a>.</span></li>
   <li><strong>Account + status APIs</strong><span>Cloud sign-in and multi-device order lookup when KV is connected. <a href="/platform.html">Backend status</a>.</span></li>
-  <li><strong>Staff status updates</strong><span>Facility can mark proof, printing, and shipped states with a staff key. <a href="/ops.html">Ops console</a>.</span></li>
+  <li><strong>Admin dashboard</strong><span>Sign in with username and password at <a href="/admin.html">/admin.html</a> to confirm orders, edit prices, and update shipping.</span></li>
 </ol>
 <h2>Connect before national ads</h2>
 <ol class="steps">
   <li><strong>KV / Redis</strong><span>Set <code>KV_REST_API_URL</code> and <code>KV_REST_API_TOKEN</code> for durable orders and accounts.</span></li>
   <li><strong>Blob storage</strong><span>Set <code>BLOB_READ_WRITE_TOKEN</code> for artwork and proof file storage.</span></li>
-  <li><strong>Email + staff key</strong><span>Set <code>RESEND_API_KEY</code> and <code>STAFF_API_KEY</code> for notifications and facility updates.</span></li>
-  <li><strong>Monitoring</strong><span>Watch <code>/api/health</code> for store, blob, Stripe, and email readiness.</span></li>
+  <li><strong>Email + admin login</strong><span>Set <code>RESEND_API_KEY</code>, <code>ADMIN_USERNAME</code>, and <code>ADMIN_PASSWORD</code> (min 8 characters) for notifications and the admin dashboard.</span></li>
+  <li><strong>Monitoring</strong><span>Watch <code>/api/health</code> for store, blob, Stripe, email, and admin-login readiness.</span></li>
 </ol>
 <p><a class="button buy" href="/shop.html">Browse products</a> <a class="button ghost" href="/platform.html">Backend status</a> <a class="button ghost" href="/">Back to home</a></p>
 </article>

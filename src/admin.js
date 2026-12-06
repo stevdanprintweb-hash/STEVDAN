@@ -1,4 +1,5 @@
-const KEY = 'stevdan-staff-key'
+const SESSION = 'stevdan-admin-session'
+const USER = 'stevdan-admin-user'
 const money = (value) => `$${Number(value || 0).toFixed(2)}`
 const esc = (value) =>
   String(value ?? '')
@@ -13,7 +14,8 @@ if (!root) {
 } else {
   let state = {
     tab: 'overview',
-    key: sessionStorage.getItem(KEY) || '',
+    token: sessionStorage.getItem(SESSION) || '',
+    username: sessionStorage.getItem(USER) || '',
     overview: null,
     orders: [],
     filter: 'all',
@@ -25,7 +27,7 @@ if (!root) {
 
   const headers = () => ({
     'content-type': 'application/json',
-    'x-staff-key': state.key,
+    ...(state.token ? { 'x-admin-session': state.token } : {}),
   })
 
   async function api(action, payload = {}, method = 'POST') {
@@ -34,14 +36,6 @@ if (!root) {
       headers: headers(),
       body: method === 'GET' ? undefined : JSON.stringify({ action, ...payload }),
     })
-    const data = await response.json()
-    if (!response.ok || data.ok === false) throw new Error(data.reason || 'Admin request failed.')
-    return data
-  }
-
-  async function apiGet(action, params = {}) {
-    const query = new URLSearchParams({ action, ...params })
-    const response = await fetch(`/api/admin?${query}`, { headers: { 'x-staff-key': state.key } })
     const data = await response.json()
     if (!response.ok || data.ok === false) throw new Error(data.reason || 'Admin request failed.')
     return data
@@ -61,25 +55,49 @@ if (!root) {
     return 'open'
   }
 
+  function clearSession() {
+    state.token = ''
+    state.username = ''
+    sessionStorage.removeItem(SESSION)
+    sessionStorage.removeItem(USER)
+  }
+
   function renderLogin() {
     root.innerHTML = `<section class="admin-login wrap">
       <h1>Stevdan admin</h1>
-      <p class="lede">Facility dashboard for orders, proofs, prices, and shipping. Requires <code>STAFF_API_KEY</code>.</p>
+      <p class="lede">Sign in with your facility username and password to manage orders, proofs, prices, and shipping.</p>
       <form id="admin-login-form" class="checkout">
-        <label><span>Staff key</span><input name="key" type="password" autocomplete="current-password" required value="${esc(state.key)}"></label>
-        <button class="button" type="submit">Open dashboard</button>
+        <label><span>Username</span><input name="username" autocomplete="username" required value="${esc(state.username)}"></label>
+        <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+        <button class="button" type="submit">Sign in</button>
       </form>
+      <p class="note">First-time setup: add <code>ADMIN_USERNAME</code> and <code>ADMIN_PASSWORD</code> in Vercel, redeploy, then sign in here.</p>
       <p id="admin-note" class="note" role="status"></p>
     </section>`
     document.querySelector('#admin-login-form')?.addEventListener('submit', async (event) => {
       event.preventDefault()
-      state.key = new FormData(event.currentTarget).get('key')
-      sessionStorage.setItem(KEY, state.key)
-      setNote('Checking access…')
+      const form = new FormData(event.currentTarget)
+      setNote('Signing in…')
       try {
+        const result = await fetch('/api/admin', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            action: 'login',
+            username: form.get('username'),
+            password: form.get('password'),
+          }),
+        }).then((response) => response.json())
+        if (!result.ok || !result.session?.token) throw new Error(result.reason || 'Sign-in failed.')
+        state.token = result.session.token
+        state.username = result.session.username || String(form.get('username') || '')
+        sessionStorage.setItem(SESSION, state.token)
+        sessionStorage.setItem(USER, state.username)
         state.overview = await api('overview')
+        setNote('')
         render()
       } catch (error) {
+        clearSession()
         setNote(error.message)
       }
     })
@@ -98,7 +116,7 @@ if (!root) {
     root.innerHTML = `<div class="admin-shell">
       <header class="admin-top">
         <div>
-          <p class="kicker">Facility console</p>
+          <p class="kicker">Facility console · ${esc(state.username || 'admin')}</p>
           <h1>Admin dashboard</h1>
         </div>
         <div class="actions">
@@ -118,9 +136,13 @@ if (!root) {
       })
     })
     document.querySelector('#admin-refresh')?.addEventListener('click', () => loadTab(true))
-    document.querySelector('#admin-logout')?.addEventListener('click', () => {
-      sessionStorage.removeItem(KEY)
-      state.key = ''
+    document.querySelector('#admin-logout')?.addEventListener('click', async () => {
+      try {
+        await api('logout')
+      } catch {
+        // Local sign-out still proceeds.
+      }
+      clearSession()
       renderLogin()
     })
   }
@@ -285,14 +307,20 @@ if (!root) {
   function healthView() {
     const checks = state.overview?.health || {}
     return `<ul class="steps">
+      <li><strong>Signed in</strong><span>${esc(state.overview?.adminName || state.username || 'admin')}</span></li>
       <li><strong>Store mode</strong><span>${esc(state.overview?.mode || 'unknown')}</span></li>
       <li><strong>KV</strong><span>${checks.kv ? 'connected' : 'missing'}</span></li>
       <li><strong>Blob</strong><span>${checks.blob ? 'connected' : 'missing'}</span></li>
       <li><strong>Email</strong><span>${checks.email ? 'connected' : 'missing'}</span></li>
-      <li><strong>Staff key</strong><span>${checks.staff ? 'ready' : 'missing'}</span></li>
       <li><strong>Stripe</strong><span>${checks.stripe ? 'connected' : 'optional'}</span></li>
     </ul>
-    <p><a class="button ghost" href="/platform.html">Public platform status</a> <a class="button ghost" href="/ops.html">Simple ops form</a></p>`
+    <h2>Change password</h2>
+    <form id="admin-password-form" class="checkout">
+      <label><span>Current password</span><input name="currentPassword" type="password" autocomplete="current-password" required minlength="8"></label>
+      <label><span>New password</span><input name="nextPassword" type="password" autocomplete="new-password" required minlength="8"></label>
+      <button class="button" type="submit">Update password</button>
+    </form>
+    <p><a class="button ghost" href="/platform.html">Public platform status</a></p>`
   }
 
   function bindOrderHandlers() {
@@ -367,6 +395,25 @@ if (!root) {
     })
   }
 
+  function bindAccountHandlers() {
+    document.querySelector('#admin-password-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const form = new FormData(event.currentTarget)
+      try {
+        setNote('Updating password…')
+        const result = await api('change-password', {
+          username: state.username,
+          currentPassword: form.get('currentPassword'),
+          nextPassword: form.get('nextPassword'),
+        })
+        setNote(result.reason || 'Password updated.')
+        event.currentTarget.reset()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+  }
+
   function bindPriceHandlers() {
     document.querySelector('#admin-prices-form')?.addEventListener('submit', async (event) => {
       event.preventDefault()
@@ -431,12 +478,15 @@ if (!root) {
       render()
     } catch (error) {
       setNote(error.message)
-      if (/staff key/i.test(error.message)) renderLogin()
+      if (/sign in|username or password|admin username/i.test(error.message)) {
+        clearSession()
+        renderLogin()
+      }
     }
   }
 
   function render() {
-    if (!state.key) return renderLogin()
+    if (!state.token) return renderLogin()
     const body =
       state.tab === 'overview'
         ? overviewView()
@@ -450,8 +500,9 @@ if (!root) {
     renderShell(body)
     bindOrderHandlers()
     bindPriceHandlers()
+    bindAccountHandlers()
   }
 
-  if (state.key) loadTab()
+  if (state.token) loadTab()
   else renderLogin()
 }
