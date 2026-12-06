@@ -1,10 +1,11 @@
 import { storeGet, storeMode } from './_lib/store.js'
 import { products } from '../src/data/catalog.js'
+import { allSellableProducts } from '../src/data/digital.js'
 
 const DEFAULT_SHIPPING = { ground: 8.95, faster: 18.95, freeAt: 75 }
 
 export function catalogSnapshot() {
-  return products.map((product) => ({
+  return allSellableProducts(products).map((product) => ({
     slug: product.slug,
     name: product.name,
     base: { ...product.base },

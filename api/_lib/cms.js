@@ -1,4 +1,5 @@
 import { products } from '../../src/data/catalog.js'
+import { allSellableProducts, digitalProducts } from '../../src/data/digital.js'
 import { putBlob, storeGet, storeSet, storeMode, listIds } from './store.js'
 import { cleanText, token } from './security.js'
 
@@ -13,6 +14,8 @@ export const DEFAULT_COVERS = {
   stationery: '/images/digital/letterheads.webp',
   'window-graphics': '/images/digital/gallery/door-hanger-2.webp',
   packaging: '/images/digital/folders.webp',
+  scarves: '/images/scarves/head-main.webp',
+  ...Object.fromEntries(digitalProducts().map((item) => [item.slug, `/images/digital/${item.file}`])),
 }
 
 function decodeDataUrl(dataUrl) {
@@ -22,7 +25,7 @@ function decodeDataUrl(dataUrl) {
 }
 
 export function catalogDefaults() {
-  return products.map((product) => ({
+  return allSellableProducts(products).map((product) => ({
     slug: product.slug,
     name: product.name,
     h1: product.h1,
@@ -32,7 +35,7 @@ export function catalogDefaults() {
     copy: [...(product.copy || [])],
     base: { ...product.base },
     enabled: true,
-    imageUrl: DEFAULT_COVERS[product.slug] || '',
+    imageUrl: DEFAULT_COVERS[product.slug] || (product.file ? `/images/digital/${product.file}` : ''),
     galleryUrls: [],
   }))
 }

@@ -14,7 +14,7 @@ import {
   products,
   shopNav,
 } from '../src/data/catalog.js'
-import { digitalCatalog } from '../src/data/digital.js'
+import { digitalCatalog, digitalProducts, scarfProduct } from '../src/data/digital.js'
 import {
   LOCAL_GEO,
   hicksvilleHub,
@@ -493,15 +493,109 @@ function digitalCard() {
 }
 
 function digitalItems() {
-  return digitalCatalog.flatMap((group) =>
-    group.items.map(([file, name, text]) => ({
-      file,
-      name,
-      text,
-      category: group.category,
-      slug: file.replace(/\.webp$/, ''),
-    })),
+  return digitalProducts().map((item) => ({
+    ...item,
+    file: item.file,
+    text: item.blurb,
+  }))
+}
+
+function digitalBuilderAttrs(product) {
+  const matrix = priceMatrix(product)
+  const unit = product.slug === 'scarves' ? 'cm' : 'in'
+  const baseDims = parseSizeDims(product.sizes[0])
+  const customMax =
+    product.slug === 'scarves'
+      ? { w: 200, h: 200 }
+      : /sticker|label/i.test(product.slug + product.name)
+        ? { w: 8, h: 8 }
+        : { w: 24, h: 36 }
+  return {
+    matrix,
+    unit,
+    baseDims,
+    customMax,
+    attr: `id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}' data-unit="${esc(unit)}" data-base-w="${baseDims.w}" data-base-h="${baseDims.h}" data-max-w="${customMax.w}" data-max-h="${customMax.h}"`,
+  }
+}
+
+function digitalOrderForm(product) {
+  const { unit, baseDims, customMax } = digitalBuilderAttrs(product)
+  const sizeOptions = product.sizes
+    .map(
+      (size, index) =>
+        `<option value="${size.id}" data-note="${esc(size.note || '')}"${index === 0 ? ' selected' : ''}>${esc(size.label)}</option>`,
+    )
+    .join('')
+  const stockOptions = product.stocks
+    .map(
+      (stock, index) =>
+        `<option value="${stock.id}"${index === 0 ? ' selected' : ''}>${esc(stock.label)}</option>`,
+    )
+    .join('')
+  const qtyOptions = Object.keys(product.base)
+    .map((qty, index) => `<option value="${qty}"${index === 0 ? ' selected' : ''}>${qty}</option>`)
+    .join('')
+  const defaultPrice = money(priceFor(product, product.sizes[0].id, product.stocks[0].id, Object.keys(product.base)[0]))
+  const { low } = range(product)
+  const skipCorners = /banner|poster|window|packaging|scarf|brochure|booklet|catalogue|letterhead|envelope|flyer/i.test(
+    `${product.slug} ${product.name}`,
   )
+  return `<form class="options order-panel" id="options">
+      <h2>Build this order</h2>
+      <p class="order-panel-note">Live price from $${money(low)}. Choose options, upload artwork, then add to cart.</p>
+      <label><span>Size</span><select name="size">${sizeOptions}<option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
+      <p id="size-note" class="note">${esc(product.sizes[0].note || '')}</p>
+      <div class="custom-size" id="custom-size" hidden>
+        <label><span>Width (${esc(unit)})</span><input id="custom-w" name="customW" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.w}" placeholder="${baseDims.w || ''}"></label>
+        <label><span>Height (${esc(unit)})</span><input id="custom-h" name="customH" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.h}" placeholder="${baseDims.h || ''}"></label>
+        <p class="note">Custom sizes are quoted from area vs ${baseDims.w || 'standard'} × ${baseDims.h || 'standard'} ${esc(unit)}. Max ${customMax.w} × ${customMax.h} ${esc(unit)}.</p>
+      </div>
+      <label><span>Paper or material</span><select name="stock">${stockOptions}</select></label>
+      <label><span>Color sides</span><select name="sides">
+        <option value="front" data-factor="1" selected>Front only</option>
+        <option value="both" data-factor="1.6">Front and back</option>
+      </select></label>
+      ${
+        skipCorners
+          ? ''
+          : `<label><span>Finish</span><select name="corners">
+        <option value="square" data-factor="1" selected>Square corners</option>
+        <option value="rounded" data-factor="1.08">Rounded corners</option>
+      </select></label>`
+      }
+      <label><span>Quantity</span><select name="qty">${qtyOptions}</select></label>
+      <label><span>Production time</span><select name="turn">
+        <option value="standard" data-factor="1" data-turn-note="Standard production is typically 3–5 business days after the file is approved." selected>Standard · typically 3–5 business days</option>
+        <option value="faster" data-factor="1.25" data-turn-note="Faster production is typically 1–2 business days after the file is approved and raises the print price.">Faster · typically 1–2 business days</option>
+      </select></label>
+      <p id="turn-note" class="note">Standard production is typically 3–5 business days after the file is approved. Faster production shortens the press schedule and raises the print price. Shipping is separate.</p>
+      <div class="ship-zip-box">
+        <label><span>Estimate arrival by ZIP</span>
+          <input id="ship-zip" name="shipZip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="e.g. 90210">
+        </label>
+        <fieldset class="ship-method-pick">
+          <legend>Delivery method for estimate</legend>
+          <label><input type="radio" name="shipEstimateMethod" value="ground" checked> Ground</label>
+          <label><input type="radio" name="shipEstimateMethod" value="faster"> Faster shipping</label>
+          <label><input type="radio" name="shipEstimateMethod" value="pickup"> Hicksville pickup</label>
+        </fieldset>
+        <p id="ship-estimate" class="note timing-estimate" aria-live="polite">Enter a U.S. ZIP to estimate production + transit calendar dates from Hicksville.</p>
+      </div>
+      <label><span>Proof</span><select name="proof">
+        <option value="page" data-factor="1" selected>Free artwork check — print after facility review</option>
+        <option value="hold" data-factor="1">Free PDF proof — hold for approval before the run</option>
+        <option value="design" data-factor="1.08">Design review — a person reviews layout before printing</option>
+      </select></label>
+      <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="File name, colors, or a cut path called Cut"></textarea></label>
+      <p class="price-label">Live print price</p>
+      <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
+      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75.</p>
+      <div class="actions">
+        <button class="button" type="submit" id="add-cart">Add to cart</button>
+        <a class="button ghost" href="/design.html">Get design help</a>
+      </div>
+    </form>`
 }
 
 const nationwideProductContent = {
@@ -613,8 +707,9 @@ function writeDigitalProducts() {
   mkdirSync(join(root, 'digital'), { recursive: true })
   for (const item of digitalItems()) {
     const path = `/digital/${item.slug}.html`
-    const title = `${item.name} | Stevdan Graphics`
+    const title = item.title || `${item.name} | Stevdan Graphics`
     const description = digitalBlurb(item)
+    const { low, high } = range(item)
     const crumb = crumbs([
       { name: 'Home', path: '/' },
       { name: 'Digital print', path: '/digital-print.html' },
@@ -641,23 +736,67 @@ function writeDigitalProducts() {
   <ul class="steps">${depth.tips.map((tip) => `<li><span>${esc(tip)}</span></li>`).join('')}</ul>
 </section>`
       : ''
+    const specs = (item.specs || [])
+      .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
+      .join('')
+    const faqs = item.faqs?.length ? faqHtml(item.faqs) : ''
+    const offer = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: item.h1 || item.name,
+      description,
+      brand: { '@type': 'Brand', name: SITE_NAME },
+      url: `${SITE}${path}`,
+      image: `${SITE}/images/digital/${item.file}`,
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'USD',
+        lowPrice: money(low),
+        highPrice: money(high),
+        offerCount: Object.keys(item.base).length * item.sizes.length * item.stocks.length,
+        availability: 'https://schema.org/PreOrder',
+        url: `${SITE}${path}`,
+      },
+    }
     write(
       `digital/${item.slug}.html`,
       shell(
-        { title, description, path, schemas: [crumb.schema] },
+        {
+          title,
+          description,
+          path,
+          schemas: [crumb.schema, offer, ...(item.faqs?.length ? [faqSchema(item.faqs)] : [])],
+        },
         `${crumb.html}
-<article class="wrap sheet">
-  <p class="kicker">${esc(item.category)}</p>
-  <h1>${esc(item.name)}</h1>
-  <div class="builder">
+<article class="wrap product" style="--accent:${item.color || '#1d4e89'}" data-cms-product="${item.slug}">
+  <p class="kicker">${esc(item.category)} · Live pricing</p>
+  <h1>${esc(item.h1 || item.name)}</h1>
+  <div class="product-trust" aria-label="Why buyers order this product online">
+    <p><strong>Live pricing</strong><span>From $${money(low)}. Updates as you change options.</span></p>
+    <p><strong>Free artwork check</strong><span>Size, bleed, and cut paths reviewed before press.</span></p>
+    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
+    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
+  </div>
+  <div class="builder" ${digitalBuilderAttrs(item).attr}>
     <div>
       <p class="sample-banner"><span class="sample-label">Product sample</span> Design example photo. Not a named customer project.</p>
       ${photoSet(galleryPhotos(item.slug, `/images/digital/${item.file}`), `${item.name} product sample printed by Stevdan Graphics`)}
-      <p class="lede">${esc(item.text)}</p>
-      <p>The photo is a product sample. Your file replaces it. Stevdan Graphics prints it and ships it nationwide in the United States.</p>
+      <div class="upload-panel">
+        <label class="upload">
+          <span>Upload a PDF, PNG, or JPG</span>
+          <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+        </label>
+        <div id="file-check" class="file-check" aria-live="polite" hidden></div>
+        <p id="file-note" class="note" aria-live="polite">Product sample photos are examples only. Upload your file up to 40 MB.</p>
+        <div id="preview"></div>
+      </div>
+      <p class="lede" data-cms="blurb">${esc(item.text)}</p>
+      ${(item.copy || []).map((paragraph) => `<p data-cms-copy>${esc(paragraph)}</p>`).join('')}
     </div>
-    ${quoteForm(item.name)}
+    ${digitalOrderForm(item)}
   </div>
+  ${specs ? `<h2>Specs</h2><dl class="specs">${specs}</dl>` : ''}
+  ${faqs ? `<h2>Questions about ${esc(item.name.toLowerCase())}</h2>${faqs}` : ''}
   ${depthBlock}
 </article>`,
       ),
@@ -670,29 +809,34 @@ function digitalPageBody() {
   const blocks = digitalCatalog
     .map((group) => {
       const cards = group.items
-        .map(([file, name, text]) => {
-          const slug = file.replace(/\.webp$/, '')
+        .map((item) => {
+          const slug = item.file.replace(/\.webp$/, '')
+          const product = digitalItems().find((entry) => entry.slug === slug)
+          const { low } = range(product)
           return `<a class="cat-card" href="/digital/${slug}.html">
-        <img src="/images/digital/${file}" alt="${esc(name)} from Stevdan Graphics">
-        <div><strong>${esc(name)}</strong><p>${esc(text)}</p><span class="buy">Order</span></div>
+        <img src="/images/digital/${item.file}" alt="${esc(item.name)} from Stevdan Graphics">
+        <div><strong>${esc(item.name)}</strong><p>${esc(item.text)}</p><em>From $${money(low)}</em><span class="buy">Start order</span></div>
       </a>`
         })
         .join('')
       return `<h2>${esc(group.category)}</h2><p>${esc(group.note)}</p><div class="cat-grid">${cards}</div>`
     })
     .join('')
-  return `<p class="lede">Each product has its own page and its own photo. Digital printing fits a short run or a job that may change. Offset printing fits a large run that should match from the first piece to the last. Send the artwork and the quantity. We ship nationwide in the United States.</p>
+  return `<p class="lede">Each product has its own page, photo, and live price. Digital printing fits a short run or a job that may change. Offset printing fits a large run that should match from the first piece to the last. Choose options on the product page. We ship nationwide in the United States.</p>
 ${blocks}`
 }
 
 function scarfCard() {
-  return `<a class="store-card" href="/scarves.html" data-ready="quote" data-search="scarves scarf head neck twill printed fabric apparel quote-led">
+  const { low } = range(scarfProduct)
+  return `<a class="store-card" href="/scarves.html" data-product-slug="scarves" data-ready="ready" data-family="more" data-search="scarves scarf head neck twill printed fabric apparel ready-to-order priced">
         <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf product sample"><span class="sample-label">Product sample</span></span>
         <span class="info">
-          <span class="ready-badge quote">Quote-led</span>
+          <span class="ready-badge">Live pricing</span>
           <strong>Scarves</strong>
           <span>Head, neck, and twill scarves printed with your artwork.</span>
-          <span class="buy">Request a quote</span>
+          <em>From $${money(low)}</em>
+          <span class="price-note">Instant options · U.S. shipping</span>
+          <span class="buy">Start order</span>
         </span>
       </a>`
 }
@@ -949,7 +1093,7 @@ const productAnswerMap = {
 }
 
 function parseSizeDims(size) {
-  const match = String(size?.id || '').match(/^(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)$/i)
+  const match = String(size?.id || size?.label || '').match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)/i)
   return match ? { w: Number(match[1]), h: Number(match[2]) } : { w: 0, h: 0 }
 }
 
@@ -1520,27 +1664,50 @@ write(
 write(
   'scarves.html',
   simplePage({
-    title: 'Custom Scarf Printing | Stevdan Graphics',
-    description:
-      'Stevdan Graphics prints head scarves, neck scarves, and twill scarves on stretch crepe, silk sensation, or poly cotton. Send your artwork. We ship nationwide.',
+    title: scarfProduct.title,
+    description: scarfProduct.description,
     path: '/scarves.html',
     robots: 'noindex, follow',
-    h1: 'Custom head, neck, and twill scarves',
-    kicker: 'Scarves',
+    h1: scarfProduct.h1,
+    kicker: 'Scarves · Live pricing',
     schemas: [
-      faqSchema([
-        ['What is the difference between a head scarf, neck scarf, and twill scarf?', 'A head scarf is the largest and is worn over the head and shoulders. A neck scarf is smaller and is worn at the neck or as a headband. A twill scarf is a narrow band tied to a bag, wrist, or shoe. All three can be made in a custom size.'],
-        ['What fabrics can scarves be printed on?', 'Stretch crepe, silk sensation, or poly cotton. Stretch crepe is flexible. Silk sensation is soft with a sheen and is a substitute for silk, not silk itself. Poly cotton is a sturdy cotton-polyester blend.'],
-        ['Can I print my own design?', 'Yes. Send your logo, artwork, or pattern. Stevdan Graphics reviews it before printing and you choose the scarf type, fabric, size, and where the print sits.'],
-        ['What packaging is available?', 'Six styles: fully packed, wrap around, packing box, top and bottom, micro wrap around, and thread with tag.'],
-        ['Do you ship scarves?', 'Yes. Stevdan Graphics ships scarf orders nationwide in the United States.'],
-      ]),
+      faqSchema(scarfProduct.faqs),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: scarfProduct.h1,
+        description: scarfProduct.description,
+        brand: { '@type': 'Brand', name: SITE_NAME },
+        url: `${SITE}/scarves.html`,
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'USD',
+          lowPrice: money(range(scarfProduct).low),
+          highPrice: money(range(scarfProduct).high),
+          offerCount: Object.keys(scarfProduct.base).length * scarfProduct.sizes.length * scarfProduct.stocks.length,
+          availability: 'https://schema.org/PreOrder',
+          url: `${SITE}/scarves.html`,
+        },
+      },
     ],
-    body: `<p class="lede">Stevdan Graphics prints scarves for fashion labels, boutiques, events, and companies. Choose a head scarf, neck scarf, or twill scarf, in a set size or a size you specify. We print by digital and sublimation on stretch crepe, silk sensation, or poly cotton.</p>
-<div class="builder">
-  <div>${scarfShots(['scarf-satin.webp'], 'Custom printed scarf by Stevdan Graphics')}</div>
-  ${quoteForm('Custom scarf')}
+    body: `<p class="lede">Stevdan Graphics prints scarves for fashion labels, boutiques, events, and companies. Live pricing starts at $${money(range(scarfProduct).low)}. Choose a head scarf, neck scarf, or twill scarf, pick fabric and quantity, then upload artwork.</p>
+<article class="product" style="--accent:${scarfProduct.color}" data-cms-product="scarves">
+<div class="builder" ${digitalBuilderAttrs(scarfProduct).attr}>
+  <div>
+    ${scarfShots(['scarf-satin.webp'], 'Custom printed scarf by Stevdan Graphics')}
+    <div class="upload-panel">
+      <label class="upload">
+        <span>Upload a PDF, PNG, or JPG</span>
+        <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+      </label>
+      <div id="file-check" class="file-check" aria-live="polite" hidden></div>
+      <p id="file-note" class="note" aria-live="polite">Upload scarf artwork up to 40 MB.</p>
+      <div id="preview"></div>
+    </div>
+  </div>
+  ${digitalOrderForm(scarfProduct)}
 </div>
+</article>
 <h2 id="head">Head scarf</h2>
 <p>A head scarf is worn over the head and shoulders. Set sizes are 90 by 90 cm square, 180 by 30 cm, 180 by 70 cm, and 190 by 65 cm. Any other size can be made. The square suits a folded head covering. The longer sizes drape over the shoulders. Modest fashion labels and boutiques order it when they need a printed headscarf in their own pattern.</p>
 ${scarfShots(['head-main.webp', 'head-chiffon.webp', 'head-viscose.webp', 'head-silk.webp', 'head-crepe.webp', 'head-georgette.webp'], 'Printed head scarf')}
@@ -1591,8 +1758,8 @@ ${scarfShots(['pack-micro-1.webp', 'pack-micro-2.webp'], 'Micro wrap around scar
 <h3>Thread with tag</h3>
 ${scarfShots(['pack-tag.webp'], 'Scarf finished with thread and a tag')}
 <h2>How an order moves</h2>
-<p>Send the artwork, logo, or pattern. Stevdan Graphics confirms the print method, fabric, and packaging, then prints, packs, and ships. Ground shipping is nationwide in the United States. Tell us the scarf type, size, and fabric when you request the order.</p>
-<p><a class="button" href="/corporate.html">Request this scarf</a></p>
+<p>Choose size and fabric in the builder above, upload artwork, and add to cart. Stevdan Graphics confirms the print method and packaging, then prints, packs, and ships nationwide.</p>
+<p><a class="button" href="#builder">Build a scarf order</a> <a class="button ghost" href="/corporate.html">Business scarf programs</a></p>
 <h2>Questions</h2>
 ${faqHtml([
   ['What is the difference between a head scarf, neck scarf, and twill scarf?', 'A head scarf is the largest and is worn over the head and shoulders. A neck scarf is smaller and is worn at the neck or as a headband. A twill scarf is a narrow band tied to a bag, wrist, or shoe. All three can be made in a custom size.'],
@@ -1632,7 +1799,6 @@ write(
   <div class="ready-filters" role="group" aria-label="Filter by order readiness">
     <button type="button" class="ready-filter" data-ready-filter="all" aria-pressed="true">All</button>
     <button type="button" class="ready-filter" data-ready-filter="ready" aria-pressed="false">Live pricing</button>
-    <button type="button" class="ready-filter" data-ready-filter="quote" aria-pressed="false">Fast quote</button>
   </div>
   <div class="family-filters" role="group" aria-label="Filter by category">
     <button type="button" class="ready-filter" data-family-filter="all" aria-pressed="true">Every category</button>
@@ -1647,23 +1813,25 @@ write(
   <div class="shop-section-head">
     <div>
       <h2 id="product-shop-heading">Shop products</h2>
-      <p>Live-pricing products show the print price instantly. Fast-quote products confirm pricing before press. Photos are product samples.</p>
+      <p>Every product shows live print pricing. Photos are product samples — upload your file on the product page.</p>
     </div>
     <p class="shop-count" id="shop-count" aria-live="polite"></p>
   </div>
   <p class="search-empty" id="search-empty" hidden>No products match that search. Try <button type="button" data-clear-search>clearing the search</button>, or browse cards, flyers, banners, and stickers below.</p>
-  <div class="store-grid">${storeCards()}${digitalItems()
+  <div class="store-grid">${storeCards()}${scarfCard()}${digitalItems()
     .filter((item) => !['business-cards', 'flyers'].includes(item.slug))
     .map((item) => {
-      const haystack = `${item.name} ${item.category} ${item.text} ${item.slug} quote-led`.toLowerCase()
-      return `<a class="store-card" href="/digital/${item.slug}.html" data-ready="quote" data-family="${/sticker|label/i.test(item.slug + item.category) ? 'stickers' : /letterhead|envelope|stationery/i.test(item.slug + item.category) ? 'stationery' : /brochure|catalogue|booklet|flyer/i.test(item.slug + item.category) ? 'marketing' : 'more'}" data-search="${esc(haystack)}">
+      const { low } = range(item)
+      const haystack = `${item.name} ${item.category} ${item.text} ${item.slug} ready-to-order priced`.toLowerCase()
+      return `<a class="store-card" href="/digital/${item.slug}.html" data-product-slug="${item.slug}" data-ready="ready" data-family="${/sticker|label/i.test(item.slug + item.category) ? 'stickers' : /letterhead|envelope|stationery/i.test(item.slug + item.category) ? 'stationery' : /brochure|catalogue|booklet|flyer/i.test(item.slug + item.category) ? 'marketing' : 'more'}" data-search="${esc(haystack)}">
         <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy"><span class="sample-label">Product sample</span></span>
         <span class="info">
-          <span class="ready-badge quote">Fast quote</span>
+          <span class="ready-badge">Live pricing</span>
           <strong>${esc(item.name)}</strong>
           <span>${esc(item.category)}. ${esc(item.text)}</span>
-          <span class="price-note">Upload artwork · confirm price before press</span>
-          <span class="buy">Request quote</span>
+          <em>From $${money(low)}</em>
+          <span class="price-note">Instant options · U.S. shipping</span>
+          <span class="buy">Start order</span>
         </span>
       </a>`
     })
@@ -3845,22 +4013,24 @@ function fromProduct(slug, photo) {
 
 function fromDigital(file) {
   const item = digitalItems().find((entry) => entry.file === file)
+  const { low } = range(item)
   return {
     href: `/digital/${item.slug}.html`,
     name: item.name,
     text: item.text,
     shot: `<img src="/images/digital/${file}" alt="${esc(item.name)}">`,
-    price: '',
+    price: `From $${money(low)}`,
   }
 }
 
 function fromScarf(id, name, file, text) {
+  const { low } = range(scarfProduct)
   return {
     href: `/scarves.html#${id}`,
     name,
     text,
     shot: `<img src="/images/scarves/${file}" alt="${esc(name)}">`,
-    price: '',
+    price: `From $${money(low)}`,
   }
 }
 
