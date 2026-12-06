@@ -309,8 +309,8 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
-    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/design.html">Design help</a><a href="/proofing.html">Proofing</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
-    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/markets/index.html">U.S. market pages</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/corporate.html">Corporate rep</a><a href="/wholesale.html">Wholesale</a><a href="/launch.html">What is available now</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/proofing.html">Proofing</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
+    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/markets/index.html">U.S. market pages</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/wholesale.html">Business accounts</a><a href="/corporate.html">Corporate rep</a><a href="/launch.html">What is available now</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
@@ -867,8 +867,8 @@ function homePage() {
 <section class="wrap band home-support" aria-labelledby="support-heading">
   <h2 id="support-heading">Built for nationwide buyers</h2>
   <div class="home-support-grid">
-    <a href="/shipping.html"><strong>Nationwide shipping</strong><span>Ground $8.95 · free at $75</span></a>
-    <a href="/proofing.html"><strong>Proofing control</strong><span>Hold for PDF proof when needed</span></a>
+    <a href="/operations.html"><strong>Capacity and turnaround</strong><span>Equipment, QC, and service targets</span></a>
+    <a href="/wholesale.html"><strong>Business accounts</strong><span>Wholesale, partners, recurring runs</span></a>
     <a href="/markets/index.html"><strong>U.S. markets</strong><span>City pages for major destinations</span></a>
     <a href="/reviews.html"><strong>Reviews</strong><span>Google rating and live listing</span></a>
   </div>
@@ -1367,6 +1367,8 @@ write(
 <h2>Support pages that strengthen the order path</h2>
 <div class="text-links">
   <a href="/shipping.html">Nationwide shipping</a>
+  <a href="/operations.html">Capacity, QC, and turnaround</a>
+  <a href="/wholesale.html">Business accounts</a>
   <a href="/how-it-works.html">How ordering works</a>
   <a href="/proofing.html">Proofing</a>
   <a href="/answers/index.html">Printing answers</a>
@@ -1377,7 +1379,7 @@ write(
 <p>These market pages explain how nationwide ordering works for major cities. Every page ships from Hicksville. None of them are local storefronts.</p>
 <div class="text-links">${usMarkets.map((market) => `<a href="/markets/${market.slug}.html">${esc(market.city)}, ${esc(market.region)}</a>`).join('')}<a href="/markets/index.html">All U.S. market pages</a></div>
 ${faqHtml(nationwideFaqs)}
-<p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/shipping.html">Review shipping</a> <a class="button ghost" href="/call.html">Talk to the facility</a></p>`,
+<p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/operations.html">Service targets</a> <a class="button ghost" href="/wholesale.html">Business accounts</a></p>`,
   }),
 )
 
@@ -1732,9 +1734,12 @@ write(
 </div>
 <p>Open the live listing to read every review in Google’s own interface. Ratings and counts can change when new reviews arrive.</p>
 <p class="actions"><a class="button buy" href="${SHOP.maps}" rel="noopener">Open the Google listing</a> <a class="button ghost" href="${SHOP.maps}" rel="noopener">Leave a Google review</a></p>
+<h2>After every completed job</h2>
+<p>National buyers look for review volume, not only a high average. Satisfied customers should be asked for a Google review at job closeout, and recurring accounts should be invited to publish a permissioned case study.</p>
+<p><a class="button" href="${SHOP.maps}" rel="noopener">Leave a Google review</a> <a class="button ghost" href="/cases/index.html#permission">Request case-study permission</a></p>
 <h2>Case studies are separate</h2>
-<p>Named customer stories need written permission. Until then, browse labeled facility examples. <a href="/cases/index.html">Work examples</a> · <a href="/cases/index.html#permission">Request case-study permission</a>.</p>
-<p><a href="/proofing.html">How proofing works</a> · <a href="/shop.html">Shop products</a></p>`,
+<p>Named customer stories need written permission. Until then, browse labeled facility examples. <a href="/cases/index.html">Work examples</a>.</p>
+<p><a href="/operations.html">Capacity and turnaround</a> · <a href="/proofing.html">How proofing works</a> · <a href="/shop.html">Shop products</a></p>`,
   }),
 )
 
@@ -1825,23 +1830,25 @@ write(
   simplePage({
     title: 'About Stevdan Graphics',
     description:
-      'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.',
+      'Stevdan Graphics is a nationwide commercial printer based in Hicksville, NY, with more than 40 years of heritage through Stevdan Stationers.',
     path: '/about.html',
     h1: 'Who we are',
     kicker: 'Introduction',
-    body: `<p class="lede">Stevdan Graphics is a New York commercial printing and graphics company. The work covers digital printing, large-format production, custom signage, and visual branding.</p>
-<p>The business carries more than 40 years of heritage through Stevdan Stationers, a family-owned shop in Greenwich Village, Manhattan. It has grown from traditional office services into a commercial printing operation at 459 S Broadway, Hicksville.</p>
+    body: `<p class="lede">Stevdan Graphics is a nationwide commercial printing company based at 459 S Broadway, Hicksville, NY 11801. Buyers across the United States order online; production and pickup stay in Hicksville.</p>
+<p>The business carries more than 40 years of heritage through Stevdan Stationers, a family-owned shop in Greenwich Village, Manhattan. That heritage grew into today's commercial printing operation: digital color, large-format UVgel, vinyl cutting, finishing, and U.S. shipping from one facility.</p>
+<p><strong>Canonical public identity:</strong> Stevdan Graphics, Inc. · 459 S Broadway, Hicksville, NY 11801 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a>. Use this name, address, and phone everywhere — website, Google Business Profile, Instagram, Facebook, and directories.</p>
 <h2>Vision</h2>
-<p>To be recognized for quality, innovation, and reliability in commercial printing and visual communications, with a wider wholesale and corporate network across New York and beyond.</p>
+<p>To be trusted for quality, clear turnaround, and reliable nationwide delivery in commercial printing and visual communications — including wholesale and recurring business accounts.</p>
 <h2>Mission</h2>
-<p>Deliver high-quality printing, signage, and custom graphics through production technology, creative work, and dependable service.</p>
+<p>Deliver high-quality printing, signage, and custom graphics through production technology, creative work, and dependable service for buyers anywhere in the United States.</p>
 <h2>Core values</h2>
 <ul class="values">
   <li><strong>Quality and precision.</strong> Accurate reproduction and consistent results.</li>
   <li><strong>Reliability and accountability.</strong> Clear communication from the file to the finished piece.</li>
   <li><strong>Innovation and growth.</strong> Modern presses and methods as the work changes.</li>
   <li><strong>Client partnerships.</strong> Flexible production for one project or a recurring account.</li>
-</ul>`,
+</ul>
+<p><a class="button" href="/operations.html">Capacity and turnaround</a> <a class="button ghost" href="/wholesale.html">Business accounts</a> <a class="button ghost" href="/nationwide-printing.html">Nationwide printing</a></p>`,
   }),
 )
 
@@ -1902,7 +1909,65 @@ write(
   <li><strong>Pickup or delivery</strong><span>Packed at 459 S Broadway, or shipped nationwide.</span></li>
 </ol>
 <p>Facility photography of presses and finishing expands as new photos are approved. Until then, product sample photos show the finished work type, not a named client job.</p>
-<p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/hicksville.html">Hicksville facility</a></p>`,
+<p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/operations.html">Capacity, QC, and turnaround</a> <a class="button ghost" href="/hicksville.html">Hicksville facility</a></p>`,
+  }),
+)
+
+write(
+  'operations.html',
+  simplePage({
+    title: 'Capacity, QC, and Turnaround | Stevdan Graphics',
+    description:
+      'See Stevdan Graphics production equipment, quality checks, typical turnaround, rush options, reprint handling, and how nationwide orders run from Hicksville.',
+    path: '/operations.html',
+    h1: 'Capacity, quality control, and turnaround',
+    kicker: 'Operations',
+    body: `<p class="lede">Nationwide buyers deserve clear operating facts. This page states what Stevdan Graphics can confirm today — without inventing capacity numbers or a multi-facility network we do not run.</p>
+<h2>Where work is produced</h2>
+<p>All online orders are produced at <strong>459 S Broadway, Hicksville, NY 11801</strong>. There is no second owned production site. Pickup is available at that address only. Orders ship to U.S. street addresses from Hicksville.</p>
+<h2>Equipment in-house</h2>
+<ul class="steps">
+  <li><strong>Canon Colorado UVgel</strong><span>Large-format banners, window film, vinyl signs, and posters.</span></li>
+  <li><strong>Xerox Versant 280</strong><span>Digital color for cards, postcards, flyers, stationery, brochures, and short-run booklets.</span></li>
+  <li><strong>Summa vinyl cutting</strong><span>Contour cut stickers, decals, lettering, and die-cut shapes.</span></li>
+  <li><strong>DTF transfers</strong><span>Apparel graphics produced here; blanks may be sourced.</span></li>
+  <li><strong>Finishing</strong><span>Folding, basic binding, inspection, packing, and Hicksville pickup.</span></li>
+</ul>
+<p>Full press-to-product mapping lives on the <a href="/production.html">production equipment</a> page.</p>
+<h2>In-house versus partner work</h2>
+<ul class="steps">
+  <li><strong>In-house</strong><span>Digital color, large-format UVgel, vinyl cutting, folding, basic binding, inspection, packing, and pickup.</span></li>
+  <li><strong>Partner or sourced</strong><span>Specialty foils, some apparel blanks, and on-site installation at remote locations when you hire an installer.</span></li>
+</ul>
+<p>We do not publish a separate overflow network yet. Large or peak-season runs should be confirmed with the facility before artwork is locked so schedule and backup options are clear.</p>
+<h2>Capacity and color consistency</h2>
+<p>Daily and weekly capacity depends on product mix, finishing, and proof holds. We do not publish fixed unit counts here because they change with the schedule. For recurring multi-location volume, contact us first so we can confirm lead time against the calendar.</p>
+<p>Color consistency benefits from a single production base: the same presses and finishing path handle nationwide destinations. Jobs that use partner specialty processes are called out before the run.</p>
+<h2>Published service targets</h2>
+<ol class="steps">
+  <li><strong>Standard production</strong><span>Typically 3–5 business days after the file is approved for press. Shipping is separate.</span></li>
+  <li><strong>Faster production</strong><span>Typically 1–2 business days after approval. Raises the print price and shortens the press schedule only.</span></li>
+  <li><strong>Proof path</strong><span>Every order gets a facility file check. Choose no separate proof, a PDF proof, or design review. Production timing starts after approval or a passing facility check. <a href="/proofing.html">Proofing options</a>.</span></li>
+  <li><strong>Callback response</strong><span>During shop hours, callback requests are returned within a minute. <a href="/call.html">We'll call you</a>.</span></li>
+  <li><strong>Business-account response</strong><span>Wholesale and business-account inquiries get a reply within one business day during shop hours. <a href="/wholesale.html">Business accounts</a>.</span></li>
+  <li><strong>Shipping</strong><span>Ground $8.95 · free at $75 print total. Faster carrier $18.95. Free Hicksville pickup. <a href="/shipping.html">Shipping details</a>.</span></li>
+</ol>
+<p>These are typical operating targets, not a contractual service-level agreement. The facility confirms the in-hand date before printing when a deadline is critical.</p>
+<h2>Quality control</h2>
+<ol class="steps">
+  <li><strong>Prepress</strong><span>Size, bleed, resolution, cut paths, and safety margins.</span></li>
+  <li><strong>Press</strong><span>Material and color matched to the approved file path.</span></li>
+  <li><strong>Finishing inspection</strong><span>Cutting, folding, binding, and a quality check against the approved file before pack-out.</span></li>
+</ol>
+<h2>Reprint, damage, and escalation</h2>
+<p>If the printed piece does not match the approved file because of a press error, we reprint it. If the file itself has the mistake, the reprint is a new order. Read the full <a href="/policies.html">proof and reprint policy</a>.</p>
+<p>For damage or loss in transit, contact the facility with the order number as soon as the shipment arrives. Escalation contacts:</p>
+<ul class="steps">
+  <li><strong>Phone</strong><span><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></span></li>
+  <li><strong>Email</strong><span><a href="mailto:${EMAIL}">${EMAIL}</a></span></li>
+  <li><strong>Facility</strong><span>Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801</span></li>
+</ul>
+<p><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/wholesale.html">Open a business account</a> <a class="button ghost" href="/corporate.html">Ask for a rep</a></p>`,
   }),
 )
 
@@ -1942,19 +2007,51 @@ write(
 write(
   'wholesale.html',
   simplePage({
-    title: 'Wholesale Printing Partnerships | Stevdan Graphics',
+    title: 'Business Accounts and Wholesale | Stevdan Graphics',
     description:
-      'Wholesale print production, print-shop partnerships, and recurring commercial accounts. Stevdan Graphics ships nationwide.',
+      'Open a Stevdan Graphics business account for wholesale production, print partners, and recurring multi-location print. Reply within one business day.',
     path: '/wholesale.html',
-    h1: 'Wholesale and partnerships',
-    kicker: 'Business',
-    body: `<p class="lede">Stevdan Graphics takes recurring orders and larger commercial runs for businesses and other print shops.</p>
+    h1: 'Business accounts and wholesale',
+    kicker: 'B2B programs',
+    body: `<p class="lede">Stevdan Graphics supports recurring commercial volume, print-shop partners, and multi-location buyers who need one production base shipping nationwide from Hicksville.</p>
+<p><strong>Response SLA:</strong> Business-account and wholesale inquiries get a reply within <strong>one business day</strong> during shop hours. Urgent production questions can use <a href="/call.html">We'll call you</a> for a same-day callback.</p>
+<h2>Programs</h2>
 <ol class="steps">
-  <li><strong>Wholesale print production</strong><span>Marketing materials, publications, signage, and custom graphics for businesses that need a production source.</span></li>
-  <li><strong>Print shop partnerships</strong><span>A partner for shops that want to send out selected jobs or add large-format and specialty work.</span></li>
-  <li><strong>Recurring commercial accounts</strong><span>Branded materials on a schedule, with one shop handling the coordination.</span></li>
+  <li><strong>Wholesale print production</strong><span>Marketing materials, publications, signage, and custom graphics for businesses that need a reliable production source.</span></li>
+  <li><strong>Print partners and agencies</strong><span>Overflow large-format, die-cut, and specialty work with clear file handoff and nationwide ship-to addresses.</span></li>
+  <li><strong>Recurring commercial accounts</strong><span>Branded materials on a schedule, with one shop coordinating reorders and multi-product runs.</span></li>
+  <li><strong>Multi-location distribution</strong><span>Ship store-by-store or office-by-office from Hicksville. Saved artwork and branded portals are available for qualified accounts after onboarding.</span></li>
 </ol>
-<p><a class="button" href="mailto:${EMAIL}">Email ${EMAIL}</a></p>`,
+<h2>What onboarding covers</h2>
+<ul class="steps">
+  <li><strong>Account pricing</strong><span>Quoted for volume, mix, and frequency — not a public discount code.</span></li>
+  <li><strong>Sample kit</strong><span>Stocks and finishes before the first large run. <a href="/samples.html">Request samples</a>.</span></li>
+  <li><strong>Service targets</strong><span>Production windows, proof path, and shipping rules on the <a href="/operations.html">operations page</a>.</span></li>
+  <li><strong>Escalation contacts</strong><span>${SHOP.phoneDisplay} and ${EMAIL} for live jobs.</span></li>
+</ul>
+<h2>Request a business account</h2>
+<form id="wholesale-form" class="checkout">
+  <label><span>Company</span><input name="company" autocomplete="organization" required></label>
+  <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+  <label><span>Work email</span><input name="email" type="email" autocomplete="email" required></label>
+  <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+  <label><span>Program</span>
+    <select name="program" required>
+      <option value="">Select one</option>
+      <option>Wholesale production</option>
+      <option>Print partner / agency</option>
+      <option>Recurring commercial account</option>
+      <option>Multi-location / franchise</option>
+      <option>Not sure yet</option>
+    </select>
+  </label>
+  <label><span>Locations to ship (approx.)</span><input name="locations" inputmode="numeric" placeholder="e.g. 1, 12, 40"></label>
+  <label><span>What do you need?</span><textarea name="note" rows="4" required placeholder="Products, monthly volume, deadlines, or white-label needs"></textarea></label>
+  <p id="wholesale-status" class="error" role="alert"></p>
+  <button class="button" type="submit">Request business account</button>
+</form>
+<p>Prefer email? <a href="mailto:${EMAIL}">${EMAIL}</a> · Or <a href="/corporate.html">ask for a corporate rep</a> for messy multi-product jobs.</p>
+<p><a class="button ghost" href="/industries.html">Industry programs</a> <a class="button ghost" href="/operations.html">Capacity and turnaround</a></p>`,
   }),
 )
 
@@ -1963,11 +2060,11 @@ write(
   simplePage({
     title: 'Industries We Print For | Stevdan Graphics',
     description:
-      'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.',
+      'Printing and signage programs for restaurants, real estate, contractors, salons, events, packaging brands, and print partners nationwide.',
     path: '/industries.html',
     h1: 'Industries we serve',
     kicker: 'Who the work is for',
-    body: `<p class="lede">Open a starter kit for a common job, or browse the trade pages. These are product examples, not claims about a named client.</p>
+    body: `<p class="lede">Open a starter kit for a common job, or browse the trade pages. These are product paths for nationwide buyers — not claims about a named client.</p>
 <div class="kit-grid">${industryKits.map(kitCard).join('')}</div>
 <h2>Trade pages</h2>
 <ol class="steps">
@@ -1977,8 +2074,11 @@ write(
   <li><strong>Salons</strong><span>Appointment cards, posters, window film. <a href="/salons.html">Salon printing</a>.</span></li>
   <li><strong>Events</strong><span>Entrance banners, programs, save-the-dates. <a href="/events.html">Event printing</a>.</span></li>
   <li><strong>Packaging brands</strong><span>Mailers, labels, matching cards. <a href="/packaging-brands.html">Packaging printing</a>.</span></li>
-  <li><strong>Print partners</strong><span>Overflow large-format and die-cut work. <a href="/wholesale.html">Wholesale</a>.</span></li>
+  <li><strong>Print partners</strong><span>Overflow large-format and die-cut work. <a href="/wholesale.html">Business accounts</a>.</span></li>
 </ol>
+<h2>National volume programs</h2>
+<p>Franchise groups, multi-unit restaurants, real-estate networks, agencies, and distributors should open a business account instead of treating every job as a one-off cart order.</p>
+<p><a class="button" href="/wholesale.html">Open a business account</a> <a class="button ghost" href="/corporate.html">Ask for a rep</a> <a class="button ghost" href="/operations.html">Capacity and turnaround</a></p>
 <p>The pictures on each product page are facility examples. A finished client project is not shown until the facility has permission to publish it. Read the <a href="/policies.html">proof and reprint policy</a> before you send a file.</p>`,
   }),
 )
@@ -2538,13 +2638,14 @@ ${permissionedBlock}
       .join('')}</div>
 <section id="permission" class="shop-path-block">
   <h2>Request permission to publish a job</h2>
-  <p>Finished a print job with us and want it on the site? Send the job details. We only publish after you approve the wording and photos.</p>
+  <p>Finished a print job with us and want it on the site? Named case studies need company name, location, quantities, turnaround, and your written approval of wording and photos. We never invent customer stories.</p>
   <form id="case-permission-form" class="checkout">
     <label><span>Name</span><input name="name" autocomplete="name" required></label>
     <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
     <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
-    <label><span>Business name (optional)</span><input name="business" autocomplete="organization"></label>
-    <label><span>Order number or job description</span><textarea name="note" rows="4" required placeholder="What we printed, and whether we may show the photos"></textarea></label>
+    <label><span>Business name</span><input name="business" autocomplete="organization" required></label>
+    <label><span>City and state</span><input name="location" placeholder="e.g. Austin, TX" required></label>
+    <label><span>Order number or job description</span><textarea name="note" rows="4" required placeholder="Products, quantity, turnaround, results we may mention, and whether photos can appear"></textarea></label>
     <button class="button" type="submit">Email permission request</button>
   </form>
 </section>
@@ -2870,6 +2971,7 @@ write(
     h1: 'Hand the headache to a rep',
     kicker: 'Corporate',
     body: `<p class="lede">Repeat jobs, several products, or a file that is a mess. A Stevdan rep takes it and calls you.</p>
+<p><strong>Response SLA:</strong> Corporate rep requests get a reply within one business day during shop hours. Need a faster ring? Use <a href="/call.html">We'll call you</a>.</p>
 <form id="corporate-form" class="checkout">
   <label><span>Company</span><input name="company" autocomplete="organization" required></label>
   <label><span>Your name</span><input name="name" autocomplete="name" required></label>
@@ -2879,7 +2981,7 @@ write(
   <p id="corporate-status" class="error" role="alert"></p>
   <button class="button" type="submit">Ask for a rep</button>
 </form>
-<p><a class="button ghost" href="/call.html">Or request a callback</a></p>`,
+<p><a class="button ghost" href="/wholesale.html">Business accounts and wholesale</a> <a class="button ghost" href="/call.html">Request a callback</a></p>`,
   }),
 )
 
@@ -2950,7 +3052,9 @@ write(
 <p>Stevdan Graphics, Inc. prints the work at 459 S Broadway, Hicksville, NY 11801, and ships it to U.S. addresses. The layouts on each product page are starting points. Your upload replaces them.</p>
 <h2>Payment and delivery</h2>
 <p>Pay by card through Stripe Checkout when <code>STRIPE_SECRET_KEY</code> is set on the host. Apple Pay and Google Pay appear inside Stripe Checkout when the Stripe account enables them. Cash on delivery and cash at pickup stay available. Stevdan pages never ask for a raw card number. We email you when a shipped order leaves, or when a pickup order is ready.</p>
-<p><a class="button" href="/shop.html">Order now</a></p>`,
+<h2>Escalation contacts</h2>
+<p>For live job issues, press mismatches, or shipping damage: call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a>. Operating targets for production and response times are published on <a href="/operations.html">capacity, QC, and turnaround</a>.</p>
+<p><a class="button" href="/shop.html">Order now</a> <a class="button ghost" href="/operations.html">Service targets</a></p>`,
   }),
 )
 
@@ -3444,12 +3548,13 @@ const indexable = [
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper, vinyl, and finish samples from Stevdan Graphics before a large nationwide run. Compare stocks, then order online.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Graphics', `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`],
-  ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a New York commercial printer with more than 40 years of heritage through Stevdan Stationers in Greenwich Village.'],
+  ['/about.html', 'About Stevdan Graphics', 'Stevdan Graphics is a nationwide commercial printer based in Hicksville, NY, with more than 40 years of heritage through Stevdan Stationers.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Graphics', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Graphics ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Graphics', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. See which products each press supports and what ships from Hicksville.'],
+  ['/operations.html', 'Capacity, QC, and Turnaround | Stevdan Graphics', 'See Stevdan Graphics production equipment, quality checks, typical turnaround, rush options, reprint handling, and how nationwide orders run from Hicksville.'],
   ['/proofing.html', 'Print Proofing Options | Stevdan Graphics', 'Choose no separate proof, a PDF proof, or a design review before Stevdan Graphics prints. See what we check, who approves, and when production starts.'],
-  ['/wholesale.html', 'Wholesale Printing Partnerships | Stevdan Graphics', 'Wholesale print production, print-shop partnerships, and recurring commercial accounts. Stevdan Graphics ships nationwide.'],
-  ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage for real estate, retail, construction, corporate, education, and print partners across New York and Long Island.'],
+  ['/wholesale.html', 'Business Accounts and Wholesale | Stevdan Graphics', 'Open a Stevdan Graphics business account for wholesale production, print partners, and recurring multi-location print. Reply within one business day.'],
+  ['/industries.html', 'Industries We Print For | Stevdan Graphics', 'Printing and signage programs for restaurants, real estate, contractors, salons, events, packaging brands, and print partners nationwide.'],
   ['/kits/index.html', 'Industry Starter Kits | Stevdan Graphics', 'Labeled industry starter kits for roofing, restaurants, real estate, salons, and packaging. Design examples you can rebuild with Stevdan Graphics.'],
   ...designExamples.map((kit) => [
     `/kits/${kit.slug}.html`,
