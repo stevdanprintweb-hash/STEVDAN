@@ -76,6 +76,20 @@ export async function createOrder(body, ip = '') {
   await storeSet(`order:${id}`, order)
   await storeSet(`order-access:${id}:${accessToken}`, { id, email })
   await listPush(`orders-by-email:${email}`, { id, accessToken, placedAt: order.placedAt, total: order.total }, 40)
+  await listPush(
+    'orders:all',
+    {
+      id,
+      email,
+      total: order.total,
+      placedAt: order.placedAt,
+      proof: order.proof?.status,
+      printing: order.status?.printing,
+      shipped: order.status?.shipped,
+      payment: order.status?.payment,
+    },
+    200,
+  )
 
   return {
     status: 200,

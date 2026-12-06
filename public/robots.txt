@@ -4,6 +4,8 @@ Disallow: /cart.html
 Disallow: /checkout.html
 Disallow: /order.html
 Disallow: /account.html
+Disallow: /admin.html
+Disallow: /ops.html
 
 Sitemap: https://stevdanprints.com/sitemap.xml
 Sitemap: https://stevdanprints.com/sitemap-images.xml

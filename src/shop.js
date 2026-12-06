@@ -5,9 +5,42 @@ const CART_KEY = 'stevdan-cart'
 const ORDER_KEY = 'stevdan-order'
 const ACCOUNTS_KEY = 'stevdan-accounts'
 const SESSION_KEY = 'stevdan-session'
-const GROUND = 8.95
-const FASTER = 18.95
-const FREE_AT = 75
+let GROUND = 8.95
+let FASTER = 18.95
+let FREE_AT = 75
+
+async function applyPriceBook(slug, prices) {
+  try {
+    const response = await fetch(slug ? `/api/prices?slug=${encodeURIComponent(slug)}` : '/api/prices')
+    const book = await response.json()
+    if (book?.shipping) {
+      if (Number.isFinite(Number(book.shipping.ground))) GROUND = Number(book.shipping.ground)
+      if (Number.isFinite(Number(book.shipping.faster))) FASTER = Number(book.shipping.faster)
+      if (Number.isFinite(Number(book.shipping.freeAt))) FREE_AT = Number(book.shipping.freeAt)
+    }
+    const override = book?.base || book?.bases?.[slug]
+    if (!prices || !override || !slug) return prices
+    const sizeIds = Object.keys(prices)
+    const firstSize = sizeIds[0]
+    const firstStock = Object.keys(prices[firstSize] || {})[0]
+    if (!firstSize || !firstStock) return prices
+    for (const qty of Object.keys(override)) {
+      const target = Number(override[qty])
+      const current = Number(prices[firstSize][firstStock][qty])
+      if (!Number.isFinite(target) || !Number.isFinite(current) || current <= 0) continue
+      const ratio = target / current
+      for (const sizeId of sizeIds) {
+        for (const stockId of Object.keys(prices[sizeId] || {})) {
+          if (prices[sizeId][stockId][qty] == null) continue
+          prices[sizeId][stockId][qty] = Math.round(Number(prices[sizeId][stockId][qty]) * ratio * 100) / 100
+        }
+      }
+    }
+  } catch {
+    // Keep baked-in catalog prices if the price API is offline.
+  }
+  return prices
+}
 
 const esc = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -478,7 +511,7 @@ searchBox?.addEventListener('keydown', (event) => {
 const builder = document.querySelector('#builder')
 if (builder) {
   const form = document.querySelector('#options')
-  const prices = JSON.parse(builder.dataset.prices)
+  let prices = JSON.parse(builder.dataset.prices)
   const priceNode = document.querySelector('#price')
   const errorNode = document.querySelector('#form-error')
   const fileInput = document.querySelector('#file')
@@ -498,7 +531,7 @@ if (builder) {
   let studioImage = null
 
   const factorOf = (select) => Number(select?.selectedOptions?.[0]?.dataset.factor || 1)
-  const firstSizeId = Object.keys(prices)[0]
+  let firstSizeId = Object.keys(prices)[0]
   const customAreaFactor = () => {
     const width = Number(customW?.value)
     const height = Number(customH?.value)
@@ -607,6 +640,11 @@ if (builder) {
   })
   syncCustomSize()
   paintPrice()
+  applyPriceBook(builder.dataset.slug, prices).then((next) => {
+    prices = next || prices
+    firstSizeId = Object.keys(prices)[0]
+    paintPrice()
+  })
 
   const showStage = (node) => {
     if (!stage || !node) return
@@ -972,6 +1010,7 @@ if (cartRoot) {
     writeCart(readCart().filter((item) => item.id !== button.dataset.remove))
     paint()
   })
+  applyPriceBook().then(() => paint())
   paint()
 }
 

@@ -1,0 +1,274 @@
+import { listIds, storeGet, storeMode, storeSet } from './_lib/store.js'
+import { cleanText, staffAuthorized } from './_lib/security.js'
+import { catalogSnapshot, readPriceBook } from './prices.js'
+import { healthResult } from './health.js'
+
+function unauthorized() {
+  return {
+    status: 401,
+    ok: false,
+    reason: 'Staff key required. Set STAFF_API_KEY and send x-staff-key.',
+  }
+}
+
+async function loadAllOrders() {
+  const index = await listIds('orders:all')
+  const orders = []
+  for (const row of index.slice(0, 200)) {
+    const id = typeof row === 'string' ? row : row?.id
+    if (!id) continue
+    const order = await storeGet(`order:${id}`)
+    if (order) orders.push(order)
+  }
+  return orders.sort((a, b) => String(b.placedAt || '').localeCompare(String(a.placedAt || '')))
+}
+
+function summarize(orders) {
+  const open = orders.filter((order) => !order.status?.canceled && order.status?.shipped !== 'shipped' && order.status?.shipped !== 'picked-up')
+  const proofHold = orders.filter((order) => ['hold', 'waiting', 'change', 'design'].includes(order.proof?.status) && !order.status?.canceled)
+  const canceled = orders.filter((order) => order.status?.canceled)
+  const confirmed = orders.filter((order) => order.status?.confirmed && !order.status?.canceled)
+  const revenue = orders
+    .filter((order) => !order.status?.canceled)
+    .reduce((sum, order) => sum + Number(order.total || 0), 0)
+  return {
+    totalOrders: orders.length,
+    openOrders: open.length,
+    proofQueue: proofHold.length,
+    confirmed: confirmed.length,
+    canceled: canceled.length,
+    revenue: Math.round(revenue * 100) / 100,
+  }
+}
+
+async function overview() {
+  const orders = await loadAllOrders()
+  const book = await readPriceBook()
+  const health = healthResult()
+  return {
+    status: 200,
+    ok: true,
+    mode: storeMode(),
+    stats: summarize(orders),
+    recent: orders.slice(0, 8).map(adminOrderCard),
+    proofQueue: orders
+      .filter((order) => ['hold', 'waiting', 'change', 'design'].includes(order.proof?.status) && !order.status?.canceled)
+      .slice(0, 20)
+      .map(adminOrderCard),
+    shipping: book.shipping,
+    health: health.checks,
+    reason: 'Admin overview loaded.',
+  }
+}
+
+function adminOrderCard(order) {
+  return {
+    id: order.id,
+    placedAt: order.placedAt,
+    updatedAt: order.updatedAt,
+    customer: order.customer,
+    total: order.total,
+    method: order.method,
+    payment: order.payment,
+    paymentLabel: order.paymentLabel,
+    proof: order.proof,
+    status: order.status,
+    tracking: order.tracking || '',
+    items: order.items,
+    notes: order.adminNotes || '',
+    history: order.history || [],
+  }
+}
+
+async function listOrders(query = {}) {
+  const orders = await loadAllOrders()
+  const q = String(query.q || '').trim().toLowerCase()
+  const filter = String(query.filter || 'all').toLowerCase()
+  let next = orders
+  if (filter === 'open') next = next.filter((order) => !order.status?.canceled && order.status?.shipped !== 'shipped' && order.status?.shipped !== 'picked-up')
+  if (filter === 'proof') next = next.filter((order) => ['hold', 'waiting', 'change', 'design'].includes(order.proof?.status) && !order.status?.canceled)
+  if (filter === 'confirmed') next = next.filter((order) => order.status?.confirmed && !order.status?.canceled)
+  if (filter === 'canceled') next = next.filter((order) => order.status?.canceled)
+  if (filter === 'shipped') next = next.filter((order) => order.status?.shipped === 'shipped' || order.status?.shipped === 'picked-up')
+  if (q) {
+    next = next.filter((order) => {
+      const hay = `${order.id} ${order.customer?.email || ''} ${order.customer?.name || ''} ${order.customer?.phone || ''} ${order.tracking || ''}`.toLowerCase()
+      return hay.includes(q)
+    })
+  }
+  return {
+    status: 200,
+    ok: true,
+    mode: storeMode(),
+    orders: next.map(adminOrderCard),
+    stats: summarize(orders),
+  }
+}
+
+async function getOrder(orderId) {
+  const id = cleanText(orderId, 40)
+  if (!id) return { status: 400, ok: false, reason: 'Missing order id.' }
+  const order = await storeGet(`order:${id}`)
+  if (!order) return { status: 404, ok: false, reason: 'Order not found.' }
+  return { status: 200, ok: true, mode: storeMode(), order: adminOrderCard(order) }
+}
+
+async function updateOrder(body) {
+  const id = cleanText(body?.orderId || body?.id, 40)
+  if (!id) return { status: 400, ok: false, reason: 'Missing order id.' }
+  const order = await storeGet(`order:${id}`)
+  if (!order) return { status: 404, ok: false, reason: 'Order not found.' }
+  const action = String(body?.action || 'update').toLowerCase()
+  const now = new Date().toISOString()
+  const note = cleanText(body?.note || body?.adminNotes || '', 400)
+
+  if (action === 'confirm') {
+    order.status = {
+      ...(order.status || {}),
+      confirmed: true,
+      canceled: false,
+      printing: order.status?.printing === 'waiting' ? 'waiting' : order.status?.printing,
+    }
+    order.confirmedAt = now
+    order.history = [{ at: now, event: 'confirmed', note: note || 'Facility confirmed the order.' }, ...(order.history || [])].slice(0, 50)
+  } else if (action === 'cancel') {
+    order.status = { ...(order.status || {}), canceled: true, confirmed: false, printing: 'problem', shipped: 'waiting' }
+    order.canceledAt = now
+    order.cancelReason = note || 'Canceled by facility.'
+    order.history = [{ at: now, event: 'canceled', note: order.cancelReason }, ...(order.history || [])].slice(0, 50)
+  } else if (action === 'reopen') {
+    order.status = { ...(order.status || {}), canceled: false }
+    delete order.canceledAt
+    delete order.cancelReason
+    order.history = [{ at: now, event: 'reopened', note: note || 'Order reopened.' }, ...(order.history || [])].slice(0, 50)
+  } else {
+    if (body?.proof) {
+      order.proof = {
+        ...(order.proof || { version: 1 }),
+        status: cleanText(body.proof, 40),
+        note: note || order.proof?.note || 'Proof status updated in admin.',
+        updatedAt: now,
+      }
+      order.status = { ...(order.status || {}), proof: order.proof.status }
+    }
+    if (body?.printing) order.status = { ...(order.status || {}), printing: cleanText(body.printing, 40) }
+    if (body?.shipped) order.status = { ...(order.status || {}), shipped: cleanText(body.shipped, 40) }
+    if (body?.payment) {
+      order.payment = cleanText(body.payment, 40)
+      order.status = { ...(order.status || {}), payment: order.payment }
+    }
+    if (body?.paymentLabel) order.paymentLabel = cleanText(body.paymentLabel, 120)
+    if (body?.tracking != null) order.tracking = cleanText(body.tracking, 80)
+    if (body?.adminNotes != null) order.adminNotes = cleanText(body.adminNotes, 500)
+    if (body?.total != null && Number.isFinite(Number(body.total))) order.total = Math.round(Number(body.total) * 100) / 100
+    if (body?.shipping != null && Number.isFinite(Number(body.shipping))) order.shipping = Math.round(Number(body.shipping) * 100) / 100
+    if (Array.isArray(body?.items)) {
+      order.items = body.items.slice(0, 30).map((item) => ({
+        ...item,
+        name: cleanText(item?.name, 120),
+        price: Number(item?.price) || 0,
+        qty: cleanText(item?.qty, 20),
+      }))
+    }
+    order.history = [{ at: now, event: 'admin-update', note: note || 'Admin updated the order.' }, ...(order.history || [])].slice(0, 50)
+  }
+
+  order.updatedAt = now
+  await storeSet(`order:${id}`, order)
+
+  // Keep all-orders index row fresh.
+  const index = await listIds('orders:all')
+  const nextIndex = index.map((row) => {
+    const rowId = typeof row === 'string' ? row : row?.id
+    if (rowId !== id) return row
+    return {
+      id,
+      email: order.customer?.email,
+      total: order.total,
+      placedAt: order.placedAt,
+      proof: order.proof?.status,
+      printing: order.status?.printing,
+      shipped: order.status?.shipped,
+      payment: order.status?.payment,
+      canceled: Boolean(order.status?.canceled),
+      confirmed: Boolean(order.status?.confirmed),
+    }
+  })
+  await storeSet('orders:all', nextIndex)
+
+  return {
+    status: 200,
+    ok: true,
+    mode: storeMode(),
+    order: adminOrderCard(order),
+    reason:
+      action === 'confirm'
+        ? 'Order confirmed.'
+        : action === 'cancel'
+          ? 'Order canceled.'
+          : action === 'reopen'
+            ? 'Order reopened.'
+            : 'Order updated.',
+  }
+}
+
+async function savePrices(body) {
+  const current = (await storeGet('pricebook')) || {}
+  const bases = body?.bases && typeof body.bases === 'object' ? body.bases : current.bases || {}
+  const shipping = {
+    ground: Number(body?.shipping?.ground ?? current.shipping?.ground ?? 8.95),
+    faster: Number(body?.shipping?.faster ?? current.shipping?.faster ?? 18.95),
+    freeAt: Number(body?.shipping?.freeAt ?? current.shipping?.freeAt ?? 75),
+  }
+  const book = {
+    bases,
+    shipping,
+    notes: cleanText(body?.notes || current.notes || '', 500),
+    updatedAt: new Date().toISOString(),
+    updatedBy: 'admin',
+  }
+  await storeSet('pricebook', book)
+  return {
+    status: 200,
+    ok: true,
+    mode: storeMode(),
+    pricebook: { ...book, catalog: catalogSnapshot() },
+    reason: 'Price book saved. Storefront picks up overrides on the next product-page load.',
+  }
+}
+
+export async function adminResult(req, body = {}, query = {}) {
+  if (!staffAuthorized(req)) return unauthorized()
+  const action = String(body.action || query.action || 'overview').toLowerCase()
+
+  if (req.method === 'GET' || action === 'overview') {
+    if (action === 'orders') return listOrders(query)
+    if (action === 'order') return getOrder(query.orderId || query.id)
+    if (action === 'prices') {
+      const book = await readPriceBook()
+      return { status: 200, ok: true, ...book }
+    }
+    if (action === 'health') return { status: 200, ok: true, ...healthResult() }
+    return overview()
+  }
+
+  if (req.method === 'POST') {
+    if (action === 'orders') return listOrders(body)
+    if (action === 'order') return getOrder(body.orderId || body.id)
+    if (['confirm', 'cancel', 'reopen', 'update'].includes(action)) return updateOrder(body)
+    if (action === 'save-prices') return savePrices(body)
+    if (action === 'prices') {
+      const book = await readPriceBook()
+      return { status: 200, ok: true, ...book }
+    }
+    if (action === 'overview') return overview()
+    return { status: 400, ok: false, reason: 'Unknown admin action.' }
+  }
+
+  return { status: 405, ok: false, reason: 'Use GET or POST.' }
+}
+
+export default async function handler(req, res) {
+  const result = await adminResult(req, req.body || {}, req.query || {})
+  res.status(result.status).json(result)
+}

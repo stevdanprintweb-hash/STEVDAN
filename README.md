@@ -20,7 +20,7 @@ Checkout posts orders to `/api/orders`. Accounts, proof actions, file uploads, a
 | `KV_REST_API_URL` + `KV_REST_API_TOKEN` | Durable order/account database (Vercel KV / Upstash) |
 | `BLOB_READ_WRITE_TOKEN` | Artwork / proof file storage (Vercel Blob) |
 | `RESEND_API_KEY` | Facility and customer email notifications |
-| `STAFF_API_KEY` | Facility ops console (`/ops.html`) |
+| `STAFF_API_KEY` | Admin dashboard (`/admin.html`) and ops console (`/ops.html`) |
 | `STRIPE_SECRET_KEY` | Live card checkout |
 
 `GET /api/health` reports readiness. `/platform.html` shows the same checks in the UI. Until KV is connected, the API still accepts orders in an ephemeral process store and the browser keeps a backup ticket.
@@ -39,7 +39,8 @@ Checkout posts orders to `/api/orders`. Accounts, proof actions, file uploads, a
 - `/shop.html` organizes the catalog by product, goal, and industry.
 - `/kits/` holds labeled design-example starter kits (not published client case studies).
 - `/cases/` holds facility work examples plus a permission form for real customer case studies.
-- `/platform.html` and `/ops.html` cover cloud backend status and staff updates.
+- `/admin.html` is the full facility dashboard (orders, confirm/cancel, prices, shipping).
+- `/platform.html` and `/ops.html` cover cloud backend status and a simple staff form.
 - Local intent pages: Hicksville pickup, faster Long Island printing, NYC commercial shipping.
 
 ## SEO notes
