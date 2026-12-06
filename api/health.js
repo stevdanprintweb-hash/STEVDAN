@@ -1,0 +1,34 @@
+import { storeMode } from './_lib/store.js'
+
+export function healthResult() {
+  const mode = storeMode()
+  const checks = {
+    store: mode,
+    kv: Boolean(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL),
+    blob: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+    stripe: Boolean(process.env.STRIPE_SECRET_KEY),
+    email: Boolean(process.env.RESEND_API_KEY),
+    staff: Boolean(process.env.STAFF_API_KEY),
+  }
+  const readyForNationalAds = checks.kv && checks.blob && checks.email
+  return {
+    status: 200,
+    ok: true,
+    service: 'stevdan-cloud',
+    mode,
+    checks,
+    readyForNationalAds,
+    reason: readyForNationalAds
+      ? 'Cloud order database, file storage, and email notifications are connected.'
+      : 'API is live. Connect KV, Blob, and Resend before national advertising.',
+  }
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'GET') {
+    res.status(405).json({ ok: false, reason: 'Use GET.' })
+    return
+  }
+  const result = healthResult()
+  res.status(result.status).json(result)
+}

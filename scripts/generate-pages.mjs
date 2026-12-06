@@ -310,7 +310,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
-    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/studio.html">Browser design tool</a><a href="/proofing.html">Proofing</a><a href="/proof-approval.html">Proof approval</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/seo-ops.html">SEO ops checklist</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/studio.html">Browser design tool</a><a href="/proofing.html">Proofing</a><a href="/proof-approval.html">Proof approval</a><a href="/platform.html">Cloud backend</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/seo-ops.html">SEO ops checklist</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
     <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/markets/index.html">U.S. market pages</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/wholesale.html">Business accounts</a><a href="/corporate.html">Corporate rep</a><a href="/launch.html">Orders open Feb 1, 2027</a></nav>
   </div>
 </footer>
@@ -1784,7 +1784,7 @@ write(
     {
       title: 'Create an Account | Stevdan Graphics',
       description:
-        'Create a Stevdan Graphics account and sign in on this browser. A welcome note goes to your email. Designs and orders stay on this device.',
+        'Create a Stevdan Graphics account and sign in. Cloud accounts sync orders across devices when KV is connected; this browser keeps a backup.',
       path: '/account.html',
       robots: 'noindex, follow',
     },
@@ -1835,12 +1835,12 @@ write(
   simplePage({
     title: 'Print Order Status | Stevdan Graphics',
     description:
-      'Check a Stevdan Graphics order saved in this browser. Press and carrier updates appear when the facility confirms the job. Orders ship nationwide.',
+      'Check a Stevdan Graphics print order from this browser or the cloud order API. Proof, press, and ship updates appear when the facility confirms them.',
     path: '/order-status.html',
     robots: 'noindex, follow',
     h1: 'Order status',
     kicker: 'Orders',
-    body: `<p class="lede">This page shows orders saved in this browser. It does not yet follow an order across phones or computers. Press, proof, and carrier steps stay unmarked until the facility confirms them.</p>
+    body: `<p class="lede">Orders save to the cloud API at checkout, with a browser backup. Enter the order email below to load tickets on another phone when KV storage is connected.</p>
 <div id="status-root"></div>`,
   }),
 )
@@ -2067,13 +2067,142 @@ write(
 </ol>
 <h2>Available on the site now</h2>
 <ol class="steps">
-  <li><strong>Product configurator</strong><span>Live pricing on core products before the cart.</span></li>
-  <li><strong>Artwork upload</strong><span>PDF, PNG, or JPG with basic preflight tips; facility still checks the file.</span></li>
-  <li><strong>Proof approve or change</strong><span>On the order ticket, with optional desk notification when email is connected.</span></li>
-  <li><strong>Saved designs and reorders</strong><span>Browser-saved projects for repeat jobs.</span></li>
-  <li><strong>Operations and policies</strong><span><a href="/operations.html">Turnaround standards</a> and <a href="/policies.html">proof and reprint</a>.</span></li>
+  <li><strong>Product configurator</strong><span>Live pricing, custom sizes, browser design tool, and automatic artwork review.</span></li>
+  <li><strong>Cloud order API</strong><span>Checkout posts to <code>/api/orders</code>. Durable storage turns on when Vercel KV is connected; browser backup remains.</span></li>
+  <li><strong>Proof approve or change</strong><span>Updates the cloud order record and emails the desk when Resend is connected. <a href="/proof-approval.html">Proof approval</a>.</span></li>
+  <li><strong>Account + status APIs</strong><span>Cloud sign-in and multi-device order lookup when KV is connected. <a href="/platform.html">Backend status</a>.</span></li>
+  <li><strong>Staff status updates</strong><span>Facility can mark proof, printing, and shipped states with a staff key. <a href="/ops.html">Ops console</a>.</span></li>
 </ol>
-<p><a class="button buy" href="/shop.html">Browse products</a> <a class="button ghost" href="/wholesale.html">Get business help</a> <a class="button ghost" href="/">Back to home</a></p>`,
+<h2>Connect before national ads</h2>
+<ol class="steps">
+  <li><strong>KV / Redis</strong><span>Set <code>KV_REST_API_URL</code> and <code>KV_REST_API_TOKEN</code> for durable orders and accounts.</span></li>
+  <li><strong>Blob storage</strong><span>Set <code>BLOB_READ_WRITE_TOKEN</code> for artwork and proof file storage.</span></li>
+  <li><strong>Email + staff key</strong><span>Set <code>RESEND_API_KEY</code> and <code>STAFF_API_KEY</code> for notifications and facility updates.</span></li>
+  <li><strong>Monitoring</strong><span>Watch <code>/api/health</code> for store, blob, Stripe, and email readiness.</span></li>
+</ol>
+<p><a class="button buy" href="/shop.html">Browse products</a> <a class="button ghost" href="/platform.html">Backend status</a> <a class="button ghost" href="/">Back to home</a></p>`,
+  }),
+)
+
+write(
+  'platform.html',
+  simplePage({
+    title: 'Cloud Print Backend Status | Stevdan Graphics',
+    description:
+      'Stevdan Graphics cloud order backend status: database, file storage, proof workflow, accounts, and monitoring readiness before national advertising.',
+    path: '/platform.html',
+    h1: 'Cloud backend status',
+    kicker: 'National readiness',
+    body: `<p class="lede">Stevdan keeps a fast Vite/Vercel storefront and adds a real order API so tickets are not trapped in one browser. Connect KV, Blob, and email before national ads.</p>
+<div id="platform-health" class="file-check"><p class="file-check-title">Checking /api/health…</p></div>
+<ul class="steps">
+  <li><strong>Orders API</strong><span><code>POST /api/orders</code> creates a cloud ticket with access token and status history.</span></li>
+  <li><strong>Accounts API</strong><span><code>POST /api/accounts</code> registers or signs in and returns cloud orders for that email.</span></li>
+  <li><strong>Files API</strong><span><code>POST /api/files</code> stores artwork previews in Vercel Blob when connected.</span></li>
+  <li><strong>Proof + status</strong><span><code>POST /api/proof</code> and staff <code>/api/status</code> update the same cloud record.</span></li>
+  <li><strong>Health</strong><span><code>GET /api/health</code> reports KV, Blob, Stripe, email, and staff-key readiness.</span></li>
+</ul>
+<p><a class="button buy" href="/ops.html">Open ops console</a> <a class="button ghost" href="/order-status.html">Order status</a> <a class="button ghost" href="/launch.html">Launch plan</a></p>
+<script>
+(() => {
+  const root = document.querySelector('#platform-health')
+  if (!root) return
+  fetch('/api/health')
+    .then((res) => res.json())
+    .then((data) => {
+      const row = (label, ok, detail) =>
+        '<li data-state="' + (ok ? 'pass' : 'warn') + '"><strong>' + label + '</strong><span>' + detail + '</span></li>'
+      root.innerHTML =
+        '<p class="file-check-title">Live health</p><ul>' +
+        row('Store mode', data.mode === 'cloud', data.mode || 'unknown') +
+        row('KV database', data.checks && data.checks.kv, data.checks && data.checks.kv ? 'Connected' : 'Set KV_REST_API_URL + token') +
+        row('Blob files', data.checks && data.checks.blob, data.checks && data.checks.blob ? 'Connected' : 'Set BLOB_READ_WRITE_TOKEN') +
+        row('Email', data.checks && data.checks.email, data.checks && data.checks.email ? 'Resend connected' : 'Set RESEND_API_KEY') +
+        row('Staff key', data.checks && data.checks.staff, data.checks && data.checks.staff ? 'Ready' : 'Set STAFF_API_KEY') +
+        row('Stripe', data.checks && data.checks.stripe, data.checks && data.checks.stripe ? 'Connected' : 'Optional until card checkout goes live') +
+        '</ul><p class="note">' + (data.reason || '') + '</p>'
+    })
+    .catch(() => {
+      root.innerHTML = '<p>Health endpoint unreachable in this environment.</p>'
+    })
+})()
+</script>`,
+  }),
+)
+
+write(
+  'ops.html',
+  simplePage({
+    title: 'Facility Ops Console | Stevdan Graphics',
+    description:
+      'Facility ops console for Stevdan Graphics staff to update proof, printing, and shipped status on cloud print orders before and after February 1, 2027.',
+    path: '/ops.html',
+    robots: 'noindex, follow',
+    h1: 'Facility ops console',
+    kicker: 'Staff only',
+    body: `<p class="lede">Update cloud order statuses from the facility. Requires <code>STAFF_API_KEY</code>. Do not publish this key.</p>
+<form id="ops-form" class="checkout">
+  <label><span>Staff key</span><input name="staffKey" type="password" autocomplete="off" required></label>
+  <label><span>Order id</span><input name="orderId" required placeholder="SD-123456"></label>
+  <label><span>Proof status</span><select name="proof">
+    <option value="">Leave unchanged</option>
+    <option>waiting</option>
+    <option>hold</option>
+    <option>approved</option>
+    <option>change</option>
+    <option>page-check</option>
+  </select></label>
+  <label><span>Printing</span><select name="printing">
+    <option value="">Leave unchanged</option>
+    <option>waiting</option>
+    <option>printing</option>
+    <option>printed</option>
+    <option>problem</option>
+  </select></label>
+  <label><span>Shipped</span><select name="shipped">
+    <option value="">Leave unchanged</option>
+    <option>waiting</option>
+    <option>shipped</option>
+    <option>picked-up</option>
+  </select></label>
+  <label><span>Tracking</span><input name="tracking" placeholder="Carrier tracking id"></label>
+  <label><span>Note</span><textarea name="note" rows="3" maxlength="300"></textarea></label>
+  <button class="button" type="submit">Update cloud order</button>
+  <p id="ops-note" class="note" aria-live="polite"></p>
+</form>
+<pre id="ops-result" class="note" style="white-space:pre-wrap"></pre>
+<script>
+(() => {
+  const form = document.querySelector('#ops-form')
+  const note = document.querySelector('#ops-note')
+  const out = document.querySelector('#ops-result')
+  form && form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const data = Object.fromEntries(new FormData(form).entries())
+    note.textContent = 'Updating…'
+    fetch('/api/status', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-staff-key': data.staffKey },
+      body: JSON.stringify({
+        orderId: data.orderId,
+        proof: data.proof || undefined,
+        printing: data.printing || undefined,
+        shipped: data.shipped || undefined,
+        tracking: data.tracking || undefined,
+        note: data.note || undefined,
+      }),
+    })
+      .then((response) => response.json())
+      .then((result) => {
+        note.textContent = result.reason || (result.ok ? 'Updated.' : 'Update failed.')
+        out.textContent = JSON.stringify(result.order || result, null, 2)
+      })
+      .catch(() => {
+        note.textContent = 'Ops API unreachable.'
+      })
+  })
+})()
+</script>`,
   }),
 )
 
@@ -3837,6 +3966,7 @@ const indexable = [
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
   ['/studio.html', 'Browser Print Design Tool | Stevdan Graphics', 'Design simple print layouts in your browser with trim, bleed, and safe guides. Apply the art on a Stevdan product page, then hold for a free PDF proof.'],
   ['/proof-approval.html', 'Approve a Free PDF Proof | Stevdan Graphics', 'Approve a held Stevdan Graphics PDF proof or request a change before production starts. Free PDF proof hold is available on every product builder.'],
+  ['/platform.html', 'Cloud Print Backend Status | Stevdan Graphics', 'Stevdan Graphics cloud order backend status: database, file storage, proof workflow, accounts, and monitoring readiness before national advertising.'],
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
   ['/policies.html', 'Proof and Reprint Policy | Stevdan Graphics', 'Stevdan Graphics checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
   ['/corporate.html', 'Corporate Print Rep | Stevdan Graphics', 'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.'],
