@@ -50,6 +50,13 @@ export const shopCategories = [
     ready: 'Priced online',
   },
   {
+    href: '/flyers.html',
+    name: 'Flyers',
+    text: 'Offers, handouts, and short-run promotions.',
+    image: '/images/digital/flyers.webp',
+    ready: 'Priced online',
+  },
+  {
     href: '/digital/brochures.html',
     name: 'Brochures',
     text: 'Folded service pieces for a product line.',
@@ -57,15 +64,8 @@ export const shopCategories = [
     ready: 'Request a quote',
   },
   {
-    href: '/flyers.html',
-    name: 'Flyers',
-    text: 'Offers, menus, and handouts.',
-    image: '/images/digital/flyers.webp',
-    ready: 'Priced online',
-  },
-  {
     href: '/banners.html',
-    name: 'Banners and signs',
+    name: 'Signs and banners',
     text: 'Vinyl banners with hem and grommets.',
     image: '/images/digital/door-hanger.webp',
     ready: 'Priced online',
@@ -78,13 +78,6 @@ export const shopCategories = [
     ready: 'Priced online',
   },
   {
-    href: '/stationery.html',
-    name: 'Letterhead',
-    text: 'Business stationery for quotes and office use.',
-    image: '/images/digital/letterheads.webp',
-    ready: 'Priced online',
-  },
-  {
     href: '/postcards.html',
     name: 'Postcards',
     text: '4 × 6 and 5 × 7 campaign cards.',
@@ -92,11 +85,30 @@ export const shopCategories = [
     ready: 'Priced online',
   },
   {
-    href: '/digital/catalogues.html',
-    name: 'Booklets',
-    text: 'Multi-page booklets and catalogues.',
-    image: '/images/digital/catalogues.webp',
+    href: '/flyers.html',
+    name: 'Menus',
+    text: 'Restaurant and cafe menus for the table or counter.',
+    image: '/images/digital/menus.webp',
     ready: 'Priced online',
+  },
+  {
+    href: '/packaging.html',
+    name: 'Packaging inserts',
+    text: 'Mailers, sleeves, and branded insert pieces.',
+    image: '/images/digital/folders.webp',
+    ready: 'Request a quote',
+  },
+]
+
+/** Focused homepage catalog — products businesses reorder. */
+export const homeFocusProducts = [
+  ...shopCategories,
+  {
+    href: '/kits/index.html',
+    name: 'Multi-location print kits',
+    text: 'Starter kits for restaurants, real estate, and campaigns.',
+    image: '/images/digital/brochures.webp',
+    ready: 'Build a kit',
   },
 ]
 

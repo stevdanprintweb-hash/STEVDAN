@@ -25,6 +25,7 @@ import {
 } from '../src/data/local-seo.js'
 import {
   designExamples,
+  homeFocusProducts,
   industryKits,
   materialCompares,
   shopCategories,
@@ -239,11 +240,11 @@ function productMenu() {
 
 function header() {
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="promise">Nationwide online print store · Free U.S. ground shipping at $75 · Order from anywhere in the United States · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></div>
+<div class="promise">Professional business printing, made simple · Printed in New York · Shipped nationwide · Free ground at $75 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></div>
 <header class="mast">
   <div class="bar">
-    <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Nationwide commercial printing</small></span></a>
-    <nav id="site-nav" aria-label="Shop"><a class="nav-shop" href="/shop.html">Shop</a>${productMenu()}<a href="/how-it-works.html">How it works</a><a href="/samples.html">Samples</a><a href="/design.html">Design help</a><a href="/blog/index.html">Blog</a></nav>
+    <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Printed in New York · Shipped nationwide</small></span></a>
+    <nav id="site-nav" aria-label="Shop"><a class="nav-shop" href="/shop.html">Shop</a>${productMenu()}<a href="/how-it-works.html">How it works</a><a href="/samples.html">Samples</a><a href="/wholesale.html">Business</a><a href="/call.html">Support</a></nav>
     <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
       <input id="q" name="q" type="search" placeholder="Search cards, flyers, stickers, banners..." autocomplete="off" enterkeyhint="search">
@@ -419,10 +420,10 @@ function faqSchema(faqs) {
 function homeFaqs() {
   return [
     ['Can I upload my own design?', 'Yes. A priced product page accepts a PDF, PNG, or JPG. The photos on the page show the product. Your file is what we print.'],
-    ['Do you ship?', 'Yes. Orders ship nationwide in the United States. Ground shipping is $8.95, and it is free when the print total is $75 or more.'],
-    ['Which products can I order nationwide?', 'The online catalog focuses on business cards, postcards, flyers, brochures, booklets, stickers, labels, posters, banners, letterhead, and envelopes.'],
-    ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Instagram is @stevdanprints. Current hours are on the Google listing.'],
-    ['How is an order paid?', 'Stripe Checkout connects when STRIPE_SECRET_KEY is set on the host. Cash on delivery and cash at pickup stay available. Apple Pay and Google Pay appear inside Stripe Checkout when Stripe enables them for the account. Stevdan pages never ask for a raw card number.'],
+    ['Do you ship nationwide?', 'Yes. Orders ship across the United States from Hicksville, New York. Ground shipping is $8.95, and free when the print total is $75 or more.'],
+    ['Which products should I start with?', 'Business cards, flyers, brochures, signs and banners, stickers and labels, postcards, menus, packaging inserts, and multi-location print kits.'],
+    ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Current hours are on the Google listing.'],
+    ['How is an order paid?', 'Stripe Checkout connects when STRIPE_SECRET_KEY is set on the host. Cash on delivery and cash at pickup stay available. Stevdan pages never ask for a raw card number.'],
   ]
 }
 
@@ -764,26 +765,11 @@ function kitCard(kit) {
 
 function homePage() {
   const faqs = homeFaqs()
-  const launch = [
-    ['/c/cards.html', 'Cards', 'Business cards & postcards', '/images/digital/business-cards.webp'],
-    ['/c/marketing.html', 'Marketing', 'Flyers, brochures, booklets', '/images/digital/flyers.webp'],
-    ['/c/signs.html', 'Signs', 'Posters & vinyl banners', '/images/digital/door-hanger.webp'],
-    ['/c/stickers.html', 'Stickers', 'Labels & transfers', '/images/digital/sticker-diecut.webp'],
-    ['/c/stationery.html', 'Stationery', 'Letterhead & envelopes', '/images/digital/letterheads.webp'],
-  ]
-  const launchHtml = launch
-    .map(
-      ([href, name, text, image], index) => `<a class="home-launch-item" href="${href}" style="--i:${index}">
-      <img src="${image}" alt="" loading="lazy">
-      <span class="home-launch-copy"><strong>${esc(name)}</strong><em>${esc(text)}</em></span>
-    </a>`,
-    )
-    .join('')
   return shell(
     {
-      title: 'Nationwide Commercial Printing | Stevdan Graphics',
+      title: 'Business Printing Made Simple | Stevdan Graphics',
       description:
-        'Nationwide commercial printing for business cards, brochures, stickers, stationery, posters, and banners. Order online from Stevdan Graphics.',
+        'Professional business printing, made simple. Printed in New York. Shipped nationwide. Order cards, flyers, signs, stickers, and more.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), faqSchema(faqs)],
     },
@@ -794,64 +780,53 @@ function homePage() {
   <div class="desire-shell">
     <div class="desire-copy">
       <p class="brand-lockup">Stevdan Graphics</p>
-      <h1>Print for the whole country.</h1>
-      <p class="lede">Live pricing. File upload. Nationwide U.S. shipping. A focused commercial print store built for speed.</p>
+      <h1>Print your next campaign with confidence.</h1>
+      <p class="lede">Professional business printing, made simple. Printed in New York. Shipped nationwide.</p>
       <div class="actions">
-        <a class="button buy" href="/shop.html">Shop now</a>
-        <a class="button ghost" href="/how-it-works.html">See how fast it is</a>
+        <a class="button buy" href="/shop.html">Start a print job</a>
+        <a class="button ghost" href="/wholesale.html">Get business help</a>
       </div>
     </div>
   </div>
 </section>
-<section class="home-signal" aria-label="Store strengths">
-  <div class="wrap home-signal-row">
-    <p><strong>01</strong><span>Upload PDF, PNG, or JPG</span></p>
-    <p><strong>02</strong><span>Live pricing on core products</span></p>
-    <p><strong>03</strong><span>Ship anywhere in the U.S.</span></p>
-    <p><strong>04</strong><span>Proof before press</span></p>
-  </div>
-</section>
-<section class="home-launch" aria-label="Shop by category">
-  <div class="home-launch-head wrap">
-    <h2>Start with a category</h2>
-    <p>One focused catalog. Open a family, then order the exact product.</p>
-  </div>
-  <div class="home-launch-grid">${launchHtml}</div>
-</section>
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
   <div class="home-section-head">
     <div>
-      <p class="kicker">Featured products</p>
-      <h2 id="shop-heading">Order the products people reorder</h2>
+      <p class="kicker">Reorder-ready products</p>
+      <h2 id="shop-heading">What businesses print again and again</h2>
     </div>
-    <a class="button ghost" href="/shop.html">Open full store</a>
+    <a class="button ghost" href="/shop.html">Browse the store</a>
   </div>
-  <div class="shop-cards home-product-grid">${shopCategories.map(shopTile).join('')}</div>
+  <div class="shop-cards home-product-grid">${homeFocusProducts.map(shopTile).join('')}</div>
 </section>
 <section class="home-flow" aria-labelledby="flow-heading">
   <div class="wrap">
-    <p class="kicker">Fast order path</p>
-    <h2 id="flow-heading">Three steps. No waiting around.</h2>
+    <p class="kicker">How it works</p>
+    <h2 id="flow-heading">Three steps to press</h2>
     <ol class="home-flow-steps">
-      <li><strong>Pick the product</strong><span>Cards, flyers, stickers, banners, posters, or stationery.</span></li>
-      <li><strong>Set options and price</strong><span>Size, stock, quantity, and production speed update live.</span></li>
-      <li><strong>Upload and ship</strong><span>Send the file, choose shipping or Hicksville pickup, and go.</span></li>
+      <li><strong>Choose the product</strong><span>Cards, flyers, brochures, signs, stickers, postcards, menus, or kits.</span></li>
+      <li><strong>Configure and upload</strong><span>Set size, paper, quantity, finish, and turnaround. Upload PDF, PNG, or JPG.</span></li>
+      <li><strong>Proof and ship</strong><span>Hold for a PDF proof when you need it, then ship nationwide or pick up in Hicksville.</span></li>
     </ol>
     <div class="actions">
-      <a class="button buy" href="/shop.html">Start an order</a>
-      <a class="button ghost" href="/samples.html">Request samples</a>
+      <a class="button buy" href="/shop.html">Start a print job</a>
+      <a class="button ghost" href="/how-it-works.html">Full order guide</a>
     </div>
   </div>
 </section>
 <section class="wrap band" aria-labelledby="work-heading">
   <div class="home-section-head">
     <div>
-      <p class="kicker">Press output</p>
-      <h2 id="work-heading">Real facility work</h2>
+      <p class="kicker">Real work</p>
+      <h2 id="work-heading">Facility examples and live reviews</h2>
     </div>
     <a class="button ghost" href="/cases/index.html">View examples</a>
   </div>
-  <p>Facility examples show real press output from Hicksville. We do not invent named case studies or fake customer photos.</p>
+  <p>We show real press output from Hicksville and the live Google rating. Named customer stories publish only with written permission — never invented quotes or fake photos.</p>
+  <div class="home-trust-strip">
+    <a class="home-trust-score" href="/reviews.html"><strong>${esc(SHOP.googleRating)}</strong><span>Google rating from ${esc(String(SHOP.googleReviewCount))} reviews</span></a>
+    <a class="button ghost" href="${SHOP.maps}" rel="noopener">Open Google listing</a>
+  </div>
   <div class="kit-grid">${facilityExamples
     .map(
       (item) => `<a class="kit-card" href="/cases/${item.slug}.html">
@@ -864,19 +839,59 @@ function homePage() {
     )
     .join('')}</div>
 </section>
-<section class="wrap band home-support" aria-labelledby="support-heading">
-  <h2 id="support-heading">Built for nationwide buyers</h2>
-  <div class="home-support-grid">
-    <a href="/operations.html"><strong>Capacity and turnaround</strong><span>Equipment, QC, and service targets</span></a>
-    <a href="/wholesale.html"><strong>Business accounts</strong><span>Wholesale, partners, recurring runs</span></a>
-    <a href="/markets/index.html"><strong>U.S. markets</strong><span>City pages for major destinations</span></a>
-    <a href="/reviews.html"><strong>Reviews</strong><span>Google rating and live listing</span></a>
+<section class="wrap band home-samples" aria-labelledby="samples-heading">
+  <div class="home-split">
+    <div>
+      <p class="kicker">Feel the stock</p>
+      <h2 id="samples-heading">Request a material sample kit</h2>
+      <p>Compare paper, vinyl, and finishes before a large nationwide run. Samples ship from the Hicksville facility.</p>
+      <div class="actions">
+        <a class="button buy" href="/samples.html">Request samples</a>
+        <a class="button ghost" href="/operations.html">See turnaround standards</a>
+      </div>
+    </div>
+    <img src="/images/digital/business-cards.webp" alt="Printed business card samples from Stevdan Graphics" loading="lazy">
   </div>
 </section>
-<section class="wrap band" aria-labelledby="faq-heading">
-  <h2 id="faq-heading">Quick answers</h2>
-  ${faqHtml(faqs)}
-  <p class="band-foot"><a href="/faq.html">Full FAQ</a> · <a href="/answers/index.html">Printing answers</a> · <a href="/call.html">We'll call you</a></p>
+<section class="home-business" aria-labelledby="business-heading">
+  <div class="wrap home-split">
+    <div>
+      <p class="kicker">Repeat and multi-location</p>
+      <h2 id="business-heading">Business accounts that save time</h2>
+      <p>Wholesale production, agency partners, recurring commercial accounts, and multi-location distribution — with a one-business-day reply during shop hours.</p>
+      <div class="actions">
+        <a class="button buy" href="/wholesale.html">Open a business account</a>
+        <a class="button ghost" href="/corporate.html">Ask for a rep</a>
+      </div>
+    </div>
+    <ul class="home-business-points">
+      <li>Saved artwork and reorders for repeat jobs</li>
+      <li>Store-by-store shipping from Hicksville</li>
+      <li>Print kits for franchises and campaigns</li>
+      <li>Published proof, reprint, and turnaround rules</li>
+    </ul>
+  </div>
+</section>
+<section class="wrap band home-contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Location, shipping, and support</h2>
+  <div class="home-contact-grid">
+    <div>
+      <strong>Facility</strong>
+      <p>Stevdan Graphics, Inc.<br>459 S Broadway<br>Hicksville, NY 11801</p>
+    </div>
+    <div>
+      <strong>Call or write</strong>
+      <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="/call.html">We'll call you</a></p>
+    </div>
+    <div>
+      <strong>Shipping</strong>
+      <p>Ground $8.95 · free at $75<br>Faster $18.95<br>Free Hicksville pickup</p>
+    </div>
+    <div>
+      <strong>Quality</strong>
+      <p><a href="/operations.html">Turnaround standards</a><br><a href="/policies.html">Proof and reprint policy</a><br><a href="/proofing.html">Proofing options</a></p>
+    </div>
+  </div>
 </section>`,
   )
 }
@@ -3544,7 +3559,7 @@ const indexable = [
   ['/digital-print.html', 'Marketing Materials and Stationery | Stevdan Graphics', 'Stevdan Graphics prints marketing materials, labels, stickers, brochures, booklets, and business stationery. Send the artwork. We ship nationwide.'],
   ...digitalRecords,
   ...categoryRecords,
-  ['/', 'Nationwide Commercial Printing | Stevdan Graphics', 'Nationwide commercial printing for business cards, brochures, stickers, stationery, posters, and banners. Order online from Stevdan Graphics.'],
+  ['/', 'Business Printing Made Simple | Stevdan Graphics', 'Professional business printing, made simple. Printed in New York. Shipped nationwide. Order cards, flyers, signs, stickers, and more.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper, vinyl, and finish samples from Stevdan Graphics before a large nationwide run. Compare stocks, then order online.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Graphics', `Stevdan Graphics rates ${SHOP.googleRating} from ${SHOP.googleReviewCount} Google reviews. We publish the aggregate only — no invented quotes — and link the live Google listing.`],
