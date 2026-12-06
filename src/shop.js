@@ -1065,6 +1065,21 @@ document.querySelector('#wholesale-form')?.addEventListener('submit', (event) =>
   mailDesk(event.currentTarget, 'Business account / wholesale request')
 })
 
+document.querySelector('#review-ask-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const form = event.currentTarget
+  const data = new FormData(form)
+  const customerEmail = String(data.get('email') || '').trim()
+  const subject = `Thanks for printing with Stevdan Graphics — quick review?`
+  const body = String(data.get('note') || '').trim()
+  window.location.href = `mailto:${encodeURIComponent(customerEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+})
+
+document.querySelector('#citation-form')?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  mailDesk(event.currentTarget, 'Citation / NAP cleanup note')
+})
+
 function savedOrders() {
   try {
     const list = JSON.parse(localStorage.getItem('stevdan-orders') || '[]')

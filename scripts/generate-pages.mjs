@@ -310,7 +310,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
-    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/proofing.html">Proofing</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/proofing.html">Proofing</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/seo-ops.html">SEO ops checklist</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
     <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/markets/index.html">U.S. market pages</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/wholesale.html">Business accounts</a><a href="/corporate.html">Corporate rep</a><a href="/launch.html">Orders open Feb 1, 2027</a></nav>
   </div>
 </footer>
@@ -1751,10 +1751,131 @@ write(
 <p class="actions"><a class="button buy" href="${SHOP.maps}" rel="noopener">Open the Google listing</a> <a class="button ghost" href="${SHOP.maps}" rel="noopener">Leave a Google review</a></p>
 <h2>After every completed job</h2>
 <p>National buyers look for review volume, not only a high average. Satisfied customers should be asked for a Google review at job closeout, and recurring accounts should be invited to publish a permissioned case study.</p>
-<p><a class="button" href="${SHOP.maps}" rel="noopener">Leave a Google review</a> <a class="button ghost" href="/cases/index.html#permission">Request case-study permission</a></p>
+<p><a class="button" href="${SHOP.maps}" rel="noopener">Leave a Google review</a> <a class="button ghost" href="/seo-ops.html#reviews">Review ask workflow</a> <a class="button ghost" href="/cases/index.html#permission">Request case-study permission</a></p>
 <h2>Case studies are separate</h2>
 <p>Named customer stories need written permission. Until then, browse labeled facility examples. <a href="/cases/index.html">Work examples</a>.</p>
-<p><a href="/operations.html">Capacity and turnaround</a> · <a href="/proofing.html">How proofing works</a> · <a href="/shop.html">Shop products</a></p>`,
+<p><a href="/seo-ops.html">SEO ops checklist</a> · <a href="/operations.html">Capacity and turnaround</a> · <a href="/shop.html">Shop products</a></p>`,
+  }),
+)
+
+write(
+  'seo-ops.html',
+  simplePage({
+    title: 'SEO Ops Checklist | Stevdan Graphics',
+    description:
+      'Internal Stevdan Graphics checklist for Google Business Profile, citations, review requests, and permissioned case studies before organic growth.',
+    path: '/seo-ops.html',
+    robots: 'noindex, follow',
+    h1: 'SEO ops checklist',
+    kicker: 'Organic growth',
+    body: `<p class="lede">The website already has product, education, and market pages. Organic growth now depends on consistent public identity, review velocity, real customer proof, and citations — not more generic SEO pages.</p>
+<div class="home-trust-strip">
+  <a class="home-trust-score" href="/reviews.html"><strong>${esc(SHOP.googleRating)}</strong><span>Current Google aggregate from ${esc(String(SHOP.googleReviewCount))} reviews</span></a>
+  <a class="button ghost" href="${SHOP.maps}" rel="noopener">Open Google listing</a>
+</div>
+
+<h2 id="nap">1. Canonical NAP (use everywhere)</h2>
+<dl class="specs">
+  <div><dt>Legal name</dt><dd>${esc(SHOP.legalName)}</dd></div>
+  <div><dt>Brand name</dt><dd>${esc(SITE_NAME)}</dd></div>
+  <div><dt>Address</dt><dd>${esc(SHOP.street)}, ${esc(SHOP.city)}, ${esc(SHOP.region)} ${esc(SHOP.postal)}</dd></div>
+  <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${esc(SHOP.phoneDisplay)}</a></dd></div>
+  <div><dt>Email</dt><dd><a href="mailto:${EMAIL}">${esc(EMAIL)}</a></dd></div>
+  <div><dt>Website</dt><dd><a href="${SITE}">${esc(SITE.replace('https://', ''))}</a></dd></div>
+  <div><dt>Instagram</dt><dd><a href="${SHOP.instagram}" rel="noopener">${esc(SHOP.instagramHandle)}</a></dd></div>
+  <div><dt>Promise line</dt><dd>Professional business printing, made simple. Printed in New York. Shipped nationwide.</dd></div>
+</dl>
+<p>If any directory still shows a different phone, address, or website domain, correct it to this block. Conflicting NAP is currently a bigger ranking risk than missing content.</p>
+
+<h2 id="gbp">2. Google Business Profile checklist</h2>
+<ol class="steps">
+  <li><strong>Claim and verify</strong><span>Confirm the live listing matches the NAP above and points to ${esc(SITE.replace('https://', ''))}.</span></li>
+  <li><strong>Primary category</strong><span>Commercial printer / Print shop. Add secondary categories only when accurate.</span></li>
+  <li><strong>Products</strong><span>List reorder products: business cards, flyers, brochures, banners, stickers, postcards, menus, packaging inserts.</span></li>
+  <li><strong>Photos</strong><span>Facility, press, finishing, pickup counter, and finished product samples — no stock people shots.</span></li>
+  <li><strong>Weekly posts</strong><span>One post per week: finished work, turnaround tip, sample kit, or Feb 1, 2027 order-open reminder.</span></li>
+  <li><strong>Q&amp;A</strong><span>Seed real answers for shipping, pickup, proofing, and file types. Reply to every new question.</span></li>
+  <li><strong>Review replies</strong><span>Reply to every Google review within two business days.</span></li>
+</ol>
+
+<h2 id="citations">3. Citation cleanup list</h2>
+<p>Update each listing to the canonical NAP. Prefer removal or correction over leaving duplicates.</p>
+<ul class="steps">
+  <li><strong>Google Business Profile</strong><span>Primary local ranking surface.</span></li>
+  <li><strong>Apple Maps / Bing Places</strong><span>Match name, address, phone, website.</span></li>
+  <li><strong>Yelp</strong><span>Same NAP; remove old phone numbers.</span></li>
+  <li><strong>Facebook + Instagram</strong><span>Bio must say nationwide printing from Hicksville, not only NYC.</span></li>
+  <li><strong>LinkedIn Company</strong><span>Business-buyer facing; same website and phone.</span></li>
+  <li><strong>BBB / Chamber / Long Island directories</strong><span>Only claim real memberships; keep NAP identical.</span></li>
+  <li><strong>Data aggregators</strong><span>Correct stale records that still show old phones or domains.</span></li>
+</ul>
+<form id="citation-form" class="checkout">
+  <h3>Log a citation fix</h3>
+  <label><span>Directory / site</span><input name="directory" required placeholder="e.g. Yelp, Apple Maps, old domain listing"></label>
+  <label><span>What was wrong</span><textarea name="issue" rows="3" required placeholder="Wrong phone, old website, duplicate listing..."></textarea></label>
+  <label><span>Status</span>
+    <select name="status" required>
+      <option value="">Select</option>
+      <option>Needs update</option>
+      <option>Update submitted</option>
+      <option>Verified correct</option>
+      <option>Duplicate to remove</option>
+    </select>
+  </label>
+  <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+  <button class="button" type="submit">Email citation note</button>
+</form>
+
+<h2 id="reviews">4. Review ask after every completed job</h2>
+<p>Target: grow from ${esc(String(SHOP.googleReviewCount))} reviews toward 50–100+ before expecting strong commercial-print organic visibility.</p>
+<ol class="steps">
+  <li><strong>Close the job</strong><span>Confirm delivery or Hicksville pickup and customer satisfaction.</span></li>
+  <li><strong>Send the ask same day</strong><span>Email or text with the Google review link. Do not offer payment for reviews.</span></li>
+  <li><strong>One reminder</strong><span>If no review in 7 days, send one polite follow-up, then stop.</span></li>
+  <li><strong>Track</strong><span>Log reviews per 100 completed jobs on a simple sheet.</span></li>
+</ol>
+<form id="review-ask-form" class="checkout">
+  <h3>Send a review request email</h3>
+  <label><span>Customer name</span><input name="customer" autocomplete="name" required></label>
+  <label><span>Customer email</span><input name="email" type="email" autocomplete="email" required></label>
+  <label><span>Order / job</span><input name="job" required placeholder="Order number or product"></label>
+  <label><span>Message</span><textarea name="note" rows="5" required>Hi — thanks for printing with Stevdan Graphics. If the job landed well, would you leave a short Google review? It helps other businesses find a reliable New York printer that ships nationwide.
+
+${SHOP.maps}
+
+Thank you,
+Stevdan Graphics
+${SHOP.phoneDisplay}</textarea></label>
+  <button class="button" type="submit">Open review request email</button>
+</form>
+<p class="band-foot">Direct review link: <a href="${SHOP.maps}" rel="noopener">${esc(SHOP.maps)}</a></p>
+
+<h2 id="cases">5. Permissioned case studies</h2>
+<ol class="steps">
+  <li><strong>Ask top recurring customers</strong><span>Need company name, city/state, products, quantity, turnaround, and photo permission.</span></li>
+  <li><strong>Collect written approval</strong><span>Use the on-site permission form. Do not invent stories.</span></li>
+  <li><strong>Publish 5 first</strong><span>Goal before launch: at least five named case studies across different states or industries.</span></li>
+  <li><strong>Reuse for GBP and LinkedIn</strong><span>Each published case becomes a post and a local-proof asset for market pages.</span></li>
+</ol>
+<p><a class="button" href="/cases/index.html#permission">Open case-study permission form</a> <a class="button ghost" href="/cases/index.html">Facility examples</a> <a class="button ghost" href="/photo-brief.html">Photo brief</a></p>
+
+<h2 id="metrics">6. Weekly metrics to watch</h2>
+<ul class="steps">
+  <li><strong>Google reviews</strong><span>New reviews this week and reply rate.</span></li>
+  <li><strong>GBP</strong><span>Calls, direction requests, website clicks, photo views.</span></li>
+  <li><strong>Search Console</strong><span>Queries with impressions but weak CTR — fix titles/meta first, do not mass-create pages.</span></li>
+  <li><strong>Leads</strong><span>Sample requests, wholesale forms, and first orders from organic landing pages.</span></li>
+  <li><strong>Citations</strong><span>Number of listings still mismatched vs NAP above.</span></li>
+</ul>
+<h2 id="gsc">7. Current Search Console baseline (Dec 2026)</h2>
+<p>Last 3 months on stevdanprints.com: <strong>5 clicks</strong>, <strong>645 impressions</strong>, <strong>0.8% CTR</strong>, average position <strong>49.7</strong>. Impressions spiked only in the most recent weeks — the site is starting to get discovered, not yet chosen.</p>
+<ol class="steps">
+  <li><strong>Open Queries</strong><span>Sort by impressions. Fix titles and descriptions for high-impression / low-CTR terms first.</span></li>
+  <li><strong>Open Pages</strong><span>Find which URLs get impressions. Strengthen those pages; do not create hundreds of new ones yet.</span></li>
+  <li><strong>Brand vs non-brand</strong><span>If most queries are branded, push GBP, reviews, and citations. If product queries appear at position 40–60, improve those product pages and earn links.</span></li>
+  <li><strong>Near-term targets</strong><span>Raise CTR above 2% on top impression queries, move average position under 30 on core product terms, and grow review count in parallel.</span></li>
+</ol>
+<p><a class="button buy" href="/launch.html">Launch plan (Feb 1, 2027)</a> <a class="button ghost" href="/reviews.html">Reviews page</a> <a class="button ghost" href="/operations.html">Operations</a></p>`,
   }),
 )
 
@@ -1825,7 +1946,7 @@ write(
   <li><strong>Browse the catalog</strong><span>Cards, flyers, brochures, signs, stickers, postcards, menus, packaging inserts, and multi-location kits.</span></li>
   <li><strong>Request samples</strong><span>Feel paper and vinyl before the first nationwide run. <a href="/samples.html">Sample kit</a>.</span></li>
   <li><strong>Open a business account</strong><span>Wholesale, partners, and multi-location buyers can onboard early. <a href="/wholesale.html">Business accounts</a>.</span></li>
-  <li><strong>Align NAP everywhere</strong><span>Same name, Hicksville address, and phone on the website, Google listing, Instagram, and Facebook.</span></li>
+  <li><strong>Align NAP everywhere</strong><span>Same name, Hicksville address, and phone on the website, Google listing, Instagram, and Facebook. Use the <a href="/seo-ops.html">SEO ops checklist</a>.</span></li>
 </ol>
 <h2>What starts February 1, 2027</h2>
 <ol class="steps">
@@ -2659,7 +2780,7 @@ ${permissionedBlock}
       .join('')}</div>
 <section id="permission" class="shop-path-block">
   <h2>Request permission to publish a job</h2>
-  <p>Finished a print job with us and want it on the site? Named case studies need company name, location, quantities, turnaround, and your written approval of wording and photos. We never invent customer stories.</p>
+  <p>Finished a print job with us and want it on the site? Named case studies need company name, location, quantities, turnaround, and your written approval of wording and photos. We never invent customer stories. Team workflow: <a href="/seo-ops.html#cases">SEO ops case-study checklist</a>.</p>
   <form id="case-permission-form" class="checkout">
     <label><span>Name</span><input name="name" autocomplete="name" required></label>
     <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
