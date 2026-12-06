@@ -310,7 +310,7 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
-    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/proofing.html">Proofing</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/seo-ops.html">SEO ops checklist</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/studio.html">Browser design tool</a><a href="/proofing.html">Proofing</a><a href="/proof-approval.html">Proof approval</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/seo-ops.html">SEO ops checklist</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">We'll call you</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
     <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/markets/index.html">U.S. market pages</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/wholesale.html">Business accounts</a><a href="/corporate.html">Corporate rep</a><a href="/launch.html">Orders open Feb 1, 2027</a></nav>
   </div>
 </footer>
@@ -793,8 +793,8 @@ function homePage() {
   <div class="wrap home-assure-grid">
     <p><strong>Free artwork check</strong><span>Every file is reviewed for size, bleed, and cut paths before press.</span></p>
     <p><strong>Live pricing</strong><span>See the print price update as you set size, stock, quantity, and speed.</span></p>
-    <p><strong>Proof control</strong><span>Print after facility check, or hold for a free PDF proof.</span></p>
-    <p><strong>NY press, U.S. ship</strong><span>Produced in Hicksville. Ground from $8.95 · free at $75.</span></p>
+    <p><strong>Custom size + browser design</strong><span>Enter custom dimensions or build a simple layout online.</span></p>
+    <p><strong>Free PDF proof</strong><span>Hold the job, review the proof, then approve before press.</span></p>
   </div>
 </section>
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
@@ -814,8 +814,8 @@ function homePage() {
     <h2 id="flow-heading">Three steps to press</h2>
     <ol class="home-flow-steps">
       <li><strong>Choose the product</strong><span>Cards, flyers, brochures, signs, stickers, postcards, menus, or kits.</span></li>
-      <li><strong>Configure and upload</strong><span>Set size, paper, quantity, finish, and turnaround. Upload PDF, PNG, or JPG.</span></li>
-      <li><strong>Proof and ship</strong><span>Free artwork check on every order. Hold for a PDF proof when you need it, then ship nationwide or pick up in Hicksville.</span></li>
+      <li><strong>Configure and upload</strong><span>Set custom size, paper, quantity, and turnaround. Upload a file or design in the browser.</span></li>
+      <li><strong>Proof and ship</strong><span>Automatic file review, free PDF proof when held, then ship nationwide or pick up in Hicksville.</span></li>
     </ol>
     <div class="actions">
       <a class="button buy" href="/shop.html">Start a print job</a>
@@ -943,10 +943,33 @@ const productAnswerMap = {
   packaging: ['file-for-custom-packaging', 'what-is-a-dieline', 'mailer-vs-sleeve', 'does-packaging-ship-nationwide'],
 }
 
+function parseSizeDims(size) {
+  const match = String(size?.id || '').match(/^(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)$/i)
+  return match ? { w: Number(match[1]), h: Number(match[2]) } : { w: 0, h: 0 }
+}
+
+function productUnit(product) {
+  return product.slug === 'banners' ? 'ft' : 'in'
+}
+
+function customSizeMax(product) {
+  const unit = productUnit(product)
+  if (product.slug === 'banners') return { w: 10, h: 40 }
+  if (product.slug === 'posters' || product.slug === 'window-graphics') return { w: 48, h: 96 }
+  if (product.slug === 'packaging') return { w: 24, h: 36 }
+  if (product.slug === 'stickers') return { w: 8, h: 8 }
+  if (product.slug === 'business-cards') return { w: 4, h: 3 }
+  if (unit === 'in') return { w: 24, h: 36 }
+  return { w: 10, h: 40 }
+}
+
 function productPage(product) {
   const path = `/${product.slug}.html`
   const { low, high } = range(product)
   const matrix = priceMatrix(product)
+  const unit = productUnit(product)
+  const baseDims = parseSizeDims(product.sizes[0])
+  const customMax = customSizeMax(product)
   const crumb = crumbs([
     { name: 'Home', path: '/' },
     { name: product.h1, path },
@@ -1078,29 +1101,54 @@ function productPage(product) {
     <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
     <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
   </div>
-  <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}'>
+  <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}' data-unit="${esc(unit)}" data-base-w="${baseDims.w}" data-base-h="${baseDims.h}" data-max-w="${customMax.w}" data-max-h="${customMax.h}">
     <div>
       ${photos.length ? `<p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p>${photoSet(photos, `${product.name} product sample printed by Stevdan Graphics`)}` : `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`}
       <div class="upload-panel">
         <p class="upload-kicker">Three ways to start</p>
         <ol class="upload-ways">
-          <li><strong>Upload artwork</strong><span>PDF, PNG, or JPG. Free artwork check on every file.</span></li>
-          <li><strong>Use a page layout</strong><span>Pick a starting layout below, then replace it with your file.</span></li>
+          <li><strong>Upload artwork</strong><span>PDF, PNG, or JPG. Automatic file review runs instantly.</span></li>
+          <li><strong>Design in browser</strong><span>Build a simple layout with trim and bleed guides, then apply it.</span></li>
           <li><strong>Get design help</strong><span><a href="/design.html">Ask the desk</a> when the file is not press-ready.</span></li>
         </ol>
         <label class="upload">
           <span>Upload a PDF, PNG, or JPG</span>
           <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
         </label>
+        <div id="file-check" class="file-check" aria-live="polite" hidden></div>
         <p id="file-note" class="note" aria-live="polite">${photos.length ? 'Product sample photos are examples only. Upload your file up to 40 MB.' : 'Upload a PDF, PNG, or JPG up to 40 MB.'}</p>
         <div id="preview"></div>
+        <details class="studio-panel" id="studio">
+          <summary>Design in browser</summary>
+          <p class="note">Simple browser layout tool with trim, bleed, and safe-area guides. Export replaces the upload for this order.</p>
+          <div class="studio-grid">
+            <canvas id="studio-canvas" width="720" height="420" aria-label="Print layout canvas"></canvas>
+            <div class="studio-controls">
+              <label><span>Headline</span><input id="studio-headline" type="text" maxlength="80" placeholder="Business name or offer"></label>
+              <label><span>Supporting line</span><input id="studio-sub" type="text" maxlength="100" placeholder="Phone, URL, or short offer"></label>
+              <label><span>Background</span><input id="studio-bg" type="color" value="${product.color}"></label>
+              <label><span>Text color</span><input id="studio-ink" type="color" value="#ffffff"></label>
+              <label><span>Logo or photo</span><input id="studio-image" type="file" accept="image/png,image/jpeg"></label>
+              <div class="actions">
+                <button class="button" type="button" id="studio-apply">Use this design</button>
+                <button class="button ghost" type="button" id="studio-clear">Clear art</button>
+              </div>
+              <p id="studio-note" class="note" aria-live="polite"></p>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
     <form class="options order-panel" id="options">
       <h2>Build this order</h2>
-      <p class="order-panel-note">Fast path: set specs → live price → upload → free file check → proof if you want → cart.</p>
-      <label><span>Size</span><select name="size">${sizeOptions}</select></label>
+      <p class="order-panel-note">Custom size → live price → upload or browser design → automatic file review → free PDF proof if needed → cart.</p>
+      <label><span>Size</span><select name="size">${sizeOptions}<option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
       <p id="size-note" class="note">${esc(product.sizes[0].note)}</p>
+      <div class="custom-size" id="custom-size" hidden>
+        <label><span>Width (${esc(unit)})</span><input id="custom-w" name="customW" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.w}" placeholder="${baseDims.w}"></label>
+        <label><span>Height (${esc(unit)})</span><input id="custom-h" name="customH" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.h}" placeholder="${baseDims.h}"></label>
+        <p class="note">Custom sizes are quoted from area vs ${baseDims.w} × ${baseDims.h} ${esc(unit)}. Max ${customMax.w} × ${customMax.h} ${esc(unit)}. Facility confirms unusual sizes before press.</p>
+      </div>
       <label><span>Paper or material</span><select name="stock">${stockOptions}</select></label>
       <label><span>Color sides</span><select name="sides">
         <option value="front" data-factor="1" selected>Front only</option>
@@ -1120,14 +1168,20 @@ function productPage(product) {
         <label><span>Estimate arrival by ZIP</span>
           <input id="ship-zip" name="shipZip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="e.g. 90210">
         </label>
-        <p id="ship-estimate" class="note timing-estimate" aria-live="polite">Enter a U.S. ZIP to estimate production + ground transit from Hicksville.</p>
+        <fieldset class="ship-method-pick">
+          <legend>Delivery method for estimate</legend>
+          <label><input type="radio" name="shipEstimateMethod" value="ground" checked> Ground</label>
+          <label><input type="radio" name="shipEstimateMethod" value="faster"> Faster shipping</label>
+          <label><input type="radio" name="shipEstimateMethod" value="pickup"> Hicksville pickup</label>
+        </fieldset>
+        <p id="ship-estimate" class="note timing-estimate" aria-live="polite">Enter a U.S. ZIP to estimate production + transit calendar dates from Hicksville.</p>
       </div>
       <label><span>Proof</span><select name="proof">
         <option value="page" data-factor="1" selected>Free artwork check — print after facility review</option>
         <option value="hold" data-factor="1">Free PDF proof — hold for approval before the run</option>
         <option value="design" data-factor="1.08">Design review — a person reviews layout before printing</option>
       </select></label>
-      <p class="note">Artwork check is free on every order. PDF proof is free when you hold the job. <a href="/proofing.html">How proofing works</a>.</p>
+      <p class="note">Artwork check is free on every order. PDF proof is free when you hold the job. Approve held proofs on <a href="/proof-approval.html">proof approval</a>. <a href="/proofing.html">How proofing works</a>.</p>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
@@ -1159,10 +1213,10 @@ function productPage(product) {
   </section>
   <section class="proof-band" aria-labelledby="proof-${product.slug}">
     <h2 id="proof-${product.slug}">Proofing for this product</h2>
-    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a>.</p>
+    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
     <ul class="steps">
-      <li><strong>No separate proof</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
-      <li><strong>PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change before ink hits the stock.</span></li>
+      <li><strong>Free artwork check</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
+      <li><strong>Free PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change on the proof approval page before ink hits the stock.</span></li>
       <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
     </ul>
   </section>
@@ -1640,6 +1694,7 @@ write(
     h1: 'Get design help',
     kicker: 'Design services',
     body: `<p class="lede">Send a file that is not ready, or describe the piece you need. A person reviews size, bleed, and type before it is printed. This form opens an email to the facility. It does not charge a card.</p>
+<p>Need a quick start instead? Open the <a href="/studio.html">browser design tool</a> on a product page, or upload a file for automatic artwork review.</p>
 <form id="design-form" class="checkout">
   <label><span>Name</span><input name="name" autocomplete="name" required></label>
   <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
@@ -1648,6 +1703,41 @@ write(
   <button class="button" type="submit">Email design help</button>
 </form>
 <p>Or call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>.</p>`,
+  }),
+)
+
+write(
+  'studio.html',
+  simplePage({
+    title: 'Browser Print Design Tool | Stevdan Graphics',
+    description:
+      'Design simple print layouts in your browser with trim, bleed, and safe guides. Apply the art on a Stevdan product page, then hold for a free PDF proof.',
+    path: '/studio.html',
+    h1: 'Browser design tool',
+    kicker: 'Online layouts',
+    body: `<p class="lede">Build a simple layout online with trim, bleed, and safe-area guides. This is not a full Adobe replacement — it is a fast way to start when you do not have a finished PDF yet.</p>
+<ul class="steps">
+  <li><strong>Open any product page</strong><span>Business cards, flyers, postcards, posters, stickers, banners, and more.</span></li>
+  <li><strong>Expand Design in browser</strong><span>Add a headline, supporting line, colors, and an optional logo or photo.</span></li>
+  <li><strong>Use this design</strong><span>The layout becomes the artwork for that cart line. You can still request a free PDF proof.</span></li>
+</ul>
+<p><a class="button buy" href="/business-cards.html">Start on business cards</a> <a class="button ghost" href="/shop.html">Browse products</a> <a class="button ghost" href="/design.html">Need human design help</a></p>`,
+  }),
+)
+
+write(
+  'proof-approval.html',
+  simplePage({
+    title: 'Approve a Free PDF Proof | Stevdan Graphics',
+    description:
+      'Approve a held Stevdan Graphics PDF proof or request a change before production starts. Free PDF proof hold is available on every product builder.',
+    path: '/proof-approval.html',
+    h1: 'Approve a free PDF proof',
+    kicker: 'Proof control',
+    body: `<p class="lede">When you choose free PDF proof on a product page, the job is held until you approve it or request a change. This page shows held proofs saved in this browser.</p>
+<div id="proof-approval-root"></div>
+<p class="note">No held proof yet? Open a product, choose <strong>Free PDF proof</strong>, place the order, then return here or to <a href="/order-status.html">order status</a>.</p>
+<p><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/proofing.html">How proofing works</a></p>`,
   }),
 )
 
@@ -2142,11 +2232,11 @@ write(
     path: '/proofing.html',
     h1: 'How proofing works',
     kicker: 'Before the press',
-    body: `<p class="lede">Every order gets a facility file check. You also choose how much review happens before ink hits the stock. Production starts only when that path is clear.</p>
+    body: `<p class="lede">Every order gets a facility file check. Product pages also run an automatic client-side artwork review when you upload. You choose how much review happens before ink hits the stock. Production starts only when that path is clear.</p>
 <h2>Three proof modes</h2>
 <ol class="steps">
-  <li><strong>No separate proof</strong><span>You confirm the file on the product page. We still check size, bleed, and cut paths. If the file fails that check, we email you before printing. The run starts after the facility check passes.</span></li>
-  <li><strong>PDF proof</strong><span>We hold the job and send a proof file with a version number. You approve it or request a change. Printing starts after approval. Use this when color placement or layout must match exactly.</span></li>
+  <li><strong>Free artwork check</strong><span>You confirm the file on the product page. Automatic review flags format, size, and resolution risks. We still check size, bleed, and cut paths. If the file fails that check, we email you before printing.</span></li>
+  <li><strong>Free PDF proof</strong><span>We hold the job and send a proof file with a version number. You approve it or request a change on <a href="/proof-approval.html">proof approval</a>. Printing starts after approval.</span></li>
   <li><strong>Design review</strong><span>A person reviews margins, type size, and readability before the run. Choose this when the file is close but not finished, or when you want layout help without a full redesign. <a href="/design.html">Design help</a> covers larger artwork work.</span></li>
 </ol>
 <h2>What we check on every file</h2>
@@ -3745,6 +3835,8 @@ const indexable = [
   ...products.filter((product) => allowedRootProducts.has(product.slug)).map((product) => [`/${product.slug}.html`, product.title, product.description]),
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Graphics`, guide.description]),
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Graphics', 'See how a Stevdan Graphics order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
+  ['/studio.html', 'Browser Print Design Tool | Stevdan Graphics', 'Design simple print layouts in your browser with trim, bleed, and safe guides. Apply the art on a Stevdan product page, then hold for a free PDF proof.'],
+  ['/proof-approval.html', 'Approve a Free PDF Proof | Stevdan Graphics', 'Approve a held Stevdan Graphics PDF proof or request a change before production starts. Free PDF proof hold is available on every product builder.'],
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Graphics', 'Stevdan Graphics ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
   ['/policies.html', 'Proof and Reprint Policy | Stevdan Graphics', 'Stevdan Graphics checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
   ['/corporate.html', 'Corporate Print Rep | Stevdan Graphics', 'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.'],
