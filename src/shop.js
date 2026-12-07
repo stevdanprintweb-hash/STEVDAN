@@ -207,24 +207,7 @@ toggle?.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', String(open))
 })
 
-const megaButton = document.querySelector('[data-mega]')
-const megaPanel = document.querySelector('#product-menu')
-megaButton?.addEventListener('click', () => {
-  const open = megaButton.getAttribute('aria-expanded') === 'true'
-  megaButton.setAttribute('aria-expanded', String(!open))
-  if (megaPanel) megaPanel.hidden = open
-})
-const closeMega = () => {
-  megaButton?.setAttribute('aria-expanded', 'false')
-  if (megaPanel) megaPanel.hidden = true
-}
-document.addEventListener('click', (event) => {
-  if (event.target.closest('.mega')) return
-  closeMega()
-})
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeMega()
-})
+/* Mega menu open/close + preview motion is handled in initReferenceMotion(). */
 
 paintCount()
 paintSession()
@@ -442,16 +425,16 @@ function paintSuggestions(term) {
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
     .slice(0, 8)
   if (!ranked.length) {
-    searchResults.innerHTML = `<a class="find-all" href="/shop.html?q=${encodeURIComponent(needle)}" role="option">No exact match — search the shop for “${esc(needle)}”</a>`
+    searchResults.innerHTML = `<a class="find-hit find-all" style="--i:0" href="/shop.html?q=${encodeURIComponent(needle)}" role="option">No exact match — search the shop for “${esc(needle)}”</a>`
     searchResults.hidden = false
     return
   }
   searchResults.innerHTML = `${ranked
     .map(
-      (item) =>
-        `<a href="${item.href}" role="option"><strong>${esc(item.name)}</strong><span>${esc(item.blurb)}</span></a>`,
+      (item, index) =>
+        `<a class="find-hit" style="--i:${index}" href="${item.href}" role="option"><strong>${esc(item.name)}</strong><span>${esc(item.blurb)}</span></a>`,
     )
-    .join('')}<a class="find-all" href="/shop.html?q=${encodeURIComponent(needle)}" role="option">See all shop results for “${esc(needle)}”</a>`
+    .join('')}<a class="find-hit find-all" style="--i:${ranked.length}" href="/shop.html?q=${encodeURIComponent(needle)}" role="option">See all shop results for “${esc(needle)}”</a>`
   searchResults.hidden = false
 }
 
@@ -1964,3 +1947,339 @@ document.querySelector('#quote-form')?.addEventListener('submit', (event) => {
 })
 
 applyCms()
+
+/* —— Reference interaction tech: Poppr / Basement / Roger / Lusion —— */
+;(function initReferenceMotion() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.documentElement.classList.toggle('has-motion', !reduce)
+
+  const boot = document.querySelector('[data-site-boot]')
+  const bootFill = document.querySelector('[data-boot-fill]')
+  if (boot && bootFill && !reduce) {
+    requestAnimationFrame(() => {
+      bootFill.style.width = '100%'
+    })
+    window.setTimeout(() => boot.classList.add('is-done'), 480)
+  } else {
+    boot?.classList.add('is-done')
+  }
+
+  const progress = document.querySelector('[data-scroll-progress]')
+  const onScrollProgress = () => {
+    if (!progress) return
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0
+    progress.style.width = `${ratio * 100}%`
+  }
+  window.addEventListener('scroll', onScrollProgress, { passive: true })
+  onScrollProgress()
+
+  if (!reduce) {
+    const auto = [
+      'main .steps > li',
+      'main .kit-card',
+      'main .goal',
+      'main .home-flow-steps > li',
+      'main .home-business-points > li',
+      'main .home-contact-grid > div',
+      'main article.sheet > h2',
+      'main .material-tile',
+      'main .case',
+      'main .catalog-row',
+    ].join(',')
+    document.querySelectorAll(auto).forEach((node) => {
+      if (node.hasAttribute('data-reveal')) return
+      if (node.closest('[data-reveal], [data-drag-rail], .desire-hero, .mega, .find-results, .call-desk')) return
+      const rect = node.getBoundingClientRect()
+      const onScreen = rect.top < window.innerHeight * 0.88 && rect.bottom > 24
+      if (onScreen) return
+      node.setAttribute('data-reveal', node.matches('h2, h3') ? 'line' : 'rise')
+    })
+  }
+
+  if (!reduce) {
+    document.querySelectorAll('[data-reveal="line"]').forEach((node) => {
+      if (node.querySelector(':scope > .line-rise')) return
+      const span = document.createElement('span')
+      span.className = 'line-rise'
+      while (node.firstChild) span.appendChild(node.firstChild)
+      node.appendChild(span)
+    })
+  }
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    const groups = new Map()
+    document.querySelectorAll('[data-reveal]').forEach((node) => {
+      const list = groups.get(node.parentElement) || []
+      list.push(node)
+      groups.set(node.parentElement, list)
+    })
+    groups.forEach((list) => {
+      list.forEach((node, index) => node.style.setProperty('--reveal-i', String(Math.min(index, 8))))
+    })
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-in')
+          io.unobserve(entry.target)
+        })
+      },
+      { rootMargin: '0px 0px -4% 0px', threshold: 0 },
+    )
+    document.querySelectorAll('[data-reveal]').forEach((node) => {
+      const rect = node.getBoundingClientRect()
+      if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+        node.classList.add('is-in')
+        return
+      }
+      io.observe(node)
+    })
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach((node) => node.classList.add('is-in'))
+  }
+
+  const hero = document.querySelector('[data-hero-depth]')
+  if (hero && !reduce) {
+    const layers = [...hero.querySelectorAll('[data-parallax-layer]')]
+    const copy = hero.querySelector('.desire-copy')
+    let frame = 0
+    const move = (clientX, clientY) => {
+      const rect = hero.getBoundingClientRect()
+      const x = (clientX - rect.left) / rect.width - 0.5
+      const y = (clientY - rect.top) / rect.height - 0.5
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        hero.classList.add('is-live')
+        layers.forEach((layer) => {
+          const depth = Number(layer.dataset.parallaxLayer || 1)
+          layer.style.setProperty('--shift-x', `${(x * depth * -28).toFixed(2)}px`)
+          layer.style.setProperty('--shift-y', `${(y * depth * -16).toFixed(2)}px`)
+        })
+        if (copy) {
+          copy.style.setProperty('--copy-x', `${(x * 10).toFixed(2)}px`)
+          copy.style.setProperty('--copy-y', `${(y * 6).toFixed(2)}px`)
+        }
+      })
+    }
+    hero.addEventListener('pointermove', (event) => move(event.clientX, event.clientY), { passive: true })
+    hero.addEventListener('pointerleave', () => {
+      hero.classList.add('is-live')
+      layers.forEach((layer) => {
+        layer.style.setProperty('--shift-x', '0px')
+        layer.style.setProperty('--shift-y', '0px')
+      })
+      if (copy) {
+        copy.style.setProperty('--copy-x', '0px')
+        copy.style.setProperty('--copy-y', '0px')
+      }
+    })
+  }
+
+  document.querySelectorAll('[data-magnetic]').forEach((el) => {
+    if (reduce) return
+    el.addEventListener('pointermove', (event) => {
+      const rect = el.getBoundingClientRect()
+      const x = event.clientX - rect.left - rect.width / 2
+      const y = event.clientY - rect.top - rect.height / 2
+      el.style.transform = `translate(${x * 0.18}px, ${y * 0.22}px)`
+    })
+    el.addEventListener('pointerleave', () => {
+      el.style.transform = ''
+    })
+  })
+
+  const enhanceMega = () => {
+    const button = document.querySelector('[data-mega]')
+    const panel = document.querySelector('#product-menu')
+    const shot = document.querySelector('[data-mega-shot]')
+    const caption = document.querySelector('[data-mega-caption]')
+    if (!button || !panel) return
+
+    let motionToken = 0
+    const openPanel = () => {
+      const token = ++motionToken
+      panel.hidden = false
+      button.setAttribute('aria-expanded', 'true')
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (token !== motionToken) return
+          panel.classList.add('is-open')
+        })
+      })
+    }
+    const closePanel = () => {
+      if (button.getAttribute('aria-expanded') !== 'true' && !panel.classList.contains('is-open')) return
+      motionToken += 1
+      panel.classList.remove('is-open')
+      button.setAttribute('aria-expanded', 'false')
+      const token = motionToken
+      const finish = (event) => {
+        if (event && event.target !== panel) return
+        if (token !== motionToken) return
+        if (!panel.classList.contains('is-open')) panel.hidden = true
+      }
+      panel.addEventListener('transitionend', finish, { once: true })
+      window.setTimeout(finish, 520)
+    }
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const menu = button.closest('.mega')
+    let hoverTimer = 0
+    if (finePointer && menu) {
+      menu.addEventListener('pointerenter', () => {
+        window.clearTimeout(hoverTimer)
+        hoverTimer = window.setTimeout(openPanel, 60)
+      })
+      menu.addEventListener('pointerleave', () => {
+        window.clearTimeout(hoverTimer)
+        hoverTimer = window.setTimeout(closePanel, 140)
+      })
+    }
+
+    button.addEventListener('click', (event) => {
+      event.stopPropagation()
+      const open = button.getAttribute('aria-expanded') === 'true'
+      if (open && !finePointer) closePanel()
+      else openPanel()
+    })
+
+    const showThumb = (link) => {
+      if (!shot || !link) return
+      panel.querySelectorAll('a[data-thumb]').forEach((node) => node.classList.toggle('is-hot', node === link))
+      const next = link.dataset.thumb
+      if (caption) caption.textContent = link.textContent.trim()
+      if (!next || shot.getAttribute('src') === next) return
+      shot.classList.add('is-swap')
+      window.setTimeout(() => {
+        shot.src = next
+        shot.classList.remove('is-swap')
+      }, 140)
+    }
+    panel.querySelectorAll('a[data-thumb]').forEach((link) => {
+      link.addEventListener('pointerenter', () => showThumb(link))
+      link.addEventListener('focus', () => showThumb(link))
+    })
+
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('.mega')) return
+      closePanel()
+    })
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closePanel()
+    })
+  }
+  enhanceMega()
+
+  document.querySelectorAll('[data-drag-rail]').forEach((rail) => {
+    const track = rail.querySelector('.drag-rail-track')
+    const meter = rail.querySelector('[data-rail-meter]')
+    const prev = rail.querySelector('[data-rail-prev]')
+    const next = rail.querySelector('[data-rail-next]')
+    if (!track) return
+
+    const syncMeter = () => {
+      if (!meter) return
+      const max = track.scrollWidth - track.clientWidth
+      const ratio = max > 0 ? track.scrollLeft / max : 0
+      meter.style.width = `${Math.max(18, ratio * 100)}%`
+    }
+    track.addEventListener('scroll', syncMeter, { passive: true })
+    syncMeter()
+
+    const step = () => Math.max(220, track.clientWidth * 0.7)
+    prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }))
+    next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }))
+
+    let dragging = false
+    let startX = 0
+    let startScroll = 0
+    let lastX = 0
+    let lastT = 0
+    let velocity = 0
+    let moved = 0
+    let glide = 0
+    const stopGlide = () => cancelAnimationFrame(glide)
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') return
+      if (event.button !== 0) return
+      dragging = true
+      moved = 0
+      startX = lastX = event.clientX
+      startScroll = track.scrollLeft
+      lastT = performance.now()
+      velocity = 0
+      stopGlide()
+      track.classList.add('is-dragging')
+      track.setPointerCapture(event.pointerId)
+    })
+    track.addEventListener('pointermove', (event) => {
+      if (!dragging) return
+      const now = performance.now()
+      const dx = event.clientX - lastX
+      velocity = dx / Math.max(1, now - lastT)
+      lastX = event.clientX
+      lastT = now
+      const delta = event.clientX - startX
+      moved = Math.max(moved, Math.abs(delta))
+      track.scrollLeft = startScroll - delta
+    })
+    const endDrag = (event) => {
+      if (!dragging) return
+      if (event?.pointerId != null) track.releasePointerCapture?.(event.pointerId)
+      dragging = false
+      track.classList.remove('is-dragging')
+      if (reduce || Math.abs(velocity) < 0.04) return
+      let speed = -velocity * 18
+      const tick = () => {
+        if (Math.abs(speed) < 0.35) return
+        track.scrollLeft += speed
+        speed *= 0.92
+        glide = requestAnimationFrame(tick)
+      }
+      tick()
+    }
+    track.addEventListener('pointerup', endDrag)
+    track.addEventListener('pointercancel', endDrag)
+    track.addEventListener(
+      'click',
+      (event) => {
+        if (moved < 8) return
+        event.preventDefault()
+        event.stopPropagation()
+        moved = 0
+      },
+      true,
+    )
+    track.addEventListener(
+      'wheel',
+      (event) => {
+        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+        if (track.scrollWidth <= track.clientWidth + 4) return
+        const atStart = track.scrollLeft <= 0 && event.deltaY < 0
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2 && event.deltaY > 0
+        if (atStart || atEnd) return
+        event.preventDefault()
+        stopGlide()
+        track.scrollLeft += event.deltaY
+      },
+      { passive: false },
+    )
+    track.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+      event.preventDefault()
+      const direction = event.key === 'ArrowRight' ? 1 : -1
+      track.scrollBy({ left: direction * step(), behavior: reduce ? 'auto' : 'smooth' })
+    })
+  })
+
+  const results = document.querySelector('#search-results')
+  if (results) {
+    const mark = () => {
+      ;[...results.children].forEach((child, index) => {
+        child.style.setProperty('--i', String(index))
+      })
+    }
+    new MutationObserver(mark).observe(results, { childList: true })
+  }
+})()

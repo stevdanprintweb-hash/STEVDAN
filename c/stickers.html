@@ -21,6 +21,14 @@
   <meta name="twitter:image:alt" content="Stevdan Graphics">
   <meta property="og:locale" content="en_US">
   <meta name="theme-color" content="#121614">
+  <script>
+    (function () {
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        document.documentElement.classList.toggle('has-motion', !reduce)
+      } catch (e) {}
+    })()
+  </script>
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,15 +39,23 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="promise">New York press · Ships nationwide · Free ground at $75 · <a href="tel:+16467968947">(646) 796-8947</a></div>
+<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+<div class="promise" role="region" aria-label="Store promises">
+  <div class="promise-viewport">
+    <div class="promise-track"><ul class="promise-seq"><li>Printed in New York</li><li>Ships nationwide</li><li>Free ground shipping at $75</li><li>Live pricing on every product</li><li>Artwork checked before press</li><li><a href="tel:+16467968947">(646) 796-8947</a></li><li>Hicksville press · U.S. delivery</li></ul><ul class="promise-seq" aria-hidden="true"><li>Printed in New York</li><li>Ships nationwide</li><li>Free ground shipping at $75</li><li>Live pricing on every product</li><li>Artwork checked before press</li><li><a href="tel:+16467968947">(646) 796-8947</a></li><li>Hicksville press · U.S. delivery</li></ul></div>
+  </div>
+</div>
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16" r="1.45" fill="#0f3f3c"/><path d="M16 2.2v5.15M16 24.65v5.15M2.2 16h5.15M24.65 16h5.15" stroke="currentColor" stroke-width="1.25"/></svg><span class="logo-name">Stevdan <em>Graphics</em><small>Printed in New York · Shipped nationwide</small></span></a>
     <nav id="site-nav" aria-label="Shop"><a class="nav-shop" href="/shop.html">Shop</a><div class="mega">
-    <button type="button" data-mega aria-expanded="false" aria-controls="product-menu">Products</button>
+    <button type="button" data-mega aria-expanded="false" aria-controls="product-menu" aria-haspopup="true">Products</button>
     <div id="product-menu" class="mega-panel" hidden>
-      <div><strong>Business essentials</strong><a href="/business-cards.html">Business cards</a><a href="/digital/letterheads.html">Letterhead</a><a href="/digital/envelopes.html">Envelopes</a></div><div><strong>Marketing</strong><a href="/flyers.html">Flyers</a><a href="/digital/brochures.html">Brochures</a><a href="/postcards.html">Postcards</a><a href="/digital/catalogues.html">Booklets</a></div><div><strong>Signs and displays</strong><a href="/banners.html">Banners</a><a href="/posters.html">Posters</a></div><div><strong>Stickers and labels</strong><a href="/stickers.html">Stickers</a><a href="/digital/sticker-paper.html">Paper labels</a><a href="/digital/sticker-roll.html">Roll labels</a><a href="/digital/sticker-uv-dtf.html">DTF transfers</a></div>
-      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/">Starter kits</a><a href="/compare/">Comparisons</a><a href="/cases/">Work examples</a><a href="/industries.html">By industry</a></div>
+      <div><strong style="--i:0">Business essentials</strong><a href="/business-cards.html" data-thumb="/images/digital/business-cards.webp" style="--i:1">Business cards</a><a href="/digital/letterheads.html" data-thumb="/images/digital/letterheads.webp" style="--i:2">Letterhead</a><a href="/digital/envelopes.html" data-thumb="/images/digital/envelopes.webp" style="--i:3">Envelopes</a></div><div><strong style="--i:4">Marketing</strong><a href="/flyers.html" data-thumb="/images/digital/flyers.webp" style="--i:5">Flyers</a><a href="/digital/brochures.html" data-thumb="/images/digital/brochures.webp" style="--i:6">Brochures</a><a href="/postcards.html" data-thumb="/images/digital/gallery/thank-you-1.webp" style="--i:7">Postcards</a><a href="/digital/catalogues.html" data-thumb="/images/digital/catalogues.webp" style="--i:8">Booklets</a></div><div><strong style="--i:9">Signs and displays</strong><a href="/banners.html" data-thumb="/images/digital/door-hanger.webp" style="--i:10">Banners</a><a href="/posters.html" data-thumb="/images/digital/tent-card.webp" style="--i:11">Posters</a></div><div><strong style="--i:12">Stickers and labels</strong><a href="/stickers.html" data-thumb="/images/digital/sticker-diecut.webp" style="--i:13">Stickers</a><a href="/digital/sticker-paper.html" data-thumb="/images/digital/sticker-paper.webp" style="--i:14">Paper labels</a><a href="/digital/sticker-roll.html" data-thumb="/images/digital/sticker-roll.webp" style="--i:15">Roll labels</a><a href="/digital/sticker-uv-dtf.html" data-thumb="/images/digital/sticker-uv-dtf.webp" style="--i:16">DTF transfers</a></div><div><strong style="--i:17">Paths</strong><a href="/shop.html" data-thumb="/images/digital/business-cards.webp" style="--i:18">Shop the full catalog</a><a href="/kits/" data-thumb="/images/digital/brochures.webp" style="--i:19">Starter kits</a><a href="/compare/" data-thumb="/images/digital/flyers.webp" style="--i:20">Comparisons</a><a href="/cases/" data-thumb="/images/digital/folders.webp" style="--i:21">Work examples</a><a href="/industries.html" data-thumb="/images/digital/menus.webp" style="--i:22">By industry</a></div>
+      <aside class="mega-preview" aria-hidden="true">
+        <img src="/images/digital/business-cards.webp" alt="" data-mega-shot>
+        <p data-mega-caption>Business cards</p>
+      </aside>
     </div>
   </div><a href="/how-it-works.html">How it works</a><a href="/samples.html">Samples</a><a href="/wholesale.html">Business</a><a href="/call.html">Support</a></nav>
     <form class="find" action="/shop.html" role="search" data-product-search>
@@ -102,7 +118,7 @@
   <h1>Stickers and labels</h1>
   <p class="lede">Choose the sticker, then order that one.</p>
   <p>This category is part of the focused nationwide catalog. Choose one product below, upload artwork, and ship to a U.S. address from the Hicksville facility.</p>
-  <div class="store-grid"><a class="store-card" href="/stickers.html" data-search="stickers kiss-cut stickers at 2 × 2 or 3 × 3 in.">
+  <div class="store-grid"><a class="store-card" data-reveal="rise" href="/stickers.html" data-search="stickers kiss-cut stickers at 2 × 2 or 3 × 3 in.">
         <span class="shot"><img src="/images/digital/sticker-diecut.webp" alt="Stickers"></span>
         <span class="info">
           <strong>Stickers</strong>
@@ -110,7 +126,7 @@
           <em>From $22.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-print-cut.html" data-search="print and cut stickers printed and then cut to the shape in the file.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-print-cut.html" data-search="print and cut stickers printed and then cut to the shape in the file.">
         <span class="shot"><img src="/images/digital/sticker-print-cut.webp" alt="Print and cut stickers"></span>
         <span class="info">
           <strong>Print and cut stickers</strong>
@@ -118,7 +134,7 @@
           <em>From $32.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-uv-dtf.html" data-search="uv dtf stickers a transfer sticker for hard surfaces that a normal vinyl film does not suit.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-uv-dtf.html" data-search="uv dtf stickers a transfer sticker for hard surfaces that a normal vinyl film does not suit.">
         <span class="shot"><img src="/images/digital/sticker-uv-dtf.webp" alt="UV DTF stickers"></span>
         <span class="info">
           <strong>UV DTF stickers</strong>
@@ -126,7 +142,7 @@
           <em>From $42.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-paper.html" data-search="paper stickers gloss or matte paper labels for packaging and indoor use.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-paper.html" data-search="paper stickers gloss or matte paper labels for packaging and indoor use.">
         <span class="shot"><img src="/images/digital/sticker-paper.webp" alt="Paper stickers"></span>
         <span class="info">
           <strong>Paper stickers</strong>
@@ -134,7 +150,7 @@
           <em>From $18.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-clear.html" data-search="transparent pvc stickers a clear film so the surface shows around the print.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-clear.html" data-search="transparent pvc stickers a clear film so the surface shows around the print.">
         <span class="shot"><img src="/images/digital/sticker-clear.webp" alt="Transparent PVC stickers"></span>
         <span class="info">
           <strong>Transparent PVC stickers</strong>
@@ -142,7 +158,7 @@
           <em>From $32.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-white-pvc.html" data-search="white pvc stickers an opaque white vinyl for a solid label.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-white-pvc.html" data-search="white pvc stickers an opaque white vinyl for a solid label.">
         <span class="shot"><img src="/images/digital/sticker-white-pvc.webp" alt="White PVC stickers"></span>
         <span class="info">
           <strong>White PVC stickers</strong>
@@ -150,7 +166,7 @@
           <em>From $28.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-white-ink.html" data-search="white ink stickers white ink under or over the color, for dark or clear films.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-white-ink.html" data-search="white ink stickers white ink under or over the color, for dark or clear films.">
         <span class="shot"><img src="/images/digital/sticker-white-ink.webp" alt="White ink stickers"></span>
         <span class="info">
           <strong>White ink stickers</strong>
@@ -158,7 +174,7 @@
           <em>From $45.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-epoxy.html" data-search="epoxy stickers a raised, domed resin over the print.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-epoxy.html" data-search="epoxy stickers a raised, domed resin over the print.">
         <span class="shot"><img src="/images/digital/sticker-epoxy.webp" alt="Epoxy stickers"></span>
         <span class="info">
           <strong>Epoxy stickers</strong>
@@ -166,7 +182,7 @@
           <em>From $58.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-windshield.html" data-search="windshield stickers a sticker made to sit on glass.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-windshield.html" data-search="windshield stickers a sticker made to sit on glass.">
         <span class="shot"><img src="/images/digital/sticker-windshield.webp" alt="Windshield stickers"></span>
         <span class="info">
           <strong>Windshield stickers</strong>
@@ -174,7 +190,7 @@
           <em>From $38.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-stencil.html" data-search="stencil stickers a sticker used as a paint or mark stencil.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-stencil.html" data-search="stencil stickers a sticker used as a paint or mark stencil.">
         <span class="shot"><img src="/images/digital/sticker-stencil.webp" alt="Stencil stickers"></span>
         <span class="info">
           <strong>Stencil stickers</strong>
@@ -182,7 +198,7 @@
           <em>From $35.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-foil.html" data-search="foil stickers a metallic foil finish on the label.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-foil.html" data-search="foil stickers a metallic foil finish on the label.">
         <span class="shot"><img src="/images/digital/sticker-foil.webp" alt="Foil stickers"></span>
         <span class="info">
           <strong>Foil stickers</strong>
@@ -190,7 +206,7 @@
           <em>From $48.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-metal.html" data-search="metal stickers a thin metal label for a harder, longer-lasting mark.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-metal.html" data-search="metal stickers a thin metal label for a harder, longer-lasting mark.">
         <span class="shot"><img src="/images/digital/sticker-metal.webp" alt="Metal stickers"></span>
         <span class="info">
           <strong>Metal stickers</strong>
@@ -198,7 +214,7 @@
           <em>From $65.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-emboss.html" data-search="embossing seal stickers a sticker that reads like a pressed seal.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-emboss.html" data-search="embossing seal stickers a sticker that reads like a pressed seal.">
         <span class="shot"><img src="/images/digital/sticker-emboss.webp" alt="Embossing seal stickers"></span>
         <span class="info">
           <strong>Embossing seal stickers</strong>
@@ -206,7 +222,7 @@
           <em>From $58.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-helmet.html" data-search="helmet stickers a sticker sized and stuck for a helmet or hard hat.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-helmet.html" data-search="helmet stickers a sticker sized and stuck for a helmet or hard hat.">
         <span class="shot"><img src="/images/digital/sticker-helmet.webp" alt="Helmet stickers"></span>
         <span class="info">
           <strong>Helmet stickers</strong>
@@ -214,7 +230,7 @@
           <em>From $40.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-hologram.html" data-search="hologram stickers a shifting foil used as a security or brand mark.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-hologram.html" data-search="hologram stickers a shifting foil used as a security or brand mark.">
         <span class="shot"><img src="/images/digital/sticker-hologram.webp" alt="Hologram stickers"></span>
         <span class="info">
           <strong>Hologram stickers</strong>
@@ -222,7 +238,7 @@
           <em>From $52.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-kraft.html" data-search="kraft paper stickers a brown paper label for a natural pack.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-kraft.html" data-search="kraft paper stickers a brown paper label for a natural pack.">
         <span class="shot"><img src="/images/digital/sticker-kraft.webp" alt="Kraft paper stickers"></span>
         <span class="info">
           <strong>Kraft paper stickers</strong>
@@ -230,7 +246,7 @@
           <em>From $22.00</em>
           <span class="buy">Order</span>
         </span>
-      </a><a class="store-card" href="/digital/sticker-roll.html" data-search="roll label stickers labels wound on a roll for packing and product lines.">
+      </a><a class="store-card" data-reveal="rise" href="/digital/sticker-roll.html" data-search="roll label stickers labels wound on a roll for packing and product lines.">
         <span class="shot"><img src="/images/digital/sticker-roll.webp" alt="Roll label stickers"></span>
         <span class="info">
           <strong>Roll label stickers</strong>
