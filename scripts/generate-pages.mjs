@@ -222,24 +222,30 @@ function relatedProductCards(currentSlug, limit = 6) {
     const bFamily = productFamilyPath(b.slug, b.category).href === family.href ? 0 : 1
     return aFamily - bFamily
   })
-  return `<div class="shop-cards related-grid">${ranked
-    .slice(0, limit)
-    .map((item) => {
-      const { low } = range(item)
-      const href = productPublicPath(item)
-      const shot = item.file
-        ? `<img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy">`
-        : item.slug === 'scarves'
-          ? `<img src="/images/scarves/head-main.webp" alt="Printed scarf product sample" loading="lazy">`
-          : productShot(item)
-      return `<a class="shop-card" href="${href}">
-      ${shot}
-      <strong>${esc(item.name)}</strong>
-      <span>${esc(item.blurb || item.text || '')}</span>
-      <span class="ready">From $${money(low)}</span>
+  return dragRail(
+    ranked
+      .slice(0, limit)
+      .map((item) => {
+        const { low } = range(item)
+        const href = productPublicPath(item)
+        const shot = item.file
+          ? `<img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy">`
+          : item.slug === 'scarves'
+            ? `<img src="/images/scarves/head-main.webp" alt="Printed scarf product sample" loading="lazy">`
+            : productShot(item)
+        return `<a class="shop-card" href="${href}">
+      <span class="shot">${shot}</span>
+      <span class="card-copy">
+        <strong>${esc(item.name)}</strong>
+        <span class="card-blurb">${esc(item.blurb || item.text || '')}</span>
+        <em class="card-price">From $${money(low)}</em>
+        <em class="ready">Start order</em>
+      </span>
     </a>`
-    })
-    .join('')}</div>`
+      })
+      .join(''),
+    { hint: 'Drag to see more', trackClass: 'related-grid' },
+  )
 }
 
 function supportLinkBlock(product) {
@@ -481,6 +487,14 @@ function head({
   <meta name="twitter:image:alt" content="${esc(imageAlt)}">
   <meta property="og:locale" content="en_US">
   <meta name="theme-color" content="#121614">
+  <script>
+    (function () {
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        document.documentElement.classList.toggle('has-motion', !reduce)
+      } catch (e) {}
+    })()
+  </script>
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -495,6 +509,26 @@ function brandMark() {
 }
 
 function productMenu() {
+  const thumbs = {
+    '/business-cards.html': '/images/digital/business-cards.webp',
+    '/digital/letterheads.html': '/images/digital/letterheads.webp',
+    '/digital/envelopes.html': '/images/digital/envelopes.webp',
+    '/flyers.html': '/images/digital/flyers.webp',
+    '/digital/brochures.html': '/images/digital/brochures.webp',
+    '/postcards.html': '/images/digital/gallery/thank-you-1.webp',
+    '/digital/catalogues.html': '/images/digital/catalogues.webp',
+    '/banners.html': '/images/digital/door-hanger.webp',
+    '/posters.html': '/images/digital/tent-card.webp',
+    '/stickers.html': '/images/digital/sticker-diecut.webp',
+    '/digital/sticker-paper.html': '/images/digital/sticker-paper.webp',
+    '/digital/sticker-roll.html': '/images/digital/sticker-roll.webp',
+    '/digital/sticker-uv-dtf.html': '/images/digital/sticker-uv-dtf.webp',
+    '/shop.html': '/images/digital/business-cards.webp',
+    '/kits/index.html': '/images/digital/brochures.webp',
+    '/compare/index.html': '/images/digital/flyers.webp',
+    '/cases/index.html': '/images/digital/folders.webp',
+    '/industries.html': '/images/digital/menus.webp',
+  }
   const groups = [
     ['Business essentials', [
       ['/business-cards.html', 'Business cards'],
@@ -517,25 +551,63 @@ function productMenu() {
       ['/digital/sticker-roll.html', 'Roll labels'],
       ['/digital/sticker-uv-dtf.html', 'DTF transfers'],
     ]],
+    ['Paths', [
+      ['/shop.html', 'Shop the full catalog'],
+      ['/kits/index.html', 'Starter kits'],
+      ['/compare/index.html', 'Comparisons'],
+      ['/cases/index.html', 'Work examples'],
+      ['/industries.html', 'By industry'],
+    ]],
   ]
+  let step = 0
   const columns = groups
-    .map(
-      ([title, links]) =>
-        `<div><strong>${title}</strong>${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</div>`,
-    )
+    .map(([title, links]) => {
+      const titleStep = step++
+      const anchors = links
+        .map(([href, label]) => {
+          const itemStep = step++
+          const image = thumbs[href] || '/images/digital/business-cards.webp'
+          return `<a href="${href}" data-thumb="${image}" style="--i:${itemStep}">${label}</a>`
+        })
+        .join('')
+      return `<div><strong style="--i:${titleStep}">${title}</strong>${anchors}</div>`
+    })
     .join('')
   return `<div class="mega">
-    <button type="button" data-mega aria-expanded="false" aria-controls="product-menu">Products</button>
+    <button type="button" data-mega aria-expanded="false" aria-controls="product-menu" aria-haspopup="true">Products</button>
     <div id="product-menu" class="mega-panel" hidden>
       ${columns}
-      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">By industry</a></div>
+      <aside class="mega-preview" aria-hidden="true">
+        <img src="/images/digital/business-cards.webp" alt="" data-mega-shot>
+        <p data-mega-caption>Business cards</p>
+      </aside>
     </div>
   </div>`
 }
 
+function promiseBar() {
+  const items = [
+    'Printed in New York',
+    'Ships nationwide',
+    'Free ground shipping at $75',
+    'Live pricing on every product',
+    'Artwork checked before press',
+    `<a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>`,
+    'Hicksville press · U.S. delivery',
+  ]
+  const list = (hidden) =>
+    `<ul class="promise-seq"${hidden ? ' aria-hidden="true"' : ''}>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`
+  return `<div class="promise" role="region" aria-label="Store promises">
+  <div class="promise-viewport">
+    <div class="promise-track">${list(false)}${list(true)}</div>
+  </div>
+</div>`
+}
+
 function header() {
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="promise">New York press · Ships nationwide · Free ground at $75 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></div>
+<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+${promiseBar()}
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Printed in New York · Shipped nationwide</small></span></a>
@@ -904,7 +976,7 @@ function storeCards() {
                 : ['stationery'].includes(product.slug)
                   ? 'stationery'
                   : 'more'
-      return `<a class="store-card" href="/${product.slug}.html" data-product-slug="${product.slug}" data-ready="ready" data-family="${family}" data-search="${esc(haystack)}">
+      return `<a class="store-card" data-reveal="rise" href="/${product.slug}.html" data-product-slug="${product.slug}" data-ready="ready" data-family="${family}" data-search="${esc(haystack)}">
         <span class="shot">${productShot(product)}<span class="sample-label">Product sample</span></span>
         <span class="info">
           <span class="ready-badge">Live pricing</span>
@@ -920,7 +992,7 @@ function storeCards() {
 }
 
 function digitalCard() {
-  return `<a class="store-card" href="/digital-print.html">
+  return `<a class="store-card" data-reveal="rise" href="/digital-print.html">
         <span class="shot"><img src="/images/digital/business-cards.webp" alt="Business cards printed by Stevdan Graphics"></span>
         <span class="info">
           <strong>Digital print</strong>
@@ -1287,7 +1359,7 @@ ${blocks}
 
 function scarfCard() {
   const { low } = range(scarfProduct)
-  return `<a class="store-card" href="/scarves.html" data-product-slug="scarves" data-ready="ready" data-family="more" data-search="scarves scarf head neck twill printed fabric apparel ready-to-order priced">
+  return `<a class="store-card" data-reveal="rise" href="/scarves.html" data-product-slug="scarves" data-ready="ready" data-family="more" data-search="scarves scarf head neck twill printed fabric apparel ready-to-order priced">
         <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf product sample"><span class="sample-label">Product sample</span></span>
         <span class="info">
           <span class="ready-badge">Live pricing</span>
@@ -1340,17 +1412,69 @@ function caseStudy({ title, business, product, job, visual, options, href }) {
   </article>`
 }
 
-function shopTile({ href, name, text, image, ready }) {
+function priceLabelForHref(href) {
+  const slug = String(href || '')
+    .replace(/^\/digital\//, '')
+    .replace(/^\//, '')
+    .replace(/\.html$/, '')
+  if (!slug || slug.includes('/')) return ''
+  const product =
+    products.find((item) => item.slug === slug) ||
+    digitalProducts().find((item) => item.slug === slug) ||
+    (slug === 'scarves' ? scarfProduct : null)
+  if (!product?.sizes || !product?.base) return ''
+  try {
+    const { low } = range(product)
+    if (!Number.isFinite(low)) return ''
+    return `From $${money(low)}`
+  } catch {
+    return ''
+  }
+}
+
+function shopTile({ href, name, text, image, ready, reveal = false }) {
   const slug = String(href || '')
     .replace(/^\//, '')
     .replace(/\.html$/, '')
   const slugAttr = slug && !slug.includes('/') ? ` data-product-slug="${esc(slug)}"` : ''
-  return `<a class="shop-card" href="${href}"${slugAttr}>
-      <img src="${image}" alt="${esc(name)} printed by Stevdan Graphics" loading="lazy">
-      <strong>${esc(name)}</strong>
-      <span>${esc(text)}</span>
-      ${ready ? `<em class="ready">${esc(ready)}</em>` : ''}
+  const revealAttr = reveal ? ' data-reveal="rise"' : ''
+  const price = priceLabelForHref(href)
+  const action = ready || 'Start order'
+  return `<a class="shop-card" href="${href}"${slugAttr}${revealAttr}>
+      <span class="shot"><img src="${image}" alt="${esc(name)} printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>${esc(name)}</strong>
+        <span class="card-blurb">${esc(text)}</span>
+        ${price ? `<em class="card-price">${esc(price)}</em>` : ''}
+        <em class="ready">${esc(action)}</em>
+      </span>
     </a>`
+}
+
+function dragRail(cardsHtml, { hint = 'Drag to browse', trackClass = '' } = {}) {
+  const track = ['drag-rail-track', 'shop-cards', trackClass].filter(Boolean).join(' ')
+  return `<div class="drag-rail" data-drag-rail data-reveal="rise">
+    <div class="drag-rail-bar">
+      <p class="drag-rail-hint">${esc(hint)}</p>
+      <span class="drag-rail-meter" aria-hidden="true"><span data-rail-meter></span></span>
+      <div class="drag-rail-nav">
+        <button class="rail-btn" type="button" data-rail-prev aria-label="Scroll products backward">←</button>
+        <button class="rail-btn" type="button" data-rail-next aria-label="Scroll products forward">→</button>
+      </div>
+    </div>
+    <div class="${track}" tabindex="0" aria-label="${esc(hint)}">${cardsHtml}</div>
+  </div>`
+}
+
+function homeRailCards() {
+  return homeFocusProducts
+    .map((item) =>
+      shopTile({
+        ...item,
+        ready: item.ready === 'Priced online' ? 'Start order' : item.ready,
+      }),
+    )
+    .join('')
 }
 
 function goalTile({ href, name, text, image }) {
@@ -1381,9 +1505,12 @@ function homePage() {
       path: '/',
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
     },
-    `<section class="desire-hero home-giant" aria-label="Stevdan Graphics" data-cms-home>
+    `<div class="site-boot" data-site-boot aria-hidden="true"><span data-boot-fill></span></div>
+<section class="desire-hero home-giant" aria-label="Stevdan Graphics" data-cms-home data-hero-depth>
   <div class="desire-media" aria-hidden="true">
-    <img class="desire-bg" data-cms="hero.image" src="/images/digital/business-cards.webp" alt="">
+    <img class="desire-bg" data-cms="hero.image" data-parallax-layer="1" src="/images/digital/business-cards.webp" alt="">
+    <span class="desire-haze" data-parallax-layer="0.4"></span>
+    <span class="desire-sweep" aria-hidden="true"></span>
   </div>
   <div class="desire-shell">
     <div class="desire-copy">
@@ -1391,30 +1518,30 @@ function homePage() {
       <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
       <p class="lede" data-cms="hero.lede">Cards, flyers, banners, and stickers with live pricing. Free ground shipping at $75.</p>
       <div class="actions">
-        <a class="button buy" data-cms="hero.cta" href="/shop.html">Shop now</a>
-        <a class="button ghost" data-cms="hero.secondary" href="/cart.html">View cart</a>
+        <a class="button buy" data-cms="hero.cta" data-magnetic href="/shop.html">Shop now</a>
+        <a class="button ghost" data-cms="hero.secondary" data-magnetic href="/cart.html">View cart</a>
       </div>
     </div>
   </div>
 </section>
 <section class="home-assure" aria-label="Why shop Stevdan">
   <div class="wrap home-assure-grid">
-    <p><strong>Live pricing</strong><span>See the print total update as you choose size, stock, quantity, and speed.</span></p>
-    <p><strong>Free shipping at $75</strong><span>Ground shipping is $8.95 — free when the print total reaches $75.</span></p>
-    <p><strong>Upload and checkout</strong><span>PDF, PNG, or JPG on every product page. Add to cart and order online.</span></p>
-    <p><strong>Free artwork check</strong><span>We review size, bleed, and cut paths before press.</span></p>
+    <p data-reveal="rise"><strong>Live pricing</strong><span>See the print total update as you choose size, stock, quantity, and speed.</span></p>
+    <p data-reveal="rise"><strong>Free shipping at $75</strong><span>Ground shipping is $8.95 — free when the print total reaches $75.</span></p>
+    <p data-reveal="rise"><strong>Upload and checkout</strong><span>PDF, PNG, or JPG on every product page. Add to cart and order online.</span></p>
+    <p data-reveal="rise"><strong>Free artwork check</strong><span>We review size, bleed, and cut paths before press.</span></p>
   </div>
 </section>
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
-  <div class="home-section-head">
+  <div class="home-section-head" data-reveal="rise">
     <div>
       <p class="kicker" data-cms="catalog.kicker">Shop bestsellers</p>
       <h2 id="shop-heading" data-cms="catalog.heading">Products ready to order online</h2>
-      <p class="home-catalog-lede" data-cms="catalog.lede">Configure, upload, and check out with live pricing — built like a modern print store.</p>
+      <p class="home-catalog-lede" data-cms="catalog.lede">Drag the rail, pick a product, upload your file, and check out with live pricing.</p>
     </div>
-    <a class="button buy" href="/shop.html">Shop all products</a>
+    <a class="button buy" data-magnetic href="/shop.html">Shop all products</a>
   </div>
-  <nav class="home-commerce-cats" aria-label="Shop by category">
+  <nav class="home-commerce-cats" aria-label="Shop by category" data-reveal="rise">
     <a href="/c/cards.html">Cards</a>
     <a href="/c/marketing.html">Marketing</a>
     <a href="/c/signs.html">Signs</a>
@@ -1422,16 +1549,16 @@ function homePage() {
     <a href="/c/stationery.html">Stationery</a>
     <a href="/shop.html">All products</a>
   </nav>
-  <div class="shop-cards home-product-grid">${homeFocusProducts.map((item) => shopTile({ ...item, ready: item.ready === 'Priced online' ? 'Shop now · live pricing' : item.ready })).join('')}</div>
+  ${dragRail(homeRailCards(), { hint: 'Drag to shop bestsellers', trackClass: 'home-product-grid' })}
 </section>
 <section class="home-flow" aria-labelledby="flow-heading">
   <div class="wrap">
-    <p class="kicker">How it works</p>
-    <h2 id="flow-heading">Three steps to press</h2>
+    <p class="kicker" data-reveal="rise">How it works</p>
+    <h2 id="flow-heading" data-reveal="line">Three steps to press</h2>
     <ol class="home-flow-steps">
-      <li><strong>Choose the product</strong><span>Cards, flyers, brochures, signs, stickers, postcards, menus, or kits.</span></li>
-      <li><strong>Configure and upload</strong><span>Set custom size, paper, quantity, and turnaround. Upload a file or design in the browser.</span></li>
-      <li><strong>Proof and ship</strong><span>Automatic file review, free PDF proof when held, then ship nationwide or pick up in Hicksville.</span></li>
+      <li data-reveal="rise"><strong>Choose the product</strong><span>Cards, flyers, brochures, signs, stickers, postcards, menus, or kits.</span></li>
+      <li data-reveal="rise"><strong>Configure and upload</strong><span>Set custom size, paper, quantity, and turnaround. Upload a file or design in the browser.</span></li>
+      <li data-reveal="rise"><strong>Proof and ship</strong><span>Automatic file review, free PDF proof when held, then ship nationwide or pick up in Hicksville.</span></li>
     </ol>
     <div class="actions">
       <a class="button buy" href="/shop.html">Shop products</a>
@@ -1454,7 +1581,7 @@ function homePage() {
   </div>
   <div class="kit-grid">${facilityExamples
     .map(
-      (item) => `<a class="kit-card" href="/cases/${item.slug}.html">
+      (item) => `<a class="kit-card" data-reveal="rise" href="/cases/${item.slug}.html">
       <img src="${item.image}" alt="${esc(item.title)}" loading="lazy">
       <p class="kicker">${esc(item.label)}</p>
       <strong>${esc(item.title)}</strong>
@@ -1877,8 +2004,8 @@ function simplePage({ title, description, path, h1, kicker, body, schemas = [], 
     { title, description, path, robots, schemas: [crumb.schema, ...schemas] },
     `${crumb.html}
 <article class="${articleClass}">
-  <p class="kicker">${kicker}</p>
-  <h1>${esc(h1)}</h1>
+  <p class="kicker" data-reveal="rise">${kicker}</p>
+  <h1 data-reveal="line">${esc(h1)}</h1>
   ${body}
 </article>`,
   )
@@ -2316,7 +2443,7 @@ write(
     .map((item) => {
       const { low } = range(item)
       const haystack = `${item.name} ${item.category} ${item.text} ${item.slug} ready-to-order priced`.toLowerCase()
-      return `<a class="store-card" href="/digital/${item.slug}.html" data-product-slug="${item.slug}" data-ready="ready" data-family="${/sticker|label/i.test(item.slug + item.category) ? 'stickers' : /letterhead|envelope|stationery/i.test(item.slug + item.category) ? 'stationery' : /brochure|catalogue|booklet|flyer/i.test(item.slug + item.category) ? 'marketing' : 'more'}" data-search="${esc(haystack)}">
+      return `<a class="store-card" data-reveal="rise" href="/digital/${item.slug}.html" data-product-slug="${item.slug}" data-ready="ready" data-family="${/sticker|label/i.test(item.slug + item.category) ? 'stickers' : /letterhead|envelope|stationery/i.test(item.slug + item.category) ? 'stationery' : /brochure|catalogue|booklet|flyer/i.test(item.slug + item.category) ? 'marketing' : 'more'}" data-search="${esc(haystack)}">
         <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy"><span class="sample-label">Product sample</span></span>
         <span class="info">
           <span class="ready-badge">Live pricing</span>
@@ -3204,23 +3331,23 @@ write(
     path: '/wholesale.html',
     h1: 'Business accounts and wholesale',
     kicker: 'B2B programs',
-    body: `<p class="lede">Stevdan Graphics supports recurring commercial volume, print-shop partners, and multi-location buyers who need one production base shipping nationwide from Hicksville.</p>
-<p><strong>Response SLA:</strong> Business-account and wholesale inquiries get a reply within <strong>one business day</strong> during shop hours. Urgent production questions can use <a href="/call.html">We'll call you</a> for a same-day callback.</p>
-<h2>Programs</h2>
+    body: `<p class="lede" data-reveal="rise">Stevdan Graphics supports recurring commercial volume, print-shop partners, and multi-location buyers who need one production base shipping nationwide from Hicksville.</p>
+<p data-reveal="rise"><strong>Response SLA:</strong> Business-account and wholesale inquiries get a reply within <strong>one business day</strong> during shop hours. Urgent production questions can use <a href="/call.html">We'll call you</a> for a same-day callback.</p>
+<h2 data-reveal="line">Programs</h2>
 <ol class="steps">
-  <li><strong>Wholesale print production</strong><span>Marketing materials, publications, signage, and custom graphics for businesses that need a reliable production source.</span></li>
-  <li><strong>Print partners and agencies</strong><span>Overflow large-format, die-cut, and specialty work with clear file handoff and nationwide ship-to addresses.</span></li>
-  <li><strong>Recurring commercial accounts</strong><span>Branded materials on a schedule, with one shop coordinating reorders and multi-product runs.</span></li>
-  <li><strong>Multi-location distribution</strong><span>Ship store-by-store or office-by-office from Hicksville. Saved artwork and branded portals are available for qualified accounts after onboarding.</span></li>
+  <li data-reveal="rise"><strong>Wholesale print production</strong><span>Marketing materials, publications, signage, and custom graphics for businesses that need a reliable production source.</span></li>
+  <li data-reveal="rise"><strong>Print partners and agencies</strong><span>Overflow large-format, die-cut, and specialty work with clear file handoff and nationwide ship-to addresses.</span></li>
+  <li data-reveal="rise"><strong>Recurring commercial accounts</strong><span>Branded materials on a schedule, with one shop coordinating reorders and multi-product runs.</span></li>
+  <li data-reveal="rise"><strong>Multi-location distribution</strong><span>Ship store-by-store or office-by-office from Hicksville. Saved artwork and branded portals are available for qualified accounts after onboarding.</span></li>
 </ol>
-<h2>What onboarding covers</h2>
+<h2 data-reveal="line">What onboarding covers</h2>
 <ul class="steps">
-  <li><strong>Account pricing</strong><span>Quoted for volume, mix, and frequency — not a public discount code.</span></li>
-  <li><strong>Sample kit</strong><span>Stocks and finishes before the first large run. <a href="/samples.html">Request samples</a>.</span></li>
-  <li><strong>Service targets</strong><span>Production windows, proof path, and shipping rules on the <a href="/operations.html">operations page</a>.</span></li>
-  <li><strong>Escalation contacts</strong><span>${SHOP.phoneDisplay} and ${EMAIL} for live jobs.</span></li>
+  <li data-reveal="rise"><strong>Account pricing</strong><span>Quoted for volume, mix, and frequency — not a public discount code.</span></li>
+  <li data-reveal="rise"><strong>Sample kit</strong><span>Stocks and finishes before the first large run. <a href="/samples.html">Request samples</a>.</span></li>
+  <li data-reveal="rise"><strong>Service targets</strong><span>Production windows, proof path, and shipping rules on the <a href="/operations.html">operations page</a>.</span></li>
+  <li data-reveal="rise"><strong>Escalation contacts</strong><span>${SHOP.phoneDisplay} and ${EMAIL} for live jobs.</span></li>
 </ul>
-<h2>Request a business account</h2>
+<h2 data-reveal="line">Request a business account</h2>
 <form id="wholesale-form" class="checkout">
   <label><span>Company</span><input name="company" autocomplete="organization" required></label>
   <label><span>Your name</span><input name="name" autocomplete="name" required></label>
@@ -4601,7 +4728,7 @@ write(
 
 function categoryCard(item) {
   const haystack = `${item.name} ${item.text}`.toLowerCase()
-  return `<a class="store-card" href="${item.href}" data-search="${esc(haystack)}">
+  return `<a class="store-card" data-reveal="rise" href="${item.href}" data-search="${esc(haystack)}">
         <span class="shot">${item.shot}</span>
         <span class="info">
           <strong>${esc(item.name)}</strong>

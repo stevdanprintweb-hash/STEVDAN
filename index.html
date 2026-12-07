@@ -21,6 +21,14 @@
   <meta name="twitter:image:alt" content="Stevdan Graphics">
   <meta property="og:locale" content="en_US">
   <meta name="theme-color" content="#121614">
+  <script>
+    (function () {
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        document.documentElement.classList.toggle('has-motion', !reduce)
+      } catch (e) {}
+    })()
+  </script>
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,15 +42,23 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="promise">New York press · Ships nationwide · Free ground at $75 · <a href="tel:+16467968947">(646) 796-8947</a></div>
+<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+<div class="promise" role="region" aria-label="Store promises">
+  <div class="promise-viewport">
+    <div class="promise-track"><ul class="promise-seq"><li>Printed in New York</li><li>Ships nationwide</li><li>Free ground shipping at $75</li><li>Live pricing on every product</li><li>Artwork checked before press</li><li><a href="tel:+16467968947">(646) 796-8947</a></li><li>Hicksville press · U.S. delivery</li></ul><ul class="promise-seq" aria-hidden="true"><li>Printed in New York</li><li>Ships nationwide</li><li>Free ground shipping at $75</li><li>Live pricing on every product</li><li>Artwork checked before press</li><li><a href="tel:+16467968947">(646) 796-8947</a></li><li>Hicksville press · U.S. delivery</li></ul></div>
+  </div>
+</div>
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16" r="1.45" fill="#0f3f3c"/><path d="M16 2.2v5.15M16 24.65v5.15M2.2 16h5.15M24.65 16h5.15" stroke="currentColor" stroke-width="1.25"/></svg><span class="logo-name">Stevdan <em>Graphics</em><small>Printed in New York · Shipped nationwide</small></span></a>
     <nav id="site-nav" aria-label="Shop"><a class="nav-shop" href="/shop.html">Shop</a><div class="mega">
-    <button type="button" data-mega aria-expanded="false" aria-controls="product-menu">Products</button>
+    <button type="button" data-mega aria-expanded="false" aria-controls="product-menu" aria-haspopup="true">Products</button>
     <div id="product-menu" class="mega-panel" hidden>
-      <div><strong>Business essentials</strong><a href="/business-cards.html">Business cards</a><a href="/digital/letterheads.html">Letterhead</a><a href="/digital/envelopes.html">Envelopes</a></div><div><strong>Marketing</strong><a href="/flyers.html">Flyers</a><a href="/digital/brochures.html">Brochures</a><a href="/postcards.html">Postcards</a><a href="/digital/catalogues.html">Booklets</a></div><div><strong>Signs and displays</strong><a href="/banners.html">Banners</a><a href="/posters.html">Posters</a></div><div><strong>Stickers and labels</strong><a href="/stickers.html">Stickers</a><a href="/digital/sticker-paper.html">Paper labels</a><a href="/digital/sticker-roll.html">Roll labels</a><a href="/digital/sticker-uv-dtf.html">DTF transfers</a></div>
-      <div><strong>Paths</strong><a href="/shop.html">Shop the full catalog</a><a href="/kits/">Starter kits</a><a href="/compare/">Comparisons</a><a href="/cases/">Work examples</a><a href="/industries.html">By industry</a></div>
+      <div><strong style="--i:0">Business essentials</strong><a href="/business-cards.html" data-thumb="/images/digital/business-cards.webp" style="--i:1">Business cards</a><a href="/digital/letterheads.html" data-thumb="/images/digital/letterheads.webp" style="--i:2">Letterhead</a><a href="/digital/envelopes.html" data-thumb="/images/digital/envelopes.webp" style="--i:3">Envelopes</a></div><div><strong style="--i:4">Marketing</strong><a href="/flyers.html" data-thumb="/images/digital/flyers.webp" style="--i:5">Flyers</a><a href="/digital/brochures.html" data-thumb="/images/digital/brochures.webp" style="--i:6">Brochures</a><a href="/postcards.html" data-thumb="/images/digital/gallery/thank-you-1.webp" style="--i:7">Postcards</a><a href="/digital/catalogues.html" data-thumb="/images/digital/catalogues.webp" style="--i:8">Booklets</a></div><div><strong style="--i:9">Signs and displays</strong><a href="/banners.html" data-thumb="/images/digital/door-hanger.webp" style="--i:10">Banners</a><a href="/posters.html" data-thumb="/images/digital/tent-card.webp" style="--i:11">Posters</a></div><div><strong style="--i:12">Stickers and labels</strong><a href="/stickers.html" data-thumb="/images/digital/sticker-diecut.webp" style="--i:13">Stickers</a><a href="/digital/sticker-paper.html" data-thumb="/images/digital/sticker-paper.webp" style="--i:14">Paper labels</a><a href="/digital/sticker-roll.html" data-thumb="/images/digital/sticker-roll.webp" style="--i:15">Roll labels</a><a href="/digital/sticker-uv-dtf.html" data-thumb="/images/digital/sticker-uv-dtf.webp" style="--i:16">DTF transfers</a></div><div><strong style="--i:17">Paths</strong><a href="/shop.html" data-thumb="/images/digital/business-cards.webp" style="--i:18">Shop the full catalog</a><a href="/kits/" data-thumb="/images/digital/brochures.webp" style="--i:19">Starter kits</a><a href="/compare/" data-thumb="/images/digital/flyers.webp" style="--i:20">Comparisons</a><a href="/cases/" data-thumb="/images/digital/folders.webp" style="--i:21">Work examples</a><a href="/industries.html" data-thumb="/images/digital/menus.webp" style="--i:22">By industry</a></div>
+      <aside class="mega-preview" aria-hidden="true">
+        <img src="/images/digital/business-cards.webp" alt="" data-mega-shot>
+        <p data-mega-caption>Business cards</p>
+      </aside>
     </div>
   </div><a href="/how-it-works.html">How it works</a><a href="/samples.html">Samples</a><a href="/wholesale.html">Business</a><a href="/call.html">Support</a></nav>
     <form class="find" action="/shop.html" role="search" data-product-search>
@@ -99,9 +115,12 @@
   </div>
 </dialog>
 <main id="main">
-<section class="desire-hero home-giant" aria-label="Stevdan Graphics" data-cms-home>
+<div class="site-boot" data-site-boot aria-hidden="true"><span data-boot-fill></span></div>
+<section class="desire-hero home-giant" aria-label="Stevdan Graphics" data-cms-home data-hero-depth>
   <div class="desire-media" aria-hidden="true">
-    <img class="desire-bg" data-cms="hero.image" src="/images/digital/business-cards.webp" alt="">
+    <img class="desire-bg" data-cms="hero.image" data-parallax-layer="1" src="/images/digital/business-cards.webp" alt="">
+    <span class="desire-haze" data-parallax-layer="0.4"></span>
+    <span class="desire-sweep" aria-hidden="true"></span>
   </div>
   <div class="desire-shell">
     <div class="desire-copy">
@@ -109,30 +128,30 @@
       <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
       <p class="lede" data-cms="hero.lede">Cards, flyers, banners, and stickers with live pricing. Free ground shipping at $75.</p>
       <div class="actions">
-        <a class="button buy" data-cms="hero.cta" href="/shop.html">Shop now</a>
-        <a class="button ghost" data-cms="hero.secondary" href="/cart.html">View cart</a>
+        <a class="button buy" data-cms="hero.cta" data-magnetic href="/shop.html">Shop now</a>
+        <a class="button ghost" data-cms="hero.secondary" data-magnetic href="/cart.html">View cart</a>
       </div>
     </div>
   </div>
 </section>
 <section class="home-assure" aria-label="Why shop Stevdan">
   <div class="wrap home-assure-grid">
-    <p><strong>Live pricing</strong><span>See the print total update as you choose size, stock, quantity, and speed.</span></p>
-    <p><strong>Free shipping at $75</strong><span>Ground shipping is $8.95 — free when the print total reaches $75.</span></p>
-    <p><strong>Upload and checkout</strong><span>PDF, PNG, or JPG on every product page. Add to cart and order online.</span></p>
-    <p><strong>Free artwork check</strong><span>We review size, bleed, and cut paths before press.</span></p>
+    <p data-reveal="rise"><strong>Live pricing</strong><span>See the print total update as you choose size, stock, quantity, and speed.</span></p>
+    <p data-reveal="rise"><strong>Free shipping at $75</strong><span>Ground shipping is $8.95 — free when the print total reaches $75.</span></p>
+    <p data-reveal="rise"><strong>Upload and checkout</strong><span>PDF, PNG, or JPG on every product page. Add to cart and order online.</span></p>
+    <p data-reveal="rise"><strong>Free artwork check</strong><span>We review size, bleed, and cut paths before press.</span></p>
   </div>
 </section>
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
-  <div class="home-section-head">
+  <div class="home-section-head" data-reveal="rise">
     <div>
       <p class="kicker" data-cms="catalog.kicker">Shop bestsellers</p>
       <h2 id="shop-heading" data-cms="catalog.heading">Products ready to order online</h2>
-      <p class="home-catalog-lede" data-cms="catalog.lede">Configure, upload, and check out with live pricing — built like a modern print store.</p>
+      <p class="home-catalog-lede" data-cms="catalog.lede">Drag the rail, pick a product, upload your file, and check out with live pricing.</p>
     </div>
-    <a class="button buy" href="/shop.html">Shop all products</a>
+    <a class="button buy" data-magnetic href="/shop.html">Shop all products</a>
   </div>
-  <nav class="home-commerce-cats" aria-label="Shop by category">
+  <nav class="home-commerce-cats" aria-label="Shop by category" data-reveal="rise">
     <a href="/c/cards.html">Cards</a>
     <a href="/c/marketing.html">Marketing</a>
     <a href="/c/signs.html">Signs</a>
@@ -140,61 +159,98 @@
     <a href="/c/stationery.html">Stationery</a>
     <a href="/shop.html">All products</a>
   </nav>
-  <div class="shop-cards home-product-grid"><a class="shop-card" href="/business-cards.html" data-product-slug="business-cards">
-      <img src="/images/digital/business-cards.webp" alt="Business cards printed by Stevdan Graphics" loading="lazy">
-      <strong>Business cards</strong>
-      <span>Matte, gloss, thick stock, and spot UV.</span>
-      <em class="ready">Shop now · live pricing</em>
+  <div class="drag-rail" data-drag-rail data-reveal="rise">
+    <div class="drag-rail-bar">
+      <p class="drag-rail-hint">Drag to shop bestsellers</p>
+      <span class="drag-rail-meter" aria-hidden="true"><span data-rail-meter></span></span>
+      <div class="drag-rail-nav">
+        <button class="rail-btn" type="button" data-rail-prev aria-label="Scroll products backward">←</button>
+        <button class="rail-btn" type="button" data-rail-next aria-label="Scroll products forward">→</button>
+      </div>
+    </div>
+    <div class="drag-rail-track shop-cards home-product-grid" tabindex="0" aria-label="Drag to shop bestsellers"><a class="shop-card" href="/business-cards.html" data-product-slug="business-cards">
+      <span class="shot"><img src="/images/digital/business-cards.webp" alt="Business cards printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>Business cards</strong>
+        <span class="card-blurb">Matte, gloss, thick stock, and spot UV.</span>
+        <em class="card-price">From $21.00</em>
+        <em class="ready">Start order</em>
+      </span>
     </a><a class="shop-card" href="/flyers.html" data-product-slug="flyers">
-      <img src="/images/digital/flyers.webp" alt="Flyers printed by Stevdan Graphics" loading="lazy">
-      <strong>Flyers</strong>
-      <span>Offers, handouts, and short-run promotions.</span>
-      <em class="ready">Shop now · live pricing</em>
+      <span class="shot"><img src="/images/digital/flyers.webp" alt="Flyers printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>Flyers</strong>
+        <span class="card-blurb">Offers, handouts, and short-run promotions.</span>
+        <em class="card-price">From $31.16</em>
+        <em class="ready">Start order</em>
+      </span>
     </a><a class="shop-card" href="/digital/brochures.html">
-      <img src="/images/digital/brochures.webp" alt="Brochures printed by Stevdan Graphics" loading="lazy">
-      <strong>Brochures</strong>
-      <span>Folded service pieces for a product line.</span>
-      <em class="ready">Request a quote</em>
+      <span class="shot"><img src="/images/digital/brochures.webp" alt="Brochures printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>Brochures</strong>
+        <span class="card-blurb">Folded service pieces for a product line.</span>
+        <em class="card-price">From $78.00</em>
+        <em class="ready">Request a quote</em>
+      </span>
     </a><a class="shop-card" href="/banners.html" data-product-slug="banners">
-      <img src="/images/digital/door-hanger.webp" alt="Signs and banners printed by Stevdan Graphics" loading="lazy">
-      <strong>Signs and banners</strong>
-      <span>Vinyl banners with hem and grommets.</span>
-      <em class="ready">Shop now · live pricing</em>
+      <span class="shot"><img src="/images/digital/door-hanger.webp" alt="Signs and banners printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>Signs and banners</strong>
+        <span class="card-blurb">Vinyl banners with hem and grommets.</span>
+        <em class="card-price">From $22.00</em>
+        <em class="ready">Start order</em>
+      </span>
     </a><a class="shop-card" href="/stickers.html" data-product-slug="stickers">
-      <img src="/images/digital/sticker-diecut.webp" alt="Stickers and labels printed by Stevdan Graphics" loading="lazy">
-      <strong>Stickers and labels</strong>
-      <span>Die-cut, clear, foil, and roll labels.</span>
-      <em class="ready">Shop now · live pricing</em>
+      <span class="shot"><img src="/images/digital/sticker-diecut.webp" alt="Stickers and labels printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>Stickers and labels</strong>
+        <span class="card-blurb">Die-cut, clear, foil, and roll labels.</span>
+        <em class="card-price">From $22.00</em>
+        <em class="ready">Start order</em>
+      </span>
     </a><a class="shop-card" href="/postcards.html" data-product-slug="postcards">
-      <img src="/images/digital/gallery/thank-you-1.webp" alt="Postcards printed by Stevdan Graphics" loading="lazy">
-      <strong>Postcards</strong>
-      <span>4 × 6 and 5 × 7 campaign cards.</span>
-      <em class="ready">Shop now · live pricing</em>
+      <span class="shot"><img src="/images/digital/gallery/thank-you-1.webp" alt="Postcards printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>Postcards</strong>
+        <span class="card-blurb">4 × 6 and 5 × 7 campaign cards.</span>
+        <em class="card-price">From $29.00</em>
+        <em class="ready">Start order</em>
+      </span>
     </a><a class="shop-card" href="/flyers.html" data-product-slug="flyers">
-      <img src="/images/digital/menus.webp" alt="Menus printed by Stevdan Graphics" loading="lazy">
-      <strong>Menus</strong>
-      <span>Restaurant and cafe menus for the table or counter.</span>
-      <em class="ready">Shop now · live pricing</em>
+      <span class="shot"><img src="/images/digital/menus.webp" alt="Menus printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>Menus</strong>
+        <span class="card-blurb">Restaurant and cafe menus for the table or counter.</span>
+        <em class="card-price">From $31.16</em>
+        <em class="ready">Start order</em>
+      </span>
     </a><a class="shop-card" href="/packaging.html" data-product-slug="packaging">
-      <img src="/images/digital/folders.webp" alt="Packaging inserts printed by Stevdan Graphics" loading="lazy">
-      <strong>Packaging inserts</strong>
-      <span>Mailers, sleeves, and branded insert pieces.</span>
-      <em class="ready">Request a quote</em>
+      <span class="shot"><img src="/images/digital/folders.webp" alt="Packaging inserts printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>Packaging inserts</strong>
+        <span class="card-blurb">Mailers, sleeves, and branded insert pieces.</span>
+        <em class="card-price">From $70.40</em>
+        <em class="ready">Request a quote</em>
+      </span>
     </a><a class="shop-card" href="/kits/">
-      <img src="/images/digital/brochures.webp" alt="Multi-location print kits printed by Stevdan Graphics" loading="lazy">
-      <strong>Multi-location print kits</strong>
-      <span>Starter kits for restaurants, real estate, and campaigns.</span>
-      <em class="ready">Build a kit</em>
+      <span class="shot"><img src="/images/digital/brochures.webp" alt="Multi-location print kits printed by Stevdan Graphics" loading="lazy"></span>
+      <span class="card-copy">
+        <strong>Multi-location print kits</strong>
+        <span class="card-blurb">Starter kits for restaurants, real estate, and campaigns.</span>
+        
+        <em class="ready">Build a kit</em>
+      </span>
     </a></div>
+  </div>
 </section>
 <section class="home-flow" aria-labelledby="flow-heading">
   <div class="wrap">
-    <p class="kicker">How it works</p>
-    <h2 id="flow-heading">Three steps to press</h2>
+    <p class="kicker" data-reveal="rise">How it works</p>
+    <h2 id="flow-heading" data-reveal="line">Three steps to press</h2>
     <ol class="home-flow-steps">
-      <li><strong>Choose the product</strong><span>Cards, flyers, brochures, signs, stickers, postcards, menus, or kits.</span></li>
-      <li><strong>Configure and upload</strong><span>Set custom size, paper, quantity, and turnaround. Upload a file or design in the browser.</span></li>
-      <li><strong>Proof and ship</strong><span>Automatic file review, free PDF proof when held, then ship nationwide or pick up in Hicksville.</span></li>
+      <li data-reveal="rise"><strong>Choose the product</strong><span>Cards, flyers, brochures, signs, stickers, postcards, menus, or kits.</span></li>
+      <li data-reveal="rise"><strong>Configure and upload</strong><span>Set custom size, paper, quantity, and turnaround. Upload a file or design in the browser.</span></li>
+      <li data-reveal="rise"><strong>Proof and ship</strong><span>Automatic file review, free PDF proof when held, then ship nationwide or pick up in Hicksville.</span></li>
     </ol>
     <div class="actions">
       <a class="button buy" href="/shop.html">Shop products</a>
@@ -215,25 +271,25 @@
     <a class="home-trust-score" href="/reviews.html"><strong>4.9</strong><span>Google rating from 7 reviews</span></a>
     <a class="button ghost" href="https://www.google.com/maps/search/?api=1&query=Stevdan+Graphics%2C+Inc.+459+S+Broadway+Hicksville+NY+11801" rel="noopener">Open Google listing</a>
   </div>
-  <div class="kit-grid"><a class="kit-card" href="/cases/cards-and-stationery.html">
+  <div class="kit-grid"><a class="kit-card" data-reveal="rise" href="/cases/cards-and-stationery.html">
       <img src="/images/digital/business-cards.webp" alt="Business cards and stationery" loading="lazy">
       <p class="kicker">Facility example</p>
       <strong>Business cards and stationery</strong>
       <span>Card stock, letterhead, and matching envelopes from the digital press.</span>
       <em>View example</em>
-    </a><a class="kit-card" href="/cases/menus-and-flyers.html">
+    </a><a class="kit-card" data-reveal="rise" href="/cases/menus-and-flyers.html">
       <img src="/images/digital/menus.webp" alt="Menus and flyer sets" loading="lazy">
       <p class="kicker">Facility example</p>
       <strong>Menus and flyer sets</strong>
       <span>Table menus, specials flyers, and tent cards for hospitality.</span>
       <em>View example</em>
-    </a><a class="kit-card" href="/cases/labels-and-packaging.html">
+    </a><a class="kit-card" data-reveal="rise" href="/cases/labels-and-packaging.html">
       <img src="/images/digital/sticker-diecut.webp" alt="Labels and packaging pieces" loading="lazy">
       <p class="kicker">Facility example</p>
       <strong>Labels and packaging pieces</strong>
       <span>Kiss-cut labels, folders, and branded inserts that travel with a product.</span>
       <em>View example</em>
-    </a><a class="kit-card" href="/cases/signage-and-large-format.html">
+    </a><a class="kit-card" data-reveal="rise" href="/cases/signage-and-large-format.html">
       <img src="/images/digital/door-hanger.webp" alt="Signage and large format" loading="lazy">
       <p class="kicker">Facility example</p>
       <strong>Signage and large format</strong>
