@@ -784,6 +784,13 @@ function orgSchema() {
     },
     description:
       'Stevdan Graphics is a nationwide online print store based in Hicksville, New York. Order business cards, flyers, banners, stickers, and more on stevdanprints.com for U.S. shipping, or call (646) 796-8947.',
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: SHOP.googleRating,
+      reviewCount: String(SHOP.googleReviewCount),
+      bestRating: '5',
+      worstRating: '1',
+    },
   }
 }
 
@@ -1130,8 +1137,13 @@ function nationwideProductSection(product) {
 }
 
 function digitalBlurb(item) {
-  let description = `Stevdan Graphics prints ${item.name.toLowerCase()}. ${item.text} Send your artwork. We ship nationwide in the United States.`
-  if (description.length < 120) description = `${description} Tell us the size and quantity with the file.`
+  if (item.description && item.description.length >= 120 && item.description.length <= 160) {
+    return item.description
+  }
+  let description = `Order ${item.name.toLowerCase()} online with live pricing. Free ground shipping at $75. Upload your file and ship nationwide from Hicksville, NY.`
+  if (description.length < 120) {
+    description = `Stevdan Graphics prints ${item.name.toLowerCase()}. ${item.text} Upload your file. Free ground shipping at $75 nationwide.`
+  }
   if (description.length > 160) description = `${description.slice(0, 157).replace(/\s+\S*$/, '')}.`
   return description
 }
@@ -1367,9 +1379,9 @@ function homePage() {
   const faqs = homeFaqs()
   return shell(
     {
-      title: 'Stevdan Graphics | Business Printing Shipped Nationwide',
+      title: 'Stevdan Graphics | Online Print Store Nationwide',
       description:
-        'Stevdan Graphics is a nationwide online print store in Hicksville, NY. Call (646) 796-8947 or order cards, flyers, banners, and stickers for U.S. shipping.',
+        'Stevdan Graphics online print store: business cards, flyers, banners, stickers. Live prices, free ship at $75, U.S. shipping from Hicksville, NY.',
       path: '/',
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
     },
@@ -1380,8 +1392,8 @@ function homePage() {
   <div class="desire-shell">
     <div class="desire-copy">
       <p class="brand-lockup" data-cms="hero.brand">Stevdan Graphics</p>
-      <h1 data-cms="hero.headline">Stevdan Graphics printing for campaigns that have to land.</h1>
-      <p class="lede" data-cms="hero.lede">Nationwide online print store. Call (646) 796-8947 or order online from Hicksville, New York — shipped across the United States.</p>
+      <h1 data-cms="hero.headline">Stevdan Graphics — online print store for work that has to land.</h1>
+      <p class="lede" data-cms="hero.lede">Live pricing on cards, flyers, banners, and stickers. Call (646) 796-8947 or order online from Hicksville, New York — free ground shipping at $75.</p>
       <div class="actions">
         <a class="button buy" data-cms="hero.cta" href="/shop.html">Start a print job</a>
         <a class="button ghost" data-cms="hero.secondary" href="/call.html">Call Stevdan Graphics</a>
@@ -1630,10 +1642,17 @@ function productPage(product) {
     )
     .join('')}</div>`
     : ''
+  const pricedDescription = (() => {
+    const from = `From $${money(low)}. `
+    if (product.description.includes('From $')) return product.description
+    const next = `${from}${product.description}`
+    if (next.length >= 120 && next.length <= 160) return next
+    return product.description
+  })()
   return shell(
     {
       title: product.title,
-      description: product.description,
+      description: pricedDescription,
       path,
       robots: noindexRootProducts.has(product.slug) ? 'noindex, follow' : 'index, follow',
       schemas: [crumb.schema, offer, faqSchema(product.faqs)],
@@ -2213,18 +2232,44 @@ ${faqHtml([
   }),
 )
 
+function shopCatalogSchema() {
+  const items = [
+    ...products.filter((product) => allowedRootProducts.has(product.slug)).map((product) => ({
+      name: product.name,
+      path: `/${product.slug}.html`,
+    })),
+    ...digitalItems()
+      .filter((item) => !['business-cards', 'flyers'].includes(item.slug))
+      .map((item) => ({ name: item.name, path: `/digital/${item.slug}.html` })),
+    { name: scarfProduct.name, path: '/scarves.html' },
+  ]
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${SITE}/shop.html#catalog`,
+    name: 'Stevdan Graphics nationwide print catalog',
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `${SITE}${item.path}`,
+      name: item.name,
+    })),
+  }
+}
+
 write(
   'shop.html',
   simplePage({
-    title: 'Nationwide Print Store | Stevdan Graphics',
+    title: 'Online Print Store — Live Prices | Stevdan',
     description:
-      'Shop the Stevdan Graphics nationwide print store for business cards, flyers, brochures, stickers, posters, banners, and stationery with U.S. shipping.',
+      'Shop Stevdan Graphics online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.',
     path: '/shop.html',
     h1: 'Nationwide print store',
     kicker: 'Online store · United States',
-    schemas: [orgSchema(), storeSchema()],
+    schemas: [orgSchema(), storeSchema(), shopCatalogSchema()],
     body: `<div class="storefront-hero">
-  <p class="lede">Stevdan Graphics is a nationwide online print store: live pricing, file upload, and shipping to any U.S. address from Hicksville, New York.</p>
+  <p class="lede">Stevdan Graphics is a nationwide online print store: live pricing, file upload, and free ground shipping at $75 to any U.S. address from Hicksville, New York.</p>
   <div class="storefront-actions">
     <a class="button buy" href="#by-product">Browse products</a>
     <a class="button ghost" href="/nationwide-print-store.html">Store fact sheet</a>
@@ -2600,14 +2645,25 @@ ${SHOP.phoneDisplay}</textarea></label>
   <li><strong>Leads</strong><span>Sample requests, wholesale forms, and first orders from organic landing pages.</span></li>
   <li><strong>Citations</strong><span>Number of listings still mismatched vs NAP above.</span></li>
 </ul>
-<h2 id="gsc">7. Current Search Console baseline (Dec 2026)</h2>
-<p>Last 3 months on stevdanprints.com: <strong>5 clicks</strong>, <strong>645 impressions</strong>, <strong>0.8% CTR</strong>, average position <strong>49.7</strong>. Impressions spiked only in the most recent weeks — the site is starting to get discovered, not yet chosen.</p>
+<h2 id="gsc">7. Current Search Console baseline (Dec 7, 2026)</h2>
+<p>Last 3 months on stevdanprints.com: <strong>6 clicks</strong>, <strong>992 impressions</strong>, <strong>0.6% CTR</strong>, average position <strong>50.7</strong>. Almost all impressions arrived in the last ~10 days — Google is discovering the site; it is not yet ranking or converting.</p>
 <ol class="steps">
   <li><strong>Open Queries</strong><span>Sort by impressions. Fix titles and descriptions for high-impression / low-CTR terms first.</span></li>
   <li><strong>Open Pages</strong><span>Find which URLs get impressions. Strengthen those pages; do not create hundreds of new ones yet.</span></li>
   <li><strong>Brand vs non-brand</strong><span>If most queries are branded, push GBP, reviews, and citations. If product queries appear at position 40–60, improve those product pages and earn links.</span></li>
   <li><strong>Near-term targets</strong><span>Raise CTR above 2% on top impression queries, move average position under 30 on core product terms, and grow review count in parallel.</span></li>
 </ol>
+<h2 id="ranking">7b. Ranking boost playbook (from this GSC snapshot)</h2>
+<p>Position ~50 with sub-1% CTR means two jobs: win the click when shown, then earn links/reviews so Google trusts the page enough to move it up.</p>
+<ol class="steps">
+  <li><strong>CTR titles on money pages</strong><span>Product titles now lead with the product + “Online / Live Prices,” and metas lead with free shipping at $75. Re-check Queries weekly; rewrite only pages with impressions and &lt;2% CTR.</span></li>
+  <li><strong>Do not add thin pages</strong><span>992 impressions is still discovery. More city/blog pages will not fix position 50. Push equity to <a href="/shop.html">shop</a>, <a href="/business-cards.html">business cards</a>, <a href="/flyers.html">flyers</a>, <a href="/banners.html">banners</a>, <a href="/stickers.html">stickers</a>.</span></li>
+  <li><strong>Index + Shopping</strong><span>In GSC: confirm Sitemap is “Success,” fix any “Crawled – currently not indexed,” and open Shopping → Product snippets / Merchant opportunities after the feed is fetching.</span></li>
+  <li><strong>Reviews to 50+</strong><span>From ${esc(String(SHOP.googleReviewCount))} reviews toward 50–100. Review velocity moves local and brand queries faster than another education article.</span></li>
+  <li><strong>One external mention per week</strong><span>Chamber, supplier, partner, or customer LinkedIn post naming Stevdan Graphics + stevdanprints.com with the canonical NAP.</span></li>
+  <li><strong>Measure in 14 days</strong><span>Same GSC window: CTR on top 10 impression queries, clicks on product URLs, and average position on those queries — not sitewide vanity averages alone.</span></li>
+</ol>
+<p><a class="button buy" href="/shop.html">Open store</a> <a class="button ghost" href="/business-cards.html">Business cards</a> <a class="button ghost" href="/seo-ops.html#reviews">Review ask</a></p>
 <h2 id="brand">8. Brand name SEO — get found when people search “Stevdan”</h2>
 <p>Organic product pages alone will not fix brand-name search. Google needs one clear entity: the same name, phone, website, and address everywhere.</p>
 <ol class="steps">
@@ -4670,7 +4726,7 @@ const categoryRecords = menuCategories.map((category) => {
 })
 
 const indexable = [
-  ['/shop.html', 'Nationwide Print Store | Stevdan Graphics', 'Shop the Stevdan Graphics nationwide print store for business cards, flyers, brochures, stickers, posters, banners, and stationery with U.S. shipping.'],
+  ['/shop.html', 'Online Print Store — Live Prices | Stevdan', 'Shop Stevdan Graphics online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.'],
   ['/nationwide-printing.html', 'Nationwide Online Print Store | Stevdan Graphics', 'Stevdan Graphics is a nationwide online print store. Order cards, flyers, banners, and stickers on stevdanprints.com with U.S. shipping from Hicksville, NY.'],
   ['/nationwide-print-store.html', 'Nationwide Print Store Fact Sheet | Stevdan Graphics', 'Citeable fact sheet for Stevdan Graphics as a nationwide online print store: products, shipping, phone, Hicksville facility, and order links.'],
   ['/markets/index.html', 'U.S. Print Market Pages | Stevdan Graphics', 'Browse major U.S. market pages for nationwide commercial printing from Stevdan Graphics. Every market ships from Hicksville, New York.'],
@@ -4678,7 +4734,7 @@ const indexable = [
   ['/digital-print.html', 'Marketing Materials and Stationery | Stevdan Graphics', 'Stevdan Graphics prints marketing materials, labels, stickers, brochures, booklets, and business stationery. Send the artwork. We ship nationwide.'],
   ...digitalRecords,
   ...categoryRecords,
-  ['/', 'Stevdan Graphics | Business Printing Shipped Nationwide', 'Stevdan Graphics is a nationwide online print store in Hicksville, NY. Call (646) 796-8947 or order cards, flyers, banners, and stickers for U.S. shipping.'],
+  ['/', 'Stevdan Graphics | Online Print Store Nationwide', 'Stevdan Graphics online print store: business cards, flyers, banners, stickers. Live prices, free ship at $75, U.S. shipping from Hicksville, NY.'],
   ['/stevdan-graphics-printing.html', 'Stevdan Graphics Printing | Call the Hicksville Print Shop', 'Find Stevdan Graphics printing online. Official site stevdanprints.com, phone (646) 796-8947, Hicksville NY facility, and nationwide commercial print orders.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Graphics', 'Get design help before a file goes on press. Stevdan Graphics checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Graphics', 'Request paper, vinyl, and finish samples from Stevdan Graphics before a large nationwide run. Compare stocks, then order online.'],

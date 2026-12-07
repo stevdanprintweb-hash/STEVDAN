@@ -335,9 +335,9 @@ export const scarfProduct = {
   slug: 'scarves',
   name: 'Scarves',
   h1: 'Custom head, neck, and twill scarves',
-  title: 'Custom Scarf Printing | Stevdan Graphics',
+  title: 'Custom Scarves Online — Live Prices | Stevdan',
   description:
-    'Order custom printed head, neck, and twill scarves online. Choose fabric and size, upload artwork, then ship nationwide from Hicksville.',
+    'Order custom scarves online with live pricing. Head, neck, and twill sizes. Free ground shipping at $75. Upload art or pick up in Hicksville, NY.',
   blurb: 'Head, neck, and twill scarves printed with your artwork.',
   color: '#9d174d',
   sizes: [
@@ -381,8 +381,19 @@ export function digitalProducts() {
         slug,
         name: item.name,
         h1: `${item.name} printing, shipped nationwide`,
-        title: `${item.name} Printing | Stevdan Graphics`,
-        description: `Order custom ${item.name.toLowerCase()} online. ${item.text} Upload your file and ship nationwide.`,
+        title: (() => {
+          const full = `${item.name} Printing Online | Stevdan`
+          if (full.length <= 60) return full
+          const mid = `${item.name} Online | Stevdan Graphics`
+          if (mid.length <= 60) return mid
+          return `${item.name} | Stevdan Graphics`.slice(0, 60)
+        })(),
+        description: (() => {
+          const primary = `Order ${item.name.toLowerCase()} online with live pricing. Free ground shipping at $75. Upload your file and ship nationwide from Hicksville, NY.`
+          if (primary.length >= 120 && primary.length <= 160) return primary
+          const fallback = `Order custom ${item.name.toLowerCase()} online with live pricing. Free ship at $75. Upload your file — nationwide from Hicksville, NY.`
+          return fallback.length > 160 ? fallback.slice(0, 157) + '...' : fallback
+        })(),
         blurb: item.text,
         color: item.color || '#1d4e89',
         category: group.category,

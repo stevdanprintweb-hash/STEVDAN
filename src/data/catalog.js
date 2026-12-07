@@ -22,9 +22,9 @@ export const products = [
     slug: 'business-cards',
     name: 'Business cards',
     h1: 'Business card printing, shipped nationwide',
-    title: 'Business Card Printing | Stevdan Graphics',
+    title: 'Business Cards Online — Live Prices | Stevdan',
     description:
-      'Order custom business card printing online. Choose matte, gloss, thick, or spot UV cards, upload your file, and ship or pick up in Hicksville.',
+      'Order business cards online with live pricing. Free ground shipping at $75. Upload PDF, PNG, or JPG — or pick up in Hicksville, NY.',
     blurb: '3.5 × 2 in cards with a design on the page or your own file.',
     color: '#1d4e89',
     sizes: [
@@ -59,9 +59,9 @@ export const products = [
     slug: 'postcards',
     name: 'Postcards',
     h1: 'Postcard printing, shipped nationwide',
-    title: 'Postcard Printing | Stevdan Graphics',
+    title: 'Postcard Printing Online | Stevdan Graphics',
     description:
-      'Order custom postcard printing online in 4 × 6 or 5 × 7 sizes. Upload your file or start with a layout, then ship nationwide or pick up locally.',
+      'Order postcards online with live pricing in 4×6 or 5×7. Free ground shipping at $75. Upload your file or pick up in Hicksville, NY.',
     blurb: '4 × 6 and 5 × 7 postcards, including a size that can qualify for USPS card postage.',
     color: '#c4310c',
     sizes: [
@@ -95,9 +95,9 @@ export const products = [
     slug: 'die-cut-postcards',
     name: 'Die-cut postcards',
     h1: 'Die-cut postcard printing, shipped nationwide',
-    title: 'Die-Cut Postcard Printing | Stevdan Graphics',
+    title: 'Die-Cut Postcards Online | Stevdan Graphics',
     description:
-      'Order die-cut postcard printing with a custom shape. Upload a file with a cut path or start from a layout, then ship nationwide or pick up locally.',
+      'Order die-cut postcards online with live pricing. Upload a cut-path file, get free ground shipping at $75, or pick up in Hicksville, NY.',
     blurb: 'A custom outline. Put the cut on its own path named Cut.',
     color: '#9d2458',
     sizes: [
@@ -130,9 +130,9 @@ export const products = [
     slug: 'flyers',
     name: 'Flyers',
     h1: 'Flyer printing, shipped nationwide',
-    title: 'Flyer Printing | Stevdan Graphics',
+    title: 'Flyer Printing Online — Live Prices | Stevdan',
     description:
-      'Order custom flyer printing online in half-letter or letter size. Upload your file or start from a layout, then ship nationwide or pick up locally.',
+      'Order flyers online with live pricing in half-letter or letter size. Free ground shipping at $75. Upload your file or pick up in Hicksville.',
     blurb: 'Half-letter and letter flyers for an event, a menu, or a sale.',
     color: '#0f6e56',
     sizes: [
@@ -166,9 +166,9 @@ export const products = [
     slug: 'posters',
     name: 'Posters',
     h1: 'Poster printing, shipped nationwide',
-    title: 'Poster Printing | Stevdan Graphics',
+    title: 'Poster Printing Online — Live Prices | Stevdan',
     description:
-      'Order custom poster printing in 18 × 24 or 24 × 36 sizes. Upload a large file or start from a layout, then ship nationwide or pick up locally.',
+      'Order posters online with live pricing in 18×24 or 24×36. Free ground shipping at $75. Upload a large file or pick up in Hicksville, NY.',
     blurb: '18 × 24 and 24 × 36 in posters, priced by size and quantity.',
     color: '#8a6408',
     sizes: [
@@ -201,9 +201,9 @@ export const products = [
     slug: 'stickers',
     name: 'Stickers',
     h1: 'Sticker printing, shipped nationwide',
-    title: 'Sticker Printing | Stevdan Graphics',
+    title: 'Custom Stickers Online — Live Prices | Stevdan',
     description:
-      'Order custom sticker printing online on white or clear vinyl. Upload artwork for kiss-cut stickers, then ship nationwide or pick up in Hicksville.',
+      'Order custom stickers online with live pricing on white or clear vinyl. Free ground shipping at $75. Upload art or pick up in Hicksville, NY.',
     blurb: 'Kiss-cut stickers at 2 × 2 or 3 × 3 in.',
     color: '#0c7c86',
     sizes: [
@@ -237,9 +237,9 @@ export const products = [
     slug: 'banners',
     name: 'Banners',
     h1: 'Banner printing, shipped nationwide',
-    title: 'Vinyl Banner Printing | Stevdan Graphics',
+    title: 'Vinyl Banners Online — Live Prices | Stevdan',
     description:
-      'Order vinyl banner printing in 2 × 4 or 3 × 6 sizes with hems and grommets. Upload your file, then ship nationwide or pick up in Hicksville.',
+      'Order vinyl banners online with live pricing. Hem and grommets included. Free ground shipping at $75, or pick up in Hicksville, NY.',
     blurb: '2 × 4 ft and 3 × 6 ft vinyl banners with hems and grommets.',
     color: '#3f4d22',
     sizes: [
@@ -272,9 +272,9 @@ export const products = [
     slug: 'stationery',
     name: 'Stationery',
     h1: 'Stationery printing, shipped nationwide',
-    title: 'Letterhead Printing | Stevdan Graphics',
+    title: 'Letterhead Printing Online | Stevdan Graphics',
     description:
-      'Order custom letterhead printing online on business writing paper. Upload your file or start from a layout, then ship nationwide or pick up locally.',
+      'Order letterhead online with live pricing on business writing paper. Free ground shipping at $75. Upload your file or pick up in Hicksville, NY.',
     blurb: 'Letterhead on 8.5 × 11 in, with a layout or your file.',
     color: '#5c4a3a',
     sizes: [
@@ -306,9 +306,9 @@ export const products = [
     slug: 'window-graphics',
     name: 'Window graphics',
     h1: 'Window graphics, shipped nationwide',
-    title: 'Window Graphic Printing | Stevdan Graphics',
+    title: 'Window Graphics Online | Stevdan Graphics',
     description:
-      'Order custom window graphic printing for storefront glass. Upload artwork for clear film or white vinyl, then ship nationwide or pick up locally.',
+      'Order window graphics online with live pricing for storefront glass. Free ground shipping at $75. Upload art or pick up in Hicksville, NY.',
     blurb: 'Storefront and window graphics, printed for the glass.',
     color: '#243b8f',
     sizes: [
@@ -342,9 +342,9 @@ export const products = [
     slug: 'packaging',
     name: 'Packaging',
     h1: 'Custom packaging, shipped nationwide',
-    title: 'Custom Packaging Printing | Stevdan Graphics',
+    title: 'Custom Packaging Online | Stevdan Graphics',
     description:
-      'Order custom packaging printing for mailers, sleeves, and branded boxes. Upload a dieline or measurements, then ship nationwide or pick up locally.',
+      'Order custom packaging online with live pricing for mailers and sleeves. Free ground shipping at $75. Upload a dieline or pick up in Hicksville.',
     blurb: 'Custom packaging and corporate marketing pieces.',
     color: '#6b3f1f',
     sizes: [
