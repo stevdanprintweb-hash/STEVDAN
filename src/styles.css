@@ -2647,13 +2647,13 @@ html.has-motion [data-reveal="line"].is-in > .line-rise {
   transform: translateY(0);
 }
 
-body { overflow-x: clip; }
+html, body { overflow-x: clip; }
 .drag-rail {
   display: grid;
   gap: 0.75rem;
-  width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding-inline: max(1.2rem, calc((100vw - 1240px) / 2));
+  margin-right: calc(50% - 50vw);
+  padding-inline: max(1.2rem, calc((100% - 1240px) / 2));
 }
 .drag-rail-bar {
   display: flex;
