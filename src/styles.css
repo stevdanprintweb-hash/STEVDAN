@@ -1178,6 +1178,35 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   margin-bottom: 1.1rem;
 }
 .home-catalog .shop-card img { height: 240px; }
+.home-commerce-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 1.1rem;
+}
+.home-commerce-cats a {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.home-commerce-cats a:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+  background: var(--lavender);
+}
+.home-product-grid .shop-card .ready {
+  color: #1a5c2e;
+  background: #e7f5ea;
+  border-radius: 6px;
+  padding: 0.22rem 0.5rem;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
 .home-flow {
   background:
     linear-gradient(180deg, #17131f 0%, #100e16 100%);

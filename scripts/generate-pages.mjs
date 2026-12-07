@@ -1392,33 +1392,41 @@ function homePage() {
   <div class="desire-shell">
     <div class="desire-copy">
       <p class="brand-lockup" data-cms="hero.brand">Stevdan Graphics</p>
-      <h1 data-cms="hero.headline">Stevdan Graphics — online print store for work that has to land.</h1>
-      <p class="lede" data-cms="hero.lede">Live pricing on cards, flyers, banners, and stickers. Call (646) 796-8947 or order online from Hicksville, New York — free ground shipping at $75.</p>
+      <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
+      <p class="lede" data-cms="hero.lede">Order business cards, flyers, banners, and stickers with instant pricing. Free ground shipping at $75. Call (646) 796-8947 anytime.</p>
       <div class="actions">
-        <a class="button buy" data-cms="hero.cta" href="/shop.html">Start a print job</a>
-        <a class="button ghost" data-cms="hero.secondary" href="/call.html">Call Stevdan Graphics</a>
+        <a class="button buy" data-cms="hero.cta" href="/shop.html">Shop now</a>
+        <a class="button ghost" data-cms="hero.secondary" href="/cart.html">View cart</a>
       </div>
     </div>
   </div>
 </section>
-<section class="home-assure" aria-label="Why order with Stevdan">
+<section class="home-assure" aria-label="Why shop Stevdan">
   <div class="wrap home-assure-grid">
-    <p><strong>Free artwork check</strong><span>Every file is reviewed for size, bleed, and cut paths before press.</span></p>
-    <p><strong>Live pricing</strong><span>See the print price update as you set size, stock, quantity, and speed.</span></p>
-    <p><strong>Custom size + browser design</strong><span>Enter custom dimensions or build a simple layout online.</span></p>
-    <p><strong>Free PDF proof</strong><span>Hold the job, review the proof, then approve before press.</span></p>
+    <p><strong>Live pricing</strong><span>See the print total update as you choose size, stock, quantity, and speed.</span></p>
+    <p><strong>Free shipping at $75</strong><span>Ground shipping is $8.95 — free when the print total reaches $75.</span></p>
+    <p><strong>Upload and checkout</strong><span>PDF, PNG, or JPG on every product page. Add to cart and order online.</span></p>
+    <p><strong>Free artwork check</strong><span>We review size, bleed, and cut paths before press.</span></p>
   </div>
 </section>
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
   <div class="home-section-head">
     <div>
-      <p class="kicker" data-cms="catalog.kicker">Reorder-ready products</p>
-      <h2 id="shop-heading" data-cms="catalog.heading">What businesses print again and again</h2>
-      <p class="home-catalog-lede" data-cms="catalog.lede">A focused commercial catalog — not a gift mall. Start with the products teams reorder.</p>
+      <p class="kicker" data-cms="catalog.kicker">Shop bestsellers</p>
+      <h2 id="shop-heading" data-cms="catalog.heading">Products ready to order online</h2>
+      <p class="home-catalog-lede" data-cms="catalog.lede">Pick a product, set options, upload your file, and check out — the same flow as a modern print e-commerce store.</p>
     </div>
-    <a class="button ghost" href="/shop.html">Browse the store</a>
+    <a class="button buy" href="/shop.html">Shop all products</a>
   </div>
-  <div class="shop-cards home-product-grid">${homeFocusProducts.map(shopTile).join('')}</div>
+  <nav class="home-commerce-cats" aria-label="Shop by category">
+    <a href="/c/cards.html">Cards</a>
+    <a href="/c/marketing.html">Marketing</a>
+    <a href="/c/signs.html">Signs</a>
+    <a href="/c/stickers.html">Stickers</a>
+    <a href="/c/stationery.html">Stationery</a>
+    <a href="/shop.html">All products</a>
+  </nav>
+  <div class="shop-cards home-product-grid">${homeFocusProducts.map((item) => shopTile({ ...item, ready: item.ready === 'Priced online' ? 'Shop now · live pricing' : item.ready })).join('')}</div>
 </section>
 <section class="home-flow" aria-labelledby="flow-heading">
   <div class="wrap">
@@ -1430,8 +1438,8 @@ function homePage() {
       <li><strong>Proof and ship</strong><span>Automatic file review, free PDF proof when held, then ship nationwide or pick up in Hicksville.</span></li>
     </ol>
     <div class="actions">
-      <a class="button buy" href="/shop.html">Start a print job</a>
-      <a class="button ghost" href="/how-it-works.html">Full order guide</a>
+      <a class="button buy" href="/shop.html">Shop products</a>
+      <a class="button ghost" href="/how-it-works.html">How ordering works</a>
     </div>
   </div>
 </section>
