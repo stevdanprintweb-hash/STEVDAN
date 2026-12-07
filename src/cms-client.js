@@ -54,10 +54,15 @@ function applyProductCard(product) {
     card.hidden = false
     card.style.display = ''
     const strong = card.querySelector('strong')
-    const blurb = card.querySelector('.info > span:not(.ready-badge):not(.price-note):not(.buy), .shop-card > span')
-    const img = card.querySelector('img')
+    // Never target `.shot` — writing blurb text there wipes the product image.
+    const blurb = card.querySelector(
+      '.card-blurb, .card-copy .card-blurb, .info > span:not(.ready-badge):not(.price-note):not(.buy)',
+    )
+    const img = card.querySelector('.shot img, img')
     if (strong && product.name) strong.textContent = product.name
-    if (blurb && product.blurb) blurb.textContent = product.blurb
+    if (blurb && product.blurb && !blurb.querySelector('img') && !blurb.classList.contains('shot')) {
+      blurb.textContent = product.blurb
+    }
     if (img && product.imageUrl) img.src = product.imageUrl
   })
 }

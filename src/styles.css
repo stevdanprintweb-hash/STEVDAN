@@ -1595,7 +1595,11 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
 .shop-card img, .kit-card img { width: 100%; height: 230px; object-fit: cover; background: #eef1f0; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 .shop-card:hover img, .kit-card:hover img { transform: scale(1.045); }
 .shop-card strong, .kit-card strong { padding: 0.85rem 0.95rem 0; font-family: var(--sans); font-weight: 650; font-size: 1.05rem; letter-spacing: -0.02em; }
-.shop-card span, .kit-card span { padding: 0.25rem 0.95rem 0.85rem; color: var(--muted); }
+.shop-card > span:not(.shot):not(.card-copy),
+.shop-card .card-blurb,
+.kit-card > span { padding: 0.25rem 0.95rem 0.85rem; color: var(--muted); }
+.shop-card > .shot { padding: 0; color: inherit; min-height: 180px; background: #eef1f0; }
+.shop-card > .shot img { display: block; width: 100%; height: 230px; object-fit: cover; }
 .shop-card .ready, .kit-card em { font-style: normal; margin: 0 0.95rem 1rem; justify-self: start; background: transparent; color: var(--press); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.66rem; border-radius: 0; padding: 0; }
 .kit-card .kicker { margin: 0; padding: 0.75rem 0.9rem 0; }
 .kit-card em { margin-top: 0; }
@@ -2624,12 +2628,14 @@ html.has-motion [data-reveal="line"] {
   opacity: 1;
   transform: none;
   overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  padding-top: 0.12em;
+  margin-top: -0.12em;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
 }
 html.has-motion [data-reveal="line"] > .line-rise {
   display: block;
-  transform: translateY(108%);
+  transform: translateY(130%);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(var(--reveal-i, 0) * 60ms);
 }
@@ -2641,13 +2647,13 @@ html.has-motion [data-reveal="line"].is-in > .line-rise {
   transform: translateY(0);
 }
 
-body { overflow-x: clip; }
+html, body { overflow-x: clip; }
 .drag-rail {
   display: grid;
   gap: 0.75rem;
-  width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding-inline: max(1.2rem, calc((100vw - 1240px) / 2));
+  margin-right: calc(50% - 50vw);
+  padding-inline: max(1.2rem, calc((100% - 1240px) / 2));
 }
 .drag-rail-bar {
   display: flex;
@@ -2722,8 +2728,10 @@ body { overflow-x: clip; }
   display: grid;
   gap: 0.22rem;
   padding: 0.9rem 1rem 1.05rem;
+  color: var(--ink);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.shop-card > .card-copy .card-blurb { color: var(--muted); }
 .shop-card > .card-copy strong,
 .shop-card > .card-copy .card-blurb,
 .shop-card > .card-copy .card-price,
@@ -2896,7 +2904,8 @@ body { overflow-x: clip; }
   .promise-track { width: auto; flex-wrap: wrap; justify-content: center; }
   html { scroll-behavior: auto; }
   [data-reveal],
-  html.has-motion [data-reveal] {
+  html.has-motion [data-reveal],
+  html.has-motion [data-reveal="line"] > .line-rise {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
