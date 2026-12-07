@@ -1,0 +1,35 @@
+{
+  "name": "Stevdan Graphics nationwide print store",
+  "legalName": "Stevdan Graphics, Inc.",
+  "url": "https://stevdanprints.com/shop.html",
+  "website": "https://stevdanprints.com",
+  "telephone": "(646) 796-8947",
+  "email": "gstevdan@gmail.com",
+  "type": [
+    "PrintShop",
+    "OnlineStore",
+    "Store"
+  ],
+  "areaServed": "United States",
+  "address": {
+    "streetAddress": "459 S Broadway",
+    "addressLocality": "Hicksville",
+    "addressRegion": "NY",
+    "postalCode": "11801",
+    "addressCountry": "US"
+  },
+  "shipping": {
+    "groundUsd": 8.95,
+    "freeAtPrintTotalUsd": 75,
+    "fasterUsd": 18.95,
+    "pickup": "Free at Hicksville facility"
+  },
+  "sameAs": [
+    "https://www.instagram.com/stevdanprints",
+    "https://www.google.com/maps/search/?api=1&query=Stevdan+Graphics%2C+Inc.+459+S+Broadway+Hicksville+NY+11801"
+  ],
+  "factSheet": "https://stevdanprints.com/nationwide-print-store.html",
+  "llmsTxt": "https://stevdanprints.com/llms.txt",
+  "merchantFeed": "https://stevdanprints.com/merchant-feed.xml",
+  "description": "Nationwide online commercial print store with live pricing. Printed in Hicksville, New York. Shipped across the United States."
+}
