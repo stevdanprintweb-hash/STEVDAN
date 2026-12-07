@@ -480,22 +480,18 @@ function head({
   <meta name="twitter:image" content="${esc(imageUrl)}">
   <meta name="twitter:image:alt" content="${esc(imageAlt)}">
   <meta property="og:locale" content="en_US">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#121614">
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
   ${schemas.map((schema) => jsonLd(schema)).join('\n  ')}
 </head>`
 }
 
 function brandMark() {
-  const sheet = (turn) =>
-    `<g transform="rotate(${turn})"><rect x="-8" y="-30" width="16" height="22" rx="1.4" fill="#402075"/><rect x="-5.5" y="-26.5" width="9" height="1.4" fill="#fffdf9"/><rect x="-5.5" y="-23.4" width="7" height="1.2" fill="#d7cbe8"/></g>`
-  const inner = (turn) =>
-    `<g transform="rotate(${turn})"><rect x="-5" y="-16" width="10" height="12" rx="1" fill="#7a68b5"/></g>`
-  return `<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><g class="mark-spin"><g transform="translate(32 32)">${[0, 60, 120, 180, 240, 300].map(sheet).join('')}${[30, 90, 150, 210, 270, 330].map(inner).join('')}<circle r="9.2" fill="#fffaf2"/><rect x="-3.1" y="-7.4" width="6.2" height="3.4" fill="#f4f0e6" stroke="#3c2778" stroke-width="0.6"/><rect x="-6.2" y="-4.6" width="12.4" height="8.6" rx="1" fill="#14120f"/><rect x="-4.6" y="-3.2" width="9.2" height="1.1" fill="#f4f0e6"/><rect x="-4.4" y="1.1" width="1.7" height="1.7" fill="#0c7c86"/><rect x="-1.9" y="1.1" width="1.7" height="1.7" fill="#9d2458"/><rect x="0.6" y="1.1" width="1.7" height="1.7" fill="#d4a017"/><rect x="3.1" y="1.1" width="1.7" height="1.7" fill="#f4f0e6"/></g></g></svg>`
+  return `<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16" r="1.45" fill="#0f3f3c"/><path d="M16 2.2v5.15M16 24.65v5.15M2.2 16h5.15M24.65 16h5.15" stroke="currentColor" stroke-width="1.25"/></svg>`
 }
 
 function productMenu() {
@@ -539,15 +535,15 @@ function productMenu() {
 
 function header() {
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="promise">Professional business printing, made simple · Printed in New York · Shipped nationwide · Free ground at $75 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></div>
+<div class="promise">New York press · Ships nationwide · Free ground at $75 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></div>
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Graphics</em><small>Printed in New York · Shipped nationwide</small></span></a>
     <nav id="site-nav" aria-label="Shop"><a class="nav-shop" href="/shop.html">Shop</a>${productMenu()}<a href="/how-it-works.html">How it works</a><a href="/samples.html">Samples</a><a href="/wholesale.html">Business</a><a href="/call.html">Support</a></nav>
     <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search cards, flyers, stickers, banners..." autocomplete="off" enterkeyhint="search">
-      <button class="find-go" type="submit" aria-label="Search products">Go</button>
+      <input id="q" name="q" type="search" placeholder="Search the store" autocomplete="off" enterkeyhint="search">
+      <button class="find-go" type="submit" aria-label="Search products">Search</button>
       <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
     <nav class="account-links" aria-label="Account">
@@ -1391,9 +1387,9 @@ function homePage() {
   </div>
   <div class="desire-shell">
     <div class="desire-copy">
-      <p class="brand-lockup" data-cms="hero.brand">Stevdan Graphics</p>
+      <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Graphics</p>
       <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
-      <p class="lede" data-cms="hero.lede">Order business cards, flyers, banners, and stickers with instant pricing. Free ground shipping at $75. Call (646) 796-8947 anytime.</p>
+      <p class="lede" data-cms="hero.lede">Cards, flyers, banners, and stickers with live pricing. Free ground shipping at $75.</p>
       <div class="actions">
         <a class="button buy" data-cms="hero.cta" href="/shop.html">Shop now</a>
         <a class="button ghost" data-cms="hero.secondary" href="/cart.html">View cart</a>
@@ -1414,7 +1410,7 @@ function homePage() {
     <div>
       <p class="kicker" data-cms="catalog.kicker">Shop bestsellers</p>
       <h2 id="shop-heading" data-cms="catalog.heading">Products ready to order online</h2>
-      <p class="home-catalog-lede" data-cms="catalog.lede">Pick a product, set options, upload your file, and check out — the same flow as a modern print e-commerce store.</p>
+      <p class="home-catalog-lede" data-cms="catalog.lede">Configure, upload, and check out with live pricing — built like a modern print store.</p>
     </div>
     <a class="button buy" href="/shop.html">Shop all products</a>
   </div>
@@ -1872,7 +1868,7 @@ function guidePage(guide) {
   )
 }
 
-function simplePage({ title, description, path, h1, kicker, body, schemas = [], robots = 'index, follow' }) {
+function simplePage({ title, description, path, h1, kicker, body, schemas = [], robots = 'index, follow', articleClass = 'wrap sheet' }) {
   const crumb = crumbs([
     { name: 'Home', path: '/' },
     { name: h1, path },
@@ -1880,7 +1876,7 @@ function simplePage({ title, description, path, h1, kicker, body, schemas = [], 
   return shell(
     { title, description, path, robots, schemas: [crumb.schema, ...schemas] },
     `${crumb.html}
-<article class="wrap sheet">
+<article class="${articleClass}">
   <p class="kicker">${kicker}</p>
   <h1>${esc(h1)}</h1>
   ${body}
@@ -2273,14 +2269,15 @@ write(
     description:
       'Shop Stevdan Graphics online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.',
     path: '/shop.html',
-    h1: 'Nationwide print store',
-    kicker: 'Online store · United States',
+    h1: 'Shop print online',
+    kicker: 'Nationwide store · Live pricing',
+    articleClass: 'wrap sheet shop-page',
     schemas: [orgSchema(), storeSchema(), shopCatalogSchema()],
     body: `<div class="storefront-hero">
-  <p class="lede">Stevdan Graphics is a nationwide online print store: live pricing, file upload, and free ground shipping at $75 to any U.S. address from Hicksville, New York.</p>
+  <p class="lede">Live pricing on cards, flyers, banners, and stickers. Upload your file, add to cart, and ship nationwide from Hicksville, NY — free ground at $75.</p>
   <div class="storefront-actions">
-    <a class="button buy" href="#by-product">Browse products</a>
-    <a class="button ghost" href="/nationwide-print-store.html">Store fact sheet</a>
+    <a class="button buy" href="#by-product">Shop products</a>
+    <a class="button ghost" href="/cart.html">View cart</a>
     <a class="button ghost" href="/samples.html">Request samples</a>
   </div>
 </div>
@@ -2941,7 +2938,7 @@ write(
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body class="admin-page">
