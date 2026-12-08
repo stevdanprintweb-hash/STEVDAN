@@ -4,7 +4,7 @@ export const nyPlaces = [
   {
     slug: 'hicksville',
     seoIndex: true,
-    title: 'Printing Facility in Hicksville, NY | Stevdan Graphics',
+    title: 'Printing Facility in Hicksville, NY | Stevdan Prints',
     description:
       'Our printing facility in Hicksville, NY is at 459 S Broadway. Pick up business cards, banners, signs, and other commercial print orders when ready.',
     h1: 'The Hicksville printing facility',
@@ -20,7 +20,7 @@ export const nyPlaces = [
   {
     slug: 'nassau-county',
     seoIndex: true,
-    title: 'Commercial Printing in Nassau County | Stevdan Graphics',
+    title: 'Commercial Printing in Nassau County | Stevdan Prints',
     description:
       'Commercial printing in Nassau County from our Hicksville facility. Garden City, Mineola, Hempstead, and Levittown can pick up locally or have jobs shipped.',
     h1: 'Printing for Nassau County',
@@ -36,7 +36,7 @@ export const nyPlaces = [
   {
     slug: 'suffolk-county',
     seoIndex: true,
-    title: 'Commercial Printing in Suffolk County | Stevdan Graphics',
+    title: 'Commercial Printing in Suffolk County | Stevdan Prints',
     description:
       'Commercial printing in Suffolk County ships from our Hicksville facility. Order banners, cards, menus, and signs for delivery across Long Island.',
     h1: 'Printing for Suffolk County',
@@ -52,7 +52,7 @@ export const nyPlaces = [
   {
     slug: 'queens',
     seoIndex: true,
-    title: 'Commercial Printing for Queens, NY | Stevdan Graphics',
+    title: 'Commercial Printing for Queens, NY | Stevdan Prints',
     description:
       'Commercial printing for Queens, NY from our Hicksville facility. Order cards, menus, posters, and window graphics for shipping or optional pickup.',
     h1: 'Printing for Queens',
@@ -68,7 +68,7 @@ export const nyPlaces = [
   {
     slug: 'brooklyn',
     seoIndex: true,
-    title: 'Commercial Printing for Brooklyn, NY | Stevdan Graphics',
+    title: 'Commercial Printing for Brooklyn, NY | Stevdan Prints',
     description:
       'Commercial printing for Brooklyn, NY from Hicksville. Order cards, menus, banners, and window graphics with ground shipping or facility pickup.',
     h1: 'Printing for Brooklyn',
@@ -84,7 +84,7 @@ export const nyPlaces = [
   {
     slug: 'manhattan',
     seoIndex: true,
-    title: 'Commercial Printing for Manhattan, NY | Stevdan Graphics',
+    title: 'Commercial Printing for Manhattan, NY | Stevdan Prints',
     description:
       'Commercial printing for Manhattan, NY from Hicksville. Order business cards, menus, banners, and window film for shipping or pickup on Long Island.',
     h1: 'Printing for Manhattan',
@@ -100,7 +100,7 @@ export const nyPlaces = [
   {
     slug: 'bronx',
     seoIndex: false,
-    title: 'Bronx Printing from Hicksville | Stevdan Graphics',
+    title: 'Bronx Printing from Hicksville | Stevdan Prints',
     description:
       'Bronx print jobs are printed in Hicksville and shipped to the Bronx. There is no Bronx facility. Ground shipping is $8.95 and free at $75.',
     h1: 'Printing for the Bronx',
@@ -116,7 +116,7 @@ export const nyPlaces = [
   {
     slug: 'staten-island',
     seoIndex: false,
-    title: 'Staten Island Printing | Stevdan Graphics',
+    title: 'Staten Island Printing | Stevdan Prints',
     description:
       'Staten Island print jobs ship from Hicksville. The ferry is not a delivery route. There is no Staten Island facility. Ground shipping is $8.95.',
     h1: 'Printing for Staten Island',
@@ -132,7 +132,7 @@ export const nyPlaces = [
   {
     slug: 'hudson-valley',
     seoIndex: false,
-    title: 'Hudson Valley Printing | Stevdan Graphics',
+    title: 'Hudson Valley Printing | Stevdan Prints',
     description:
       'Hudson Valley print orders ship from Hicksville. Westchester, Rockland, and Poughkeepsie do not have a Stevdan facility. Ground shipping is $8.95.',
     h1: 'Printing for the Hudson Valley',
@@ -148,7 +148,7 @@ export const nyPlaces = [
   {
     slug: 'albany',
     seoIndex: false,
-    title: 'Albany Printing from Hicksville | Stevdan Graphics',
+    title: 'Albany Printing from Hicksville | Stevdan Prints',
     description:
       'Albany and Capital Region print jobs ship from Hicksville on Long Island. There is no Albany plant. Ground shipping is $8.95 and free at $75.',
     h1: 'Printing for Albany',
@@ -164,7 +164,7 @@ export const nyPlaces = [
   {
     slug: 'syracuse',
     seoIndex: false,
-    title: 'Syracuse Printing from Hicksville | Stevdan Graphics',
+    title: 'Syracuse Printing from Hicksville | Stevdan Prints',
     description:
       'Syracuse and Central New York print jobs ship from Hicksville. There is no Syracuse plant. Ground shipping is $8.95 and free at $75.',
     h1: 'Printing for Syracuse',
@@ -180,7 +180,7 @@ export const nyPlaces = [
   {
     slug: 'rochester',
     seoIndex: false,
-    title: 'Rochester Printing from Hicksville | Stevdan Graphics',
+    title: 'Rochester Printing from Hicksville | Stevdan Prints',
     description:
       'Rochester and Finger Lakes print jobs ship from Hicksville on Long Island. There is no Rochester facility. Ground shipping is $8.95 and free at $75.',
     h1: 'Printing for Rochester',
@@ -196,7 +196,7 @@ export const nyPlaces = [
   {
     slug: 'buffalo',
     seoIndex: false,
-    title: 'Buffalo Printing from Hicksville | Stevdan Graphics',
+    title: 'Buffalo Printing from Hicksville | Stevdan Prints',
     description:
       'Buffalo and Western New York print jobs ship from Hicksville. There is no Buffalo plant. Ground shipping is $8.95 and free at a $75 print total.',
     h1: 'Printing for Buffalo',
@@ -212,7 +212,7 @@ export const nyPlaces = [
   {
     slug: 'southern-tier',
     seoIndex: false,
-    title: 'Southern Tier Printing | Stevdan Graphics',
+    title: 'Southern Tier Printing | Stevdan Prints',
     description:
       'Binghamton and Elmira print jobs ship from Hicksville. There is no Southern Tier facility. Ground shipping is $8.95 and free when the print total is $75.',
     h1: 'Printing for the Southern Tier',
@@ -228,7 +228,7 @@ export const nyPlaces = [
   {
     slug: 'north-country',
     seoIndex: false,
-    title: 'North Country Printing | Stevdan Graphics',
+    title: 'North Country Printing | Stevdan Prints',
     description:
       'Plattsburgh and Watertown print jobs ship from Hicksville. There is no North Country facility. Ground shipping is $8.95 and free at a $75 print total.',
     h1: 'Printing for the North Country',

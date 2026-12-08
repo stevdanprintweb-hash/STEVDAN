@@ -358,7 +358,7 @@ export const scarfProduct = {
     ['Shipping', 'Nationwide in the United States'],
   ],
   copy: [
-    'Stevdan Graphics prints scarves for fashion labels, boutiques, events, and companies. Choose a head scarf, neck scarf, or twill scarf, then pick fabric and quantity.',
+    'Stevdan Prints prints scarves for fashion labels, boutiques, events, and companies. Choose a head scarf, neck scarf, or twill scarf, then pick fabric and quantity.',
     'Upload your logo, pattern, or artwork. The facility confirms placement before printing.',
   ],
   faqs: [
@@ -384,9 +384,9 @@ export function digitalProducts() {
         title: (() => {
           const full = `${item.name} Printing Online | Stevdan`
           if (full.length <= 60) return full
-          const mid = `${item.name} Online | Stevdan Graphics`
+          const mid = `${item.name} Online | Stevdan Prints`
           if (mid.length <= 60) return mid
-          return `${item.name} | Stevdan Graphics`.slice(0, 60)
+          return `${item.name} | Stevdan Prints`.slice(0, 60)
         })(),
         description: (() => {
           const primary = `Order ${item.name.toLowerCase()} online with live pricing. Free ground shipping at $75. Upload your file and ship nationwide from Hicksville, NY.`

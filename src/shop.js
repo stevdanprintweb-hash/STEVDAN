@@ -953,15 +953,15 @@ function paymentCopy(method, payment = 'cod') {
   }
   if (method === 'pickup') {
     return {
-      label: 'Cash at pickup. Pay when you collect the order.',
+      label: 'Cash at pickup — convenient if you prefer not to pay online.',
       due: 'Due at pickup',
-      ticket: 'Pay this amount in cash when you pick up the order. Prefer card when Stripe is connected on the host.',
+      ticket: 'Pay this amount in cash when you pick up the order. Card checkout is available when Stripe is connected.',
     }
   }
   return {
-    label: 'Cash on delivery. Pay when the order arrives.',
+    label: 'Cash on delivery — pay when the order arrives if you prefer.',
     due: 'Due on delivery',
-    ticket: 'Pay this amount in cash when the order is delivered. Prefer card when Stripe is connected on the host.',
+    ticket: 'Pay this amount in cash when the order is delivered. Card checkout is available when Stripe is connected.',
   }
 }
 
@@ -982,7 +982,7 @@ if (cartRoot) {
     cartRoot.innerHTML = `${items.map((item) => lineMarkup(item, { removable: true })).join('')}
       <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
       <p class="price">Print ${money(total)} + shipping ${money(shipping)} = ${money(total + shipping)}</p>
-      <p>Pay by card at checkout when Stripe is connected, or pay cash on delivery / at pickup.</p>
+      <p>Pay by card at checkout when Stripe is connected. Cash on delivery or pickup stays available as a convenience.</p>
       <div class="actions">
         <a class="button" href="/checkout.html">Checkout</a>
         <a class="button ghost" href="/shop.html">Keep shopping</a>
@@ -1386,7 +1386,7 @@ document.querySelector('#review-ask-form')?.addEventListener('submit', (event) =
   const form = event.currentTarget
   const data = new FormData(form)
   const customerEmail = String(data.get('email') || '').trim()
-  const subject = `Thanks for printing with Stevdan Graphics — quick review?`
+  const subject = `Thanks for printing with Stevdan Prints — quick review?`
   const body = String(data.get('note') || '').trim()
   window.location.href = `mailto:${encodeURIComponent(customerEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 })

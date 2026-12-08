@@ -30,7 +30,7 @@ export function welcomeHtml(name) {
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff9f0;border-radius:20px;overflow:hidden;">
         <tr><td style="background:#15131d;padding:26px 32px;">
-          <p style="margin:0;font-family:Georgia,serif;font-size:26px;color:#fff9f0;">Stevdan <span style="color:#c4b5fd;">Graphics</span></p>
+          <p style="margin:0;font-family:Georgia,serif;font-size:26px;color:#fff9f0;">Stevdan <span style="color:#c4b5fd;">Prints</span></p>
         </td></tr>
         <tr><td style="padding:8px 8px 0;background:#5426a3;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
@@ -53,7 +53,7 @@ export function welcomeHtml(name) {
           Cards, brochures, signs, labels, and packaging. Ground shipping is free at $75. A proof is available before the run.
         </td></tr>
         <tr><td style="background:#15131d;padding:18px 32px;font-family:Arial,sans-serif;font-size:12px;color:#d9d0e8;">
-          Stevdan Graphics · Ships nationwide · (646) 796-8947
+          Stevdan Prints · Ships nationwide · (646) 796-8947
         </td></tr>
       </table>
     </td></tr>
@@ -70,14 +70,14 @@ export async function welcomeResult(body, ip = '') {
   if (limited(`${ip}:${email}`)) return { status: 429, sent: false, reason: 'A welcome email was already sent to that address.' }
   const key = process.env.RESEND_API_KEY
   if (!key) return { status: 503, sent: false, reason: 'Welcome email is not connected on this server yet.' }
-  const from = process.env.RESEND_FROM || 'Stevdan Graphics <hello@stevdanprints.com>'
+  const from = process.env.RESEND_FROM || 'Stevdan Prints <hello@stevdanprints.com>'
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from,
       to: [email],
-      subject: 'Welcome to Stevdan Graphics',
+      subject: 'Welcome to Stevdan Prints',
       html: welcomeHtml(name),
     }),
   })

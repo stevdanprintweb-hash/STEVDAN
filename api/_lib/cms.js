@@ -43,7 +43,7 @@ export function catalogDefaults() {
 export async function readSiteCms() {
   const saved = (await storeGet('cms:site')) || {}
   return {
-    heroBrand: saved.heroBrand || 'Stevdan Graphics',
+    heroBrand: saved.heroBrand || 'Stevdan Prints',
     heroHeadline: saved.heroHeadline || 'Print your next campaign with confidence.',
     heroLede:
       saved.heroLede || 'Professional business printing, made simple. Printed in New York. Shipped nationwide.',
