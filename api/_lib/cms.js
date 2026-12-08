@@ -40,22 +40,51 @@ export function catalogDefaults() {
   }))
 }
 
+const SITE_DEFAULTS = {
+  heroBrand: 'Stevdan\nPrints',
+  heroHeadline: 'Shop print online. Live prices. Ships nationwide.',
+  heroLede: 'Most orders ship in 1–3 business days. Rush options available.',
+  heroImage: '/images/digital/business-cards.webp',
+  heroCtaLabel: 'Shop Products',
+  heroCtaHref: '/shop.html',
+  heroSecondaryLabel: 'Get Design Help',
+  heroSecondaryHref: '/design.html',
+  catalogKicker: 'Shop bestsellers',
+  catalogHeading: 'Products ready to order online',
+  catalogLede: 'Drag the rail, pick a product, upload your file, and check out with live pricing.',
+}
+
+const LEGACY_SITE_COPY = {
+  'Stevdan Graphics': SITE_DEFAULTS.heroBrand,
+  'Print your next campaign with confidence.': SITE_DEFAULTS.heroHeadline,
+  'Professional business printing, made simple. Printed in New York. Shipped nationwide.': SITE_DEFAULTS.heroLede,
+  'Start a print job': SITE_DEFAULTS.heroCtaLabel,
+  'Get business help': SITE_DEFAULTS.heroSecondaryLabel,
+  'Reorder-ready products': SITE_DEFAULTS.catalogKicker,
+  'What businesses print again and again': SITE_DEFAULTS.catalogHeading,
+  'A focused commercial catalog — not a gift mall. Start with the products teams reorder.': SITE_DEFAULTS.catalogLede,
+}
+
+function siteField(saved, key) {
+  const value = saved[key]
+  if (value == null || value === '') return SITE_DEFAULTS[key]
+  return LEGACY_SITE_COPY[value] || value
+}
+
 export async function readSiteCms() {
   const saved = (await storeGet('cms:site')) || {}
   return {
-    heroBrand: saved.heroBrand || 'Stevdan Prints',
-    heroHeadline: saved.heroHeadline || 'Print your next campaign with confidence.',
-    heroLede:
-      saved.heroLede || 'Professional business printing, made simple. Printed in New York. Shipped nationwide.',
-    heroImage: saved.heroImage || '/images/digital/business-cards.webp',
-    heroCtaLabel: saved.heroCtaLabel || 'Start a print job',
-    heroCtaHref: saved.heroCtaHref || '/shop.html',
-    heroSecondaryLabel: saved.heroSecondaryLabel || 'Get business help',
-    heroSecondaryHref: saved.heroSecondaryHref || '/wholesale.html',
-    catalogKicker: saved.catalogKicker || 'Reorder-ready products',
-    catalogHeading: saved.catalogHeading || 'What businesses print again and again',
-    catalogLede:
-      saved.catalogLede || 'A focused commercial catalog — not a gift mall. Start with the products teams reorder.',
+    heroBrand: siteField(saved, 'heroBrand'),
+    heroHeadline: siteField(saved, 'heroHeadline'),
+    heroLede: siteField(saved, 'heroLede'),
+    heroImage: siteField(saved, 'heroImage'),
+    heroCtaLabel: siteField(saved, 'heroCtaLabel'),
+    heroCtaHref: siteField(saved, 'heroCtaHref'),
+    heroSecondaryLabel: siteField(saved, 'heroSecondaryLabel'),
+    heroSecondaryHref: siteField(saved, 'heroSecondaryHref'),
+    catalogKicker: siteField(saved, 'catalogKicker'),
+    catalogHeading: siteField(saved, 'catalogHeading'),
+    catalogLede: siteField(saved, 'catalogLede'),
     updatedAt: saved.updatedAt || null,
   }
 }
