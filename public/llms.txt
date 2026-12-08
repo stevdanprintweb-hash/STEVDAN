@@ -43,16 +43,23 @@ Stevdan Graphics (legal name Stevdan Graphics, Inc.) is a commercial printer and
 - Custom scarves: https://stevdanprints.com/scarves.html
 - Full store: https://stevdanprints.com/shop.html
 
+## Guides and answers
+
+- Printing Q&A (100 pages): https://stevdanprints.com/answers/index.html
+- Print education library (125 guides): https://stevdanprints.com/education/index.html
+- Print blog index: https://stevdanprints.com/blog/index.html
+- How ordering works: https://stevdanprints.com/how-it-works.html
+- Shipping rates and free ground: https://stevdanprints.com/shipping.html
+- Proof and reprint policy: https://stevdanprints.com/policies.html
+- FAQ: https://stevdanprints.com/faq.html
+
 ## Optional
 
 - Nationwide print store fact sheet: https://stevdanprints.com/nationwide-print-store.html
 - Nationwide printing overview: https://stevdanprints.com/nationwide-printing.html
 - Brand hub: https://stevdanprints.com/stevdan-graphics-printing.html
-- Shipping: https://stevdanprints.com/shipping.html
-- How ordering works: https://stevdanprints.com/how-it-works.html
-- Proof and reprint policy: https://stevdanprints.com/policies.html
-- FAQ: https://stevdanprints.com/faq.html
-- Printing answers: https://stevdanprints.com/answers/index.html
+- Launch date (orders open Feb 1, 2027): https://stevdanprints.com/launch.html
+- Call / callback: https://stevdanprints.com/call.html
 - U.S. market pages: https://stevdanprints.com/markets/index.html
 - Merchant product feed (XML): https://stevdanprints.com/merchant-feed.xml
 - Merchant product feed (TSV): https://stevdanprints.com/merchant-feed.tsv

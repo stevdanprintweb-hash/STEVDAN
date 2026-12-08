@@ -1,5 +1,5 @@
 ---
-title: "Wedding Invitation Printing Guide: Paper, Foil, and Letterpress"
+title: "Wedding Invitation Printing: Paper, Foil, Letterpress"
 description: "Learn wedding invitation printing with Stevdan Printing: specs, materials, proofing, checklists, and SEO-friendly education for better print results."
 keywords:
   - "wedding invitation printing"
@@ -9,7 +9,7 @@ keywords:
 category: "wedding-events"
 categoryName: "Wedding & Events"
 image: "/images/blog/wedding-invitation-printing-guide.svg"
-imageAlt: "Wedding Invitation Printing Guide: Paper, Foil, and Letterpress — Stevdan Printing education guide"
+imageAlt: "Wedding Invitation Printing: Paper, Foil, Letterpress — Stevdan Printing education guide"
 unsplashImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
 date: "2024-08-25"
 author: "Stevdan Printing Education Team"
@@ -18,7 +18,7 @@ featured: false
 readingGoalWords: 1400
 ---
 
-# Wedding Invitation Printing Guide: Paper, Foil, and Letterpress
+# Wedding Invitation Printing: Paper, Foil, Letterpress
 
 If you are searching for practical advice on **wedding invitation printing**, you are in the right place. At Stevdan Printing, we publish education-first guides so business owners, marketers, and designers can make confident print decisions—without jargon overload or guesswork.
 
@@ -113,7 +113,7 @@ Stevdan Printing educators recommend sampling stocks whenever budget allows. A f
 
 ![Detail view related to wedding invitation printing](/images/blog/wedding-invitation-printing-guide.svg)
 
-*Stevdan Printing education cover visual for “Wedding Invitation Printing Guide: Paper, Foil, and Letterpress.”*
+*Stevdan Printing education cover visual for “Wedding Invitation Printing: Paper, Foil, Letterpress.”*
 
 ## SEO and Discoverability Notes for Content About wedding invitation printing
 

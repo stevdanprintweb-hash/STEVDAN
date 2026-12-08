@@ -90,6 +90,7 @@ export const shopCategories = [
     text: 'Restaurant and cafe menus for the table or counter.',
     image: '/images/digital/menus.webp',
     ready: 'Priced online',
+    cms: false,
   },
   {
     href: '/packaging.html',
