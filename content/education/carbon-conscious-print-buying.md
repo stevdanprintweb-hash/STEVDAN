@@ -1,5 +1,5 @@
 ---
-title: "Carbon-Conscious Print Buying for Corporate Sustainability Goals"
+title: "Carbon-Conscious Print Buying for Sustainability Goals"
 description: "Learn carbon conscious printing with Stevdan Printing: specs, materials, proofing, checklists, and SEO-friendly education for better print results."
 keywords:
   - "carbon conscious printing"
@@ -9,7 +9,7 @@ keywords:
 category: "sustainability"
 categoryName: "Sustainable Printing"
 image: "/images/blog/carbon-conscious-print-buying.svg"
-imageAlt: "Carbon-Conscious Print Buying for Corporate Sustainability Goals — Stevdan Printing education guide"
+imageAlt: "Carbon-Conscious Print Buying for Sustainability Goals — Stevdan Printing education guide"
 unsplashImage: "https://images.unsplash.com/photo-1503694978374-8b4f2a4e3d1f?auto=format&fit=crop&w=1200&q=80"
 date: "2024-10-03"
 author: "Stevdan Printing Education Team"
@@ -18,7 +18,7 @@ featured: false
 readingGoalWords: 1400
 ---
 
-# Carbon-Conscious Print Buying for Corporate Sustainability Goals
+# Carbon-Conscious Print Buying for Sustainability Goals
 
 If you are searching for practical advice on **carbon conscious printing**, you are in the right place. At Stevdan Printing, we publish education-first guides so business owners, marketers, and designers can make confident print decisions—without jargon overload or guesswork.
 
@@ -113,7 +113,7 @@ Stevdan Printing educators recommend sampling stocks whenever budget allows. A f
 
 ![Detail view related to carbon conscious printing](/images/blog/carbon-conscious-print-buying.svg)
 
-*Stevdan Printing education cover visual for “Carbon-Conscious Print Buying for Corporate Sustainability Goals.”*
+*Stevdan Printing education cover visual for “Carbon-Conscious Print Buying for Sustainability Goals.”*
 
 ## SEO and Discoverability Notes for Content About carbon conscious printing
 

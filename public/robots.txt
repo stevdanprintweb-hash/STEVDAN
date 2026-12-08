@@ -13,8 +13,9 @@ Disallow: /ops.html
 Disallow: /seo-ops.html
 
 # AI / answer-engine crawlers (same public rules as *).
-# Listed explicitly so robots.txt groups do not accidentally
-# override the private-path Disallow list above.
+# Each User-agent block repeats Disallow on purpose: crawlers
+# that match a named group ignore the * group, so private
+# paths must be listed again or they would become crawlable.
 User-agent: GPTBot
 Allow: /
 Disallow: /cart.html

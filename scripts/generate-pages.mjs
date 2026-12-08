@@ -1432,11 +1432,11 @@ function priceLabelForHref(href) {
   }
 }
 
-function shopTile({ href, name, text, image, ready, reveal = false }) {
+function shopTile({ href, name, text, image, ready, reveal = false, cms = true }) {
   const slug = String(href || '')
     .replace(/^\//, '')
     .replace(/\.html$/, '')
-  const slugAttr = slug && !slug.includes('/') ? ` data-product-slug="${esc(slug)}"` : ''
+  const slugAttr = cms && slug && !slug.includes('/') ? ` data-product-slug="${esc(slug)}"` : ''
   const revealAttr = reveal ? ' data-reveal="rise"' : ''
   const price = priceLabelForHref(href)
   const action = ready || 'Start order'
@@ -1472,6 +1472,7 @@ function homeRailCards() {
       shopTile({
         ...item,
         ready: item.ready === 'Priced online' ? 'Start order' : item.ready,
+        cms: item.cms !== false,
       }),
     )
     .join('')
@@ -3489,10 +3490,37 @@ write(
 
 const answerDir = join(root, 'answers')
 mkdirSync(answerDir, { recursive: true })
+function seoTitle(text, max = 60) {
+  const value = String(text || '').trim()
+  if (value.length <= max) return value
+  const isQuestion = /\?\s*$/.test(value)
+  const budget = max - (isQuestion ? 1 : 0)
+  let clipped = value.slice(0, budget).replace(/\s+\S*$/, '')
+  clipped = clipped.replace(/[?.,;:!…\-–—]+$/u, '').trim()
+  clipped = clipped.replace(/\b(and|or|with|for|to|of|the|a|an|vs|versus|in|on|at|by)$/i, '').trim()
+  if (clipped.length < 20) clipped = value.slice(0, budget).trim().replace(/[?.,;:!…\-–—]+$/u, '')
+  return isQuestion ? `${clipped}?` : clipped
+}
+
+function seoDescription(text, min = 120, max = 160) {
+  let description = String(text || '').trim()
+  if (description.length > max) {
+    description = `${description.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[.,;:!-]+$/, '')}.`
+  }
+  if (description.length < min) {
+    description = `${description} Order online from Stevdan Graphics — live pricing and U.S. shipping from Hicksville, NY.`
+  }
+  if (description.length > max) {
+    description = `${description.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[.,;:!-]+$/, '')}.`
+  }
+  return description
+}
+
 const answerRecords = answers.map((item, index) => {
   const [slug, question, answer, href] = item
   const path = `/answers/${slug}.html`
-  const description = answer.length > 160 ? `${answer.slice(0, 157).replace(/\s+\S*$/, '')}.` : answer
+  const title = seoTitle(question)
+  const description = seoDescription(answer)
   const related = [1, 2, 3].map((step) => answers[(index + step) % answers.length])
   const relatedHtml = related
     .map(([relSlug, relQuestion]) => `<a href="/answers/${relSlug}.html">${esc(relQuestion)}</a>`)
@@ -3506,7 +3534,7 @@ const answerRecords = answers.map((item, index) => {
     `answers/${slug}.html`,
     shell(
       {
-        title: question,
+        title,
         description,
         path,
         schemas: [
@@ -3529,7 +3557,7 @@ const answerRecords = answers.map((item, index) => {
 </article>`,
     ),
   )
-  return [path, question, description]
+  return [path, title, description]
 })
 const answerLinks = answers
   .map(([slug, question]) => `<a href="/answers/${slug}.html">${esc(question)}</a>`)
@@ -3543,7 +3571,19 @@ write(
     path: '/answers/index.html',
     h1: 'Printing questions and answers',
     kicker: 'Answers',
+    schemas: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: answers.slice(0, 40).map(([, question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      },
+    ],
     body: `<p class="lede">Each question has its own page, a direct answer, and a link to the product it belongs to. The list is here so you can browse it and so search engines can crawl every answer.</p>
+<p>Prefer long-form guides? See the <a href="/education/">print education library</a>.</p>
 <div class="text-links answers-index">${answerLinks}</div>`,
   }),
 )
@@ -4305,15 +4345,33 @@ write(
 
 write(
   'call.html',
-  shell(
+  (() => {
+    const callCrumb = crumbs([
+      { name: 'Home', path: '/' },
+      { name: 'Call Stevdan Graphics', path: '/call.html' },
+    ])
+    return shell(
     {
       title: 'Call Stevdan Graphics | (646) 796-8947 Print Shop',
       description:
         'Call Stevdan Graphics at (646) 796-8947 for printing help, or leave your number for a callback about files, rush jobs, pickup, and nationwide orders.',
       path: '/call.html',
-      schemas: [orgSchema()],
+      schemas: [
+        callCrumb.schema,
+        orgSchema(),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'Call Stevdan Graphics',
+          url: `${SITE}/call.html`,
+          description:
+            'Call Stevdan Graphics at (646) 796-8947 or request a callback for print files, rush jobs, pickup, and nationwide orders.',
+          mainEntity: { '@id': `${SITE}/#organization` },
+        },
+      ],
     },
-    `<section class="call-page wrap">
+    `${callCrumb.html}
+<section class="call-page wrap">
   <article class="call-desk-panel call-page-panel">
     <header class="call-desk-hero">
       <span class="call-desk-icon" aria-hidden="true">☎</span>
@@ -4350,7 +4408,8 @@ write(
     </div>
   </article>
 </section>`,
-  ),
+  )
+  })(),
 )
 
 write(
@@ -4514,9 +4573,12 @@ function orderHref(text) {
     ['box', '/packaging.html'],
     ['letterhead', '/stationery.html'],
     ['stationery', '/stationery.html'],
-    ['menu', '/digital/menus.html'],
-    ['invitation', '/digital/thank-you.html'],
-    ['wedding', '/digital/thank-you.html'],
+    ['menu', '/flyers.html'],
+    ['invitation', '/postcards.html'],
+    ['wedding', '/postcards.html'],
+    ['escort', '/postcards.html'],
+    ['ticket', '/postcards.html'],
+    ['save the date', '/postcards.html'],
   ]
   return pairs.find(([word]) => value.includes(word))?.[1] || '/shop.html'
 }
@@ -4603,8 +4665,8 @@ const educationRecords = educationPosts().map((post, index, posts) => {
     `education/${post.slug}.html`,
     shell(
       {
-        title: post.title,
-        description: post.description,
+        title: seoTitle(post.title),
+        description: seoDescription(post.description),
         path,
         image: post.image,
         imageAlt: post.imageAlt,
@@ -4660,7 +4722,7 @@ const educationRecords = educationPosts().map((post, index, posts) => {
 </article>`,
     ),
   )
-  return [path, post.title, post.description, post.image, post.imageAlt]
+  return [path, seoTitle(post.title), seoDescription(post.description), post.image, post.imageAlt]
 })
 const educationGroups = new Map()
 for (const post of educationPosts()) {
@@ -4914,6 +4976,7 @@ const indexable = [
   ['/policies.html', 'Proof and Reprint Policy | Stevdan Graphics', 'Stevdan Graphics checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
   ['/corporate.html', 'Corporate Print Rep | Stevdan Graphics', 'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.'],
   ['/call.html', 'Call Stevdan Graphics | (646) 796-8947 Print Shop', 'Call Stevdan Graphics at (646) 796-8947 for printing help, or leave your number for a callback about files, rush jobs, pickup, and nationwide orders.'],
+  ['/launch.html', 'Orders Open February 1, 2027 | Stevdan Graphics', 'Stevdan Graphics starts taking online print orders on February 1, 2027. Professional business printing, made simple. Printed in New York. Shipped nationwide.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Graphics', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Graphics order ticket is saved.'],
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Graphics', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Graphics.'],
   ...answerRecords,
@@ -4945,8 +5008,9 @@ Allow: /
 ${robotsPrivate}
 
 # AI / answer-engine crawlers (same public rules as *).
-# Listed explicitly so robots.txt groups do not accidentally
-# override the private-path Disallow list above.
+# Each User-agent block repeats Disallow on purpose: crawlers
+# that match a named group ignore the * group, so private
+# paths must be listed again or they would become crawlable.
 User-agent: GPTBot
 Allow: /
 ${robotsPrivate}
@@ -5049,16 +5113,23 @@ Stevdan Graphics (legal name Stevdan Graphics, Inc.) is a commercial printer and
 - Custom scarves: ${SITE}/scarves.html
 - Full store: ${SITE}/shop.html
 
+## Guides and answers
+
+- Printing Q&A (100 pages): ${SITE}/answers/index.html
+- Print education library (125 guides): ${SITE}/education/index.html
+- Print blog index: ${SITE}/blog/index.html
+- How ordering works: ${SITE}/how-it-works.html
+- Shipping rates and free ground: ${SITE}/shipping.html
+- Proof and reprint policy: ${SITE}/policies.html
+- FAQ: ${SITE}/faq.html
+
 ## Optional
 
 - Nationwide print store fact sheet: ${SITE}/nationwide-print-store.html
 - Nationwide printing overview: ${SITE}/nationwide-printing.html
 - Brand hub: ${SITE}/stevdan-graphics-printing.html
-- Shipping: ${SITE}/shipping.html
-- How ordering works: ${SITE}/how-it-works.html
-- Proof and reprint policy: ${SITE}/policies.html
-- FAQ: ${SITE}/faq.html
-- Printing answers: ${SITE}/answers/index.html
+- Launch date (orders open Feb 1, 2027): ${SITE}/launch.html
+- Call / callback: ${SITE}/call.html
 - U.S. market pages: ${SITE}/markets/index.html
 - Merchant product feed (XML): ${SITE}/merchant-feed.xml
 - Merchant product feed (TSV): ${SITE}/merchant-feed.tsv
@@ -5134,13 +5205,16 @@ writeFileSync(
 )
 
 const problems = lengths.filter((item) => {
+  // remember() stores numeric character counts — compare numbers, not .length
+  const titleLen = Number(item.title)
+  const descLen = Number(item.description)
   if (
     (item.path.startsWith('/answers/') && item.path !== '/answers/index.html') ||
     (item.path.startsWith('/education/') && item.path !== '/education/index.html')
   ) {
-    return item.title.length < 20 || item.description.length < 80 || item.description.length > 160
+    return titleLen < 20 || titleLen > 60 || descLen < 120 || descLen > 160
   }
-  return item.title > 60 || item.description < 120 || item.description > 160
+  return titleLen > 60 || descLen < 120 || descLen > 160
 })
 console.log(lengths.map((item) => `${item.title}c title, ${item.description}c desc  ${item.path}`).join('\n'))
 if (problems.length) {
