@@ -14,6 +14,33 @@ function setText(selector, value) {
   })
 }
 
+function setBrandLockup(selector, value) {
+  if (value == null || value === '') return
+  const lines = String(value)
+    .split(/\n|<br\s*\/?>/i)
+    .map((part) => part.trim())
+    .filter(Boolean)
+  document.querySelectorAll(selector).forEach((node) => {
+    if (lines.length > 1) {
+      node.innerHTML = lines.map((line) => esc(line)).join('<br>')
+      return
+    }
+    node.textContent = lines[0] || value
+  })
+}
+
+function setPathLabel(selector, value) {
+  if (value == null || value === '') return
+  document.querySelectorAll(selector).forEach((node) => {
+    const label = node.querySelector('strong')
+    if (label) {
+      label.textContent = value
+      return
+    }
+    node.textContent = value
+  })
+}
+
 function setHref(selector, value) {
   if (!value) return
   document.querySelectorAll(selector).forEach((node) => {
@@ -30,13 +57,13 @@ function setSrc(selector, value) {
 
 function applySite(site) {
   if (!site) return
-  setText('[data-cms="hero.brand"]', site.heroBrand)
+  setBrandLockup('[data-cms="hero.brand"]', site.heroBrand)
   setText('[data-cms="hero.headline"]', site.heroHeadline)
   setText('[data-cms="hero.lede"]', site.heroLede)
   setSrc('[data-cms="hero.image"]', site.heroImage)
-  setText('[data-cms="hero.cta"]', site.heroCtaLabel)
+  setPathLabel('[data-cms="hero.cta"]', site.heroCtaLabel)
   setHref('[data-cms="hero.cta"]', site.heroCtaHref)
-  setText('[data-cms="hero.secondary"]', site.heroSecondaryLabel)
+  setPathLabel('[data-cms="hero.secondary"]', site.heroSecondaryLabel)
   setHref('[data-cms="hero.secondary"]', site.heroSecondaryHref)
   setText('[data-cms="catalog.kicker"]', site.catalogKicker)
   setText('[data-cms="catalog.heading"]', site.catalogHeading)

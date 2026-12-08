@@ -592,7 +592,7 @@ function promiseBar() {
     'Free ground shipping at $75',
     'Live pricing on every product',
     'Free PDF proof hold',
-    'Pay by card · cash on delivery optional',
+    'Secure card checkout',
     `<a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>`,
   ]
   const list = (hidden) =>
@@ -1529,7 +1529,7 @@ function homePage() {
         <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><strong>Shop Products</strong><span>Browse live-priced print</span></a>
         <a class="home-path" data-magnetic href="/studio.html"><strong>Design It Online</strong><span>Build art in the browser</span></a>
         <a class="home-path" data-magnetic href="/business-cards.html"><strong>Upload a File</strong><span>Start on a product page</span></a>
-        <a class="home-path" data-magnetic href="/design.html"><strong>Get Design Help</strong><span>A person reviews the job</span></a>
+        <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html"><strong>Get Design Help</strong><span>A person reviews the job</span></a>
       </div>
     </div>
   </div>
