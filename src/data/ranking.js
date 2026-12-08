@@ -6,7 +6,7 @@ export const comparisons = [
     title: '16pt vs 32pt Business Cards',
     h1: '16 pt vs 32 pt business cards',
     description:
-      'Compare 16 pt and 32 pt business cards: thickness, feel, price, and when each stock is the better order for Stevdan Graphics.',
+      'Compare 16 pt and 32 pt business cards: thickness, feel, price, and when each stock is the better order for Stevdan Prints.',
     kicker: 'Business cards',
     lede: 'Both cards are 3.5 × 2 inches. The difference is thickness and how the card feels when someone takes it.',
     product: '/business-cards.html',
@@ -28,7 +28,7 @@ export const comparisons = [
     title: 'Matte vs Gloss Business Cards',
     h1: 'Matte vs gloss business cards',
     description:
-      'Matte vs gloss business cards explained: glare, write-on feel, photo punch, and which finish to pick before you print with Stevdan Graphics.',
+      'Matte vs gloss business cards explained: glare, write-on feel, photo punch, and which finish to pick before you print with Stevdan Prints.',
     kicker: 'Business cards',
     lede: 'Matte and gloss are surfaces on the same 3.5 × 2 in card. The file does not change when you switch finishes.',
     product: '/business-cards.html',
@@ -116,7 +116,7 @@ export const comparisons = [
     title: 'Standard vs Faster Print Production',
     h1: 'Standard vs faster print production',
     description:
-      'Standard vs faster print production at Stevdan Graphics: what changes on press, what does not change in shipping, and when to pay for speed.',
+      'Standard vs faster print production at Stevdan Prints: what changes on press, what does not change in shipping, and when to pay for speed.',
     kicker: 'Production',
     lede: 'Faster production shortens the press schedule and raises the print price. It is not a different shipping method.',
     product: '/shop.html',
@@ -138,7 +138,7 @@ export const comparisons = [
     title: 'Mailer vs Sleeve Packaging',
     h1: 'Mailer box vs sleeve packaging',
     description:
-      'Mailer vs sleeve packaging: structure, dielines, unboxing, and which custom package to order for small brands from Stevdan Graphics.',
+      'Mailer vs sleeve packaging: structure, dielines, unboxing, and which custom package to order for small brands from Stevdan Prints.',
     kicker: 'Packaging',
     lede: 'A mailer closes. A sleeve slides. Both need clear measurements or a dieline before the press starts.',
     product: '/packaging.html',
@@ -163,7 +163,7 @@ export const localRanking = [
     title: 'Print Pickup in Hicksville NY',
     h1: 'Print pickup in Hicksville, NY',
     description:
-      'Pick up commercial print at Stevdan Graphics, 459 S Broadway, Hicksville. Free facility pickup when the job is ready. Ships nationwide too.',
+      'Pick up commercial print at Stevdan Prints, 459 S Broadway, Hicksville. Free facility pickup when the job is ready. Ships nationwide too.',
     kicker: 'Hicksville facility',
     lede: 'Orders print at 459 S Broadway, Hicksville, NY 11801. Pickup is free when the facility marks the job ready. There is no separate retail counter.',
     links: [
@@ -173,7 +173,7 @@ export const localRanking = [
       ['/call.html', "We'll call you"],
     ],
     sections: [
-      ['Where to pick up', 'Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Use the order number on the ticket.'],
+      ['Where to pick up', 'Stevdan Prints, Inc., 459 S Broadway, Hicksville, NY 11801. Use the order number on the ticket.'],
       ['When pickup is free', 'Facility pickup is free on priced products. Choose pickup at checkout instead of ground shipping.'],
       ['Who uses pickup', 'Nassau businesses that want the job the same day it finishes, without waiting on a carrier.'],
       ['If you are not local', 'Ground shipping is $8.95 and free at a $75 print total. Faster shipping is $18.95.'],
@@ -185,7 +185,7 @@ export const localRanking = [
     title: 'Faster Printing on Long Island',
     h1: 'Faster printing on Long Island',
     description:
-      'Faster commercial printing for Long Island from Stevdan Graphics in Hicksville. Shorten press time, then pick up locally or ship across Nassau and Suffolk.',
+      'Faster commercial printing for Long Island from Stevdan Prints in Hicksville. Shorten press time, then pick up locally or ship across Nassau and Suffolk.',
     kicker: 'Long Island',
     lede: 'Long Island jobs print in Hicksville. Faster production shortens press time. Pickup stays local for Nassau; Suffolk often ships ground.',
     links: [
@@ -207,7 +207,7 @@ export const localRanking = [
     title: 'NYC Commercial Print Shipping',
     h1: 'Commercial print shipping to New York City',
     description:
-      'Ship commercial printing to New York City from Stevdan Graphics in Hicksville. No borough storefront. Cards, signs, menus, and packaging deliver citywide.',
+      'Ship commercial printing to New York City from Stevdan Prints in Hicksville. No borough storefront. Cards, signs, menus, and packaging deliver citywide.',
     kicker: 'New York City',
     lede: 'There is no Stevdan counter in the five boroughs. City orders print in Hicksville, then ship to the suite or storefront.',
     links: [
@@ -227,9 +227,9 @@ export const localRanking = [
 ]
 
 export const compareIndex = {
-  title: 'Print Comparisons | Stevdan Graphics',
+  title: 'Print Comparisons | Stevdan Prints',
   description:
-    'Compare print stocks, sizes, and production speeds before you order. Stevdan Graphics explains 16pt vs 32pt, matte vs gloss, postcards, banners, and more.',
+    'Compare print stocks, sizes, and production speeds before you order. Stevdan Prints explains 16pt vs 32pt, matte vs gloss, postcards, banners, and more.',
   h1: 'Print comparisons',
   lede: 'These pages answer the questions buyers search before they click order. Each comparison links to the product you can buy next.',
 }

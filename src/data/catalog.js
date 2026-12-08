@@ -1,9 +1,9 @@
 export const SITE = 'https://stevdanprints.com'
-export const SITE_NAME = 'Stevdan Graphics'
+export const SITE_NAME = 'Stevdan Prints'
 export const EMAIL = 'gstevdan@gmail.com'
 
 export const SHOP = {
-  legalName: 'Stevdan Graphics, Inc.',
+  legalName: 'Stevdan Prints, Inc.',
   street: '459 S Broadway',
   city: 'Hicksville',
   region: 'NY',
@@ -12,7 +12,7 @@ export const SHOP = {
   phoneTel: '+16467968947',
   instagram: 'https://www.instagram.com/stevdanprints',
   instagramHandle: '@stevdanprints',
-  maps: 'https://www.google.com/maps/search/?api=1&query=Stevdan+Graphics%2C+Inc.+459+S+Broadway+Hicksville+NY+11801',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Stevdan+Prints%2C+Inc.+459+S+Broadway+Hicksville+NY+11801',
   googleRating: '4.9',
   googleReviewCount: 7,
 }
@@ -59,7 +59,7 @@ export const products = [
     slug: 'postcards',
     name: 'Postcards',
     h1: 'Postcard printing, shipped nationwide',
-    title: 'Postcard Printing Online | Stevdan Graphics',
+    title: 'Postcard Printing Online | Stevdan Prints',
     description:
       'Order postcards online with live pricing in 4×6 or 5×7. Free ground shipping at $75. Upload your file or pick up in Hicksville, NY.',
     blurb: '4 × 6 and 5 × 7 postcards, including a size that can qualify for USPS card postage.',
@@ -95,7 +95,7 @@ export const products = [
     slug: 'die-cut-postcards',
     name: 'Die-cut postcards',
     h1: 'Die-cut postcard printing, shipped nationwide',
-    title: 'Die-Cut Postcards Online | Stevdan Graphics',
+    title: 'Die-Cut Postcards Online | Stevdan Prints',
     description:
       'Order die-cut postcards online with live pricing. Upload a cut-path file, get free ground shipping at $75, or pick up in Hicksville, NY.',
     blurb: 'A custom outline. Put the cut on its own path named Cut.',
@@ -272,7 +272,7 @@ export const products = [
     slug: 'stationery',
     name: 'Stationery',
     h1: 'Stationery printing, shipped nationwide',
-    title: 'Letterhead Printing Online | Stevdan Graphics',
+    title: 'Letterhead Printing Online | Stevdan Prints',
     description:
       'Order letterhead online with live pricing on business writing paper. Free ground shipping at $75. Upload your file or pick up in Hicksville, NY.',
     blurb: 'Letterhead on 8.5 × 11 in, with a layout or your file.',
@@ -306,7 +306,7 @@ export const products = [
     slug: 'window-graphics',
     name: 'Window graphics',
     h1: 'Window graphics, shipped nationwide',
-    title: 'Window Graphics Online | Stevdan Graphics',
+    title: 'Window Graphics Online | Stevdan Prints',
     description:
       'Order window graphics online with live pricing for storefront glass. Free ground shipping at $75. Upload art or pick up in Hicksville, NY.',
     blurb: 'Storefront and window graphics, printed for the glass.',
@@ -334,7 +334,7 @@ export const products = [
     ],
     faqs: [
       ['Do you print window graphics?', 'Yes. Clear film and white vinyl for storefront glass, plus matching banners and posters when the job needs more than one piece.'],
-      ['Can I pick them up?', 'Yes. Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947.'],
+      ['Can I pick them up?', 'Yes. Pickup at our Hicksville facility: Stevdan Prints, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947.'],
       ['What file should I upload?', 'A PDF or PNG at the panel size. Put the real window width and height in the notes.'],
     ],
   },
@@ -342,7 +342,7 @@ export const products = [
     slug: 'packaging',
     name: 'Packaging',
     h1: 'Custom packaging, shipped nationwide',
-    title: 'Custom Packaging Online | Stevdan Graphics',
+    title: 'Custom Packaging Online | Stevdan Prints',
     description:
       'Order custom packaging online with live pricing for mailers and sleeves. Free ground shipping at $75. Upload a dieline or pick up in Hicksville.',
     blurb: 'Custom packaging and corporate marketing pieces.',
@@ -370,7 +370,7 @@ export const products = [
     ],
     faqs: [
       ['Do you print packaging?', 'Yes. Mailers, sleeves, and branded inserts print in Hicksville. Send a dieline or write the size in the notes.'],
-      ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Graphics, Inc., 459 S Broadway, Hicksville, NY 11801. Phone (646) 796-8947.'],
+      ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Prints, Inc., 459 S Broadway, Hicksville, NY 11801. Phone (646) 796-8947.'],
       ['Can I upload my own dieline?', 'Yes. PDF is the right file. Name the cut path Cut.'],
     ],
   },
@@ -382,7 +382,7 @@ export const guides = [
     title: 'How to Make a Print-Ready PDF',
     h1: 'How to make a print-ready PDF',
     description:
-      'Make a print-ready PDF with bleed, embedded fonts, 300 ppi images, and CMYK color before you upload it to Stevdan Graphics.',
+      'Make a print-ready PDF with bleed, embedded fonts, 300 ppi images, and CMYK color before you upload it to Stevdan Prints.',
     lede: 'A print-ready PDF is the file a press can print without guessing. These are the checks that stop the usual reprints.',
     steps: [
       ['Set the page to the trim size plus bleed', 'Add 0.125 in on every edge. A 3.5 × 2 in card becomes 3.75 × 2.25 in.'],

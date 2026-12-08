@@ -104,7 +104,7 @@ if (!root) {
       </aside>
       <div class="admin-login-panel">
         <div class="admin-login-card">
-          <p class="kicker">Stevdan Graphics</p>
+          <p class="kicker">Stevdan Prints</p>
           <h1>Welcome back</h1>
           <p class="lede">Sign in to manage the storefront like a normal shop admin.</p>
           <form id="admin-login-form">

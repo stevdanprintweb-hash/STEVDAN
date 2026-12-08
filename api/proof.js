@@ -83,7 +83,7 @@ export async function proofResult(body, ip = '') {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM || 'Stevdan Graphics <hello@stevdanprints.com>',
+      from: process.env.RESEND_FROM || 'Stevdan Prints <hello@stevdanprints.com>',
       to: [String(desk).replace(/^.*<|>$/g, '') || 'gstevdan@gmail.com'],
       subject,
       html,

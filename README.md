@@ -1,6 +1,6 @@
 # STEVDAN PRINTS
 
-Custom printing store for [stevdanprints.com](https://stevdanprints.com). Stevdan Prints is Stevdan Graphics, Inc. at 459 S Broadway, Hicksville, NY 11801. A customer chooses a product, picks a layout or uploads a file, then picks the job up or ships it.
+Custom printing store for [stevdanprints.com](https://stevdanprints.com). Stevdan Prints is Stevdan Prints, Inc. at 459 S Broadway, Hicksville, NY 11801. A customer chooses a product, picks a layout or uploads a file, then picks the job up or ships it.
 
 ## Run locally
 

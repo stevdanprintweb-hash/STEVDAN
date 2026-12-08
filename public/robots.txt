@@ -1,4 +1,4 @@
-# Stevdan Graphics — nationwide online print store
+# Stevdan Prints — nationwide online print store
 # Public catalog is open to search engines and AI answer systems.
 # Private checkout, account, and staff tools stay blocked.
 
