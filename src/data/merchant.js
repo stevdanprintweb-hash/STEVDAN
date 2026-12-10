@@ -9,7 +9,9 @@ export const MERCHANT_SHIPPING = {
 
 /** Prefer root catalog URL when a digital page duplicates the same SKU. */
 export const MERCHANT_CANONICAL_OVERRIDES = {
-  flyers: { path: '/flyers.html', excludeDigital: true },
+  flyers: { path: '/flyers.html', excludeDigital: true, label: 'flyer' },
+  // Digital letterheads duplicates the root stationery (letterhead) SKU.
+  letterheads: { path: '/stationery.html', excludeDigital: true, label: 'letterhead' },
 }
 
 export const MERCHANT_CATEGORY = {

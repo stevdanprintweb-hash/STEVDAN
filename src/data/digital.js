@@ -382,11 +382,12 @@ export function digitalProducts() {
         name: item.name,
         h1: `${item.name} printing, shipped nationwide`,
         title: (() => {
-          const full = `${item.name} Printing Online | Stevdan`
+          const full = `${item.name} Printing Online | Stevdan Prints`
           if (full.length <= 60) return full
           const mid = `${item.name} Online | Stevdan Prints`
           if (mid.length <= 60) return mid
-          return `${item.name} | Stevdan Prints`.slice(0, 60)
+          const short = `${item.name} | Stevdan Prints`
+          return short.length <= 60 ? short : `${short.slice(0, 57).replace(/\s+\S*$/, '').trim()}…`
         })(),
         description: (() => {
           const primary = `Order ${item.name.toLowerCase()} online with live pricing. Free ground shipping at $75. Upload your file and ship nationwide from Hicksville, NY.`

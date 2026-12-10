@@ -183,6 +183,7 @@ function htmlInputs(dir) {
     [join(dir, 'kits'), 'kit'],
     [join(dir, 'cases'), 'case'],
     [join(dir, 'compare'), 'compare'],
+    [join(dir, 'markets'), 'market'],
   ]) {
     try {
       for (const name of readdirSync(folder)) {

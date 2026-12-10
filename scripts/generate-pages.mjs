@@ -143,9 +143,19 @@ function productImageUrl(product) {
 }
 
 function productPublicPath(product) {
+  const override = MERCHANT_CANONICAL_OVERRIDES[product.slug]
+  if (override?.path && product.path?.startsWith('/digital/')) return override.path
   if (product.slug === 'scarves') return '/scarves.html'
   if (product.path) return product.path
   return `/${product.slug}.html`
+}
+
+function productImageList(product, limit = 10) {
+  const photos = product.file
+    ? galleryPhotos(product.slug, `/images/digital/${product.file}`)
+    : productPhotos(product.slug)
+  const paths = photos.length ? photos : ['/images/digital/business-cards.webp']
+  return paths.slice(0, limit).map((src) => (src.startsWith('http') ? src : `${SITE}${src}`))
 }
 
 function productSchema(product, { path, description, low, high } = {}) {
@@ -154,7 +164,7 @@ function productSchema(product, { path, description, low, high } = {}) {
   const lowPrice = money(low ?? rangeLow)
   const highPrice = money(high ?? rangeHigh)
   const meta = merchantMeta(product.slug)
-  const image = productImageUrl(product)
+  const images = productImageList(product)
   const qtyKeys = Object.keys(product.base)
   return {
     '@context': 'https://schema.org',
@@ -165,7 +175,7 @@ function productSchema(product, { path, description, low, high } = {}) {
     mpn: `STEVDAN-${product.slug.toUpperCase()}`,
     brand: { '@type': 'Brand', name: SITE_NAME },
     url: `${SITE}${publicPath}`,
-    image: [image],
+    image: images,
     category: meta.productType,
     material: product.stocks?.[0]?.label,
     offers: {
@@ -213,7 +223,7 @@ function productSchema(product, { path, description, low, high } = {}) {
 function relatedProductCards(currentSlug, limit = 6) {
   const pool = [
     ...products.filter((item) => allowedRootProducts.has(item.slug)),
-    ...digitalProducts().filter((item) => item.slug !== 'flyers'),
+    ...digitalProducts().filter((item) => !MERCHANT_CANONICAL_OVERRIDES[item.slug]?.excludeDigital),
     scarfProduct,
   ].filter((item) => item.slug !== currentSlug)
   const family = productFamilyPath(currentSlug)
@@ -310,16 +320,20 @@ function writeMerchantFeed() {
       const { low } = range(product)
       const meta = merchantMeta(product.slug)
       const path = productPublicPath(product)
-      const image = productImageUrl(product)
+      const images = productImageList(product)
       const title = `${product.name} printing | Stevdan Prints`
       const description = product.description || product.blurb || product.text || title
+      const extraImages = images
+        .slice(1)
+        .map((src) => `      <g:additional_image_link>${xmlEsc(src)}</g:additional_image_link>`)
+        .join('\n')
       return `    <item>
       <g:id>${xmlEsc(product.slug)}</g:id>
       <g:title>${xmlEsc(title)}</g:title>
       <g:description>${xmlEsc(description)}</g:description>
       <g:link>${SITE}${path}</g:link>
-      <g:image_link>${xmlEsc(image)}</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:image_link>${xmlEsc(images[0])}</g:image_link>
+${extraImages ? `${extraImages}\n` : ''}      <g:availability>in_stock</g:availability>
       <g:price>${money(low)} USD</g:price>
       <g:brand>${xmlEsc(SITE_NAME)}</g:brand>
       <g:condition>new</g:condition>
@@ -329,6 +343,7 @@ function writeMerchantFeed() {
       <g:product_type>${xmlEsc(meta.productType)}</g:product_type>
       <g:custom_label_0>live-pricing</g:custom_label_0>
       <g:custom_label_1>${xmlEsc(product.category || productFamilyPath(product.slug).name)}</g:custom_label_1>
+      <g:custom_label_2>free-ground-at-${MERCHANT_SHIPPING.freeAt}</g:custom_label_2>
       <g:shipping>
         <g:country>US</g:country>
         <g:service>Ground</g:service>
@@ -339,6 +354,11 @@ function writeMerchantFeed() {
         <g:service>Faster</g:service>
         <g:price>${MERCHANT_SHIPPING.faster.toFixed(2)} USD</g:price>
       </g:shipping>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Free ground ($${MERCHANT_SHIPPING.freeAt}+ print)</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
     </item>`
     })
     .join('\n')
@@ -347,7 +367,7 @@ function writeMerchantFeed() {
   <channel>
     <title>${xmlEsc(SITE_NAME)} product feed</title>
     <link>${SITE}/</link>
-    <description>Live-priced commercial print products from Stevdan Prints for Google Merchant Center.</description>
+    <description>Live-priced commercial print products from Stevdan Prints for Google Merchant Center. Ground shipping free at $${MERCHANT_SHIPPING.freeAt} print total — also configure that threshold in Merchant Center shipping settings.</description>
 ${rssItems}
   </channel>
 </rss>
@@ -359,6 +379,7 @@ ${rssItems}
     'description',
     'link',
     'image_link',
+    'additional_image_link',
     'availability',
     'price',
     'brand',
@@ -367,16 +388,22 @@ ${rssItems}
     'mpn',
     'google_product_category',
     'product_type',
+    'custom_label_0',
+    'custom_label_1',
+    'custom_label_2',
+    'shipping',
   ].join('\t')
   const tsvRows = items.map((product) => {
     const { low } = range(product)
     const meta = merchantMeta(product.slug)
+    const images = productImageList(product)
     const cells = [
       product.slug,
       `${product.name} printing | Stevdan Prints`,
       (product.description || product.blurb || product.text || product.name).replace(/\t|\n/g, ' '),
       `${SITE}${productPublicPath(product)}`,
-      productImageUrl(product),
+      images[0],
+      images.slice(1).join(','),
       'in_stock',
       `${money(low)} USD`,
       SITE_NAME,
@@ -385,6 +412,10 @@ ${rssItems}
       `STEVDAN-${product.slug.toUpperCase()}`,
       meta.googleProductCategory,
       meta.productType,
+      'live-pricing',
+      product.category || productFamilyPath(product.slug).name,
+      `free-ground-at-${MERCHANT_SHIPPING.freeAt}`,
+      `US::Ground:${MERCHANT_SHIPPING.ground.toFixed(2)} USD,US::Faster:${MERCHANT_SHIPPING.faster.toFixed(2)} USD,US::Free ground ($${MERCHANT_SHIPPING.freeAt}+ print):0.00 USD`,
     ]
     return cells.join('\t')
   })
@@ -511,6 +542,7 @@ function brandMark() {
 function productMenu() {
   const thumbs = {
     '/business-cards.html': '/images/digital/business-cards.webp',
+    '/stationery.html': '/images/digital/letterheads.webp',
     '/digital/letterheads.html': '/images/digital/letterheads.webp',
     '/digital/envelopes.html': '/images/digital/envelopes.webp',
     '/flyers.html': '/images/digital/flyers.webp',
@@ -532,7 +564,7 @@ function productMenu() {
   const groups = [
     ['Business essentials', [
       ['/business-cards.html', 'Business cards'],
-      ['/digital/letterheads.html', 'Letterhead'],
+      ['/stationery.html', 'Letterhead'],
       ['/digital/envelopes.html', 'Envelopes'],
     ]],
     ['Marketing', [
@@ -725,10 +757,8 @@ function returnPolicySchema() {
     '@type': 'MerchantReturnPolicy',
     '@id': `${SITE}/#return-policy`,
     applicableCountry: 'US',
-    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-    merchantReturnDays: 0,
-    returnMethod: 'https://schema.org/ReturnByMail',
-    returnFees: 'https://schema.org/ReturnShippingFees',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+    url: `${SITE}/policies.html`,
     additionalProperty: [
       {
         '@type': 'PropertyValue',
@@ -1264,10 +1294,10 @@ function writeDigitalProducts() {
       .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
       .join('')
     const faqs = item.faqs?.length ? faqHtml(item.faqs) : ''
-    const offer = productSchema(item, { path, description, low, high })
     const canonicalOverride = MERCHANT_CANONICAL_OVERRIDES[item.slug]
     const robots = canonicalOverride?.excludeDigital ? 'noindex, follow' : 'index, follow'
     const headPath = canonicalOverride?.path || path
+    const offer = productSchema(item, { path: headPath, description, low, high })
     write(
       `digital/${item.slug}.html`,
       shell(
@@ -1291,7 +1321,7 @@ function writeDigitalProducts() {
   </div>
   ${
     canonicalOverride?.excludeDigital
-      ? `<p class="note">Looking for the main flyer order page? <a href="/flyers.html">Open flyer printing with live pricing</a>.</p>`
+      ? `<p class="note">Looking for the main ${esc(canonicalOverride.label || item.name.toLowerCase())} order page? <a href="${canonicalOverride.path}">Open ${esc(canonicalOverride.label || item.name.toLowerCase())} printing with live pricing</a>.</p>`
       : ''
   }
   <div class="builder" ${digitalBuilderAttrs(item).attr}>
@@ -2404,7 +2434,7 @@ function shopCatalogSchema() {
 write(
   'shop.html',
   simplePage({
-    title: 'Online Print Store — Live Prices | Stevdan',
+    title: 'Online Print Store — Live Prices | Stevdan Prints',
     description:
       'Shop Stevdan Prints online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.',
     path: '/shop.html',
@@ -2824,11 +2854,11 @@ ${SHOP.phoneDisplay}</textarea></label>
 <h2 id="merchant">9. Google Merchant Center product feed</h2>
 <p>Every live-priced product is exported for Merchant Center submission. Custom print items use <code>identifier_exists=no</code>, condition <code>new</code>, availability <code>in_stock</code>, brand Stevdan Prints, and U.S. ground/faster shipping.</p>
 <ol class="steps">
-  <li><strong>Feed URL</strong><span>Primary: <a href="/merchant-feed.xml">/merchant-feed.xml</a>. Tab backup: <a href="/merchant-feed.tsv">/merchant-feed.tsv</a>.</span></li>
+  <li><strong>Feed URL</strong><span>Primary: <a href="/merchant-feed.xml">/merchant-feed.xml</a>. Tab backup: <a href="/merchant-feed.tsv">/merchant-feed.tsv</a>. Feed includes ground, faster, free-ground-at-$75 labels, and additional product images.</span></li>
   <li><strong>Fetch schedule</strong><span>In Merchant Center → Products → Feeds, add a scheduled fetch of the XML URL daily after deploys.</span></li>
-  <li><strong>Shipping rules</strong><span>Match site policy: ground $8.95, free at $75 print total, faster $18.95, Hicksville pickup free.</span></li>
-  <li><strong>Duplicate control</strong><span>Digital flyers canonicalize to <a href="/flyers.html">/flyers.html</a> so only one flyer SKU is submitted.</span></li>
-  <li><strong>On-page SEO</strong><span>Each product page has Product schema (sku/mpn, InStock, NewCondition, shippingDetails), category breadcrumbs, related products, guides, and answers links.</span></li>
+  <li><strong>Shipping rules</strong><span>Match site policy: ground $8.95, free at $75 print total, faster $18.95, Hicksville pickup free. Also set the $75 free-ground threshold in Merchant Center shipping settings (feed labels alone are not enough).</span></li>
+  <li><strong>Duplicate control</strong><span>Digital flyers canonicalize to <a href="/flyers.html">/flyers.html</a>. Digital letterheads canonicalize to <a href="/stationery.html">/stationery.html</a>. Only one SKU per product is submitted.</span></li>
+  <li><strong>On-page SEO</strong><span>Each product page has Product schema (sku/mpn, InStock, NewCondition, shippingDetails, gallery images), category breadcrumbs, related products, guides, and answers links. Returns follow the reprint policy on <a href="/policies.html">/policies.html</a> (no standard returns).</span></li>
   <li><strong>Client acquisition links</strong><span>Push equity through <a href="/shop.html">shop</a>, <a href="/digital-print.html">digital catalog</a>, <a href="/nationwide-printing.html">nationwide printing</a>, <a href="/nationwide-print-store.html">store fact sheet</a>, <a href="/markets/index.html">U.S. markets</a>, <a href="/kits/index.html">kits</a>, <a href="/wholesale.html">wholesale</a>, and industry pages.</span></li>
 </ol>
 <p><a class="button buy" href="/merchant-feed.xml">Open merchant feed</a> <a class="button ghost" href="/shop.html">Shop all products</a> <a class="button ghost" href="/wholesale.html">Business accounts</a></p>
@@ -3523,16 +3553,43 @@ function seoTitle(text, max = 60) {
   return isQuestion ? `${clipped}?` : clipped
 }
 
+function clipDescription(text, min, max) {
+  const value = String(text || '').trim()
+  if (value.length <= max) return value
+  const window = value.slice(0, max)
+  const sentenceEnd = Math.max(window.lastIndexOf('. '), window.lastIndexOf('? '), window.lastIndexOf('! '))
+  // Only keep a sentence cut when the result still meets the minimum length.
+  if (sentenceEnd + 1 >= min) return window.slice(0, sentenceEnd + 1).trim()
+  return `${window.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[.,;:!\-–—]+$/u, '')}.`
+}
+
 function seoDescription(text, min = 120, max = 160) {
   let description = String(text || '').trim()
-  if (description.length > max) {
-    description = `${description.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[.,;:!-]+$/, '')}.`
-  }
+  if (description.length > max) description = clipDescription(description, min, max)
   if (description.length < min) {
-    description = `${description} Order online from Stevdan Prints — live pricing and U.S. shipping from Hicksville, NY.`
-  }
-  if (description.length > max) {
-    description = `${description.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[.,;:!-]+$/, '')}.`
+    const base = description.replace(/[.,;:!\-–—]+$/u, '').trim()
+    const pads = [
+      ' Order online from Stevdan Prints with live pricing.',
+      ' Stevdan Prints ships nationwide from Hicksville, NY.',
+      ' Live pricing and U.S. shipping from Stevdan Prints.',
+      ' Order on stevdanprints.com from Hicksville, NY.',
+      ' Live prices from Stevdan Prints.',
+      ' Ships from Hicksville, NY.',
+      ' From Stevdan Prints.',
+    ]
+    const pad = pads.find((item) => {
+      const next = `${base}.${item}`
+      return next.length >= min && next.length <= max
+    })
+    if (pad) {
+      description = `${base}.${pad}`
+    } else {
+      const filler = ' From Stevdan Prints in Hicksville, NY.'
+      const room = max - filler.length
+      const trimmed = room > 40 ? `${base.slice(0, room).replace(/\s+\S*$/, '').replace(/[.,;:!\-–—]+$/u, '')}.` : 'Stevdan Prints.'
+      description = `${trimmed}${filler}`.trim()
+      if (description.length > max) description = clipDescription(description, min, max)
+    }
   }
   return description
 }
@@ -4592,6 +4649,7 @@ function orderHref(text) {
     ['signage', '/banners.html'],
     ['packag', '/packaging.html'],
     ['box', '/packaging.html'],
+    ['envelope', '/digital/envelopes.html'],
     ['letterhead', '/stationery.html'],
     ['stationery', '/stationery.html'],
     ['menu', '/flyers.html'],
@@ -4941,7 +4999,7 @@ const categoryRecords = menuCategories.map((category) => {
 })
 
 const indexable = [
-  ['/shop.html', 'Online Print Store — Live Prices | Stevdan', 'Shop Stevdan Prints online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.'],
+  ['/shop.html', 'Online Print Store — Live Prices | Stevdan Prints', 'Shop Stevdan Prints online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.'],
   ['/nationwide-printing.html', 'Nationwide Online Print Store | Stevdan Prints', 'Stevdan Prints is a nationwide online print store. Order cards, flyers, banners, and stickers on stevdanprints.com with U.S. shipping from Hicksville, NY.'],
   ['/nationwide-print-store.html', 'Nationwide Print Store Fact Sheet | Stevdan Prints', 'Citeable fact sheet for Stevdan Prints as a nationwide online print store: products, shipping, phone, Hicksville facility, and order links.'],
   ['/markets/index.html', 'U.S. Print Market Pages | Stevdan Prints', 'Browse major U.S. market pages for nationwide commercial printing from Stevdan Prints. Every market ships from Hicksville, New York.'],

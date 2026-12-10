@@ -22,7 +22,7 @@ export const products = [
     slug: 'business-cards',
     name: 'Business cards',
     h1: 'Business card printing, shipped nationwide',
-    title: 'Business Cards Online — Live Prices | Stevdan',
+    title: 'Business Cards Online — Live Prices | Stevdan Prints',
     description:
       'Order business cards online with live pricing. Free ground shipping at $75. Upload PDF, PNG, or JPG — or pick up in Hicksville, NY.',
     blurb: '3.5 × 2 in cards with a design on the page or your own file.',
@@ -130,7 +130,7 @@ export const products = [
     slug: 'flyers',
     name: 'Flyers',
     h1: 'Flyer printing, shipped nationwide',
-    title: 'Flyer Printing Online — Live Prices | Stevdan',
+    title: 'Flyer Printing Online — Live Prices | Stevdan Prints',
     description:
       'Order flyers online with live pricing in half-letter or letter size. Free ground shipping at $75. Upload your file or pick up in Hicksville.',
     blurb: 'Half-letter and letter flyers for an event, a menu, or a sale.',
@@ -166,7 +166,7 @@ export const products = [
     slug: 'posters',
     name: 'Posters',
     h1: 'Poster printing, shipped nationwide',
-    title: 'Poster Printing Online — Live Prices | Stevdan',
+    title: 'Poster Printing Online — Live Prices | Stevdan Prints',
     description:
       'Order posters online with live pricing in 18×24 or 24×36. Free ground shipping at $75. Upload a large file or pick up in Hicksville, NY.',
     blurb: '18 × 24 and 24 × 36 in posters, priced by size and quantity.',
@@ -201,7 +201,7 @@ export const products = [
     slug: 'stickers',
     name: 'Stickers',
     h1: 'Sticker printing, shipped nationwide',
-    title: 'Custom Stickers Online — Live Prices | Stevdan',
+    title: 'Custom Stickers Online — Live Prices | Stevdan Prints',
     description:
       'Order custom stickers online with live pricing on white or clear vinyl. Free ground shipping at $75. Upload art or pick up in Hicksville, NY.',
     blurb: 'Kiss-cut stickers at 2 × 2 or 3 × 3 in.',
@@ -237,7 +237,7 @@ export const products = [
     slug: 'banners',
     name: 'Banners',
     h1: 'Banner printing, shipped nationwide',
-    title: 'Vinyl Banners Online — Live Prices | Stevdan',
+    title: 'Vinyl Banners Online — Live Prices | Stevdan Prints',
     description:
       'Order vinyl banners online with live pricing. Hem and grommets included. Free ground shipping at $75, or pick up in Hicksville, NY.',
     blurb: '2 × 4 ft and 3 × 6 ft vinyl banners with hems and grommets.',
