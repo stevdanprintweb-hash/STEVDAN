@@ -44,7 +44,7 @@ const SITE_DEFAULTS = {
   heroBrand: 'Stevdan\nPrints',
   heroHeadline: 'Shop print online. Live prices. Ships nationwide.',
   heroLede: 'Most orders ship in 1–3 business days. Rush options available.',
-  heroImage: '/images/digital/business-cards.webp',
+  heroImage: '/images/home/hero.webp',
   heroCtaLabel: 'Shop Products',
   heroCtaHref: '/shop.html',
   heroSecondaryLabel: 'Get Design Help',
@@ -63,6 +63,9 @@ const LEGACY_SITE_COPY = {
   'Reorder-ready products': SITE_DEFAULTS.catalogKicker,
   'What businesses print again and again': SITE_DEFAULTS.catalogHeading,
   'A focused commercial catalog — not a gift mall. Start with the products teams reorder.': SITE_DEFAULTS.catalogLede,
+  // Soft 900×700 product thumbs used as full-bleed heroes look muddy — map to HD hero.
+  '/images/digital/business-cards.webp': SITE_DEFAULTS.heroImage,
+  'https://stevdanprints.com/images/digital/business-cards.webp': SITE_DEFAULTS.heroImage,
 }
 
 function siteField(saved, key) {
