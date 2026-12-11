@@ -54,6 +54,82 @@ const esc = (value) =>
 
 const money = (value) => `$${Number(value).toFixed(2)}`
 
+const SHIP_WELCOME_KEY = 'stevdan-ship-welcome'
+
+function shipWelcomeDismissed() {
+  try {
+    const until = Number(localStorage.getItem(SHIP_WELCOME_KEY) || 0)
+    return Number.isFinite(until) && until > Date.now()
+  } catch {
+    return false
+  }
+}
+
+function dismissShipWelcome(days = 14) {
+  try {
+    localStorage.setItem(SHIP_WELCOME_KEY, String(Date.now() + days * 864e5))
+  } catch {
+    /* ignore quota / private mode */
+  }
+}
+
+function mountShipWelcome() {
+  if (shipWelcomeDismissed()) return
+  if (document.getElementById('ship-welcome')) return
+  if (/\/admin(?:\.html)?$/.test(location.pathname)) return
+
+  const threshold = Number(FREE_AT) || 75
+  const dialog = document.createElement('dialog')
+  dialog.id = 'ship-welcome'
+  dialog.className = 'ship-welcome'
+  dialog.setAttribute('aria-labelledby', 'ship-welcome-title')
+  dialog.innerHTML = `
+    <div class="ship-welcome-panel">
+      <button class="ship-welcome-x" type="button" data-close-ship-welcome aria-label="Close">×</button>
+      <div class="ship-welcome-visual" aria-hidden="true">
+        <span class="ship-welcome-glow"></span>
+        <span class="ship-welcome-mark">SP</span>
+      </div>
+      <p class="ship-welcome-kicker">Stevdan Prints</p>
+      <h2 id="ship-welcome-title">Free ground shipping at $${threshold}</h2>
+      <p class="ship-welcome-lead">Nationwide ground shipping is free when your print total reaches $${threshold}. Printed in Hicksville, New York — shipped across the United States.</p>
+      <div class="ship-welcome-actions">
+        <a class="button" href="/shop.html" data-close-ship-welcome>Shop the store</a>
+        <button class="button ghost" type="button" data-close-ship-welcome>Got it</button>
+      </div>
+    </div>`
+  document.body.appendChild(dialog)
+
+  const close = () => {
+    dismissShipWelcome()
+    if (dialog.open) dialog.close()
+  }
+
+  dialog.querySelectorAll('[data-close-ship-welcome]').forEach((node) => {
+    node.addEventListener('click', (event) => {
+      if (node.tagName === 'A') dismissShipWelcome()
+      else {
+        event.preventDefault()
+        close()
+      }
+    })
+  })
+  dialog.addEventListener('cancel', () => dismissShipWelcome())
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) close()
+  })
+
+  window.setTimeout(() => {
+    if (shipWelcomeDismissed() || dialog.open) return
+    if (typeof dialog.showModal !== 'function') return
+    try {
+      dialog.showModal()
+    } catch {
+      /* ignore if already open or blocked */
+    }
+  }, 850)
+}
+
 function readCart() {
   try {
     const parsed = JSON.parse(localStorage.getItem(CART_KEY) || '[]')
@@ -978,9 +1054,7 @@ if (cartRoot) {
     empty.hidden = true
     const total = subtotal(items)
     const shipping = total >= FREE_AT ? 0 : GROUND
-    const away = Math.max(0, FREE_AT - total)
     cartRoot.innerHTML = `${items.map((item) => lineMarkup(item, { removable: true })).join('')}
-      <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
       <p class="price">Print ${money(total)} + shipping ${money(shipping)} = ${money(total + shipping)}</p>
       <p>Pay by card at checkout when Stripe is connected. Cash on delivery or pickup stays available as a convenience.</p>
       <div class="actions">
@@ -2283,3 +2357,5 @@ applyCms()
     new MutationObserver(mark).observe(results, { childList: true })
   }
 })()
+
+applyPriceBook().finally(() => mountShipWelcome())
