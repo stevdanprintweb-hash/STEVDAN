@@ -46,7 +46,20 @@ if (!root) {
   function setNote(message) {
     state.note = message || ''
     const node = document.querySelector('#admin-note')
-    if (node) node.textContent = state.note
+    if (!node) return
+    node.textContent = state.note
+    node.classList.toggle('is-warn', /warning:|kv is not connected|database \(kv\)/i.test(state.note))
+  }
+
+  function storeBanner() {
+    const durable = state.overview?.durable === true || state.overview?.mode === 'cloud'
+    const kv = state.overview?.health?.kv
+    if (durable && kv !== false) return ''
+    return `<div class="admin-alert" role="alert">
+      <strong>Admin saves are not sticking yet.</strong>
+      <p>The live store is still in <code>${esc(state.overview?.mode || 'ephemeral')}</code> mode because Vercel KV is missing. Sign-in now stays stable, but product, homepage, price, and order edits can disappear after a refresh until you add <code>KV_REST_API_URL</code> and <code>KV_REST_API_TOKEN</code> (or Upstash Redis REST) in the Vercel project. Also add <code>BLOB_READ_WRITE_TOKEN</code> for durable picture uploads.</p>
+      <p><a href="/platform.html" target="_blank" rel="noopener">Open platform status</a></p>
+    </div>`
   }
 
   function badge(order) {
@@ -210,7 +223,8 @@ if (!root) {
             <button class="button ghost" type="button" id="admin-refresh">Refresh</button>
           </div>
         </header>
-        <p id="admin-note" class="admin-toast" role="status">${esc(state.note)}</p>
+        <p id="admin-note" class="admin-toast${/warning:|kv is not connected|database \(kv\)/i.test(state.note) ? ' is-warn' : ''}" role="status">${esc(state.note)}</p>
+        ${storeBanner()}
         <div class="admin-body">${body}</div>
       </div>
     </div>`
@@ -519,7 +533,7 @@ if (!root) {
         </div>
       </div>
       <form id="admin-site-form" class="checkout admin-edit">
-        <label><span>Brand lockup</span><input name="heroBrand" value="${esc(site.heroBrand || '')}"></label>
+        <label><span>Brand lockup</span><textarea name="heroBrand" rows="2" placeholder="Stevdan&#10;Prints">${esc(site.heroBrand || '')}</textarea></label>
         <label><span>Hero headline</span><input name="heroHeadline" value="${esc(site.heroHeadline || '')}"></label>
         <label><span>Hero supporting line</span><textarea name="heroLede" rows="3">${esc(site.heroLede || '')}</textarea></label>
         <label><span>Hero image URL</span><input name="heroImage" value="${esc(site.heroImage || '')}"></label>
@@ -655,12 +669,20 @@ if (!root) {
         </div>
         <ul class="steps">
           <li><strong>Signed in</strong><span>${esc(state.overview?.adminName || state.username || 'admin')}</span></li>
-          <li><strong>Store mode</strong><span>${esc(state.overview?.mode || 'unknown')}</span></li>
-          <li><strong>Database (KV)</strong><span>${checks.kv ? 'connected' : 'missing'}</span></li>
+          <li><strong>Store mode</strong><span>${esc(state.overview?.mode || 'unknown')}${state.overview?.durable ? ' · durable' : ' · not durable'}</span></li>
+          <li><strong>Database (KV)</strong><span>${checks.kv ? 'connected' : 'missing — required for admin changes to stick'}</span></li>
           <li><strong>Pictures (Blob)</strong><span>${checks.blob ? 'connected' : 'missing — needed for durable product photos'}</span></li>
           <li><strong>Email</strong><span>${checks.email ? 'connected' : 'missing'}</span></li>
           <li><strong>Stripe</strong><span>${checks.stripe ? 'connected' : 'optional'}</span></li>
         </ul>
+        ${
+          checks.kv
+            ? ''
+            : `<div class="admin-alert" role="status">
+                <strong>Fix admin saves in Vercel</strong>
+                <p>Project Settings → Environment Variables → add <code>KV_REST_API_URL</code> + <code>KV_REST_API_TOKEN</code> from a Vercel KV / Upstash Redis store, then redeploy. Without those, every admin edit is temporary.</p>
+              </div>`
+        }
         <p><a class="button ghost" href="/platform.html">Public platform status</a></p>
       </div>
       <div class="admin-panel">

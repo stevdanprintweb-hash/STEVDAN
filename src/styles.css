@@ -2336,6 +2336,26 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   color: var(--admin-accent);
   font-weight: 600;
 }
+.admin-toast.is-warn {
+  color: #7a2e2e;
+}
+.admin-alert {
+  margin: 0 0 1rem;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid #e2b4b4;
+  border-radius: 1rem;
+  background: #fff5f5;
+  color: #5c2525;
+}
+.admin-alert strong { display: block; margin-bottom: 0.35rem; }
+.admin-alert p { margin: 0.35rem 0 0; line-height: 1.45; }
+.admin-alert code {
+  font-size: 0.86em;
+  padding: 0.05em 0.3em;
+  border-radius: 0.35rem;
+  background: rgba(92, 37, 37, 0.08);
+}
+.admin-alert a { color: inherit; font-weight: 700; }
 .admin-panel {
   background: var(--admin-panel);
   border: 1px solid var(--admin-line);

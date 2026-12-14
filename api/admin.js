@@ -31,6 +31,19 @@ function unauthorized() {
   }
 }
 
+function durableNotice(okReason) {
+  if (storeMode() === 'cloud') return okReason
+  return `${okReason} Warning: the database (KV) is not connected, so this save only lives on the current server and can disappear after a refresh. Add KV_REST_API_URL and KV_REST_API_TOKEN in Vercel.`
+}
+
+function withStoreMeta(payload) {
+  return {
+    ...payload,
+    mode: storeMode(),
+    durable: storeMode() === 'cloud',
+  }
+}
+
 async function loginAdmin(body, ip = '') {
   if (rateLimited(`admin-login:${ip}`, 12)) {
     return { status: 429, ok: false, reason: 'Too many login attempts. Wait and try again.' }
@@ -44,13 +57,15 @@ async function loginAdmin(body, ip = '') {
     }
   }
   const sessionToken = await createAdminSession(user)
-  return {
+  return withStoreMeta({
     status: 200,
     ok: true,
-    mode: storeMode(),
     session: { token: sessionToken, username: user.username, name: user.name },
-    reason: 'Signed in.',
-  }
+    reason:
+      storeMode() === 'cloud'
+        ? 'Signed in.'
+        : 'Signed in. Connect KV in Vercel so admin changes stay saved after refresh.',
+  })
 }
 
 async function loadAllOrders() {
@@ -87,10 +102,9 @@ async function overview() {
   const orders = await loadAllOrders()
   const book = await readPriceBook()
   const health = healthResult()
-  return {
+  return withStoreMeta({
     status: 200,
     ok: true,
-    mode: storeMode(),
     stats: summarize(orders),
     recent: orders.slice(0, 8).map(adminOrderCard),
     proofQueue: orders
@@ -100,7 +114,7 @@ async function overview() {
     shipping: book.shipping,
     health: health.checks,
     reason: 'Admin overview loaded.',
-  }
+  })
 }
 
 function adminOrderCard(order) {
@@ -238,20 +252,20 @@ async function updateOrder(body) {
   })
   await storeSet('orders:all', nextIndex)
 
-  return {
+  const reason =
+    action === 'confirm'
+      ? 'Order confirmed.'
+      : action === 'cancel'
+        ? 'Order canceled.'
+        : action === 'reopen'
+          ? 'Order reopened.'
+          : 'Order updated.'
+  return withStoreMeta({
     status: 200,
     ok: true,
-    mode: storeMode(),
     order: adminOrderCard(order),
-    reason:
-      action === 'confirm'
-        ? 'Order confirmed.'
-        : action === 'cancel'
-          ? 'Order canceled.'
-          : action === 'reopen'
-            ? 'Order reopened.'
-            : 'Order updated.',
-  }
+    reason: durableNotice(reason),
+  })
 }
 
 async function savePrices(body) {
@@ -270,13 +284,12 @@ async function savePrices(body) {
     updatedBy: 'admin',
   }
   await storeSet('pricebook', book)
-  return {
+  return withStoreMeta({
     status: 200,
     ok: true,
-    mode: storeMode(),
     pricebook: { ...book, catalog: catalogSnapshot() },
-    reason: 'Price book saved. Storefront picks up overrides on the next product-page load.',
-  }
+    reason: durableNotice('Price book saved. Storefront picks up overrides on the next product-page load.'),
+  })
 }
 
 export async function adminResult(req, body = {}, query = {}) {
@@ -309,14 +322,13 @@ export async function adminResult(req, body = {}, query = {}) {
     return { ...data, signedInAs: auth.username }
   }
   if (action === 'products-cms') {
-    return {
+    return withStoreMeta({
       status: 200,
       ok: true,
-      mode: storeMode(),
       products: await listProductCms(),
       media: await listMedia(),
       site: await readSiteCms(),
-    }
+    })
   }
   if (action === 'product-cms') {
     const product = await readProductCms((req.method === 'GET' ? query : body).slug)
@@ -344,48 +356,52 @@ export async function adminResult(req, body = {}, query = {}) {
     if (action === 'save-prices') return savePrices(body)
     if (action === 'save-site') {
       const site = await saveSiteCms(body, auth.username)
-      return { status: 200, ok: true, mode: storeMode(), site, reason: 'Homepage content saved. Live site updates on next page load.' }
+      return withStoreMeta({
+        status: 200,
+        ok: true,
+        site,
+        reason: durableNotice('Homepage content saved. Live site updates on next page load.'),
+      })
     }
     if (action === 'save-product') {
       const result = await saveProductCms(body, auth.username)
-      return {
+      return withStoreMeta({
         status: result.ok ? 200 : 400,
         ok: result.ok,
-        mode: storeMode(),
         product: result.product,
-        reason: result.ok ? 'Product saved. Storefront and prices update on next load.' : result.reason,
-      }
+        reason: result.ok
+          ? durableNotice('Product saved. Storefront and prices update on next load.')
+          : result.reason,
+      })
     }
     if (action === 'upload-media') {
       const result = await uploadCmsMedia(body, auth.username)
-      return {
+      return withStoreMeta({
         status: result.ok ? 200 : 400,
         ok: result.ok,
         mode: result.mode || storeMode(),
         media: result.media,
         product: result.product,
-        reason: result.reason,
-      }
+        reason: result.ok ? durableNotice(result.reason) : result.reason,
+      })
     }
     if (action === 'remove-product-image') {
       const result = await removeProductImage(body.slug, body.imageUrl, auth.username)
-      return {
+      return withStoreMeta({
         status: result.ok ? 200 : 400,
         ok: result.ok,
-        mode: storeMode(),
         product: result.product,
-        reason: result.reason,
-      }
+        reason: result.ok ? durableNotice(result.reason) : result.reason,
+      })
     }
     if (action === 'set-product-cover') {
       const result = await setProductCover(body.slug, body.imageUrl, auth.username)
-      return {
+      return withStoreMeta({
         status: result.ok ? 200 : 400,
         ok: result.ok,
-        mode: storeMode(),
         product: result.product,
-        reason: result.reason,
-      }
+        reason: result.ok ? durableNotice(result.reason) : result.reason,
+      })
     }
     return { status: 400, ok: false, reason: 'Unknown admin action.' }
   }
