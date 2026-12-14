@@ -36,6 +36,17 @@ export function cleanText(value, max = 200) {
     .slice(0, max)
 }
 
+/** Keep intentional line breaks (brand lockups) while stripping markup. */
+export function cleanMultiline(value, max = 200) {
+  return String(value || '')
+    .replace(/[<>]/g, '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[^\S\n]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, max)
+}
+
 export function accessDigest(orderId, email, accessToken) {
   return createHash('sha256').update(`${orderId}:${email}:${accessToken}`).digest('hex')
 }

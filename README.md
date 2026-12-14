@@ -17,7 +17,7 @@ Checkout posts orders to `/api/orders`. Accounts, proof actions, file uploads, a
 
 | Env var | Purpose |
 |---|---|
-| `KV_REST_API_URL` + `KV_REST_API_TOKEN` | Durable order/account database (Vercel KV / Upstash) |
+| `KV_REST_API_URL` + `KV_REST_API_TOKEN` | Durable order/account/admin CMS database (Vercel KV / Upstash). Required for admin saves to stick. |
 | `BLOB_READ_WRITE_TOKEN` | Artwork, proof files, and admin product/homepage image uploads (Vercel Blob) |
 | `RESEND_API_KEY` | Facility and customer email notifications |
 | `ADMIN_USERNAME` + `ADMIN_PASSWORD` | Admin dashboard login at `/admin.html` (password min 8 chars) |

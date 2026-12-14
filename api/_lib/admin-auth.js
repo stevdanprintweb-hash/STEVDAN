@@ -1,5 +1,8 @@
-import { storeGet, storeSet } from './store.js'
-import { cleanText, hashPassword, token, verifyPassword } from './security.js'
+import { createHmac, timingSafeEqual } from 'node:crypto'
+import { storeGet, storeSet, storeMode } from './store.js'
+import { cleanText, hashPassword, verifyPassword } from './security.js'
+
+const SESSION_TTL_MS = 60 * 60 * 24 * 14 * 1000
 
 function envAdmin() {
   const username = String(process.env.ADMIN_USERNAME || '')
@@ -8,6 +11,41 @@ function envAdmin() {
   const password = String(process.env.ADMIN_PASSWORD || '')
   if (!username || !password) return null
   return { username, password }
+}
+
+function sessionSecret() {
+  return (
+    process.env.ADMIN_SESSION_SECRET ||
+    process.env.ADMIN_PASSWORD ||
+    process.env.STAFF_API_KEY ||
+    'stevdan-dev-admin-session'
+  )
+}
+
+function b64url(value) {
+  return Buffer.from(value).toString('base64url')
+}
+
+function fromB64url(value) {
+  return Buffer.from(String(value || ''), 'base64url').toString('utf8')
+}
+
+function signPayload(payload) {
+  return createHmac('sha256', sessionSecret()).update(payload).digest('base64url')
+}
+
+function safeEqual(a, b) {
+  const left = Buffer.from(String(a || ''))
+  const right = Buffer.from(String(b || ''))
+  if (left.length !== right.length) return false
+  return timingSafeEqual(left, right)
+}
+
+function cleanSessionToken(value) {
+  return String(value || '')
+    .trim()
+    .replace(/[^A-Za-z0-9._-]/g, '')
+    .slice(0, 400)
 }
 
 export async function ensureBootstrapAdmin() {
@@ -51,35 +89,84 @@ export async function verifyAdminCredentials(username, password) {
 }
 
 export async function createAdminSession(user) {
-  const sessionToken = token(24)
-  await storeSet(
-    `admin-session:${sessionToken}`,
-    {
-      username: user.username,
-      name: user.name,
-      createdAt: new Date().toISOString(),
-    },
-    60 * 60 * 24 * 14,
+  const exp = Date.now() + SESSION_TTL_MS
+  const payload = b64url(
+    JSON.stringify({
+      u: user.username,
+      n: user.name || user.username,
+      exp,
+    }),
   )
+  const sig = signPayload(payload)
+  const sessionToken = `${payload}.${sig}`
+
+  // Best-effort metadata for logout / audit when KV is connected.
+  try {
+    await storeSet(
+      `admin-session:${sessionToken.slice(0, 64)}`,
+      {
+        username: user.username,
+        name: user.name,
+        createdAt: new Date().toISOString(),
+        exp,
+        mode: storeMode(),
+      },
+      60 * 60 * 24 * 14,
+    )
+  } catch {
+    // Signed token still works without durable session storage.
+  }
+
   return sessionToken
 }
 
 export async function readAdminSession(sessionToken) {
-  const tokenValue = cleanText(sessionToken, 80)
-  if (!tokenValue) return null
-  return storeGet(`admin-session:${tokenValue}`)
+  const tokenValue = cleanSessionToken(sessionToken)
+  if (!tokenValue || !tokenValue.includes('.')) return null
+
+  const dot = tokenValue.lastIndexOf('.')
+  const payload = tokenValue.slice(0, dot)
+  const sig = tokenValue.slice(dot + 1)
+  if (!payload || !sig) return null
+  if (!safeEqual(sig, signPayload(payload))) return null
+
+  let data
+  try {
+    data = JSON.parse(fromB64url(payload))
+  } catch {
+    return null
+  }
+  if (!data?.u || !data?.exp || Number(data.exp) < Date.now()) return null
+
+  // Optional revoke list when durable store is available.
+  try {
+    const revoked = await storeGet(`admin-session-revoked:${tokenValue.slice(0, 64)}`)
+    if (revoked?.expired) return null
+  } catch {
+    // Ignore revoke lookup failures in ephemeral mode.
+  }
+
+  return {
+    username: String(data.u),
+    name: String(data.n || data.u),
+    exp: Number(data.exp),
+  }
 }
 
 export async function destroyAdminSession(sessionToken) {
-  const tokenValue = cleanText(sessionToken, 80)
+  const tokenValue = cleanSessionToken(sessionToken)
   if (!tokenValue) return
-  await storeSet(`admin-session:${tokenValue}`, { expired: true }, 1)
+  try {
+    await storeSet(`admin-session-revoked:${tokenValue.slice(0, 64)}`, { expired: true }, 60 * 60 * 24 * 14)
+  } catch {
+    // Client still clears the token locally.
+  }
 }
 
 export function sessionFromReq(req) {
   return (
-    cleanText(req.headers?.['x-admin-session'] || '', 80) ||
-    cleanText(String(req.headers?.authorization || '').replace(/^Bearer\s+/i, ''), 80)
+    cleanSessionToken(req.headers?.['x-admin-session'] || '') ||
+    cleanSessionToken(String(req.headers?.authorization || '').replace(/^Bearer\s+/i, ''))
   )
 }
 

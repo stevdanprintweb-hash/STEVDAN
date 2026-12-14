@@ -1,7 +1,7 @@
 import { products } from '../../src/data/catalog.js'
 import { allSellableProducts, digitalProducts } from '../../src/data/digital.js'
 import { putBlob, storeGet, storeSet, storeMode, listIds } from './store.js'
-import { cleanText, token } from './security.js'
+import { cleanMultiline, cleanText, token } from './security.js'
 
 export const DEFAULT_COVERS = {
   'business-cards': '/images/digital/business-cards.webp',
@@ -95,7 +95,7 @@ export async function readSiteCms() {
 export async function saveSiteCms(body = {}, username = 'admin') {
   const current = await readSiteCms()
   const next = {
-    heroBrand: cleanText(body.heroBrand ?? current.heroBrand, 80),
+    heroBrand: cleanMultiline(body.heroBrand ?? current.heroBrand, 80),
     heroHeadline: cleanText(body.heroHeadline ?? current.heroHeadline, 160),
     heroLede: cleanText(body.heroLede ?? current.heroLede, 280),
     heroImage: cleanText(body.heroImage ?? current.heroImage, 400),

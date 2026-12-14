@@ -21,7 +21,9 @@ export function healthResult() {
     readyForNationalAds,
     reason: readyForNationalAds
       ? 'Cloud order database, file storage, and email notifications are connected.'
-      : 'API is live. Connect KV, Blob, Resend, and ADMIN_USERNAME/ADMIN_PASSWORD before national advertising.',
+      : checks.kv
+        ? 'API is live. Connect Blob and Resend before national advertising.'
+        : 'API is live, but KV is missing — admin dashboard changes will not stick until KV_REST_API_URL and KV_REST_API_TOKEN are set.',
   }
 }
 
