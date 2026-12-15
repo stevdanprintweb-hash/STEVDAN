@@ -4,7 +4,11 @@ export function healthResult() {
   const mode = storeMode()
   const checks = {
     store: mode,
-    kv: Boolean(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL),
+    kv: Boolean(
+      process.env.KV_REST_API_URL ||
+        process.env.UPSTASH_REDIS_REST_URL ||
+        process.env.REDIS_URL,
+    ),
     blob: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
     stripe: Boolean(process.env.STRIPE_SECRET_KEY),
     email: Boolean(process.env.RESEND_API_KEY),
@@ -23,7 +27,7 @@ export function healthResult() {
       ? 'Cloud order database, file storage, and email notifications are connected.'
       : checks.kv
         ? 'API is live. Connect Blob and Resend before national advertising.'
-        : 'API is live, but KV is missing — admin dashboard changes will not stick until KV_REST_API_URL and KV_REST_API_TOKEN are set.',
+        : 'API is live, but a database is missing — admin dashboard changes will not stick until REDIS_URL or KV_REST_API_URL + KV_REST_API_TOKEN are set.',
   }
 }
 

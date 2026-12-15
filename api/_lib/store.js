@@ -8,8 +8,12 @@ function kvConfig() {
   return { url: url.replace(/\/$/, ''), token }
 }
 
+function redisUrl() {
+  return String(process.env.REDIS_URL || '').trim()
+}
+
 export function storeMode() {
-  if (kvConfig()) return 'cloud'
+  if (kvConfig() || redisUrl()) return 'cloud'
   if (process.env.BLOB_READ_WRITE_TOKEN) return 'partial'
   return 'ephemeral'
 }
@@ -29,41 +33,90 @@ async function kvCommand(parts) {
   return response.json()
 }
 
+async function getRedisClient() {
+  const url = redisUrl()
+  if (!url) return null
+  if (!globalThis.__stevdanRedisPromise) {
+    globalThis.__stevdanRedisPromise = (async () => {
+      const { createClient } = await import('redis')
+      const client = createClient({ url })
+      client.on('error', () => {
+        // Connection errors surface on command calls; avoid crashing the process.
+      })
+      await client.connect()
+      return client
+    })().catch((error) => {
+      globalThis.__stevdanRedisPromise = null
+      throw error
+    })
+  }
+  return globalThis.__stevdanRedisPromise
+}
+
 export async function storeGet(key) {
   const cfg = kvConfig()
-  if (!cfg) return memory.get(key) ?? null
-  const result = await kvCommand(['get', key])
-  const value = result?.result
-  if (value == null) return null
-  if (typeof value === 'string') {
+  if (cfg) {
+    const result = await kvCommand(['get', key])
+    const value = result?.result
+    if (value == null) return null
+    if (typeof value === 'string') {
+      try {
+        return JSON.parse(value)
+      } catch {
+        return value
+      }
+    }
+    return value
+  }
+
+  if (redisUrl()) {
+    const client = await getRedisClient()
+    const value = await client.get(String(key))
+    if (value == null) return null
     try {
       return JSON.parse(value)
     } catch {
       return value
     }
   }
-  return value
+
+  return memory.get(key) ?? null
 }
 
 export async function storeSet(key, value, ttlSeconds = 0) {
   const payload = typeof value === 'string' ? value : JSON.stringify(value)
   const cfg = kvConfig()
-  if (!cfg) {
-    memory.set(key, typeof value === 'string' ? value : JSON.parse(JSON.stringify(value)))
-    return { mode: 'ephemeral' }
+  if (cfg) {
+    if (ttlSeconds > 0) await kvCommand(['set', key, payload, 'EX', String(ttlSeconds)])
+    else await kvCommand(['set', key, payload])
+    return { mode: 'cloud' }
   }
-  if (ttlSeconds > 0) await kvCommand(['set', key, payload, 'EX', String(ttlSeconds)])
-  else await kvCommand(['set', key, payload])
-  return { mode: 'cloud' }
+
+  if (redisUrl()) {
+    const client = await getRedisClient()
+    if (ttlSeconds > 0) await client.set(String(key), payload, { EX: ttlSeconds })
+    else await client.set(String(key), payload)
+    return { mode: 'cloud' }
+  }
+
+  memory.set(key, typeof value === 'string' ? value : JSON.parse(JSON.stringify(value)))
+  return { mode: 'ephemeral' }
 }
 
 export async function storeDel(key) {
   const cfg = kvConfig()
-  if (!cfg) {
-    memory.delete(key)
+  if (cfg) {
+    await kvCommand(['del', key])
     return
   }
-  await kvCommand(['del', key])
+
+  if (redisUrl()) {
+    const client = await getRedisClient()
+    await client.del(String(key))
+    return
+  }
+
+  memory.delete(key)
 }
 
 export async function listPush(key, value, max = 50) {
