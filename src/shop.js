@@ -68,22 +68,49 @@ function writeCart(items) {
   paintCount(items)
 }
 
+function slimOrderForCloud(order) {
+  return {
+    ...order,
+    items: (order.items || []).map((item) => {
+      const copy = { ...item }
+      if (typeof copy.preview === 'string' && copy.preview.length > 6000) {
+        copy.preview = ''
+        copy.previewOmitted = true
+      }
+      if (typeof copy.fileData === 'string' && copy.fileData.length > 2000) {
+        copy.fileData = ''
+        copy.fileOmitted = true
+      }
+      return copy
+    }),
+  }
+}
+
 async function cloudSaveOrder(order) {
   try {
     const response = await fetch('/api/orders', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(order),
+      body: JSON.stringify(slimOrderForCloud(order)),
     })
-    const result = await response.json()
+    const result = await response.json().catch(() => ({}))
+    if (!response.ok || result?.ok === false) {
+      order.cloud = {
+        ok: false,
+        mode: result?.mode || 'error',
+        reason: result?.reason || `Cloud order API failed (${response.status}).`,
+      }
+      return order
+    }
     if (result?.order) {
+      order.id = result.order.id || order.id
       order.accessToken = result.order.accessToken || order.accessToken
       order.cloud = {
         ok: Boolean(result.ok),
         mode: result.mode || 'unknown',
         reason: result.reason || '',
       }
-      order.status = { ...(order.status || {}), cloud: true }
+      order.status = { ...(order.status || {}), cloud: true, saved: true }
       if (Array.isArray(result.order.history)) order.history = result.order.history
     } else {
       order.cloud = { ok: false, mode: 'offline', reason: result?.reason || 'Cloud order API did not accept the ticket.' }
@@ -831,7 +858,9 @@ if (builder) {
       }
     }
     if (!design && !file && !studioDesignData) {
-      errorNode.textContent = 'Upload a PDF, PNG, or JPG — or apply a browser design.'
+      errorNode.textContent = 'Upload a PDF, PNG, or JPG — or apply a browser design before adding to cart.'
+      errorNode.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      fileInput?.focus?.()
       return
     }
     const item = currentItem(
@@ -1077,8 +1106,8 @@ if (checkout) {
   const gate = document.querySelector('#checkout-account')
   if (gate) {
     gate.innerHTML = session
-      ? `<p>Signed in as ${esc(session.name)}. <a href="/account.html">Account</a></p>`
-      : `<p>Create an account or <a href="/account.html">sign in</a> before checkout. The welcome email goes to the address you enter.</p>`
+      ? `<p class="checkout-account-ok">Signed in as <strong>${esc(session.name)}</strong>. <a href="/account.html">Account</a></p>`
+      : `<p class="checkout-account-guest">Guest checkout is open — enter your contact details below. Or <a href="/account.html">sign in</a> to keep orders on your account.</p>`
   }
   if (session) {
     const nameInput = checkout.querySelector('[name="name"]')
@@ -1087,13 +1116,16 @@ if (checkout) {
     if (emailInput && !emailInput.value) emailInput.value = session.email
   }
 
+  // Prefer cash when Stripe is not the active path for test/live COD flow.
+  const codRadio = checkout.querySelector('input[name="pay"][value="cod"]')
+  const cardRadio = checkout.querySelector('input[name="pay"][value="card"]')
+  if (codRadio && cardRadio?.checked) {
+    cardRadio.checked = false
+    codRadio.checked = true
+  }
+
   checkout.addEventListener('submit', async (event) => {
     event.preventDefault()
-    if (!readSession()) {
-      errorNode.textContent = 'Create an account or sign in before you place the order.'
-      document.querySelector('#checkout-account')?.scrollIntoView({ block: 'center' })
-      return
-    }
     const current = readCart()
     if (!current.length) {
       errorNode.textContent = 'Add a product before you place the order.'
@@ -1132,6 +1164,9 @@ if (checkout) {
     if (problems.length) {
       errorNode.textContent = problems.join(' ')
       return
+    }
+    if (!readSession()) {
+      writeSession({ name: customer.name, email: customer.email, guest: true })
     }
     const goods = subtotal(current)
     const shipping = shipCost(goods, method)
@@ -1209,6 +1244,12 @@ if (checkout) {
     localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
     errorNode.textContent = 'Saving order to the cloud…'
     await cloudSaveOrder(order)
+    if (!order.cloud?.ok) {
+      errorNode.textContent =
+        order.cloud?.reason || 'Could not save this order to the cloud store. Try again in a moment.'
+      button.disabled = false
+      return
+    }
     history[0] = order
     const synced = JSON.stringify(order)
     sessionStorage.setItem(ORDER_KEY, synced)
