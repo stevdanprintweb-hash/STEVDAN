@@ -253,7 +253,7 @@ if (!root) {
   function activityFeed(orders) {
     const items = (orders || []).slice(0, 4)
     if (!items.length) {
-      return `<div class="admin-empty soft">No recent activity yet. New checkouts will appear here.</div>`
+      return `<div class="admin-empty soft">No recent activity yet. Place a guest checkout (pickup + cash) and it will show here.</div>`
     }
     return `<ul class="admin-feed">
       ${items
@@ -276,7 +276,7 @@ if (!root) {
   function recentJobCards(orders) {
     const items = (orders || []).slice(0, 3)
     if (!items.length) {
-      return `<div class="admin-empty soft">No recent jobs yet.</div>`
+      return `<div class="admin-empty soft">No recent jobs yet. <a href="/business-cards.html" target="_blank" rel="noopener">Start a test order</a>.</div>`
     }
     const tones = ['mint', 'peach', 'sage']
     return `<div class="admin-job-rail">
@@ -363,9 +363,10 @@ if (!root) {
         <article class="admin-hero-banner glass-card" data-reveal>
           <div class="admin-hero-copy">
             <h1>Print runs <em>better</em> together.</h1>
-            <p>Confirm proofs, keep presses fed, and ship Hicksville jobs without leaving this board.</p>
+            <p>Confirm proofs, keep presses fed, and ship Hicksville jobs without leaving this board. Guest checkouts land here instantly.</p>
             <div class="admin-hero-actions">
               <button type="button" class="admin-btn-coral" data-tab="orders">${ICONS.plus}<span>Open orders</span></button>
+              <a class="admin-mini-btn light" href="/business-cards.html" target="_blank" rel="noopener">Try a test checkout</a>
               <div class="admin-online">
                 <span class="admin-avatar-stack" aria-hidden="true">
                   <i>S</i><i>P</i><i>H</i>

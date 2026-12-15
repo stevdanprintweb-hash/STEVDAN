@@ -18,7 +18,18 @@ export async function createOrder(body, ip = '') {
     .trim()
     .toLowerCase()
   if (!emailOk(email)) return { status: 400, ok: false, reason: 'Add a real email.' }
-  const items = Array.isArray(body?.items) ? body.items.slice(0, 30) : []
+  const items = (Array.isArray(body?.items) ? body.items.slice(0, 30) : []).map((item) => {
+    const copy = { ...(item || {}) }
+    if (typeof copy.preview === 'string' && copy.preview.length > 8000) {
+      copy.preview = ''
+      copy.previewOmitted = true
+    }
+    if (typeof copy.fileData === 'string' && copy.fileData.length > 2000) {
+      copy.fileData = ''
+      copy.fileOmitted = true
+    }
+    return copy
+  })
   if (!items.length) return { status: 400, ok: false, reason: 'Cart is empty.' }
 
   const id = cleanText(body?.id || orderId(), 40) || orderId()

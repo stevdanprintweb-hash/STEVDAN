@@ -113,7 +113,7 @@
 <main id="main">
 <article class="wrap sheet">
   <h1>Checkout</h1>
-  <p class="lede">Sign in, look at the artwork, then place the order. Pay by card through Stripe Checkout when STRIPE_SECRET_KEY is set on the host, or choose cash on delivery or at pickup. This site never asks for a raw card number.</p>
+  <p class="lede">Look at the artwork, enter contact details, then place the order. Guest checkout works. Pay cash on delivery / pickup, or by card through Stripe when connected. This site never asks for a raw card number.</p>
   <div id="checkout-account"></div>
   <form id="checkout" class="checkout">
     <h2>Your artwork</h2>
@@ -126,30 +126,30 @@
     </fieldset>
     <fieldset>
       <legend>Shipping</legend>
-      <label class="choice"><input type="radio" name="ship" value="ground" checked> Ground, ships nationwide, $8.95 (free at $75)</label>
-      <label class="choice"><input type="radio" name="ship" value="pickup"> Pickup at our Hicksville facility, free</label>
+      <label class="choice"><input type="radio" name="ship" value="pickup" checked> Pickup at our Hicksville facility, free</label>
+      <label class="choice"><input type="radio" name="ship" value="ground"> Ground, ships nationwide, $8.95 (free at $75)</label>
       <label class="choice"><input type="radio" name="ship" value="faster"> Faster, $18.95</label>
     </fieldset>
     <fieldset id="address-fields">
       <legend>Ship to</legend>
-      <label><span>Street</span><input name="street" autocomplete="address-line1" required></label>
-      <label><span>City</span><input name="city" autocomplete="address-level2" required></label>
-      <label><span>State</span><input name="state" autocomplete="address-level1" maxlength="2" placeholder="NY" required></label>
-      <label><span>ZIP code</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
+      <label><span>Street</span><input name="street" autocomplete="address-line1"></label>
+      <label><span>City</span><input name="city" autocomplete="address-level2"></label>
+      <label><span>State</span><input name="state" autocomplete="address-level1" maxlength="2" placeholder="NY"></label>
+      <label><span>ZIP code</span><input name="zip" autocomplete="postal-code" inputmode="numeric"></label>
     </fieldset>
     <fieldset>
       <legend>Payment</legend>
-      <label class="choice"><input type="radio" name="pay" value="card" checked> Pay by card / Stripe Checkout</label>
-      <label class="choice"><input type="radio" name="pay" value="card-test"> Card (browser test). No charge. Marks the ticket for card billing without opening Stripe.</label>
-      <label class="choice"><input type="radio" name="pay" value="cod"> <span id="cod-label">Cash on delivery or cash at pickup. Pay when the order arrives or when you collect it.</span></label>
+      <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery or cash at pickup. Pay when the order arrives or when you collect it.</span></label>
+      <label class="choice"><input type="radio" name="pay" value="card-test"> Card (browser test). No charge — saves a ticket for the admin board.</label>
+      <label class="choice"><input type="radio" name="pay" value="card"> Pay by card / Stripe Checkout</label>
       <label class="choice"><input type="radio" name="pay" value="apple" disabled> Apple Pay. Appears inside Stripe Checkout when enabled on the Stripe account.</label>
       <label class="choice"><input type="radio" name="pay" value="google" disabled> Google Pay. Appears inside Stripe Checkout when enabled on the Stripe account.</label>
-      <p id="pay-note" class="note">Card opens Stripe Checkout when STRIPE_SECRET_KEY is set. Apple Pay and Google Pay appear there when enabled on the Stripe account. Without a key, the order saves as card-ready with no charge.</p>
+      <p id="pay-note" class="note">Cash and card-test save straight to the cloud dashboard. Card opens Stripe when STRIPE_SECRET_KEY is set.</p>
     </fieldset>
     <p id="checkout-total" class="price" aria-live="polite"></p>
     <p id="checkout-due" class="note"></p>
     <p id="checkout-error" class="error" role="alert"></p>
-    <button class="button" type="submit">Continue to card payment</button>
+    <button class="button" type="submit">Place cash at pickup order</button>
   </form>
 </article>
 </main>
