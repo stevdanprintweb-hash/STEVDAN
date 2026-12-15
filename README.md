@@ -19,7 +19,9 @@ Checkout posts orders to `/api/orders`. Accounts, proof actions, file uploads, a
 |---|---|
 | `REDIS_URL` or `KV_REST_API_URL` + `KV_REST_API_TOKEN` | Durable order/account/admin CMS database (Redis Cloud / Upstash). Required for admin saves to stick. |
 | `BLOB_READ_WRITE_TOKEN` | Artwork, proof files, and admin product/homepage image uploads (Vercel Blob) |
-| `RESEND_API_KEY` | Facility and customer email notifications |
+| `RESEND_API_KEY` | Order confirmation + facility/customer email notifications |
+| `RESEND_FROM` | Verified Resend from-address (default `Stevdan Prints <hello@stevdanprints.com>`) |
+| `PROOF_INBOX` | Facility inbox for proof + new-order copies |
 | `ADMIN_USERNAME` + `ADMIN_PASSWORD` | Admin dashboard login at `/admin.html` (password min 8 chars) |
 | `STAFF_API_KEY` | Optional API fallback / simple ops console (`/ops.html`) |
 | `STRIPE_SECRET_KEY` | Live card checkout |

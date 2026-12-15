@@ -1,5 +1,6 @@
 import { listPush, storeGet, storeMode, storeSet } from './_lib/store.js'
 import { cleanText, emailOk, orderId, rateLimited, token } from './_lib/security.js'
+import { sendOrderConfirmation } from './_lib/email.js'
 
 function publicOrder(order, { includeAccess = false } = {}) {
   if (!order) return null
@@ -102,11 +103,34 @@ export async function createOrder(body, ip = '') {
     200,
   )
 
+  // Confirmation email is best-effort. Order save already succeeded.
+  const emailResult = await sendOrderConfirmation(order)
+  order.email = {
+    ok: Boolean(emailResult.ok),
+    shop: emailResult.shop,
+    error: emailResult.error || '',
+    sentAt: emailResult.ok ? new Date().toISOString() : undefined,
+  }
+  order.history = [
+    {
+      at: new Date().toISOString(),
+      event: emailResult.ok ? 'email-sent' : 'email-skipped',
+      note: emailResult.ok
+        ? emailResult.shop === false
+          ? 'Customer confirmation sent. Facility copy failed.'
+          : 'Order confirmation emailed to customer and facility.'
+        : emailResult.error || 'Confirmation email was not sent.',
+    },
+    ...(order.history || []),
+  ].slice(0, 40)
+  await storeSet(`order:${id}`, order)
+
   return {
     status: 200,
     ok: true,
     mode: storeMode(),
     order: publicOrder(order, { includeAccess: true }),
+    email: order.email,
     reason:
       storeMode() === 'cloud'
         ? 'Order saved in the cloud database.'

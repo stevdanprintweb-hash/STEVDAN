@@ -124,6 +124,7 @@ function adminOrderCard(order) {
     updatedAt: order.updatedAt,
     customer: order.customer,
     total: order.total,
+    shipping: order.shipping,
     method: order.method,
     payment: order.payment,
     paymentLabel: order.paymentLabel,
@@ -131,6 +132,8 @@ function adminOrderCard(order) {
     status: order.status,
     tracking: order.tracking || '',
     items: order.items,
+    files: Array.isArray(order.files) ? order.files : [],
+    email: order.email || null,
     notes: order.adminNotes || '',
     history: order.history || [],
   }
