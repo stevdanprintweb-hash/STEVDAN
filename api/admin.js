@@ -33,7 +33,7 @@ function unauthorized() {
 
 function durableNotice(okReason) {
   if (storeMode() === 'cloud') return okReason
-  return `${okReason} Warning: the database (KV) is not connected, so this save only lives on the current server and can disappear after a refresh. Add KV_REST_API_URL and KV_REST_API_TOKEN in Vercel.`
+  return `${okReason} Warning: the database is not connected, so this save only lives on the current server and can disappear after a refresh. Add REDIS_URL or KV_REST_API_URL + KV_REST_API_TOKEN in Vercel.`
 }
 
 function withStoreMeta(payload) {

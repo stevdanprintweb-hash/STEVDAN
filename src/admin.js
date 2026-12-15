@@ -57,7 +57,7 @@ if (!root) {
     if (durable && kv !== false) return ''
     return `<div class="admin-alert" role="alert">
       <strong>Admin saves are not sticking yet.</strong>
-      <p>The live store is still in <code>${esc(state.overview?.mode || 'ephemeral')}</code> mode because Vercel KV is missing. Sign-in now stays stable, but product, homepage, price, and order edits can disappear after a refresh until you add <code>KV_REST_API_URL</code> and <code>KV_REST_API_TOKEN</code> (or Upstash Redis REST) in the Vercel project. Also add <code>BLOB_READ_WRITE_TOKEN</code> for durable picture uploads.</p>
+      <p>The live store is still in <code>${esc(state.overview?.mode || 'ephemeral')}</code> mode because no cloud database is connected. Sign-in now stays stable, but product, homepage, price, and order edits can disappear after a refresh until you add <code>REDIS_URL</code> (Redis Cloud) or <code>KV_REST_API_URL</code> + <code>KV_REST_API_TOKEN</code> in the Vercel project. Also add <code>BLOB_READ_WRITE_TOKEN</code> for durable picture uploads.</p>
       <p><a href="/platform.html" target="_blank" rel="noopener">Open platform status</a></p>
     </div>`
   }
