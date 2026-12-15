@@ -86,6 +86,34 @@ if (!root) {
     })
   }
 
+  const ICONS = {
+    overview:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    orders:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg>',
+    products:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>',
+    prices:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5c.6-1 1.5-1.5 2.5-1.5s2 .7 2 1.8c0 2.2-4 1.6-4 3.9 0 1.1.9 1.8 2 1.8s1.9-.5 2.5-1.5"/></svg>',
+    media:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 15-4.5-4.5L8 19"/></svg>',
+    homepage:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 10.5V19h12v-8.5"/></svg>',
+    shipping:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg>',
+    health:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M3 12h2.2M18.8 12H21M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
+    search:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.5 16.5 4 4"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
+    logout:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7V5a2 2 0 0 1 2-2h7v18h-7a2 2 0 0 1-2-2v-2"/><path d="M15 12H3m0 0 3-3m-3 3 3 3"/></svg>',
+    refresh:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+  }
+
   const NAV = [
     { id: 'overview', label: 'Dashboard', group: 'Work' },
     { id: 'orders', label: 'Orders', group: 'Work' },
@@ -112,18 +140,18 @@ if (!root) {
     root.innerHTML = `<section class="admin-login-screen">
       <aside class="admin-login-brand" aria-hidden="true">
         <div class="admin-login-mark">S</div>
-        <h1>Run the whole print shop from one calm screen.</h1>
-        <p>Orders, products, pictures, prices, and homepage — simple enough for every shift.</p>
+        <h1>Print work feels <em>better</em> from one calm board.</h1>
+        <p>Orders, products, pictures, prices, and homepage — glass-clear for every shift.</p>
       </aside>
       <div class="admin-login-panel">
-        <div class="admin-login-card">
+        <div class="admin-login-card glass-card">
           <p class="kicker">Stevdan Prints</p>
           <h1>Welcome back</h1>
           <p class="lede">Sign in to manage the storefront like a normal shop admin.</p>
           <form id="admin-login-form">
             <label><span>Username</span><input name="username" autocomplete="username" required value="${esc(state.username)}"></label>
             <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
-            <button class="button" type="submit">Sign in</button>
+            <button class="button admin-btn-primary" type="submit">Sign in</button>
           </form>
           <p class="note">Use the username and password saved in Vercel.</p>
           <p id="admin-note" class="admin-toast" role="status"></p>
@@ -161,71 +189,139 @@ if (!root) {
 
   function navBadge(id) {
     const stats = state.overview?.stats || {}
-    if (id === 'orders' && stats.openOrders) return `<small>${esc(stats.openOrders)}</small>`
-    if (id === 'overview' && stats.proofQueue) return `<small>${esc(stats.proofQueue)} proof</small>`
+    if (id === 'orders' && stats.openOrders) return `<span class="admin-nav-dot" title="${esc(stats.openOrders)} open">${esc(stats.openOrders)}</span>`
+    if (id === 'overview' && stats.proofQueue) return `<span class="admin-nav-dot" title="${esc(stats.proofQueue)} proof">${esc(stats.proofQueue)}</span>`
     return ''
   }
 
-  function sidebarNav(mobile = false) {
-    if (mobile) {
-      return `<nav class="admin-mobile-nav" aria-label="Admin sections">
+  function sidebarNav() {
+    return `<nav class="admin-nav" aria-label="Admin sections">
+      <div class="admin-nav-top">
+        <button type="button" class="admin-nav-item admin-nav-logo" data-tab="overview" title="Stevdan Admin" aria-label="Stevdan Admin">
+          <span class="admin-nav-mark">//</span>
+        </button>
         ${NAV.map(
           (item) =>
-            `<button type="button" class="admin-nav-item${state.tab === item.id ? ' is-active' : ''}" data-tab="${item.id}">${esc(item.label)}${navBadge(item.id)}</button>`,
+            `<button type="button" class="admin-nav-item${state.tab === item.id ? ' is-active' : ''}" data-tab="${item.id}" title="${esc(item.label)}" aria-label="${esc(item.label)}" aria-current="${state.tab === item.id ? 'page' : 'false'}">
+              <span class="admin-nav-icon">${ICONS[item.id] || ICONS.overview}</span>
+              ${navBadge(item.id)}
+              <span class="admin-nav-tip">${esc(item.label)}</span>
+            </button>`,
         ).join('')}
-      </nav>`
+      </div>
+      <div class="admin-nav-bottom">
+        <a class="admin-nav-item" href="/" target="_blank" rel="noopener" title="Open storefront" aria-label="Open storefront">
+          <span class="admin-nav-icon">${ICONS.search}</span>
+          <span class="admin-nav-tip">Storefront</span>
+        </a>
+        <button type="button" class="admin-nav-item" id="admin-refresh" title="Refresh" aria-label="Refresh">
+          <span class="admin-nav-icon">${ICONS.refresh}</span>
+          <span class="admin-nav-tip">Refresh</span>
+        </button>
+        <button type="button" class="admin-nav-item" id="admin-logout" title="Sign out" aria-label="Sign out">
+          <span class="admin-nav-icon">${ICONS.logout}</span>
+          <span class="admin-nav-tip">Sign out</span>
+        </button>
+      </div>
+    </nav>`
+  }
+
+  function weekStrip() {
+    const now = new Date()
+    const start = new Date(now)
+    start.setDate(now.getDate() - now.getDay())
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+    const month = now.toLocaleString('en-US', { month: 'long', year: 'numeric' })
+    const cells = Array.from({ length: 7 }, (_, i) => {
+      const day = new Date(start)
+      day.setDate(start.getDate() + i)
+      const selected = day.toDateString() === now.toDateString()
+      return `<button type="button" class="admin-cal-day${selected ? ' is-active' : ''}" tabindex="-1">
+        <span>${days[i]}</span>
+        <strong>${day.getDate()}</strong>
+      </button>`
+    }).join('')
+    return `<div class="admin-cal glass-card">
+      <div class="admin-cal-head">
+        <h3>${esc(month)}</h3>
+        <div class="admin-cal-arrows" aria-hidden="true"><span>‹</span><span>›</span></div>
+      </div>
+      <div class="admin-cal-week">${cells}</div>
+    </div>`
+  }
+
+  function activityFeed(orders) {
+    const items = (orders || []).slice(0, 4)
+    if (!items.length) {
+      return `<div class="admin-empty soft">No recent activity yet. New checkouts will appear here.</div>`
     }
-    const groups = [...new Set(NAV.map((item) => item.group))]
-    return `<nav class="admin-nav" aria-label="Admin sections">
-      ${groups
-        .map((group) => {
-          const items = NAV.filter((item) => item.group === group)
-          return `<div class="admin-nav-group">
-            <p class="admin-nav-label">${esc(group)}</p>
-            ${items
-              .map(
-                (item) =>
-                  `<button type="button" class="admin-nav-item${state.tab === item.id ? ' is-active' : ''}" data-tab="${item.id}"><span>${esc(item.label)}</span>${navBadge(item.id)}</button>`,
-              )
-              .join('')}
-          </div>`
+    return `<ul class="admin-feed">
+      ${items
+        .map((order) => {
+          const name = order.customer?.name || 'Customer'
+          const status = badge(order)
+          return `<li>
+            <div class="admin-feed-avatar" aria-hidden="true">${esc(String(name).slice(0, 1).toUpperCase())}</div>
+            <div class="admin-feed-copy">
+              <strong>${esc(name)}</strong>
+              <span>Order <code>${esc(order.id)}</code> · ${esc(status)}</span>
+            </div>
+            <button type="button" class="admin-mini-btn" data-open-order="${esc(order.id)}">Open</button>
+          </li>`
         })
         .join('')}
-    </nav>`
+    </ul>`
+  }
+
+  function recentJobCards(orders) {
+    const items = (orders || []).slice(0, 3)
+    if (!items.length) {
+      return `<div class="admin-empty soft">No recent jobs yet.</div>`
+    }
+    const tones = ['mint', 'peach', 'sage']
+    return `<div class="admin-job-rail">
+      ${items
+        .map((order, index) => {
+          const title = order.items?.[0]?.name || order.customer?.name || 'Print job'
+          return `<article class="admin-job-card tone-${tones[index % tones.length]}">
+            <span class="admin-job-tag">${esc(badge(order))}</span>
+            <div class="admin-job-art" aria-hidden="true"></div>
+            <h4>${esc(title)}</h4>
+            <p>${money(order.total)} · ${esc(order.placedAt || '').slice(0, 10)}</p>
+            <button type="button" class="admin-mini-btn dark" data-open-order="${esc(order.id)}">Open</button>
+          </article>`
+        })
+        .join('')}
+    </div>`
   }
 
   function renderShell(body) {
     const page = PAGE[state.tab] || PAGE.overview
+    const hideChrome = state.tab === 'overview'
     root.innerHTML = `<div class="admin-shell">
-      <aside class="admin-sidebar">
-        <div class="admin-brand">
-          <div class="admin-brand-mark" aria-hidden="true">S</div>
-          <div>
-            <strong>Stevdan Admin</strong>
-            <span>${esc(state.username || 'admin')}</span>
-          </div>
+      <div class="admin-canvas">
+        <aside class="admin-sidebar">
+          ${sidebarNav()}
+        </aside>
+        <div class="admin-main">
+          ${
+            hideChrome
+              ? ''
+              : `<header class="admin-top">
+                  <div>
+                    <p class="kicker">${esc(page.kicker)}</p>
+                    <h1>${esc(page.title)}</h1>
+                  </div>
+                  <div class="actions">
+                    <span class="admin-user-chip">${esc(state.username || 'admin')}</span>
+                    <button class="button ghost" type="button" data-refresh-inline id="admin-refresh-inline">${ICONS.refresh}<span>Refresh</span></button>
+                  </div>
+                </header>`
+          }
+          <p id="admin-note" class="admin-toast${/warning:|kv is not connected|database \(kv\)/i.test(state.note) ? ' is-warn' : ''}" role="status">${esc(state.note)}</p>
+          ${storeBanner()}
+          <div class="admin-body${hideChrome ? ' is-dashboard' : ''}">${body}</div>
         </div>
-        ${sidebarNav(false)}
-        ${sidebarNav(true)}
-        <div class="admin-sidebar-foot">
-          <p>Need the public site?</p>
-          <a class="button" href="/" target="_blank" rel="noopener">Open storefront</a>
-          <button class="button" type="button" id="admin-logout">Sign out</button>
-        </div>
-      </aside>
-      <div class="admin-main">
-        <header class="admin-top">
-          <div>
-            <p class="kicker">${esc(page.kicker)}</p>
-            <h1>${esc(page.title)}</h1>
-          </div>
-          <div class="actions">
-            <button class="button ghost" type="button" id="admin-refresh">Refresh</button>
-          </div>
-        </header>
-        <p id="admin-note" class="admin-toast${/warning:|kv is not connected|database \(kv\)/i.test(state.note) ? ' is-warn' : ''}" role="status">${esc(state.note)}</p>
-        ${storeBanner()}
-        <div class="admin-body">${body}</div>
       </div>
     </div>`
     root.querySelectorAll('[data-tab]').forEach((button) => {
@@ -236,7 +332,9 @@ if (!root) {
         loadTab()
       })
     })
-    document.querySelector('#admin-refresh')?.addEventListener('click', () => loadTab(true))
+    const refresh = () => loadTab(true)
+    document.querySelector('#admin-refresh')?.addEventListener('click', refresh)
+    document.querySelector('#admin-refresh-inline')?.addEventListener('click', refresh)
     document.querySelector('#admin-logout')?.addEventListener('click', async () => {
       try {
         await api('logout')
@@ -250,46 +348,158 @@ if (!root) {
 
   function overviewView() {
     const stats = state.overview?.stats || {}
-    return `<section class="admin-stats">
-      <article class="admin-stat-all"><span class="admin-stat-label">All orders</span><strong>${esc(stats.totalOrders || 0)}</strong><span class="admin-stat-hint">Lifetime</span></article>
-      <article class="admin-stat-open"><span class="admin-stat-label">Open</span><strong>${esc(stats.openOrders || 0)}</strong><span class="admin-stat-hint">Need action</span></article>
-      <article class="admin-stat-proof"><span class="admin-stat-label">Proof queue</span><strong>${esc(stats.proofQueue || 0)}</strong><span class="admin-stat-hint">Waiting review</span></article>
-      <article class="admin-stat-ok"><span class="admin-stat-label">Confirmed</span><strong>${esc(stats.confirmed || 0)}</strong><span class="admin-stat-hint">Ready for press</span></article>
-      <article class="admin-stat-warn"><span class="admin-stat-label">Canceled</span><strong>${esc(stats.canceled || 0)}</strong><span class="admin-stat-hint">Closed</span></article>
-      <article class="admin-stat-money"><span class="admin-stat-label">Revenue</span><strong>${money(stats.revenue)}</strong><span class="admin-stat-hint">Non-canceled</span></article>
-    </section>
-    <section class="admin-grid">
-      <div class="admin-panel">
-        <div class="admin-panel-head">
-          <div>
-            <h2>Recent orders</h2>
-            <p>Jump straight into the latest tickets.</p>
+    const total = Math.max(1, Number(stats.totalOrders || 0))
+    const openPct = Math.round((Number(stats.openOrders || 0) / total) * 100)
+    const proofPct = Math.round((Number(stats.proofQueue || 0) / total) * 100)
+    const donePct = Math.max(0, 100 - openPct - proofPct)
+    const confirmed = Number(stats.confirmed || 0)
+    const open = Number(stats.openOrders || 0)
+    const proof = Number(stats.proofQueue || 0)
+    const recent = state.overview?.recent || []
+    const proofQueue = state.overview?.proofQueue || []
+
+    return `<section class="admin-dash">
+      <div class="admin-dash-main">
+        <article class="admin-hero-banner glass-card" data-reveal>
+          <div class="admin-hero-copy">
+            <h1>Print runs <em>better</em> together.</h1>
+            <p>Confirm proofs, keep presses fed, and ship Hicksville jobs without leaving this board.</p>
+            <div class="admin-hero-actions">
+              <button type="button" class="admin-btn-coral" data-tab="orders">${ICONS.plus}<span>Open orders</span></button>
+              <div class="admin-online">
+                <span class="admin-avatar-stack" aria-hidden="true">
+                  <i>S</i><i>P</i><i>H</i>
+                </span>
+                <span>${esc(state.username || 'admin')} on shift</span>
+              </div>
+            </div>
           </div>
-          <button type="button" class="button ghost" data-tab="orders">View all</button>
+          <div class="admin-hero-glow" aria-hidden="true"></div>
+        </article>
+
+        <div class="admin-mid-row">
+          <article class="glass-card admin-members" data-reveal>
+            <div class="admin-card-head">
+              <h3>Floor focus</h3>
+              <span class="admin-count-pill">${esc(open + proof)} live</span>
+            </div>
+            <ul class="admin-member-list">
+              <li><span class="dot open"></span><div><strong>Open tickets</strong><small>Need confirm / ship</small></div><b>${esc(open)}</b></li>
+              <li><span class="dot proof"></span><div><strong>Proof queue</strong><small>Waiting artwork review</small></div><b>${esc(proof)}</b></li>
+              <li><span class="dot ok"></span><div><strong>Confirmed</strong><small>Ready for press</small></div><b>${esc(confirmed)}</b></li>
+            </ul>
+          </article>
+
+          <article class="glass-card admin-data-card" data-reveal>
+            <div class="admin-card-head">
+              <h3>Throughput</h3>
+              <span>All orders</span>
+            </div>
+            <p class="admin-big-metric">${esc(stats.totalOrders || 0)}<small> jobs</small></p>
+            <div class="admin-seg-bar" role="img" aria-label="Order mix">
+              <span style="width:${donePct}%" class="seg-a"></span>
+              <span style="width:${Math.max(openPct, open ? 8 : 0)}%" class="seg-b"></span>
+              <span style="width:${Math.max(proofPct, proof ? 8 : 0)}%" class="seg-c"></span>
+            </div>
+            <div class="admin-seg-legend">
+              <span>Closed ${donePct}%</span>
+              <span>Open ${openPct}%</span>
+              <span>Proof ${proofPct}%</span>
+            </div>
+          </article>
+
+          <article class="glass-card admin-impact-card" data-reveal>
+            <div class="admin-card-head">
+              <h3>Impact</h3>
+            </div>
+            <div class="admin-impact-visual">
+              <div class="admin-impact-bars" aria-hidden="true">
+                <i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:35%"></i>
+                <i class="is-hot" style="--h:78%"><span>+${esc(Math.min(99, confirmed || 12))}%</span></i>
+                <i style="--h:48%"></i>
+              </div>
+              <p class="admin-big-metric money">${money(stats.revenue)}</p>
+              <small>Non-canceled revenue</small>
+            </div>
+          </article>
         </div>
-        ${orderTable(state.overview?.recent || [])}
+
+        <div class="admin-low-row">
+          <article class="glass-card admin-stats-board" data-reveal>
+            <div class="admin-card-head">
+              <h3>Statistics</h3>
+              <div class="admin-seg-toggle" role="group" aria-label="Range">
+                <button type="button" class="is-active">Weekly</button>
+                <button type="button">Monthly</button>
+              </div>
+            </div>
+            <p class="admin-split-metric"><span>${esc(String(stats.totalOrders || 0).padStart(2, '0'))}</span><span>${esc(String(open).padStart(2, '0'))}</span></p>
+            <p class="admin-split-label">Lifetime · open now</p>
+            <div class="admin-progress-dots" aria-hidden="true"></div>
+            <div class="admin-stat-tiles">
+              <div>
+                <strong>${esc(confirmed)}</strong>
+                <span>Confirmed for press</span>
+              </div>
+              <div>
+                <strong>${esc(proof)}</strong>
+                <span>In proof review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="admin-toast-card" data-reveal>
+            <p class="eyebrow">Next up</p>
+            <h3>${proofQueue[0] ? 'Proof waiting' : 'Breakthrough shift'}</h3>
+            <p>${proofQueue[0] ? `Review ${esc(proofQueue[0].id)} for ${esc(proofQueue[0].customer?.name || 'customer')}.` : 'Queue is clear — keep the storefront fresh.'}</p>
+            <button type="button" class="admin-mini-btn light" data-tab="${proofQueue[0] ? 'orders' : 'homepage'}">${proofQueue[0] ? 'Review proof' : 'Edit homepage'}</button>
+          </article>
+
+          <article class="glass-card admin-upgrade-card" data-reveal>
+            <span class="admin-pro-badge">Ops</span>
+            <h3>Unleash the floor</h3>
+            <ul>
+              <li>${ICONS.check}<span>Manage orders & proofs</span></li>
+              <li>${ICONS.check}<span>Edit products & prices</span></li>
+              <li>${ICONS.check}<span>Swap homepage hero</span></li>
+            </ul>
+            <button type="button" class="admin-btn-mint" data-tab="products">Jump to catalog</button>
+          </article>
+        </div>
+
+        <article class="glass-card admin-table-panel" data-reveal>
+          <div class="admin-panel-head">
+            <div>
+              <h2>Recent orders</h2>
+              <p>Jump straight into the latest tickets.</p>
+            </div>
+            <button type="button" class="button ghost" data-tab="orders">View all</button>
+          </div>
+          ${orderTable(recent)}
+        </article>
       </div>
-      <div class="admin-panel">
-        <div class="admin-panel-head">
-          <div>
-            <h2>Do this next</h2>
-            <p>Common store tasks in one tap.</p>
+
+      <aside class="admin-dash-aside">
+        ${weekStrip()}
+        <section class="glass-card admin-aside-block" data-reveal>
+          <div class="admin-card-head">
+            <h3>Last jobs</h3>
+            <button type="button" class="admin-text-link" data-tab="orders">See all</button>
           </div>
-        </div>
-        <div class="admin-quick-grid">
-          <button type="button" class="admin-quick" data-tab="orders"><strong>Manage orders</strong><span>Confirm, cancel, proof, tracking</span></button>
-          <button type="button" class="admin-quick" data-tab="products"><strong>Edit a product</strong><span>Name, picture, price, show/hide</span></button>
-          <button type="button" class="admin-quick" data-tab="homepage"><strong>Update homepage</strong><span>Hero text and cover image</span></button>
-          <button type="button" class="admin-quick" data-tab="media"><strong>Upload pictures</strong><span>Add photos for products or hero</span></button>
-        </div>
-        <div class="admin-panel-head" style="margin-top:1.2rem">
-          <div>
-            <h2>Proof queue</h2>
-            <p>Jobs waiting on artwork review.</p>
+          ${recentJobCards(recent)}
+        </section>
+        <section class="glass-card admin-aside-block" data-reveal>
+          <div class="admin-card-head">
+            <h3>Activity</h3>
+            <div class="admin-tabs-mini">
+              <button type="button" class="is-active">Overview</button>
+              <button type="button" data-tab="orders">Orders</button>
+              <button type="button" data-tab="media">Media</button>
+            </div>
           </div>
-        </div>
-        ${orderTable(state.overview?.proofQueue || [])}
-      </div>
+          ${activityFeed(recent)}
+        </section>
+      </aside>
     </section>`
   }
 
@@ -659,6 +869,14 @@ if (!root) {
 
   function healthView() {
     const checks = state.overview?.health || {}
+    const rows = [
+      ['Signed in', state.overview?.adminName || state.username || 'admin'],
+      ['Store mode', `${state.overview?.mode || 'unknown'}${state.overview?.durable ? ' · durable' : ' · not durable'}`],
+      ['Database (KV)', checks.kv ? 'connected' : 'missing — required for admin changes to stick'],
+      ['Pictures (Blob)', checks.blob ? 'connected' : 'missing — needed for durable product photos'],
+      ['Email', checks.email ? 'connected' : 'missing'],
+      ['Stripe', checks.stripe ? 'connected' : 'optional'],
+    ]
     return `<section class="admin-grid">
       <div class="admin-panel">
         <div class="admin-panel-head">
@@ -667,13 +885,13 @@ if (!root) {
             <p>What the store needs to stay online.</p>
           </div>
         </div>
-        <ul class="steps">
-          <li><strong>Signed in</strong><span>${esc(state.overview?.adminName || state.username || 'admin')}</span></li>
-          <li><strong>Store mode</strong><span>${esc(state.overview?.mode || 'unknown')}${state.overview?.durable ? ' · durable' : ' · not durable'}</span></li>
-          <li><strong>Database (KV)</strong><span>${checks.kv ? 'connected' : 'missing — required for admin changes to stick'}</span></li>
-          <li><strong>Pictures (Blob)</strong><span>${checks.blob ? 'connected' : 'missing — needed for durable product photos'}</span></li>
-          <li><strong>Email</strong><span>${checks.email ? 'connected' : 'missing'}</span></li>
-          <li><strong>Stripe</strong><span>${checks.stripe ? 'connected' : 'optional'}</span></li>
+        <ul class="admin-conn-list">
+          ${rows
+            .map(
+              ([label, value], index) =>
+                `<li><span class="admin-conn-index">${String(index + 1).padStart(2, '0')}</span><div><strong>${esc(label)}</strong><span>${esc(value)}</span></div></li>`,
+            )
+            .join('')}
         </ul>
         ${
           checks.kv
