@@ -954,10 +954,12 @@ function writeDesigns(items) {
 }
 
 function lineMarkup(item, { removable = false } = {}) {
-  const art =
-    typeof item.preview === 'string' && item.preview.startsWith('data:image/jpeg')
-      ? `<img class="art-preview" src="${item.preview}" alt="Uploaded artwork for ${esc(item.name)}">`
-      : ''
+  const previewSrc =
+    (typeof item.previewUrl === 'string' && item.previewUrl) ||
+    (typeof item.preview === 'string' && item.preview.startsWith('data:image') ? item.preview : '')
+  const art = previewSrc
+    ? `<img class="art-preview" src="${esc(previewSrc)}" alt="Uploaded artwork for ${esc(item.name)}">`
+    : ''
   return `<article class="line">
     ${art}
     <h2>${esc(item.name)}</h2>
@@ -1366,37 +1368,176 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
     }).format(new Date(order.placedAt))
     const copy = paymentCopy(order.method, order.payment)
     const proof = order.proof || { version: 1, status: 'page-check', note: 'Proof status is saved on this ticket.' }
-    orderRoot.innerHTML = `<p class="kicker">Order placed</p>
-      <p class="price">${esc(order.id)}</p>
-      <p>Placed ${esc(when)} Eastern.</p>
-      ${order.items.map(lineMarkup).join('')}
-      <h2>${order.method === 'pickup' ? 'Pickup' : 'Ship to'}</h2>
-      <p>${esc(order.customer.name)}<br>${esc(order.customer.street)}<br>${esc(order.customer.city)}, ${esc(order.customer.state)} ${esc(order.customer.zip)}</p>
-      <p>${esc(order.customer.email)} · ${esc(order.customer.phone)}</p>
-      <p>Delivery: ${order.method === 'faster' ? 'Faster' : order.method === 'ground' ? 'Ground' : 'Pickup at our Hicksville facility'}, ${money(order.shipping)}</p>
-      <h2>Payment</h2>
-      <p>${esc(order.paymentLabel || 'Cash on delivery')}</p>
-      <p>${esc(copy.ticket)}</p>
-      <p class="price">${esc(copy.due)} ${money(order.total)}</p>
-      <h2>Proof</h2>
-      <p>Version ${esc(String(proof.version))} · ${esc(proof.note)}</p>
-      <p class="actions">
-        <button class="button ghost" type="button" data-proof-action="approve" data-order="${esc(order.id)}">Mark proof approved</button>
-        <button class="button ghost" type="button" data-proof-action="change" data-order="${esc(order.id)}">Request a change (v${esc(String(proof.version + 1))})</button>
-      </p>
-      <p id="proof-note" class="note" role="status">Proof actions update the cloud order when connected, with browser backup.</p>
-      <h2>Cloud ticket</h2>
-      <p>${esc(order.cloud?.reason || (order.accessToken ? 'Cloud access token saved on this ticket.' : 'Browser backup only until the cloud API accepts the order.'))}</p>
-      ${order.accessToken ? `<p class="note">Access token: <code>${esc(order.accessToken)}</code> · keep with the order email for multi-device lookup.</p>` : ''}
-      <p>${
-        order.email?.ok
-          ? `Confirmation sent to ${esc(order.customer.email)}${order.email.shop === false ? '. The facility copy was not sent.' : ' and to the facility.'}`
-          : esc(order.email?.error || 'The confirmation email was not sent.')
-      }</p>
-      ${order.email?.ok ? '' : `<p><a class="button" href="${ticketMail(order, copy)}">Send this ticket to the facility</a></p>`}
-      <p><button class="button ghost" type="button" data-reorder="${esc(order.id)}">Reorder this job</button></p>
-      <p class="note">Reorder puts the same products and options in the cart. Upload the file again. The file is not stored in this browser.</p>`
+    const shipLabel =
+      order.method === 'faster' ? 'Faster shipping' : order.method === 'ground' ? 'Ground shipping' : 'Hicksville pickup'
+    const emailOk = Boolean(order.email?.ok)
+    const emailCopy = emailOk
+      ? `Confirmation sent to ${esc(order.customer.email)}${order.email.shop === false ? '. Facility copy pending.' : ' and the facility.'}`
+      : esc(order.email?.error || 'Confirmation email was not sent yet.')
+    const itemCards = (order.items || [])
+      .map((item) => {
+        const src =
+          (typeof item.previewUrl === 'string' && item.previewUrl) ||
+          (typeof item.preview === 'string' && item.preview.startsWith('data:image') ? item.preview : '')
+        return `<article class="order-success-line">
+          <div class="order-success-thumb">${
+            src
+              ? `<img src="${esc(src)}" alt="Artwork for ${esc(item.name)}">`
+              : `<span aria-hidden="true">${esc(String(item.name || 'P').slice(0, 1))}</span>`
+          }</div>
+          <div>
+            <strong>${esc(item.name)}</strong>
+            <p>${esc([item.design, item.size, item.stock, item.qty ? `Qty ${item.qty}` : ''].filter(Boolean).join(' · '))}</p>
+          </div>
+          <b>${money(item.price ?? item.total)}</b>
+        </article>`
+      })
+      .join('')
+
+    orderRoot.innerHTML = `<section class="order-success" data-order-success>
+      <canvas class="order-confetti" aria-hidden="true"></canvas>
+      <header class="order-success-hero">
+        <div class="order-success-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="order-success-kicker">Order confirmed</p>
+        <h1>You're all set.</h1>
+        <p class="order-success-lede">Print job <strong>${esc(order.id)}</strong> is on the board. Placed ${esc(when)} Eastern.</p>
+        <div class="order-success-actions">
+          <a class="button buy" href="/order-status.html">Track this order</a>
+          <a class="button ghost" href="/shop.html">Keep shopping</a>
+        </div>
+      </header>
+
+      <div class="order-success-metrics">
+        <article>
+          <span>Amount due</span>
+          <strong>${money(order.total)}</strong>
+          <small>${esc(copy.due)}</small>
+        </article>
+        <article>
+          <span>Fulfillment</span>
+          <strong>${esc(shipLabel)}</strong>
+          <small>${money(order.shipping)} shipping</small>
+        </article>
+        <article>
+          <span>Payment</span>
+          <strong>${esc((order.paymentLabel || 'Cash').split('·')[0].trim())}</strong>
+          <small>${esc(copy.due)}</small>
+        </article>
+        <article>
+          <span>Email</span>
+          <strong>${emailOk ? 'Sent' : 'Pending'}</strong>
+          <small>${emailCopy}</small>
+        </article>
+      </div>
+
+      <div class="order-success-layout">
+        <div class="order-success-panel">
+          <div class="order-success-panel-head">
+            <h2>Job details</h2>
+            <p>What goes to press for ${esc(order.customer.name)}.</p>
+          </div>
+          <div class="order-success-lines">${itemCards}</div>
+          <div class="order-success-address">
+            <h3>${order.method === 'pickup' ? 'Pickup' : 'Ship to'}</h3>
+            <p>${esc(order.customer.name)}<br>${esc(order.customer.street)}<br>${esc(order.customer.city)}, ${esc(order.customer.state)} ${esc(order.customer.zip)}</p>
+            <p>${esc(order.customer.email)} · ${esc(order.customer.phone)}</p>
+          </div>
+        </div>
+
+        <aside class="order-success-side">
+          <div class="order-success-panel">
+            <h2>Next steps</h2>
+            <ol class="order-success-steps">
+              <li><strong>Artwork check</strong><span>${esc(proof.note || 'Facility reviews the file.')}</span></li>
+              <li><strong>Press</strong><span>We print after proof is clear.</span></li>
+              <li><strong>${order.method === 'pickup' ? 'Pickup' : 'Ship'}</strong><span>${
+                order.method === 'pickup'
+                  ? 'Collect at 459 S Broadway, Hicksville, NY.'
+                  : 'We ship to the address on this ticket.'
+              }</span></li>
+            </ol>
+            <p class="actions order-success-proof">
+              <button class="button ghost" type="button" data-proof-action="approve" data-order="${esc(order.id)}">Mark proof approved</button>
+              <button class="button ghost" type="button" data-proof-action="change" data-order="${esc(order.id)}">Request a change (v${esc(String(Number(proof.version || 1) + 1))})</button>
+            </p>
+            <p id="proof-note" class="note" role="status">Proof actions update the cloud order when connected.</p>
+          </div>
+          <div class="order-success-panel soft">
+            <h2>Ticket tools</h2>
+            <p>${esc(order.cloud?.reason || (order.accessToken ? 'Cloud ticket saved.' : 'Browser backup only until cloud accepts the order.'))}</p>
+            ${order.accessToken ? `<p class="note">Access token: <code>${esc(order.accessToken)}</code></p>` : ''}
+            <div class="order-success-tools">
+              ${emailOk ? '' : `<a class="button" href="${ticketMail(order, copy)}">Email this ticket</a>`}
+              <button class="button ghost" type="button" data-reorder="${esc(order.id)}">Reorder this job</button>
+            </div>
+            <p class="note">Reorder puts the same options in the cart. Upload the file again.</p>
+          </div>
+        </aside>
+      </div>
+    </section>`
+    launchOrderCelebration(orderRoot.querySelector('[data-order-success]'))
   }
+}
+
+function launchOrderCelebration(root) {
+  if (!root) return
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  root.classList.add('is-live')
+  if (reduce) return
+  const canvas = root.querySelector('.order-confetti')
+  if (!canvas) return
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  const colors = ['#0f3f3c', '#2ec79a', '#ff9b72', '#7ec8ff', '#c4b496', '#fff9f0']
+  let width = 0
+  let height = 0
+  const pieces = []
+  const resize = () => {
+    width = canvas.width = Math.floor(root.clientWidth * (window.devicePixelRatio || 1))
+    height = canvas.height = Math.floor(Math.min(520, root.clientHeight || 520) * (window.devicePixelRatio || 1))
+    canvas.style.width = '100%'
+    canvas.style.height = `${Math.min(520, root.clientHeight || 520)}px`
+  }
+  resize()
+  for (let i = 0; i < 86; i += 1) {
+    pieces.push({
+      x: Math.random() * width,
+      y: -Math.random() * height * 0.4,
+      r: 3 + Math.random() * 5,
+      vx: -1.8 + Math.random() * 3.6,
+      vy: 2.2 + Math.random() * 3.4,
+      rot: Math.random() * Math.PI,
+      vr: -0.2 + Math.random() * 0.4,
+      color: colors[i % colors.length],
+      life: 1,
+    })
+  }
+  let frame = 0
+  const tick = () => {
+    frame += 1
+    ctx.clearRect(0, 0, width, height)
+    pieces.forEach((p) => {
+      p.x += p.vx
+      p.y += p.vy
+      p.vy += 0.045
+      p.rot += p.vr
+      p.life -= 0.0065
+      if (p.life <= 0) return
+      ctx.save()
+      ctx.globalAlpha = Math.max(0, p.life)
+      ctx.translate(p.x, p.y)
+      ctx.rotate(p.rot)
+      ctx.fillStyle = p.color
+      ctx.fillRect(-p.r, -p.r * 0.45, p.r * 2, p.r * 0.9)
+      ctx.restore()
+    })
+    if (frame < 140) requestAnimationFrame(tick)
+    else ctx.clearRect(0, 0, width, height)
+  }
+  requestAnimationFrame(tick)
+  window.addEventListener('resize', resize, { once: true })
 }
 
 const callDesk = document.querySelector('#call-desk')
