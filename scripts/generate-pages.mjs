@@ -3535,9 +3535,8 @@ write(
       path: '/order.html',
       robots: 'noindex, nofollow',
     },
-    `<article class="wrap sheet">
-  <h1>Job ticket</h1>
-  <div id="order-root"><p>This browser does not have a saved ticket.</p></div>
+    `<article class="wrap sheet order-success-page">
+  <div id="order-root"><p>This browser does not have a saved ticket. <a href="/shop.html">Start an order</a>.</p></div>
 </article>`,
   ),
 )
