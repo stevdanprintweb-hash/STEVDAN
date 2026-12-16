@@ -45,28 +45,60 @@ export async function uploadFile(body, ip = '') {
   const fileId = token(10)
   const pathname = `orders/${orderId}/${fileId}-${fileName.replace(/[^\w.-]+/g, '_')}`
   const blob = await putBlob(pathname, decoded.buffer, decoded.contentType)
+  let url = blob.url || null
+  let mode = blob.mode
+  let note = ''
+  if (!url) {
+    // Mirror CMS: keep a small inline preview on the order when Blob is missing,
+    // so admin order detail can still show artwork.
+    const maxInline = 400 * 1024
+    if (decoded.buffer.length <= maxInline && /^image\//i.test(decoded.contentType)) {
+      url = `data:${decoded.contentType};base64,${decoded.buffer.toString('base64')}`
+      mode = 'inline'
+      note = blob.reason || 'Stored inline because Blob storage is not connected.'
+    } else {
+      mode = blob.mode || 'local'
+      note =
+        blob.reason ||
+        'Artwork metadata saved without a preview URL. Connect BLOB_READ_WRITE_TOKEN, or upload a smaller image preview.'
+    }
+  }
+
   const record = {
     id: fileId,
     orderId,
     fileName,
     contentType: decoded.contentType,
     bytes: decoded.buffer.length,
-    url: blob.url,
-    mode: blob.mode,
+    url,
+    mode,
     uploadedAt: new Date().toISOString(),
   }
   if (!blob.url) {
-    // Keep a short preview marker only; do not persist multi-MB base64 into KV.
-    record.previewKeptLocally = true
-    record.note = blob.reason
+    record.previewKeptLocally = mode !== 'inline'
+    record.note = note
   }
 
   const files = Array.isArray(order.files) ? order.files : []
   files.unshift(record)
   order.files = files.slice(0, 10)
+
+  // Point line items at a durable/inline preview URL for admin rendering.
+  if (url && Array.isArray(order.items)) {
+    let assigned = false
+    order.items = order.items.map((item, index) => {
+      if (item.previewUrl) return item
+      if (!assigned && (index === 0 || item.previewOmitted)) {
+        assigned = true
+        return { ...item, previewUrl: url }
+      }
+      return item
+    })
+  }
+
   order.updatedAt = new Date().toISOString()
   order.history = [
-    { at: order.updatedAt, event: 'file-uploaded', note: `${fileName} attached (${blob.mode}).` },
+    { at: order.updatedAt, event: 'file-uploaded', note: `${fileName} attached (${mode}).` },
     ...(order.history || []),
   ].slice(0, 40)
   await storeSet(`order:${orderId}`, order)
@@ -79,7 +111,9 @@ export async function uploadFile(body, ip = '') {
     file: record,
     reason: blob.ok
       ? 'Artwork stored in cloud file storage.'
-      : blob.reason || 'File metadata saved on the order. Connect BLOB_READ_WRITE_TOKEN for durable binary storage.',
+      : url && mode === 'inline'
+        ? 'Artwork preview stored inline on the order record (Blob not connected).'
+        : note || 'File metadata saved on the order. Connect BLOB_READ_WRITE_TOKEN for durable binary storage.',
   }
 }
 

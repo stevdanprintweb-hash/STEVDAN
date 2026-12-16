@@ -504,6 +504,59 @@ if (!root) {
     </section>`
   }
 
+  function isPreviewSrc(value) {
+    return typeof value === 'string' && (value.startsWith('data:image') || /^https?:\/\//i.test(value))
+  }
+
+  function itemArtworkSrc(item, order) {
+    if (isPreviewSrc(item?.previewUrl)) return item.previewUrl
+    if (isPreviewSrc(item?.preview)) return item.preview
+    const files = Array.isArray(order?.files) ? order.files : []
+    const match = files.find((file) => isPreviewSrc(file?.url) && /^image\//i.test(file?.contentType || 'image/jpeg'))
+    return match?.url || ''
+  }
+
+  function artworkMarkup(order) {
+    const files = (Array.isArray(order.files) ? order.files : []).filter((file) => isPreviewSrc(file?.url))
+    const itemShots = (order.items || [])
+      .map((item) => ({ item, src: itemArtworkSrc(item, { files: [] }) }))
+      .filter((row) => row.src)
+    const shots = [
+      ...files.map((file) => ({
+        src: file.url,
+        label: file.fileName || 'Uploaded artwork',
+        meta: `${file.mode || 'file'}${file.bytes ? ` · ${Math.round(file.bytes / 1024)} KB` : ''}`,
+      })),
+      ...itemShots.map(({ item, src }) => ({
+        src,
+        label: item.name || item.design || 'Line item artwork',
+        meta: item.previewUrl ? 'item preview URL' : 'inline preview',
+      })),
+    ]
+    const seen = new Set()
+    const unique = shots.filter((shot) => {
+      if (seen.has(shot.src)) return false
+      seen.add(shot.src)
+      return true
+    })
+    if (!unique.length) {
+      const omitted = (order.items || []).some((item) => item.previewOmitted)
+      return `<div class="admin-empty">${
+        omitted
+          ? 'Artwork preview was stripped from the order payload and no file URL is attached yet. Re-upload from the customer ticket or connect Blob storage.'
+          : 'No artwork preview on this order yet.'
+      }</div>`
+    }
+    return `<div class="admin-artwork-grid">${unique
+      .map(
+        (shot) => `<figure class="admin-artwork-card">
+          <img src="${esc(shot.src)}" alt="${esc(shot.label)}">
+          <figcaption><strong>${esc(shot.label)}</strong><span>${esc(shot.meta)}</span></figcaption>
+        </figure>`,
+      )
+      .join('')}</div>`
+  }
+
   function orderTable(orders) {
     if (!orders.length) return '<div class="admin-empty">No orders here yet. New checkouts will show up automatically.</div>'
     return `<div class="admin-table-wrap"><table class="admin-table">
@@ -585,12 +638,21 @@ if (!root) {
         <label><span>Update note</span><input name="note" placeholder="What changed"></label>
         <button class="button" type="submit">Save order changes</button>
       </form>
+      <h3>Artwork</h3>
+      ${artworkMarkup(order)}
       <h3>Line items</h3>
       <ul class="steps">${(order.items || [])
-        .map(
-          (item) =>
-            `<li><strong>${esc(item.name || item.design || 'Item')}</strong><span>${esc(item.size || '')} · ${esc(item.stock || '')} · qty ${esc(item.qty || '')} · ${money(item.price)} · ${esc(item.proof || '')}</span></li>`,
-        )
+        .map((item) => {
+          const art = itemArtworkSrc(item, order)
+          return `<li class="admin-order-item">
+            ${art ? `<img class="admin-art-thumb" src="${esc(art)}" alt="Artwork for ${esc(item.name || item.design || 'item')}">` : ''}
+            <div>
+              <strong>${esc(item.name || item.design || 'Item')}</strong>
+              <span>${esc(item.size || '')} · ${esc(item.stock || '')} · qty ${esc(item.qty || '')} · ${money(item.price)} · ${esc(item.proof || '')}</span>
+              ${item.previewOmitted && !art ? '<span class="note">Preview was too large for the order record and no file URL is attached yet.</span>' : ''}
+            </div>
+          </li>`
+        })
         .join('')}</ul>
       <h3>History</h3>
       <ul class="steps">${(order.history || [])

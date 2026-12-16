@@ -112,22 +112,34 @@ async function cloudSaveOrder(order) {
       }
       order.status = { ...(order.status || {}), cloud: true, saved: true }
       if (Array.isArray(result.order.history)) order.history = result.order.history
+      if (result.email) order.email = result.email
+      else if (result.order.email) order.email = result.order.email
     } else {
       order.cloud = { ok: false, mode: 'offline', reason: result?.reason || 'Cloud order API did not accept the ticket.' }
     }
     const preview = order.items?.find((item) => typeof item.preview === 'string' && item.preview.startsWith('data:image'))
     if (preview?.preview && order.accessToken) {
-      fetch('/api/files', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          orderId: order.id,
-          email: order.customer?.email,
-          accessToken: order.accessToken,
-          fileName: `${order.items[0]?.slug || 'art'}-preview.jpg`,
-          dataUrl: preview.preview,
-        }),
-      }).catch(() => {})
+      try {
+        const cloudPreview = (await artworkCloudPreview(preview.preview)) || preview.preview
+        const fileResponse = await fetch('/api/files', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            orderId: order.id,
+            email: order.customer?.email,
+            accessToken: order.accessToken,
+            fileName: `${order.items[0]?.slug || 'art'}-preview.jpg`,
+            dataUrl: cloudPreview,
+          }),
+        })
+        const fileResult = await fileResponse.json().catch(() => ({}))
+        if (fileResult?.file) {
+          order.files = [fileResult.file, ...(order.files || [])].slice(0, 10)
+          if (fileResult.file.url && preview) preview.previewUrl = fileResult.file.url
+        }
+      } catch {
+        // Order already saved; artwork attach is best-effort.
+      }
     }
   } catch {
     order.cloud = { ok: false, mode: 'offline', reason: 'Cloud order API unreachable. Browser ticket kept as backup.' }
@@ -215,6 +227,25 @@ async function artworkPreview(file) {
   canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
   bitmap.close?.()
   return canvas.toDataURL('image/jpeg', 0.82)
+}
+
+/** Smaller JPEG for cloud / admin when Blob is missing (inline KV-safe). */
+async function artworkCloudPreview(dataUrl) {
+  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image')) return ''
+  try {
+    const response = await fetch(dataUrl)
+    const blob = await response.blob()
+    const bitmap = await createImageBitmap(blob)
+    const scale = Math.min(1, 480 / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    bitmap.close?.()
+    return canvas.toDataURL('image/jpeg', 0.72)
+  } catch {
+    return dataUrl.length <= 350000 ? dataUrl : ''
+  }
 }
 
 function shipCost(subtotal, method) {
@@ -1229,7 +1260,7 @@ if (checkout) {
     const button = checkout.querySelector('button')
     button.disabled = true
     errorNode.textContent = payment === 'card' ? 'Starting card payment…' : 'Saving the order…'
-    order.email = { ok: false, error: 'No confirmation email is sent. Keep this ticket.' }
+    order.email = { ok: false, error: 'Confirmation email pending cloud save.' }
     const saved = JSON.stringify(order)
     sessionStorage.setItem(ORDER_KEY, saved)
     localStorage.setItem(ORDER_KEY, saved)
