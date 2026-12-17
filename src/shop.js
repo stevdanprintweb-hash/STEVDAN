@@ -148,13 +148,33 @@ async function cloudSaveOrder(order) {
 }
 
 async function cloudFetchOrders(email) {
-  if (!email) return []
+  const session = readSession()
+  if (!session?.token) return []
   try {
-    const response = await fetch(`/api/orders?email=${encodeURIComponent(email)}`)
+    // Cloud lists require a signed-in session token (email alone is rejected by the API).
+    const params = new URLSearchParams({ sessionToken: session.token })
+    if (email) params.set('email', email)
+    const response = await fetch(`/api/orders?${params}`)
     const result = await response.json()
     return Array.isArray(result?.orders) ? result.orders : []
   } catch {
     return []
+  }
+}
+
+async function cloudFetchOrder({ orderId, accessToken, email }) {
+  if (!orderId || !accessToken) return null
+  try {
+    const params = new URLSearchParams({
+      id: orderId,
+      accessToken,
+    })
+    if (email) params.set('email', email)
+    const response = await fetch(`/api/orders?${params}`)
+    const result = await response.json()
+    return result?.ok && result.order ? result.order : null
+  } catch {
+    return null
   }
 }
 
@@ -1682,6 +1702,7 @@ async function notifyProof(order, action) {
         orderId: order.id,
         action,
         email: order.customer?.email || '',
+        accessToken: order.accessToken || '',
         version: order.proof?.version || 1,
         note: order.proof?.note || '',
       }),
@@ -1737,25 +1758,45 @@ async function paintStatusRoot() {
     }
   }
   const lookup = `<form id="cloud-order-lookup" class="checkout" style="margin:0 0 1.2rem">
-    <p class="note">Look up a cloud order from any device with the order email.</p>
-    <label><span>Order email</span><input name="email" type="email" autocomplete="email" required value="${esc(session?.email || '')}"></label>
-    <button class="button ghost" type="submit">Load cloud orders</button>
+    <p class="note">Look up one cloud order with the order id and access token from your confirmation email. Signed-in accounts can also sync from the button below.</p>
+    <label><span>Order id</span><input name="orderId" type="text" autocomplete="off" required placeholder="SD-…" value=""></label>
+    <label><span>Access token</span><input name="accessToken" type="text" autocomplete="off" required placeholder="From confirmation email" value=""></label>
+    <label><span>Order email (optional)</span><input name="email" type="email" autocomplete="email" value="${esc(session?.email || '')}"></label>
+    <button class="button ghost" type="submit">Load this order</button>
+    ${session?.token ? '<button class="button ghost" type="button" data-sync-session>Sync signed-in orders</button>' : '<p class="note">Or <a href="/account.html">sign in</a> to sync all orders for your account.</p>'}
     <p id="cloud-lookup-note" class="note" aria-live="polite"></p>
   </form>`
   statusRoot.innerHTML = `${lookup}${
     orders.length
       ? `${orders.map(statusCard).join('')}
       <p class="note">Cloud sync keeps tickets available across phones when KV is connected. Browser backup remains as fallback.</p>`
-      : '<p>No order is saved here yet. Place an order or load cloud orders with the email above.</p>'
+      : '<p>No order is saved here yet. Place an order, load one with id + access token, or sign in.</p>'
   }`
   document.querySelector('#cloud-order-lookup')?.addEventListener('submit', async (event) => {
     event.preventDefault()
-    const email = new FormData(event.currentTarget).get('email')
+    const data = new FormData(event.currentTarget)
     const note = document.querySelector('#cloud-lookup-note')
     if (note) note.textContent = 'Loading…'
-    const cloudOrders = await cloudFetchOrders(String(email || ''))
+    const cloudOrder = await cloudFetchOrder({
+      orderId: String(data.get('orderId') || ''),
+      accessToken: String(data.get('accessToken') || ''),
+      email: String(data.get('email') || ''),
+    })
+    if (!cloudOrder) {
+      if (note) note.textContent = 'No matching cloud order. Check the id and access token from your email.'
+      return
+    }
+    const byId = new Map(savedOrders().map((item) => [item.id, item]))
+    byId.set(cloudOrder.id, { ...byId.get(cloudOrder.id), ...cloudOrder })
+    writeOrderHistory([...byId.values()])
+    paintStatusRoot()
+  })
+  document.querySelector('[data-sync-session]')?.addEventListener('click', async () => {
+    const note = document.querySelector('#cloud-lookup-note')
+    if (note) note.textContent = 'Syncing signed-in orders…'
+    const cloudOrders = await cloudFetchOrders(session?.email || '')
     if (!cloudOrders.length) {
-      if (note) note.textContent = 'No cloud orders for that email yet.'
+      if (note) note.textContent = 'No cloud orders for this signed-in account yet.'
       return
     }
     const byId = new Map(savedOrders().map((item) => [item.id, item]))

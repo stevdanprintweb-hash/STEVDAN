@@ -60,7 +60,7 @@ export async function signInAccount(body, ip = '') {
     { email, name: account.name, createdAt: new Date().toISOString() },
     60 * 60 * 24 * 30,
   )
-  const orders = await listOrdersForEmail(email)
+  const orders = await listOrdersForEmail(email, { includeAccess: true })
   return {
     status: 200,
     ok: true,
@@ -74,7 +74,7 @@ export async function signInAccount(body, ip = '') {
 export async function readSession(tokenValue) {
   const session = await storeGet(`session:${cleanText(tokenValue, 80)}`)
   if (!session) return { status: 401, ok: false, reason: 'Session expired. Sign in again.' }
-  const orders = await listOrdersForEmail(session.email)
+  const orders = await listOrdersForEmail(session.email, { includeAccess: true })
   return {
     status: 200,
     ok: true,

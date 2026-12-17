@@ -5,6 +5,7 @@ export async function proofResult(body, ip = '') {
   const orderId = String(body?.orderId || '').trim().slice(0, 40)
   const action = String(body?.action || '').trim().toLowerCase()
   const email = String(body?.email || '').trim().toLowerCase()
+  const accessToken = cleanText(body?.accessToken || body?.token, 80)
   const note = String(body?.note || '').trim().slice(0, 500)
   const version = Number(body?.version || 1)
   if (!orderId) return { status: 400, ok: false, reason: 'Missing order id.' }
@@ -17,6 +18,16 @@ export async function proofResult(body, ip = '') {
 
   const order = await storeGet(`order:${orderId}`)
   if (order) {
+    if (!accessToken || order.accessToken !== accessToken) {
+      return {
+        status: 403,
+        ok: false,
+        reason: 'Access token from your confirmation email is required to update this proof.',
+      }
+    }
+    if (email && order.customer?.email && order.customer.email !== email) {
+      return { status: 403, ok: false, reason: 'Email does not match this order.' }
+    }
     const now = new Date().toISOString()
     if (action === 'approve') {
       order.proof = {

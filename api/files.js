@@ -23,11 +23,12 @@ export async function uploadFile(body, ip = '') {
 
   const order = await storeGet(`order:${orderId}`)
   if (!order) return { status: 404, ok: false, reason: 'Order not found.' }
-  if (email && order.customer?.email !== email && order.accessToken !== accessToken) {
-    return { status: 403, ok: false, reason: 'Not allowed to attach files to this order.' }
+  // Access token from the confirmation email is required. Email alone is not enough.
+  if (!accessToken || order.accessToken !== accessToken) {
+    return { status: 403, ok: false, reason: 'Access token required to attach files to this order.' }
   }
-  if (accessToken && order.accessToken !== accessToken && order.customer?.email !== email) {
-    return { status: 403, ok: false, reason: 'Not allowed to attach files to this order.' }
+  if (email && order.customer?.email && order.customer.email !== email) {
+    return { status: 403, ok: false, reason: 'Email does not match this order.' }
   }
 
   const decoded = decodeDataUrl(dataUrl)
