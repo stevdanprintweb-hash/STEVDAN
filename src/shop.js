@@ -2177,6 +2177,61 @@ applyCms()
     boot?.classList.add('is-done')
   }
 
+  const foldOpening = document.querySelector('[data-fold-opening]')
+  const foldStatus = document.querySelector('[data-fold-status]')
+  const foldConsole = document.querySelector('[data-fold-console]')
+  if (foldOpening && !reduce) {
+    document.documentElement.classList.add('is-fold-opening')
+    const rates = [16200, 12800, 9400, 6100, 2800, 900]
+    let tick = 0
+    const timer = window.setInterval(() => {
+      tick += 1
+      const rate = rates[Math.min(tick, rates.length - 1)]
+      if (foldStatus) foldStatus.textContent = `Press running, ${rate.toLocaleString()} copies an hour`
+      if (foldConsole) foldConsole.textContent = `Press running · ${rate.toLocaleString()}/hr`
+      if (tick >= rates.length - 1) window.clearInterval(timer)
+    }, 320)
+    window.setTimeout(() => {
+      window.clearInterval(timer)
+      document.documentElement.classList.remove('is-fold-opening')
+      document.documentElement.classList.add('is-fold-settled')
+      foldOpening.classList.add('is-done')
+      if (foldStatus) foldStatus.textContent = 'Passed for press'
+      if (foldConsole) foldConsole.textContent = 'Press ready · Hicksville · 1–3 day ship'
+    }, 2400)
+  } else {
+    document.documentElement.classList.add('is-fold-settled')
+    foldOpening?.classList.add('is-done')
+  }
+
+  if (!reduce) {
+    const canHover = window.matchMedia('(hover: hover)').matches
+    document.querySelectorAll('[data-register]').forEach((node) => {
+      if (!canHover) return
+      node.addEventListener('pointerenter', () => node.classList.add('is-misregister'))
+      node.addEventListener('pointerleave', () => node.classList.remove('is-misregister'))
+    })
+    let scrollMis = 0
+    let lastY = window.scrollY
+    window.addEventListener(
+      'scroll',
+      () => {
+        const y = window.scrollY
+        const speed = Math.abs(y - lastY)
+        lastY = y
+        const targets = document.querySelectorAll('[data-register]')
+        if (speed > 28) {
+          targets.forEach((node) => node.classList.add('is-misregister'))
+          window.clearTimeout(scrollMis)
+          scrollMis = window.setTimeout(() => {
+            targets.forEach((node) => node.classList.remove('is-misregister'))
+          }, 140)
+        }
+      },
+      { passive: true },
+    )
+  }
+
   const progress = document.querySelector('[data-scroll-progress]')
   const onScrollProgress = () => {
     if (!progress) return
@@ -2255,7 +2310,7 @@ applyCms()
   const hero = document.querySelector('[data-hero-depth]')
   if (hero && !reduce) {
     const layers = [...hero.querySelectorAll('[data-parallax-layer]')]
-    const copy = hero.querySelector('.desire-copy')
+    const copy = hero.querySelector('.desire-copy, .fold-lede-block, .fold-masthead')
     let frame = 0
     const move = (clientX, clientY) => {
       const rect = hero.getBoundingClientRect()
