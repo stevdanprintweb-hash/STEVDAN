@@ -14,8 +14,13 @@ function envAdmin() {
 }
 
 function sessionSecret() {
+  const dedicated = String(process.env.ADMIN_SESSION_SECRET || '').trim()
+  if (dedicated) return dedicated
+  // Never use a hardcoded secret in production/Vercel — forged admin sessions become trivial.
+  if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+    return ''
+  }
   return (
-    process.env.ADMIN_SESSION_SECRET ||
     process.env.ADMIN_PASSWORD ||
     process.env.STAFF_API_KEY ||
     'stevdan-dev-admin-session'
@@ -76,6 +81,8 @@ export async function verifyAdminCredentials(username, password) {
 
   await ensureBootstrapAdmin()
   const stored = await storeGet(`admin-user:${userName}`)
+  // Once a durable admin hash exists, never fall back to ADMIN_PASSWORD from env
+  // (otherwise rotating the password in the UI would leave the old env password live).
   if (stored?.hash && stored?.salt) {
     if (!verifyPassword(pass, stored.salt, stored.hash)) return null
     return { username: stored.username, name: stored.name || stored.username }
@@ -89,6 +96,9 @@ export async function verifyAdminCredentials(username, password) {
 }
 
 export async function createAdminSession(user) {
+  if (!sessionSecret()) {
+    throw new Error('Set ADMIN_SESSION_SECRET in Vercel before admin sign-in.')
+  }
   const exp = Date.now() + SESSION_TTL_MS
   const payload = b64url(
     JSON.stringify({
@@ -123,6 +133,7 @@ export async function createAdminSession(user) {
 export async function readAdminSession(sessionToken) {
   const tokenValue = cleanSessionToken(sessionToken)
   if (!tokenValue || !tokenValue.includes('.')) return null
+  if (!sessionSecret()) return null
 
   const dot = tokenValue.lastIndexOf('.')
   const payload = tokenValue.slice(0, dot)

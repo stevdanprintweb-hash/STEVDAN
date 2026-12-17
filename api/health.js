@@ -1,7 +1,18 @@
 import { storeMode } from './_lib/store.js'
+import { adminAuthorized } from './_lib/admin-auth.js'
 
-export function healthResult() {
+export function healthResult({ detailed = false } = {}) {
   const mode = storeMode()
+  // Public callers only learn that the API is up — not which secrets are wired.
+  if (!detailed) {
+    return {
+      status: 200,
+      ok: true,
+      service: 'stevdan-cloud',
+      mode,
+      reason: 'API is live.',
+    }
+  }
   const checks = {
     store: mode,
     kv: Boolean(
@@ -14,6 +25,7 @@ export function healthResult() {
     email: Boolean(process.env.RESEND_API_KEY),
     staff: Boolean(process.env.STAFF_API_KEY),
     adminLogin: Boolean(process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD),
+    adminSessionSecret: Boolean(process.env.ADMIN_SESSION_SECRET),
   }
   const readyForNationalAds = checks.kv && checks.blob && checks.email
   return {
@@ -36,6 +48,7 @@ export default async function handler(req, res) {
     res.status(405).json({ ok: false, reason: 'Use GET.' })
     return
   }
-  const result = healthResult()
+  const auth = await adminAuthorized(req)
+  const result = healthResult({ detailed: Boolean(auth?.ok) })
   res.status(result.status).json(result)
 }

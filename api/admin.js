@@ -56,7 +56,16 @@ async function loginAdmin(body, ip = '') {
       reason: 'Username or password is wrong. Set ADMIN_USERNAME and ADMIN_PASSWORD in Vercel if this is the first login.',
     }
   }
-  const sessionToken = await createAdminSession(user)
+  let sessionToken
+  try {
+    sessionToken = await createAdminSession(user)
+  } catch (error) {
+    return {
+      status: 503,
+      ok: false,
+      reason: error?.message || 'Set ADMIN_SESSION_SECRET in Vercel before admin sign-in.',
+    }
+  }
   return withStoreMeta({
     status: 200,
     ok: true,
@@ -101,7 +110,7 @@ function summarize(orders) {
 async function overview() {
   const orders = await loadAllOrders()
   const book = await readPriceBook()
-  const health = healthResult()
+  const health = healthResult({ detailed: true })
   return withStoreMeta({
     status: 200,
     ok: true,
@@ -345,7 +354,7 @@ export async function adminResult(req, body = {}, query = {}) {
     return {
       status: 200,
       ok: true,
-      ...healthResult(),
+      ...healthResult({ detailed: true }),
       adminUser: Boolean(process.env.ADMIN_USERNAME),
       signedInAs: auth.username,
     }

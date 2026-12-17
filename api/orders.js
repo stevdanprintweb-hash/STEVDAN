@@ -10,6 +10,12 @@ function publicOrder(order, { includeAccess = false } = {}) {
   return copy
 }
 
+async function sessionForToken(tokenValue) {
+  const cleaned = cleanText(tokenValue, 80)
+  if (!cleaned) return null
+  return storeGet(`session:${cleaned}`)
+}
+
 export async function createOrder(body, ip = '') {
   if (rateLimited(`order-create:${ip}`, 30)) {
     return { status: 429, ok: false, reason: 'Too many orders from this network. Wait and try again.' }
@@ -33,7 +39,17 @@ export async function createOrder(body, ip = '') {
   })
   if (!items.length) return { status: 400, ok: false, reason: 'Cart is empty.' }
 
-  const id = cleanText(body?.id || orderId(), 40) || orderId()
+  // Always mint the id on the server. Never accept a client-chosen id (overwrite risk).
+  let id = orderId()
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const existing = await storeGet(`order:${id}`)
+    if (!existing) break
+    id = orderId()
+  }
+  if (await storeGet(`order:${id}`)) {
+    return { status: 503, ok: false, reason: 'Could not allocate an order id. Try again.' }
+  }
+
   const accessToken = token(18)
   const now = new Date().toISOString()
   const proofChoice = items.some((item) => /design review/i.test(item.proof || ''))
@@ -139,23 +155,40 @@ export async function createOrder(body, ip = '') {
 }
 
 export async function readOrder(query = {}) {
+  if (rateLimited(`order-read:${query.email || query.id || 'anon'}`, 60)) {
+    return { status: 429, ok: false, reason: 'Too many lookups. Wait and try again.' }
+  }
   const id = cleanText(query.orderId || query.id, 40)
   const email = String(query.email || '')
     .trim()
     .toLowerCase()
   const accessToken = cleanText(query.accessToken || query.token, 80)
+  const sessionToken = cleanText(query.sessionToken || query.session, 80)
   if (!id) return { status: 400, ok: false, reason: 'Missing order id.' }
   const order = await storeGet(`order:${id}`)
   if (!order) return { status: 404, ok: false, reason: 'Order not found in the cloud store.' }
-  const emailMatch = email && order.customer?.email === email
-  const tokenMatch = accessToken && order.accessToken === accessToken
-  if (!emailMatch && !tokenMatch) {
-    return { status: 403, ok: false, reason: 'Email or access token does not match this order.' }
+
+  const tokenMatch = Boolean(accessToken && order.accessToken === accessToken)
+  let sessionMatch = false
+  if (sessionToken) {
+    const session = await sessionForToken(sessionToken)
+    sessionMatch = Boolean(session?.email && session.email === order.customer?.email)
   }
+  // Email alone is not enough — requires access token from the confirmation email
+  // or a signed-in cloud session for that same email.
+  if (!tokenMatch && !sessionMatch) {
+    return {
+      status: 403,
+      ok: false,
+      reason: 'Use the access token from your confirmation email, or sign in with the order account.',
+    }
+  }
+  // Only return the access token when the caller already proved possession of it.
   return { status: 200, ok: true, mode: storeMode(), order: publicOrder(order, { includeAccess: tokenMatch }) }
 }
 
-export async function listOrdersForEmail(email) {
+/** Internal / authenticated listing. Never expose without a verified session. */
+export async function listOrdersForEmail(email, { includeAccess = false } = {}) {
   const clean = String(email || '')
     .trim()
     .toLowerCase()
@@ -164,9 +197,20 @@ export async function listOrdersForEmail(email) {
   const orders = []
   for (const row of index.slice(0, 20)) {
     const order = await storeGet(`order:${row.id}`)
-    if (order) orders.push(publicOrder(order, { includeAccess: true }))
+    if (order) orders.push(publicOrder(order, { includeAccess }))
   }
   return { status: 200, ok: true, mode: storeMode(), orders }
+}
+
+export async function listOrdersForSession(sessionToken) {
+  if (rateLimited(`order-list:${sessionToken || 'anon'}`, 40)) {
+    return { status: 429, ok: false, reason: 'Too many lookups. Wait and try again.' }
+  }
+  const session = await sessionForToken(sessionToken)
+  if (!session?.email) {
+    return { status: 401, ok: false, reason: 'Sign in to load cloud orders for your account.' }
+  }
+  return listOrdersForEmail(session.email, { includeAccess: true })
 }
 
 export default async function handler(req, res) {
@@ -177,12 +221,44 @@ export default async function handler(req, res) {
   }
   if (req.method === 'GET') {
     const q = req.query || {}
+    // Public email dump removed. Require a cloud session token to list.
     if (q.email && !q.orderId && !q.id) {
-      const result = await listOrdersForEmail(q.email)
+      const sessionToken = q.sessionToken || q.session || req.headers['x-session-token'] || ''
+      if (!sessionToken) {
+        res.status(401).json({
+          status: 401,
+          ok: false,
+          reason: 'Cloud order lists require sign-in. Or look up one order with its id and access token from your email.',
+        })
+        return
+      }
+      const session = await sessionForToken(sessionToken)
+      if (!session?.email) {
+        res.status(401).json({ status: 401, ok: false, reason: 'Session expired. Sign in again.' })
+        return
+      }
+      const requested = String(q.email || '')
+        .trim()
+        .toLowerCase()
+      if (requested && requested !== session.email) {
+        res.status(403).json({ status: 403, ok: false, reason: 'That email does not match the signed-in account.' })
+        return
+      }
+      const result = await listOrdersForEmail(session.email, { includeAccess: true })
       res.status(result.status).json(result)
       return
     }
-    const result = await readOrder(q)
+    if (q.sessionToken || q.session || req.headers['x-session-token']) {
+      if (!q.orderId && !q.id) {
+        const result = await listOrdersForSession(q.sessionToken || q.session || req.headers['x-session-token'])
+        res.status(result.status).json(result)
+        return
+      }
+    }
+    const result = await readOrder({
+      ...q,
+      sessionToken: q.sessionToken || q.session || req.headers['x-session-token'] || '',
+    })
     res.status(result.status).json(result)
     return
   }

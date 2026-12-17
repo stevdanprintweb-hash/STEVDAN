@@ -5,7 +5,7 @@ export function token(bytes = 24) {
 }
 
 export function orderId() {
-  return `SD-${Math.floor(100000 + Math.random() * 900000)}`
+  return `SD-${token(5).slice(0, 10).toUpperCase()}`
 }
 
 export function hashPassword(password, salt = randomBytes(16).toString('hex')) {
