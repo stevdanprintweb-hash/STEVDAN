@@ -1544,26 +1544,61 @@ function homePage() {
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
     },
     `<div class="site-boot" data-site-boot aria-hidden="true"><span data-boot-fill></span></div>
-<section class="desire-hero home-giant" aria-label="Stevdan Prints" data-cms-home data-hero-depth>
+<section class="desire-hero home-giant press-bay" aria-label="Stevdan Prints" data-cms-home data-hero-depth>
   <div class="desire-media" aria-hidden="true">
     <picture>
       <source media="(max-width: 720px)" srcset="/images/home/hero-1280.webp" type="image/webp">
       <img class="desire-bg" data-cms="hero.image" data-parallax-layer="1" src="/images/home/hero.webp" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
     </picture>
     <span class="desire-haze" data-parallax-layer="0.4"></span>
-    <span class="desire-sweep" aria-hidden="true"></span>
+    <span class="press-grid press-grid--coarse"></span>
+    <span class="press-grid press-grid--fine"></span>
+    <span class="press-halftone"></span>
+    <span class="press-scan"></span>
+    <span class="desire-sweep"></span>
+    <svg class="press-register" viewBox="0 0 120 120" focusable="false">
+      <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.55"/>
+      <circle cx="60" cy="60" r="32" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.4"/>
+      <circle cx="60" cy="60" r="18" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.35"/>
+      <path d="M60 8v104M8 60h104" stroke="currentColor" stroke-width="0.75" opacity="0.55"/>
+      <circle class="press-register-c" cx="60" cy="42" r="7" fill="#00a3e0"/>
+      <circle class="press-register-m" cx="74" cy="66" r="7" fill="#ec008c"/>
+      <circle class="press-register-y" cx="46" cy="66" r="7" fill="#fff200"/>
+      <circle class="press-register-k" cx="60" cy="60" r="5.5" fill="#121614"/>
+    </svg>
+  </div>
+  <div class="press-crop" aria-hidden="true">
+    <span class="press-crop-mark press-crop-tl"></span>
+    <span class="press-crop-mark press-crop-tr"></span>
+    <span class="press-crop-mark press-crop-bl"></span>
+    <span class="press-crop-mark press-crop-br"></span>
   </div>
   <div class="desire-shell">
     <div class="desire-copy">
+      <p class="press-eyebrow">Hicksville press · Live prices · U.S. ship</p>
       <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
       <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
       <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days. Rush options available.</p>
       <div class="home-path-grid" aria-label="Start your order">
-        <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><strong>Shop Products</strong><span>Browse live-priced print</span></a>
-        <a class="home-path" data-magnetic href="/studio.html"><strong>Design It Online</strong><span>Build art in the browser</span></a>
-        <a class="home-path" data-magnetic href="/business-cards.html"><strong>Upload a File</strong><span>Start on a product page</span></a>
-        <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html"><strong>Get Design Help</strong><span>A person reviews the job</span></a>
+        <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html" style="--path-i:0"><strong>Shop Products</strong><span>Browse live-priced print</span></a>
+        <a class="home-path" data-magnetic href="/studio.html" style="--path-i:1"><strong>Design It Online</strong><span>Build art in the browser</span></a>
+        <a class="home-path" data-magnetic href="/business-cards.html" style="--path-i:2"><strong>Upload a File</strong><span>Start on a product page</span></a>
+        <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html" style="--path-i:3"><strong>Get Design Help</strong><span>A person reviews the job</span></a>
       </div>
+    </div>
+  </div>
+</section>
+<section class="press-marquee" aria-label="Print products">
+  <div class="press-marquee-row press-marquee-row--a">
+    <div class="press-marquee-track">
+      <ul class="press-marquee-seq"><li>Business cards</li><li>Flyers</li><li>Brochures</li><li>Banners</li><li>Stickers</li><li>Postcards</li><li>Posters</li><li>Letterhead</li><li>Menus</li><li>Packaging</li></ul>
+      <ul class="press-marquee-seq" aria-hidden="true"><li>Business cards</li><li>Flyers</li><li>Brochures</li><li>Banners</li><li>Stickers</li><li>Postcards</li><li>Posters</li><li>Letterhead</li><li>Menus</li><li>Packaging</li></ul>
+    </div>
+  </div>
+  <div class="press-marquee-row press-marquee-row--b">
+    <div class="press-marquee-track">
+      <ul class="press-marquee-seq"><li>Matte · Gloss</li><li>Spot UV</li><li>Die-cut</li><li>Vinyl</li><li>16pt · 32pt</li><li>Rush press</li><li>PDF proof</li><li>Nationwide ship</li><li>Hicksville pickup</li><li>Live pricing</li></ul>
+      <ul class="press-marquee-seq" aria-hidden="true"><li>Matte · Gloss</li><li>Spot UV</li><li>Die-cut</li><li>Vinyl</li><li>16pt · 32pt</li><li>Rush press</li><li>PDF proof</li><li>Nationwide ship</li><li>Hicksville pickup</li><li>Live pricing</li></ul>
     </div>
   </div>
 </section>
