@@ -81,6 +81,8 @@ export async function verifyAdminCredentials(username, password) {
 
   await ensureBootstrapAdmin()
   const stored = await storeGet(`admin-user:${userName}`)
+  // Once a durable admin hash exists, never fall back to ADMIN_PASSWORD from env
+  // (otherwise rotating the password in the UI would leave the old env password live).
   if (stored?.hash && stored?.salt) {
     if (!verifyPassword(pass, stored.salt, stored.hash)) return null
     return { username: stored.username, name: stored.name || stored.username }

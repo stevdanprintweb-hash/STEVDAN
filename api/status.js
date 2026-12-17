@@ -74,7 +74,10 @@ export default async function handler(req, res) {
       res.status(404).json({ ok: false, reason: 'Order not found.' })
       return
     }
-    res.status(200).json({ ok: true, mode: storeMode(), order })
+    const safe = { ...order }
+    delete safe.accessToken
+    delete safe.passwordHash
+    res.status(200).json({ ok: true, mode: storeMode(), order: safe })
     return
   }
   if (req.method !== 'POST') {
