@@ -2182,7 +2182,8 @@ applyCms()
   const foldConsole = document.querySelector('[data-fold-console]')
   if (foldOpening && !reduce) {
     document.documentElement.classList.add('is-fold-opening')
-    const rates = [16200, 12800, 9400, 6100, 2800, 900]
+    foldOpening.classList.add('is-running')
+    const rates = [16200, 14100, 11800, 9400, 7200, 4800, 2600, 900]
     let tick = 0
     const timer = window.setInterval(() => {
       tick += 1
@@ -2190,7 +2191,11 @@ applyCms()
       if (foldStatus) foldStatus.textContent = `Press running, ${rate.toLocaleString()} copies an hour`
       if (foldConsole) foldConsole.textContent = `Press running · ${rate.toLocaleString()}/hr`
       if (tick >= rates.length - 1) window.clearInterval(timer)
-    }, 320)
+    }, 420)
+    window.setTimeout(() => {
+      foldOpening.classList.add('is-landing')
+      if (foldStatus) foldStatus.textContent = 'Press slowing'
+    }, 3400)
     window.setTimeout(() => {
       window.clearInterval(timer)
       document.documentElement.classList.remove('is-fold-opening')
@@ -2198,7 +2203,7 @@ applyCms()
       foldOpening.classList.add('is-done')
       if (foldStatus) foldStatus.textContent = 'Passed for press'
       if (foldConsole) foldConsole.textContent = 'Press ready · Hicksville · 1–3 day ship'
-    }, 2400)
+    }, 4800)
   } else {
     document.documentElement.classList.add('is-fold-settled')
     foldOpening?.classList.add('is-done')

@@ -1544,15 +1544,25 @@ function homePage() {
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
     },
     `<div class="fold-opening" data-fold-opening aria-hidden="true">
-  <svg class="fold-opening-register" viewBox="0 0 120 120" focusable="false">
-    <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1"/>
-    <circle cx="60" cy="60" r="28" fill="none" stroke="currentColor" stroke-width="1"/>
-    <path d="M60 10v100M10 60h100" stroke="currentColor" stroke-width="1"/>
-    <circle class="fold-dot-c" cx="60" cy="38" r="8" fill="#2295B7"/>
-    <circle class="fold-dot-m" cx="76" cy="68" r="8" fill="#C45F86"/>
-    <circle class="fold-dot-y" cx="44" cy="68" r="8" fill="#D4C14F"/>
-    <circle class="fold-dot-k" cx="60" cy="60" r="5" fill="#2D2926"/>
-  </svg>
+  <div class="press-out-scene">
+    <div class="press-out-camera">
+      <div class="press-out-machine" aria-hidden="true">
+        <span class="press-out-roller press-out-roller--a"></span>
+        <span class="press-out-roller press-out-roller--b"></span>
+        <span class="press-out-roller press-out-roller--c"></span>
+      </div>
+      <div class="press-out-web">
+        <div class="press-out-sheet">
+          <img src="/images/home/hero.webp" alt="" width="2400" height="1350" decoding="async">
+          <div class="press-out-print">
+            <strong>Stevdan Prints</strong>
+            <span>Shop print online · Live prices · Ships nationwide</span>
+            <em class="press-out-bars"><i></i><i></i><i></i><i></i></em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <p class="fold-opening-status" data-fold-status>Press running</p>
 </div>
 <div class="site-boot" data-site-boot aria-hidden="true"><span data-boot-fill></span></div>
