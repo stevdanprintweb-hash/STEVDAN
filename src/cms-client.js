@@ -10,6 +10,14 @@ const esc = (value) =>
 function setText(selector, value) {
   if (value == null || value === '') return
   document.querySelectorAll(selector).forEach((node) => {
+    if (node.classList.contains('fold-headline')) {
+      const text = String(value).trim()
+      const parts = text.match(/^(.+?[.!?])\s+(.+)$/)
+      if (parts && parts[2]) {
+        node.innerHTML = `${esc(parts[1])} <em>${esc(parts[2])}</em>`
+        return
+      }
+    }
     node.textContent = value
   })
 }
