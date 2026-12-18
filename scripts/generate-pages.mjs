@@ -1625,62 +1625,6 @@ function kitCard(kit) {
     </a>`
 }
 
-function zainabDesk() {
-  return `<section class="zainab-stage" id="zainab-desk" data-zainab aria-labelledby="zainab-heading">
-  <div class="zainab-net" aria-hidden="true"></div>
-  <div class="zainab-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="wrap zainab-layout">
-    <div class="zainab-copy">
-      <p class="kicker">Design desk · Artwork help</p>
-      <h2 id="zainab-heading">Zainab starts the artwork with you.</h2>
-      <p class="lede">Need a card, flyer, banner, or menu made from a rough idea? Zainab takes the brief. A person at Stevdan Prints creates the artwork, checks the file, and moves it to proof and press.</p>
-      <p class="zainab-line" data-zainab-line aria-live="polite">Send the idea. The desk turns it into print-ready art.</p>
-      <div class="zainab-choices" role="group" aria-label="What artwork do you need?">
-        <button type="button" data-zainab-need="Business cards" aria-pressed="false">Business cards</button>
-        <button type="button" data-zainab-need="Flyer or poster" aria-pressed="false">Flyer or poster</button>
-        <button type="button" data-zainab-need="Banner or sign" aria-pressed="false">Banner or sign</button>
-        <button type="button" data-zainab-need="Logo and layout" aria-pressed="false">Logo and layout</button>
-      </div>
-      <div class="zainab-actions">
-        <a class="button buy" data-magnetic data-zainab-go href="/design.html">Ask for artwork</a>
-        <a class="button ghost" href="/studio.html">Design it in the browser</a>
-        <a class="button ghost" href="tel:+16467968947">Call (646) 796-8947</a>
-      </div>
-    </div>
-    <div class="zainab-figure" data-zainab-figure>
-      <div class="zainab-hud">
-        <span>Guide</span>
-        <strong>Zainab</strong>
-        <em data-zainab-status>Artwork desk · Live</em>
-      </div>
-      <div class="zainab-glass">
-        <img src="/images/digital/zainab-guide.webp" alt="Zainab, the Stevdan Prints design desk guide" width="720" height="960">
-        <span class="zainab-scan" aria-hidden="true"></span>
-        <span class="zainab-frame" aria-hidden="true"></span>
-      </div>
-      <div class="zainab-readout" aria-hidden="true">
-        <span>Brief</span>
-        <span>Layout</span>
-        <span>Proof</span>
-        <span>Press</span>
-      </div>
-    </div>
-  </div>
-</section>
-<aside class="zainab-dock" data-zainab-dock>
-  <div class="zainab-panel" id="zainab-panel" data-zainab-panel hidden>
-    <p class="zainab-panel-kicker">Zainab · design desk guide</p>
-    <p data-zainab-panel-line>Tell me what you need printed. A person at the shop creates the artwork.</p>
-    <a class="button buy" data-zainab-go href="/design.html">Ask for artwork</a>
-    <a href="#zainab-desk">Open the artwork desk</a>
-  </div>
-  <button class="zainab-dock-open" type="button" data-zainab-open aria-expanded="false" aria-controls="zainab-panel">
-    <img src="/images/digital/zainab-guide.webp" alt="" width="720" height="960">
-    <span><strong>Zainab</strong><em>Artwork help</em></span>
-  </button>
-</aside>`
-}
-
 function homePage() {
   const faqs = homeFaqs()
   return shell(
@@ -1695,21 +1639,24 @@ function homePage() {
 <section class="press-stage" aria-label="Stevdan Prints" data-cms-home data-press-stage>
   <div class="press-stage-glow" aria-hidden="true"></div>
   <div class="press-stage-net" aria-hidden="true"></div>
+  <div class="press-beam" aria-hidden="true"></div>
+  <div class="press-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="press-hud" aria-hidden="true">
     <span class="press-hud-scan"></span>
     <p class="press-hud-read"><span>Desk online</span><span data-press-clock>Press ready</span><span>Hicksville, NY</span></p>
   </div>
   <div class="press-stage-copy desire-copy">
+    <p class="press-kicker">Hicksville press · Nationwide shipping</p>
     <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
     <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
     <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days. Rush options available.</p>
     <p class="press-hint press-hint-desktop">Hover a print piece. Click to open the lookbook and start the order.</p>
     <p class="press-hint press-hint-mobile">Tap a print piece to open the lookbook and start the order.</p>
     <div class="home-path-grid" aria-label="Start your order">
-      <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><strong>Shop Products</strong><span>Browse live-priced print</span></a>
-      <a class="home-path" data-magnetic href="/studio.html"><strong>Design It Online</strong><span>Build art in the browser</span></a>
-      <a class="home-path" data-magnetic href="/business-cards.html"><strong>Upload a File</strong><span>Start on a product page</span></a>
-      <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html"><strong>Get Design Help</strong><span>A person reviews the job</span></a>
+      <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><i>01</i><strong>Shop Products</strong><span>Browse live-priced print</span></a>
+      <a class="home-path" data-magnetic href="/studio.html"><i>02</i><strong>Design It Online</strong><span>Build art in the browser</span></a>
+      <a class="home-path" data-magnetic href="/business-cards.html"><i>03</i><strong>Upload a File</strong><span>Start on a product page</span></a>
+      <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html"><i>04</i><strong>Get Design Help</strong><span>A person reviews the job</span></a>
     </div>
   </div>
   <div class="press-stage-world" data-press-world>
@@ -1738,13 +1685,12 @@ function homePage() {
       </div>
     </div>
   </div>
-${zainabDesk()}
 <section class="home-assure" aria-label="Why shop Stevdan Prints">
   <div class="wrap home-assure-grid">
-    <p data-reveal="rise"><strong>1–3 day ship</strong><span>Most orders leave in 1–3 business days. Rush production is on every product page.</span></p>
-    <p data-reveal="rise"><strong>Pay by card</strong><span>Checkout with card when Stripe is connected. Cash on delivery or pickup stays available as a convenience.</span></p>
-    <p data-reveal="rise"><strong>Free PDF proof</strong><span>Hold for a proof before press, plus a free artwork check on every file.</span></p>
-    <p data-reveal="rise"><strong>Free shipping at $75</strong><span>Ground is $8.95 — free when the print total reaches $75.</span></p>
+    <p data-reveal="rise"><em>01</em><strong>1–3 day ship</strong><span>Most orders leave in 1–3 business days. Rush production is on every product page.</span></p>
+    <p data-reveal="rise"><em>02</em><strong>Pay by card</strong><span>Checkout with card when Stripe is connected. Cash on delivery or pickup stays available as a convenience.</span></p>
+    <p data-reveal="rise"><em>03</em><strong>Free PDF proof</strong><span>Hold for a proof before press, plus a free artwork check on every file.</span></p>
+    <p data-reveal="rise"><em>04</em><strong>Free shipping at $75</strong><span>Ground is $8.95 — free when the print total reaches $75.</span></p>
   </div>
 </section>
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
