@@ -145,6 +145,38 @@ function mountHomeMotion() {
   onScroll()
 }
 
+function mountPressClock() {
+  const clock = document.querySelector('[data-press-clock]')
+  if (!clock || reduceMotion()) return
+  const tick = () => {
+    const now = new Date()
+    clock.textContent = now.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+      timeZone: 'America/New_York',
+    })
+  }
+  tick()
+  window.setInterval(tick, 1000)
+}
+
+function mountHomeSheen() {
+  if (reduceMotion() || !finePointer() || !document.body.classList.contains('is-home')) return
+  document.querySelectorAll('.home-path, .home-catalog .shop-card, .home-flow-steps li, .kit-card').forEach((card) => {
+    card.addEventListener(
+      'pointermove',
+      (event) => {
+        const rect = card.getBoundingClientRect()
+        card.style.setProperty('--sheen-x', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`)
+        card.style.setProperty('--sheen-y', `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`)
+      },
+      { passive: true },
+    )
+  })
+}
+
 function mountStageScroll() {
   const stage = document.querySelector('.page-stage')
   if (!stage || reduceMotion()) return
@@ -170,5 +202,7 @@ export function initSiteMotion() {
   mountStageLight()
   mountMagnets()
   mountHomeMotion()
+  mountPressClock()
+  mountHomeSheen()
   mountStageScroll()
 }
