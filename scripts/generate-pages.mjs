@@ -1666,23 +1666,66 @@ function homePage() {
   </div>
   <div class="press-stage-world" data-press-world>
     <div class="press-unit" aria-hidden="true">
-      <div class="press-head">
-        <p class="press-unit-label">Digital sheet-fed press</p>
-        <p class="press-unit-meta"><span>Feed</span><span>Ink</span><span>Print</span><span>Deliver</span></p>
-      </div>
-      <div class="press-colorbar"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div>
-      <div class="press-inks">
-        <span class="press-ink press-ink-c"><i></i><b>Cyan</b></span>
-        <span class="press-ink press-ink-m"><i></i><b>Magenta</b></span>
-        <span class="press-ink press-ink-y"><i></i><b>Yellow</b></span>
-        <span class="press-ink press-ink-k"><i></i><b>Black</b></span>
-      </div>
-      <div class="press-cylinders">
-        <div class="press-roller press-roller-top"><span></span><i></i><span></span></div>
-        <div class="press-nip"><b></b></div>
-        <div class="press-roller press-roller-bottom"><span></span><i></i><span></span></div>
-      </div>
-      <div class="press-slot"><b></b></div>
+      <svg class="press-machine" viewBox="0 0 680 268" role="presentation">
+        <defs>
+          <linearGradient id="pressSteel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d5dee4"></stop>
+            <stop offset="0.38" stop-color="#8b979f"></stop>
+            <stop offset="0.72" stop-color="#3d474e"></stop>
+            <stop offset="1" stop-color="#1b2227"></stop>
+          </linearGradient>
+          <radialGradient id="pressHub" cx="36%" cy="32%" r="68%">
+            <stop offset="0" stop-color="#f4f7f8"></stop>
+            <stop offset="1" stop-color="#8d99a1"></stop>
+          </radialGradient>
+        </defs>
+        <rect class="press-machine-shell" x="8" y="8" width="664" height="252" rx="4"></rect>
+        <g class="press-colorbar-svg">
+          <rect x="28" y="22" width="42" height="10" fill="#00a3e0"></rect>
+          <rect x="70" y="22" width="42" height="10" fill="#e4007c"></rect>
+          <rect x="112" y="22" width="42" height="10" fill="#ffd100"></rect>
+          <rect x="154" y="22" width="42" height="10" fill="#f4f1ea"></rect>
+          <rect x="196" y="22" width="42" height="10" fill="#00a3e0"></rect>
+          <rect x="238" y="22" width="42" height="10" fill="#e4007c"></rect>
+          <rect x="280" y="22" width="42" height="10" fill="#ffd100"></rect>
+          <rect x="322" y="22" width="42" height="10" fill="#f4f1ea"></rect>
+        </g>
+        <text class="press-machine-title" x="528" y="32">Printing press</text>
+        <g class="press-feeder">
+          <rect x="24" y="186" width="104" height="14" rx="1"></rect>
+          <rect x="34" y="166" width="84" height="10"></rect>
+          <rect x="36" y="154" width="84" height="10"></rect>
+          <rect x="38" y="142" width="84" height="10"></rect>
+          <rect class="press-feed-sheet" x="40" y="130" width="84" height="10"></rect>
+          <text x="76" y="222">Feed</text>
+        </g>
+        <g class="press-ink-train">
+          <g transform="translate(150 92)"><g class="press-rotor"><circle r="20" fill="#00a3e0"></circle><circle r="5.5" fill="url(#pressHub)"></circle><line x1="-12" y1="0" x2="12" y2="0"></line></g></g>
+          <g transform="translate(198 92)"><g class="press-rotor press-rotor-rev"><circle r="20" fill="#e4007c"></circle><circle r="5.5" fill="url(#pressHub)"></circle><line x1="-12" y1="0" x2="12" y2="0"></line></g></g>
+          <g transform="translate(246 92)"><g class="press-rotor"><circle r="20" fill="#ffd100"></circle><circle r="5.5" fill="url(#pressHub)"></circle><line x1="-12" y1="0" x2="12" y2="0"></line></g></g>
+          <g transform="translate(294 92)"><g class="press-rotor press-rotor-rev"><circle r="20" fill="#1a1d20"></circle><circle r="5.5" fill="url(#pressHub)"></circle><line x1="-12" y1="0" x2="12" y2="0"></line></g></g>
+          <g transform="translate(330 104)"><g class="press-rotor"><circle r="12" fill="url(#pressSteel)"></circle><circle r="4" fill="url(#pressHub)"></circle><line x1="-7" y1="0" x2="7" y2="0"></line></g></g>
+          <g transform="translate(374 116)"><g class="press-rotor press-rotor-rev"><circle r="12" fill="url(#pressSteel)"></circle><circle r="4" fill="url(#pressHub)"></circle><line x1="-7" y1="0" x2="7" y2="0"></line></g></g>
+          <text x="150" y="126">C</text>
+          <text x="198" y="126">M</text>
+          <text x="246" y="126">Y</text>
+          <text x="294" y="126">K</text>
+        </g>
+        <g class="press-print-unit">
+          <g transform="translate(416 86)"><g class="press-rotor"><circle r="30" fill="url(#pressSteel)"></circle><circle r="20" fill="#243038"></circle><circle r="6" fill="url(#pressHub)"></circle><line x1="-15" y1="0" x2="15" y2="0"></line></g></g>
+          <g transform="translate(416 146)"><g class="press-rotor press-rotor-rev"><circle r="30" fill="url(#pressSteel)"></circle><circle r="20" fill="#1e282e"></circle><circle r="6" fill="url(#pressHub)"></circle><line x1="-15" y1="0" x2="15" y2="0"></line></g></g>
+          <g transform="translate(484 146)"><g class="press-rotor"><circle r="34" fill="url(#pressSteel)"></circle><circle r="23" fill="#1a2228"></circle><circle r="6" fill="url(#pressHub)"></circle><line x1="-17" y1="0" x2="17" y2="0"></line></g></g>
+          <text x="416" y="46">Plate</text>
+          <text x="400" y="206">Blanket</text>
+          <text x="468" y="206">Impression</text>
+        </g>
+        <g class="press-delivery-roll">
+          <g transform="translate(578 132)"><g class="press-rotor press-rotor-rev"><circle r="18" fill="url(#pressSteel)"></circle><circle r="5" fill="url(#pressHub)"></circle><line x1="-11" y1="0" x2="11" y2="0"></line></g></g>
+          <text x="590" y="236">Delivery</text>
+        </g>
+        <path class="press-paper-path" d="M120 146 H388 C406 146 418 146 450 146 H528 C568 146 600 174 636 220"></path>
+        <rect class="press-sheet-run" x="-22" y="-6" width="44" height="12" rx="1"></rect>
+      </svg>
       <div class="press-chute">
         <div class="press-feed" data-press-feed>
           <img data-press-feed-art alt="">
