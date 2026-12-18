@@ -1643,7 +1643,7 @@ function homePage() {
   <div class="press-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="press-hud" aria-hidden="true">
     <span class="press-hud-scan"></span>
-    <p class="press-hud-read"><span>Desk online</span><span data-press-clock>Press ready</span><span>Hicksville, NY</span></p>
+    <p class="press-hud-read"><span>On press</span><span data-press-clock>Sheet fed</span><span>Hicksville, NY</span></p>
   </div>
   <div class="press-stage-copy desire-copy">
     <p class="press-kicker">Hicksville press · Nationwide shipping</p>

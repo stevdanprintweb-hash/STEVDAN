@@ -5604,3 +5604,567 @@ html.has-motion body.is-home .press-stage.is-gallery .press-piece[data-slot="0"]
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* —— Print stock: paper, ink, and press motion —— */
+html:has(body:not(.admin-page):not(.ops-page)) { background: #f3efe6; }
+body:not(.admin-page):not(.ops-page) {
+  --muted: #5c564c;
+  --press: #1c463f;
+  --line: rgba(26, 24, 20, 0.16);
+  --paper-stock: #f3efe6;
+  --ink-stock: #1a1814;
+  background-color: #f3efe6;
+  background-image:
+    radial-gradient(rgba(26, 24, 20, 0.05) 0.65px, transparent 0.75px),
+    linear-gradient(180deg, #f7f3eb, #f3efe6 42%, #efe8db);
+  background-size: 4px 4px, auto;
+  color: #1a1814;
+}
+body:not(.admin-page):not(.ops-page) main,
+body:not(.admin-page):not(.ops-page) .sheet,
+body:not(.admin-page):not(.ops-page) .product,
+body:not(.admin-page):not(.ops-page) h1,
+body:not(.admin-page):not(.ops-page) h2,
+body:not(.admin-page):not(.ops-page) h3,
+body:not(.admin-page):not(.ops-page) h4,
+body:not(.admin-page):not(.ops-page) p,
+body:not(.admin-page):not(.ops-page) li,
+body:not(.admin-page):not(.ops-page) label,
+body:not(.admin-page):not(.ops-page) legend,
+body:not(.admin-page):not(.ops-page) td,
+body:not(.admin-page):not(.ops-page) th,
+body:not(.admin-page):not(.ops-page) dt,
+body:not(.admin-page):not(.ops-page) dd,
+body:not(.admin-page):not(.ops-page) strong,
+body:not(.admin-page):not(.ops-page) summary,
+body:not(.admin-page):not(.ops-page) a { color: #1a1814; }
+body:not(.admin-page):not(.ops-page) .lede,
+body:not(.admin-page):not(.ops-page) .note,
+body:not(.admin-page):not(.ops-page) .muted,
+body:not(.admin-page):not(.ops-page) small,
+body:not(.admin-page):not(.ops-page) figcaption,
+body:not(.admin-page):not(.ops-page) .crumbs,
+body:not(.admin-page):not(.ops-page) .shop-top p,
+body:not(.admin-page):not(.ops-page) .sample-banner,
+body:not(.admin-page):not(.ops-page) .shop-section-head p,
+body:not(.admin-page):not(.ops-page) .order-panel-note,
+body:not(.admin-page):not(.ops-page) .material-tile span,
+body:not(.admin-page):not(.ops-page) .trust-row span,
+body:not(.admin-page):not(.ops-page) .design small,
+body:not(.admin-page):not(.ops-page) .price-label,
+body:not(.admin-page):not(.ops-page) .reorder-hint,
+body:not(.admin-page):not(.ops-page) .store-card span,
+body:not(.admin-page):not(.ops-page) .store-card .price-note,
+body:not(.admin-page):not(.ops-page) .shop-card .card-blurb,
+body:not(.admin-page):not(.ops-page) .kit-card > span,
+body:not(.admin-page):not(.ops-page) .goal span,
+body:not(.admin-page):not(.ops-page) .home-catalog-lede,
+body:not(.admin-page):not(.ops-page) .home-support-grid span,
+body:not(.admin-page):not(.ops-page) .home-assure-grid span,
+body:not(.admin-page):not(.ops-page) .home-contact-grid p,
+body:not(.admin-page):not(.ops-page) .drag-rail-hint,
+body:not(.admin-page):not(.ops-page) .lesson-meta,
+body:not(.admin-page):not(.ops-page) .assume,
+body:not(.admin-page):not(.ops-page) .band-foot,
+body:not(.admin-page):not(.ops-page) .upload-ways span,
+body:not(.admin-page):not(.ops-page) .file-check span,
+body:not(.admin-page):not(.ops-page) .checkout-account-guest,
+body:not(.admin-page):not(.ops-page) .cat-card p,
+body:not(.admin-page):not(.ops-page) .photo-tile span,
+body:not(.admin-page):not(.ops-page) .case-facts dt,
+body:not(.admin-page):not(.ops-page) .entry-grid span,
+body:not(.admin-page):not(.ops-page) .specs dt,
+body:not(.admin-page):not(.ops-page) .product-trust span { color: #5c564c; }
+body:not(.admin-page):not(.ops-page) .kicker,
+body:not(.admin-page):not(.ops-page) .card-kicker,
+body:not(.admin-page):not(.ops-page) .ready-badge,
+body:not(.admin-page):not(.ops-page) .shop-card .ready,
+body:not(.admin-page):not(.ops-page) .kit-card em,
+body:not(.admin-page):not(.ops-page) .card em,
+body:not(.admin-page):not(.ops-page) .catalog-row em,
+body:not(.admin-page):not(.ops-page) .shop-count,
+body:not(.admin-page):not(.ops-page) .storefront-help a,
+body:not(.admin-page):not(.ops-page) .product-trust a,
+body:not(.admin-page):not(.ops-page) .checkout-account-guest a,
+body:not(.admin-page):not(.ops-page) .checkout-account-ok a,
+body:not(.admin-page):not(.ops-page) .steps li::before { color: #1c463f; }
+body:not(.admin-page):not(.ops-page) .error:not(:empty) { color: #8a4036; }
+
+body:not(.admin-page):not(.ops-page) .promise {
+  background: #1a1814;
+  color: #f3efe6;
+}
+body:not(.admin-page):not(.ops-page) .promise a { color: #f3efe6; }
+body:not(.admin-page):not(.ops-page) .cmyk span:nth-child(1) { background: #00a3e0; }
+body:not(.admin-page):not(.ops-page) .cmyk span:nth-child(2) { background: #e4007c; }
+body:not(.admin-page):not(.ops-page) .cmyk span:nth-child(3) { background: #ffd100; }
+body:not(.admin-page):not(.ops-page) .cmyk span:nth-child(4) { background: #1a1814; }
+
+body:not(.admin-page):not(.ops-page) .mast {
+  background: rgba(243, 239, 230, 0.92);
+  color: #1a1814;
+  border-bottom-color: rgba(26, 24, 20, 0.12);
+}
+body:not(.admin-page):not(.ops-page) .logo,
+body:not(.admin-page):not(.ops-page) .logo-name,
+body:not(.admin-page):not(.ops-page) .logo-name em,
+body:not(.admin-page):not(.ops-page) .brand-mark,
+body:not(.admin-page):not(.ops-page) #site-nav > a,
+body:not(.admin-page):not(.ops-page) .account-links a:not(.order-link),
+body:not(.admin-page):not(.ops-page) .mega > button,
+body:not(.admin-page):not(.ops-page) #site-nav a,
+body:not(.admin-page):not(.ops-page) .sign-out,
+body:not(.admin-page):not(.ops-page) .nav-shop {
+  color: #1a1814 !important;
+}
+body:not(.admin-page):not(.ops-page) .nav-shop { box-shadow: inset 0 -1px 0 #1a1814; }
+body:not(.admin-page):not(.ops-page) .logo-name small { color: #5c564c; }
+body:not(.admin-page):not(.ops-page) .find input,
+body:not(.admin-page):not(.ops-page) input,
+body:not(.admin-page):not(.ops-page) select,
+body:not(.admin-page):not(.ops-page) textarea {
+  background: #fffdf8;
+  color: #1a1814;
+  border-color: rgba(26, 24, 20, 0.22);
+  caret-color: #1a1814;
+  -webkit-text-fill-color: #1a1814;
+}
+body:not(.admin-page):not(.ops-page) .find input::placeholder,
+body:not(.admin-page):not(.ops-page) input::placeholder,
+body:not(.admin-page):not(.ops-page) textarea::placeholder {
+  color: #6d675c;
+  -webkit-text-fill-color: #6d675c;
+}
+body:not(.admin-page):not(.ops-page) .find-go,
+body:not(.admin-page):not(.ops-page) .order-link,
+body:not(.admin-page):not(.ops-page) .button.buy,
+body:not(.admin-page):not(.ops-page) #add-to-order,
+body:not(.admin-page):not(.ops-page) .store-card .buy,
+body:not(.admin-page):not(.ops-page) .cat-card .buy,
+body:not(.admin-page):not(.ops-page) .checkout .button {
+  background: #1a1814;
+  border-color: #1a1814;
+  color: #f3efe6;
+}
+body:not(.admin-page):not(.ops-page) .find-go:hover,
+body:not(.admin-page):not(.ops-page) .order-link:hover,
+body:not(.admin-page):not(.ops-page) .button.buy:hover,
+body:not(.admin-page):not(.ops-page) #add-to-order:hover {
+  background: #1c463f;
+  border-color: #1c463f;
+  color: #f3efe6;
+}
+body:not(.admin-page):not(.ops-page) .button.ghost,
+body:not(.admin-page):not(.ops-page) .line button,
+body:not(.admin-page):not(.ops-page) .nav-toggle,
+body:not(.admin-page):not(.ops-page) .mast .nav-toggle,
+body:not(.admin-page):not(.ops-page) .sign-out {
+  color: #1a1814;
+  border-color: rgba(26, 24, 20, 0.4);
+  background: transparent;
+}
+body:not(.admin-page):not(.ops-page) .button.ghost:hover,
+body:not(.admin-page):not(.ops-page) .line button:hover {
+  background: #1a1814;
+  border-color: #1a1814;
+  color: #f3efe6;
+}
+@media (max-width: 899px) {
+  body:not(.admin-page):not(.ops-page) #site-nav {
+    background: #f3efe6;
+    border-bottom-color: rgba(26, 24, 20, 0.12);
+  }
+  body:not(.admin-page):not(.ops-page) .mega-panel,
+  body:not(.admin-page):not(.ops-page) .mega-panel a,
+  body:not(.admin-page):not(.ops-page) .mega-panel strong { color: #1a1814; background: transparent; }
+}
+
+body:not(.admin-page):not(.ops-page) fieldset,
+body:not(.admin-page):not(.ops-page) .card,
+body:not(.admin-page):not(.ops-page) .design,
+body:not(.admin-page):not(.ops-page) .options,
+body:not(.admin-page):not(.ops-page) .line,
+body:not(.admin-page):not(.ops-page) .checkout,
+body:not(.admin-page):not(.ops-page) .specs,
+body:not(.admin-page):not(.ops-page) details,
+body:not(.admin-page):not(.ops-page) .order-panel,
+body:not(.admin-page):not(.ops-page) .material-tile,
+body:not(.admin-page):not(.ops-page) .store-card,
+body:not(.admin-page):not(.ops-page) .shop-card,
+body:not(.admin-page):not(.ops-page) .kit-card,
+body:not(.admin-page):not(.ops-page) .edu-card,
+body:not(.admin-page):not(.ops-page) .goal,
+body:not(.admin-page):not(.ops-page) .cat-card,
+body:not(.admin-page):not(.ops-page) .case,
+body:not(.admin-page):not(.ops-page) #checkout-account,
+body:not(.admin-page):not(.ops-page) .upload-panel,
+body:not(.admin-page):not(.ops-page) .ship-zip-box,
+body:not(.admin-page):not(.ops-page) .custom-size,
+body:not(.admin-page):not(.ops-page) .file-check,
+body:not(.admin-page):not(.ops-page) .studio-panel,
+body:not(.admin-page):not(.ops-page) .search-empty,
+body:not(.admin-page):not(.ops-page) .kit-disclaimer,
+body:not(.admin-page):not(.ops-page) .home-support-grid a,
+body:not(.admin-page):not(.ops-page) .home-assure,
+body:not(.admin-page):not(.ops-page) .home-trust-score,
+body:not(.admin-page):not(.ops-page) .platform-band .platform-points div,
+body:not(.admin-page):not(.ops-page) .entry-grid a,
+body:not(.admin-page):not(.ops-page) .photo-tile,
+body:not(.admin-page):not(.ops-page) .status-rail li {
+  background: #fffdf8;
+  border-color: rgba(26, 24, 20, 0.12);
+  color: #1a1814;
+}
+body:not(.admin-page):not(.ops-page) .order-panel { box-shadow: 0 18px 40px rgba(26, 24, 20, 0.08); }
+body:not(.admin-page):not(.ops-page) .store-card:hover,
+body:not(.admin-page):not(.ops-page) .shop-card:hover,
+body:not(.admin-page):not(.ops-page) .kit-card:hover,
+body:not(.admin-page):not(.ops-page) .edu-card:hover,
+body:not(.admin-page):not(.ops-page) .card:hover,
+body:not(.admin-page):not(.ops-page) .goal:hover,
+body:not(.admin-page):not(.ops-page) .material-tile:hover { border-color: #1c463f; }
+body:not(.admin-page):not(.ops-page) .store-card .shot,
+body:not(.admin-page):not(.ops-page) .shop-card > .shot,
+body:not(.admin-page):not(.ops-page) .photo-main,
+body:not(.admin-page):not(.ops-page) .photo-thumbs button,
+body:not(.admin-page):not(.ops-page) #preview img,
+body:not(.admin-page):not(.ops-page) .art-preview {
+  background: #efe8db;
+  border-color: rgba(26, 24, 20, 0.1);
+}
+body:not(.admin-page):not(.ops-page) .store-card p,
+body:not(.admin-page):not(.ops-page) .store-card em,
+body:not(.admin-page):not(.ops-page) .shop-card > .card-copy,
+body:not(.admin-page):not(.ops-page) .card-price,
+body:not(.admin-page):not(.ops-page) .goal,
+body:not(.admin-page):not(.ops-page) .checkout-account-ok,
+body:not(.admin-page):not(.ops-page) .home-commerce-cats a,
+body:not(.admin-page):not(.ops-page) .home-commerce-cats a:hover,
+body:not(.admin-page):not(.ops-page) .home-assure,
+body:not(.admin-page):not(.ops-page) .home-assure-grid strong,
+body:not(.admin-page):not(.ops-page) .rail-btn,
+body:not(.admin-page):not(.ops-page) .shop-rail { color: #1a1814; }
+body:not(.admin-page):not(.ops-page) .ready-filter,
+body:not(.admin-page):not(.ops-page) .category-chips a,
+body:not(.admin-page):not(.ops-page) .shop-paths a,
+body:not(.admin-page):not(.ops-page) .rail-btn {
+  background: #fffdf8;
+  color: #1a1814;
+  border-color: rgba(26, 24, 20, 0.18);
+}
+body:not(.admin-page):not(.ops-page) .ready-filter[aria-pressed="true"] {
+  background: #1a1814;
+  border-color: #1a1814;
+  color: #f3efe6;
+}
+body:not(.admin-page):not(.ops-page) .shop-dock {
+  background: rgba(243, 239, 230, 0.92);
+  border-bottom-color: rgba(26, 24, 20, 0.1);
+}
+body:not(.admin-page):not(.ops-page) .trust,
+body:not(.admin-page):not(.ops-page) .hero,
+body:not(.admin-page):not(.ops-page) .billboard,
+body:not(.admin-page):not(.ops-page) .slider,
+body:not(.admin-page):not(.ops-page) .slide,
+body:not(.admin-page):not(.ops-page) .timing-band,
+body:not(.admin-page):not(.ops-page) .shop-rail,
+body:not(.admin-page):not(.ops-page) .visit {
+  background: #f3efe6;
+  color: #1a1814;
+  border-color: rgba(26, 24, 20, 0.1);
+}
+body:not(.admin-page):not(.ops-page) table { color: #1a1814; }
+body:not(.admin-page):not(.ops-page) th,
+body:not(.admin-page):not(.ops-page) td,
+body:not(.admin-page):not(.ops-page) hr { border-color: rgba(26, 24, 20, 0.12); }
+body:not(.admin-page):not(.ops-page) .find-results,
+body:not(.admin-page):not(.ops-page) #site-nav .mega-panel,
+body:not(.admin-page):not(.ops-page) .mega-panel {
+  background: #fffdf8;
+  color: #1a1814;
+  border-color: rgba(26, 24, 20, 0.12);
+  box-shadow: 0 18px 40px rgba(26, 24, 20, 0.1);
+}
+body:not(.admin-page):not(.ops-page) .find-results a,
+body:not(.admin-page):not(.ops-page) #site-nav .mega-panel a,
+body:not(.admin-page):not(.ops-page) .mega-panel a,
+body:not(.admin-page):not(.ops-page) .mega-panel strong { color: #1a1814; }
+body:not(.admin-page):not(.ops-page) .mega-panel strong,
+body:not(.admin-page):not(.ops-page) #site-nav .mega-panel strong,
+body:not(.admin-page):not(.ops-page) .mega-panel a:hover,
+body:not(.admin-page):not(.ops-page) .find-results .find-all { color: #1c463f; }
+body:not(.admin-page):not(.ops-page) .find-results a:hover,
+body:not(.admin-page):not(.ops-page) .find-results a.is-active { background: #efe8db; }
+body:not(.admin-page):not(.ops-page) .find-results span { color: #5c564c; }
+body:not(.admin-page):not(.ops-page) .login-panel,
+body:not(.admin-page):not(.ops-page) .call-desk-panel,
+body:not(.admin-page):not(.ops-page) .order-success-page { background: #f3efe6; color: #1a1814; }
+body:not(.admin-page):not(.ops-page) .login-card h1,
+body:not(.admin-page):not(.ops-page) .login-card label,
+body:not(.admin-page):not(.ops-page) .call-desk-direct a { color: #1a1814; }
+body:not(.admin-page):not(.ops-page) .login-card .lede,
+body:not(.admin-page):not(.ops-page) .login-or,
+body:not(.admin-page):not(.ops-page) .call-desk-bubble p,
+body:not(.admin-page):not(.ops-page) .call-desk-direct { color: #5c564c; }
+body:not(.admin-page):not(.ops-page) .google-btn,
+body:not(.admin-page):not(.ops-page) .login-card .text-btn,
+body:not(.admin-page):not(.ops-page) .call-desk-mode,
+body:not(.admin-page):not(.ops-page) .call-desk-bubble,
+body:not(.admin-page):not(.ops-page) .order-success-metrics article,
+body:not(.admin-page):not(.ops-page) .order-success-panel,
+body:not(.admin-page):not(.ops-page) .order-success-line {
+  background: #fffdf8;
+  color: #1a1814;
+  border-color: rgba(26, 24, 20, 0.14);
+}
+body:not(.admin-page):not(.ops-page) .call-desk-mode.is-active,
+body:not(.admin-page):not(.ops-page) .call-fab {
+  background: #1a1814;
+  color: #f3efe6;
+  border-color: #1a1814;
+}
+body:not(.admin-page):not(.ops-page) .checkout .button:disabled {
+  background: #d9d1c3;
+  border-color: #b7ad9c;
+  color: #1a1814;
+}
+body:not(.admin-page):not(.ops-page) .foot,
+body:not(.admin-page):not(.ops-page) .foot p,
+body:not(.admin-page):not(.ops-page) .foot a,
+body:not(.admin-page):not(.ops-page) .foot strong,
+body:not(.admin-page):not(.ops-page) .foot li { color: #e7e1d6; }
+body:not(.admin-page):not(.ops-page) .foot a:hover { color: #fffdf8; }
+body:not(.admin-page):not(.ops-page) .cursor-glow {
+  background: radial-gradient(circle, rgba(28, 70, 63, 0.12), transparent 68%);
+  mix-blend-mode: multiply;
+}
+
+.page-stage {
+  color: #1a1814;
+  background:
+    linear-gradient(#f7f3eb, #f3efe6);
+}
+.page-stage::after {
+  background: linear-gradient(180deg, transparent, rgba(26, 24, 20, 0.08), transparent);
+  animation-name: press-feed;
+}
+.page-stage::before {
+  background:
+    linear-gradient(#1a1814, #1a1814) left 1.1rem top 1.1rem / 18px 1px no-repeat,
+    linear-gradient(#1a1814, #1a1814) left 1.1rem top 1.1rem / 1px 18px no-repeat,
+    linear-gradient(#1a1814, #1a1814) right 1.1rem top 1.1rem / 18px 1px no-repeat,
+    linear-gradient(#1a1814, #1a1814) right 1.1rem top 1.1rem / 1px 18px no-repeat,
+    linear-gradient(#1a1814, #1a1814) left 1.1rem bottom 1.1rem / 18px 1px no-repeat,
+    linear-gradient(#1a1814, #1a1814) left 1.1rem bottom 1.1rem / 1px 18px no-repeat,
+    linear-gradient(#1a1814, #1a1814) right 1.1rem bottom 1.1rem / 18px 1px no-repeat,
+    linear-gradient(#1a1814, #1a1814) right 1.1rem bottom 1.1rem / 1px 18px no-repeat;
+  background-size: 18px 1px, 1px 18px, 18px 1px, 1px 18px, 18px 1px, 1px 18px, 18px 1px, 1px 18px;
+  opacity: 0.55;
+  animation: none;
+}
+html.has-motion .page-stage::before { animation: register-settle 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+html.has-motion .page-stage::after { animation: press-feed 7.5s ease-in-out infinite; }
+@keyframes register-settle {
+  from { transform: translate3d(6px, -4px, 0); opacity: 0; }
+  to { transform: none; opacity: 0.55; }
+}
+@keyframes press-feed {
+  0%, 18% { transform: translateY(-40%); opacity: 0; }
+  46% { opacity: 1; }
+  78%, 100% { transform: translateY(140%); opacity: 0; }
+}
+.page-stage .crumbs,
+.page-stage .lede,
+.page-stage .storefront-hero .lede,
+.page-stage .product-trust span { color: #5c564c; }
+.page-stage .crumbs a,
+.page-stage .lede a,
+.page-stage .kicker,
+.page-stage .product-trust a { color: #1c463f; }
+.page-stage .button.buy {
+  background: #1a1814;
+  border-color: #1a1814;
+  color: #f3efe6;
+}
+.page-stage .button.ghost {
+  color: #1a1814;
+  border-color: rgba(26, 24, 20, 0.4);
+  background: transparent;
+}
+.page-stage .button.ghost:hover { background: #1a1814; color: #f3efe6; }
+.page-stage .product-trust { border-color: rgba(26, 24, 20, 0.12); }
+html.has-motion body.page-ready .page-stage-inner > * {
+  animation-name: sheet-in;
+}
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(28px) rotate(-0.4deg); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+
+body.is-home .press-stage {
+  color: #1a1814;
+  background:
+    radial-gradient(rgba(26, 24, 20, 0.07) 0.7px, transparent 0.8px),
+    linear-gradient(180deg, #f7f3eb 0%, #f3efe6 55%, #ebe3d4 100%);
+  background-size: 5px 5px, auto;
+}
+.press-stage-glow {
+  background:
+    radial-gradient(ellipse 46% 38% at var(--spot-x, 62%) var(--spot-y, 38%), rgba(255, 253, 248, 0.7), transparent 62%),
+    radial-gradient(ellipse 80% 70% at 50% 50%, transparent 46%, rgba(26, 24, 20, 0.06) 100%);
+}
+.press-stage-net {
+  background-image: radial-gradient(rgba(26, 24, 20, 0.16) 0.8px, transparent 0.9px);
+  background-size: 7px 7px;
+  mask-image: radial-gradient(ellipse at 64% 42%, #000 24%, transparent 76%);
+  opacity: 0.7;
+}
+html.has-motion .press-stage-net { animation: halftone-drift 16s linear infinite; }
+@keyframes halftone-drift {
+  from { background-position: 0 0; }
+  to { background-position: 14px 10px; }
+}
+.press-beam {
+  background: linear-gradient(180deg, transparent 42%, rgba(26, 24, 20, 0.1) 50%, transparent 58%);
+  transform: translateY(-30%);
+}
+html.has-motion .press-beam { animation: roller-pass 7.2s ease-in-out infinite; }
+@keyframes roller-pass {
+  0%, 100% { transform: translateY(-36%); opacity: 0.25; }
+  50% { transform: translateY(28%); opacity: 0.7; }
+}
+.press-frame span {
+  width: 22px;
+  height: 22px;
+  border-color: #1a1814;
+  border-width: 1px;
+}
+.press-hud-scan {
+  height: 10%;
+  background: linear-gradient(180deg, transparent, rgba(28, 70, 63, 0.12), transparent);
+}
+html.has-motion .press-hud-scan { animation-name: sheet-feed; }
+@keyframes sheet-feed {
+  from { transform: translateY(-40%); }
+  to { transform: translateY(620%); }
+}
+.press-hud-read { color: #1c463f; }
+.press-hud-read span + span::before { color: rgba(26, 24, 20, 0.35); }
+body.is-home .press-kicker { color: #1c463f; }
+body.is-home .press-hint { color: #5c564c; }
+body.is-home .home-path {
+  border-color: rgba(26, 24, 20, 0.16);
+  background: #fffdf8;
+  box-shadow: 0 10px 24px rgba(26, 24, 20, 0.05);
+  color: #1a1814;
+}
+body.is-home .home-path i { color: #1c463f; }
+body.is-home .home-path strong { color: #1a1814; }
+body.is-home .home-path span { color: #5c564c; }
+body.is-home .home-path:hover { border-color: #1c463f; }
+body.is-home .press-desk-grain {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 40%),
+    #f7f3eb;
+  border-color: rgba(26, 24, 20, 0.12);
+  box-shadow: 0 24px 50px rgba(26, 24, 20, 0.08);
+}
+body.is-home .press-desk-rule { border-color: rgba(26, 24, 20, 0.18); box-shadow: none; }
+body.is-home .home-assure,
+body.is-home .home-flow {
+  background: #efe8db;
+  border-color: rgba(26, 24, 20, 0.1);
+  color: #1a1814;
+}
+body.is-home .home-assure-grid em { color: #1c463f; }
+body.is-home .home-commerce-cats a {
+  border-color: rgba(26, 24, 20, 0.16);
+  background: #fffdf8;
+  color: #1a1814;
+}
+body.is-home .home-catalog .shop-card,
+body.is-home .kit-card,
+body.is-home .home-flow-steps li,
+body.is-home .home-business-points li {
+  background: #fffdf8;
+  border-color: rgba(26, 24, 20, 0.12);
+  color: #1a1814;
+}
+body.is-home .home-flow::before {
+  background-image: radial-gradient(rgba(26, 24, 20, 0.08) 0.7px, transparent 0.8px);
+  background-size: 6px 6px;
+}
+html.has-motion body.is-home .press-stage-copy > * { animation-name: sheet-in; }
+
+body.is-home .press-stage.is-gallery .press-piece-body {
+  background: #fffdf8;
+  border-color: rgba(26, 24, 20, 0.16);
+  box-shadow: 0 18px 36px rgba(26, 24, 20, 0.14);
+}
+body.is-home .press-stage.is-gallery .press-piece-body img { background: #fffdf8; }
+body.is-home .press-stage.is-gallery .press-piece-label,
+body.is-home .press-stage.is-gallery .press-piece-label strong,
+body.is-home .press-stage.is-gallery .press-piece-label small {
+  color: #f3efe6;
+}
+body.is-home .press-stage.is-gallery .press-piece-label {
+  background: rgba(26, 24, 20, 0.82);
+}
+body.is-home .press-stage.is-gallery .press-desk-grain {
+  background: radial-gradient(circle at 50% 42%, rgba(28, 70, 63, 0.08), transparent 64%);
+}
+body.is-home .press-stage.is-gallery .press-desk-rule { border-color: rgba(26, 24, 20, 0.2); }
+html.has-motion body.is-home .press-stage.is-gallery .press-piece {
+  animation-name: sheet-feed-in;
+}
+@keyframes sheet-feed-in {
+  from { filter: none; transform: translate(-50%, -20%) rotate(-2deg); }
+}
+html.has-motion body.is-home .press-stage.is-gallery .press-piece[data-slot="0"] .press-piece-body::after {
+  background: linear-gradient(180deg, transparent, rgba(28, 70, 63, 0.16), transparent);
+}
+
+body.is-home .home-flow-steps span,
+body.is-home .home-business-points li,
+body.is-home .home-trust-score span,
+body.is-home .kit-card span { color: #5c564c; }
+body.is-home .home-business {
+  background: #efe8db;
+  color: #1a1814;
+}
+body.is-home .home-business .kicker,
+body.is-home .home-business h2,
+body.is-home .home-business p { color: #1a1814; }
+body.is-home .home-business .kicker { color: #1c463f; }
+body.is-home .home-business .button.buy {
+  background: #1a1814;
+  border-color: #1a1814;
+  color: #f3efe6;
+}
+body.is-home .home-business .button.ghost {
+  color: #1a1814;
+  border-color: rgba(26, 24, 20, 0.4);
+  background: transparent;
+}
+body.is-home .home-business .button.ghost:hover {
+  background: #1a1814;
+  color: #f3efe6;
+}
+body.is-home .home-business-points li {
+  border-color: rgba(26, 24, 20, 0.12);
+  background: #fffdf8;
+  color: #1a1814;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-stage::before,
+  .page-stage::after,
+  .press-stage-net,
+  .press-beam,
+  .press-hud-scan,
+  html.has-motion .page-stage::before,
+  html.has-motion .page-stage::after,
+  html.has-motion body.page-ready .page-stage-inner > *,
+  html.has-motion body.is-home .press-stage-copy > *,
+  html.has-motion body.is-home .press-stage.is-gallery .press-piece { animation: none !important; }
+}
