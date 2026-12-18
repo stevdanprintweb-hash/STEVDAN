@@ -1,6 +1,7 @@
 import { EMAIL, products } from './data/catalog.js'
 import { digitalCatalog } from './data/digital.js'
 import { applyCms } from './cms-client.js'
+import { initPressStage } from './press-stage.js'
 
 const CART_KEY = 'stevdan-cart'
 const ORDER_KEY = 'stevdan-order'
@@ -2201,6 +2202,7 @@ document.querySelector('#quote-form')?.addEventListener('submit', (event) => {
 })
 
 applyCms()
+initPressStage()
 
 /* —— Reference interaction tech: Poppr / Basement / Roger / Lusion —— */
 ;(function initReferenceMotion() {
