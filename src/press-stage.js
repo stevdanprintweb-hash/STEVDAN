@@ -9,6 +9,7 @@ export function initPressStage() {
   const lookbook = document.querySelector('[data-press-lookbook]')
   if (lookbook && lookbook.parentElement !== document.body) document.body.appendChild(lookbook)
   const pieces = [...stage.querySelectorAll('[data-press-piece]')]
+  pieces.forEach((piece, index) => piece.style.setProperty('--piece-i', String(index)))
   const mobile = window.matchMedia('(max-width: 979px)')
   const setDeskInView = () => {
     document.documentElement.classList.toggle('press-stage-inview', mobile.matches && stage.getBoundingClientRect().bottom > 80)
