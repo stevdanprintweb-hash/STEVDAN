@@ -13,6 +13,19 @@ export function initPressStage() {
   stage.classList.add('is-gallery')
   let active = 0
   let paused = false
+  let feedTimer = 0
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const feedArt = stage.querySelector('[data-press-feed-art]')
+  const feedSheet = () => {
+    if (reduce) return
+    const front = pieces[active]
+    if (feedArt && front?.dataset.image) feedArt.src = front.dataset.image
+    stage.classList.remove('is-feeding')
+    void stage.offsetWidth
+    stage.classList.add('is-feeding')
+    window.clearTimeout(feedTimer)
+    feedTimer = window.setTimeout(() => stage.classList.remove('is-feeding'), 1100)
+  }
   const layoutGallery = () => {
     const count = pieces.length || 1
     pieces.forEach((piece, index) => {
@@ -25,6 +38,7 @@ export function initPressStage() {
     })
   }
   layoutGallery()
+  feedSheet()
   const mobile = window.matchMedia('(max-width: 979px)')
   const setDeskInView = () => {
     document.documentElement.classList.toggle('press-stage-inview', mobile.matches && stage.getBoundingClientRect().bottom > 80)
@@ -36,7 +50,6 @@ export function initPressStage() {
     const deskWatch = new IntersectionObserver(setDeskInView, { threshold: [0, 0.15, 0.4] })
     deskWatch.observe(stage)
   }
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const shot = lookbook?.querySelector('[data-press-shot]')
   const title = lookbook?.querySelector('[data-press-title]')
   const blurb = lookbook?.querySelector('[data-press-blurb]')
@@ -113,6 +126,7 @@ export function initPressStage() {
       paused = true
       active = index
       layoutGallery()
+      feedSheet()
     })
     piece.addEventListener('pointerleave', (event) => {
       piece.classList.remove('is-hot')
@@ -123,6 +137,7 @@ export function initPressStage() {
       paused = true
       active = index
       layoutGallery()
+      feedSheet()
     })
     piece.addEventListener('blur', () => {
       paused = false
@@ -134,6 +149,7 @@ export function initPressStage() {
       if (paused || open || document.hidden) return
       active = (active + 1) % pieces.length
       layoutGallery()
+      feedSheet()
     }, 2600)
   }
 
