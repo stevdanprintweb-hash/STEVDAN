@@ -2,6 +2,7 @@ import { EMAIL, products } from './data/catalog.js'
 import { digitalCatalog } from './data/digital.js'
 import { applyCms } from './cms-client.js'
 import { initPressStage } from './press-stage.js'
+import { initSiteMotion } from './motion.js'
 
 const CART_KEY = 'stevdan-cart'
 const ORDER_KEY = 'stevdan-order'
@@ -2203,6 +2204,7 @@ document.querySelector('#quote-form')?.addEventListener('submit', (event) => {
 
 applyCms()
 initPressStage()
+initSiteMotion()
 
 /* —— Reference interaction tech: Poppr / Basement / Roger / Lusion —— */
 ;(function initReferenceMotion() {
@@ -2242,6 +2244,9 @@ initPressStage()
       'main .material-tile',
       'main .case',
       'main .catalog-row',
+      'main .store-card',
+      'main .shop-card',
+      'main .edu-card',
     ].join(',')
     document.querySelectorAll(auto).forEach((node) => {
       if (node.hasAttribute('data-reveal')) return
