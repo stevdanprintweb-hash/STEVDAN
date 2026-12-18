@@ -145,6 +145,154 @@ function mountHomeMotion() {
   onScroll()
 }
 
+function fillDesignBrief() {
+  const form = document.querySelector('#design-form textarea[name="note"]')
+  if (!form || form.value) return
+  const brief = new URLSearchParams(window.location.search).get('brief')?.trim()
+  if (!brief) return
+  form.value = brief.slice(0, 400)
+}
+
+function briefHref(need) {
+  if (!need) return '/design.html'
+  const brief = `Artwork request: ${need}. Please have the Stevdan Prints desk create the artwork from my notes.`
+  return `/design.html?brief=${encodeURIComponent(brief)}`
+}
+
+function mountPressClock() {
+  const clock = document.querySelector('[data-press-clock]')
+  if (!clock || reduceMotion()) return
+  const tick = () => {
+    const now = new Date()
+    clock.textContent = now.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+      timeZone: 'America/New_York',
+    })
+  }
+  tick()
+  window.setInterval(tick, 1000)
+}
+
+function mountZainab() {
+  const desk = document.querySelector('[data-zainab]')
+  if (!desk) return
+  const figure = desk.querySelector('[data-zainab-figure]')
+  const line = desk.querySelector('[data-zainab-line]')
+  const status = desk.querySelector('[data-zainab-status]')
+  const panelLine = document.querySelector('[data-zainab-panel-line]')
+  const lines = [
+    'Send the idea. The desk turns it into print-ready art.',
+    'Need a logo placed, type set, or a file cleaned up? Start here.',
+    'A person at the shop builds the artwork, then you get a proof.',
+  ]
+  const states = ['Artwork desk · Live', 'Reading the brief', 'Layout in progress', 'Ready for proof']
+  const replies = {
+    'Business cards': 'Business cards. Share the name, title, and quantity. The desk sets the type and sends a proof.',
+    'Flyer or poster': 'A flyer or poster. Tell the desk the offer, date, and size. A person builds the layout.',
+    'Banner or sign': 'A banner or sign. Give the size and the words that must be readable from a distance.',
+    'Logo and layout': 'Logo and layout. Send what you have. The shop places it, cleans the file, and proofs it.',
+  }
+  let chosen = ''
+  const speak = (text) => {
+    if (line) line.textContent = text
+    if (panelLine) panelLine.textContent = text
+    desk.classList.remove('is-speaking')
+    void desk.offsetWidth
+    desk.classList.add('is-speaking')
+  }
+  const setNeed = (need) => {
+    chosen = need
+    desk.querySelectorAll('[data-zainab-need]').forEach((button) => {
+      button.setAttribute('aria-pressed', button.getAttribute('data-zainab-need') === need ? 'true' : 'false')
+    })
+    document.querySelectorAll('[data-zainab-go]').forEach((link) => {
+      link.setAttribute('href', briefHref(need))
+    })
+    if (status) status.textContent = need ? `${need} · Brief open` : 'Artwork desk · Live'
+    speak(replies[need] || lines[0])
+  }
+  desk.querySelectorAll('[data-zainab-need]').forEach((button) => {
+    button.addEventListener('click', () => setNeed(button.getAttribute('data-zainab-need') || ''))
+  })
+
+  if (!reduceMotion()) {
+    let step = 0
+    window.setInterval(() => {
+      if (chosen) return
+      step = (step + 1) % lines.length
+      speak(lines[step])
+      if (status) status.textContent = states[step % states.length]
+    }, 3200)
+  }
+
+  const dock = document.querySelector('[data-zainab-dock]')
+  const open = dock?.querySelector('[data-zainab-open]')
+  const panel = dock?.querySelector('[data-zainab-panel]')
+  if (dock && open && panel) {
+    const closePanel = () => {
+      panel.hidden = true
+      open.setAttribute('aria-expanded', 'false')
+    }
+    open.addEventListener('click', () => {
+      const next = panel.hidden
+      panel.hidden = !next
+      open.setAttribute('aria-expanded', next ? 'true' : 'false')
+    })
+    panel.querySelector('a[href="#zainab-desk"]')?.addEventListener('click', closePanel)
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closePanel()
+    })
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        dock.classList.toggle('is-away', entry.isIntersecting && entry.intersectionRatio > 0.35)
+      },
+      { threshold: [0.35] },
+    )
+    watch.observe(desk)
+    const fabWatch = new IntersectionObserver(
+      ([entry]) => {
+        document.documentElement.classList.toggle('zainab-inview', entry.isIntersecting)
+      },
+      { threshold: 0.2 },
+    )
+    fabWatch.observe(desk)
+    const stage = document.querySelector('[data-press-stage]')
+    if (stage) {
+      const heroWatch = new IntersectionObserver(
+        ([entry]) => {
+          dock.classList.toggle('is-hero', entry.isIntersecting && entry.intersectionRatio > 0.4)
+        },
+        { threshold: [0.4] },
+      )
+      heroWatch.observe(stage)
+    }
+  }
+
+  if (reduceMotion() || !finePointer() || !figure) return
+  desk.addEventListener(
+    'pointermove',
+    (event) => {
+      const rect = figure.getBoundingClientRect()
+      const x = (event.clientX - rect.left) / rect.width - 0.5
+      const y = (event.clientY - rect.top) / rect.height - 0.5
+      figure.style.setProperty('--tilt-x', `${(y * -8).toFixed(2)}deg`)
+      figure.style.setProperty('--tilt-y', `${(x * 10).toFixed(2)}deg`)
+      desk.style.setProperty('--look-x', `${(x * 18).toFixed(2)}px`)
+      desk.style.setProperty('--look-y', `${(y * 12).toFixed(2)}px`)
+    },
+    { passive: true },
+  )
+  desk.addEventListener('pointerleave', () => {
+    figure.style.setProperty('--tilt-x', '0deg')
+    figure.style.setProperty('--tilt-y', '0deg')
+    desk.style.setProperty('--look-x', '0px')
+    desk.style.setProperty('--look-y', '0px')
+  })
+}
+
 function mountStageScroll() {
   const stage = document.querySelector('.page-stage')
   if (!stage || reduceMotion()) return
@@ -164,11 +312,17 @@ export function initSiteMotion() {
   document.documentElement.classList.toggle('has-motion', !reduce)
   dressPage()
   document.body.classList.add('page-ready')
-  if (reduce) return
+  fillDesignBrief()
+  if (reduce) {
+    mountZainab()
+    return
+  }
   mountCursor()
   mountParallax()
   mountStageLight()
   mountMagnets()
   mountHomeMotion()
+  mountPressClock()
+  mountZainab()
   mountStageScroll()
 }
