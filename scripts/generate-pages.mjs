@@ -1650,8 +1650,8 @@ function homePage() {
     <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
     <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
     <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days. Rush options available.</p>
-    <p class="press-hint press-hint-desktop">Hover a print piece. Click to open the lookbook and start the order.</p>
-    <p class="press-hint press-hint-mobile">Tap a print piece to open the lookbook and start the order.</p>
+    <p class="press-hint press-hint-desktop">The gallery turns through the press. Hover to hold a piece. Click to open the lookbook.</p>
+    <p class="press-hint press-hint-mobile">The gallery turns. Tap a print piece to open the lookbook.</p>
     <div class="home-path-grid" aria-label="Start your order">
       <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><i>01</i><strong>Shop Products</strong><span>Browse live-priced print</span></a>
       <a class="home-path" data-magnetic href="/studio.html"><i>02</i><strong>Design It Online</strong><span>Build art in the browser</span></a>
