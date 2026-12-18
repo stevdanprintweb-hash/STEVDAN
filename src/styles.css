@@ -6330,7 +6330,8 @@ body.is-home .press-stage.is-gallery .press-piece[data-slot="-2"] { left: 14%; }
 
 @media (max-width: 979px) {
   .press-unit { width: calc(100% - 1.2rem); padding: 0.2rem; }
-  .press-machine text { font-size: 13px; }
+  .press-machine text { font-size: 15px; }
+  .press-machine-title { font-size: 16px; }
   .press-feed { width: 34%; height: 64px; }
   body.is-home .press-stage.is-gallery .press-desk { height: 17.5rem; }
   body.is-home .press-stage.is-gallery .press-piece[data-slot="1"] { left: 78%; }
