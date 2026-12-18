@@ -1504,11 +1504,11 @@ function dragRail(cardsHtml, { hint = 'Drag to browse', trackClass = '' } = {}) 
   </div>`
 }
 
-function pressPiece({ kind, name, href, image, blurb, x, y, z, rot, w }) {
+function pressPiece({ kind, name, href, image, blurb, x, y, z, rot, w, slot, order }) {
   const price = priceLabelForHref(href) || 'Live price'
-  return `<button type="button" class="press-piece press-piece--${kind}" data-press-piece
+  return `<button type="button" class="press-piece press-piece--${kind}" data-press-piece data-slot="${slot}"
       data-name="${esc(name)}" data-href="${href}" data-image="${image}" data-price="${esc(price)}" data-blurb="${esc(blurb)}"
-      style="--x:${x};--y:${y};--z:${z};--rot:${rot};--w:${w}">
+      style="--x:${x};--y:${y};--z:${z};--rot:${rot};--w:${w};--piece-i:${order};z-index:${12 - Math.abs(Number(slot))}">
       <span class="press-piece-cast" aria-hidden="true"></span>
       <span class="press-piece-body">
         <img src="${image}" alt="">
@@ -1520,7 +1520,7 @@ function pressPiece({ kind, name, href, image, blurb, x, y, z, rot, w }) {
 
 function homePressDesk() {
   return [
-    pressPiece({
+    {
       kind: 'cards',
       name: 'Business cards',
       href: '/business-cards.html',
@@ -1531,8 +1531,8 @@ function homePressDesk() {
       z: 48,
       rot: -10,
       w: 30,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'flyer',
       name: 'Flyers',
       href: '/flyers.html',
@@ -1543,8 +1543,8 @@ function homePressDesk() {
       z: 36,
       rot: 5,
       w: 24,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'sticker',
       name: 'Stickers',
       href: '/stickers.html',
@@ -1555,8 +1555,8 @@ function homePressDesk() {
       z: 52,
       rot: 10,
       w: 26,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'banner',
       name: 'Banners',
       href: '/banners.html',
@@ -1567,8 +1567,8 @@ function homePressDesk() {
       z: 18,
       rot: -8,
       w: 26,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'brochure',
       name: 'Brochures',
       href: '/digital/brochures.html',
@@ -1579,8 +1579,8 @@ function homePressDesk() {
       z: 34,
       rot: 2,
       w: 22,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'postcard',
       name: 'Postcards',
       href: '/postcards.html',
@@ -1591,8 +1591,12 @@ function homePressDesk() {
       z: 24,
       rot: -5,
       w: 24,
-    }),
-  ].join('')
+    },
+  ].map((piece, order, list) => {
+    let slot = order
+    if (slot > list.length / 2) slot -= list.length
+    return pressPiece({ ...piece, slot: String(slot), order })
+  }).join('')
 }
 
 function homeRailCards() {
@@ -1633,10 +1637,11 @@ function homePage() {
       description:
         'Stevdan Prints online print store: business cards, flyers, banners, stickers. Live prices, 1–3 day turnaround, free ship at $75, U.S. shipping from Hicksville, NY.',
       path: '/',
+      bodyClass: 'is-home',
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
     },
     `<div class="site-boot" data-site-boot aria-hidden="true"><span data-boot-fill></span></div>
-<section class="press-stage" aria-label="Stevdan Prints" data-cms-home data-press-stage>
+<section class="press-stage is-gallery" aria-label="Stevdan Prints" data-cms-home data-press-stage>
   <div class="press-stage-glow" aria-hidden="true"></div>
   <div class="press-stage-net" aria-hidden="true"></div>
   <div class="press-beam" aria-hidden="true"></div>
@@ -1661,23 +1666,23 @@ function homePage() {
   </div>
   <div class="press-stage-world" data-press-world>
     <div class="press-unit" aria-hidden="true">
-      <p class="press-unit-label">Four-color sheet-fed press · Hicksville</p>
-      <div class="press-colorbar"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="press-head">
+        <p class="press-unit-label">Digital sheet-fed press</p>
+        <p class="press-unit-meta"><span>Feed</span><span>Ink</span><span>Print</span><span>Deliver</span></p>
+      </div>
+      <div class="press-colorbar"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div>
       <div class="press-inks">
-        <span class="press-ink press-ink-c"><i></i><b>C</b></span>
-        <span class="press-ink press-ink-m"><i></i><b>M</b></span>
-        <span class="press-ink press-ink-y"><i></i><b>Y</b></span>
-        <span class="press-ink press-ink-k"><i></i><b>K</b></span>
+        <span class="press-ink press-ink-c"><i></i><b>Cyan</b></span>
+        <span class="press-ink press-ink-m"><i></i><b>Magenta</b></span>
+        <span class="press-ink press-ink-y"><i></i><b>Yellow</b></span>
+        <span class="press-ink press-ink-k"><i></i><b>Black</b></span>
       </div>
       <div class="press-cylinders">
-        <span class="press-journal"></span>
-        <div class="press-stack">
-          <div class="press-roller press-roller-top"><i></i></div>
-          <div class="press-nip"><b></b></div>
-          <div class="press-roller press-roller-bottom"><i></i></div>
-        </div>
-        <span class="press-journal"></span>
+        <div class="press-roller press-roller-top"><span></span><i></i><span></span></div>
+        <div class="press-nip"><b></b></div>
+        <div class="press-roller press-roller-bottom"><span></span><i></i><span></span></div>
       </div>
+      <div class="press-slot"><b></b></div>
       <div class="press-chute">
         <div class="press-feed" data-press-feed>
           <img data-press-feed-art alt="">
