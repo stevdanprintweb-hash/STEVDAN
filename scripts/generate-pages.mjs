@@ -1503,6 +1503,97 @@ function dragRail(cardsHtml, { hint = 'Drag to browse', trackClass = '' } = {}) 
   </div>`
 }
 
+function pressPiece({ kind, name, href, image, blurb, x, y, z, rot, w }) {
+  const price = priceLabelForHref(href) || 'Live price'
+  return `<button type="button" class="press-piece press-piece--${kind}" data-press-piece
+      data-name="${esc(name)}" data-href="${href}" data-image="${image}" data-price="${esc(price)}" data-blurb="${esc(blurb)}"
+      style="--x:${x};--y:${y};--z:${z};--rot:${rot};--w:${w}">
+      <span class="press-piece-cast" aria-hidden="true"></span>
+      <span class="press-piece-body">
+        <img src="${image}" alt="">
+        <span class="press-piece-edge" aria-hidden="true"></span>
+        <span class="press-piece-label"><strong>${esc(name)}</strong><small>${esc(price)}</small></span>
+      </span>
+    </button>`
+}
+
+function homePressDesk() {
+  return [
+    pressPiece({
+      kind: 'cards',
+      name: 'Business cards',
+      href: '/business-cards.html',
+      image: '/images/digital/business-cards.webp',
+      blurb: 'Matte, gloss, thick stock, and spot UV. Live prices on the product page.',
+      x: 6,
+      y: 54,
+      z: 48,
+      rot: -10,
+      w: 30,
+    }),
+    pressPiece({
+      kind: 'flyer',
+      name: 'Flyers',
+      href: '/flyers.html',
+      image: '/images/digital/flyers.webp',
+      blurb: 'Offers, handouts, and short-run promotions with live quantity pricing.',
+      x: 34,
+      y: 4,
+      z: 36,
+      rot: 5,
+      w: 24,
+    }),
+    pressPiece({
+      kind: 'sticker',
+      name: 'Stickers',
+      href: '/stickers.html',
+      image: '/images/digital/sticker-diecut.webp',
+      blurb: 'Die-cut, clear, foil, and roll labels. Start the order from the product page.',
+      x: 62,
+      y: 46,
+      z: 52,
+      rot: 10,
+      w: 26,
+    }),
+    pressPiece({
+      kind: 'banner',
+      name: 'Banners',
+      href: '/banners.html',
+      image: '/images/digital/door-hanger.webp',
+      blurb: 'Vinyl banners with hem and grommets. Upload art and ship nationwide.',
+      x: 4,
+      y: 14,
+      z: 18,
+      rot: -8,
+      w: 26,
+    }),
+    pressPiece({
+      kind: 'brochure',
+      name: 'Brochures',
+      href: '/digital/brochures.html',
+      image: '/images/digital/brochures.webp',
+      blurb: 'Folded service pieces. Request a quote or configure the job online.',
+      x: 40,
+      y: 34,
+      z: 34,
+      rot: 2,
+      w: 22,
+    }),
+    pressPiece({
+      kind: 'postcard',
+      name: 'Postcards',
+      href: '/postcards.html',
+      image: '/images/digital/gallery/thank-you-1.webp',
+      blurb: '4 × 6 and 5 × 7 campaign cards with live pricing.',
+      x: 62,
+      y: 4,
+      z: 24,
+      rot: -5,
+      w: 24,
+    }),
+  ].join('')
+}
+
 function homeRailCards() {
   return homeFocusProducts
     .map((item) =>
@@ -1544,29 +1635,47 @@ function homePage() {
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
     },
     `<div class="site-boot" data-site-boot aria-hidden="true"><span data-boot-fill></span></div>
-<section class="desire-hero home-giant" aria-label="Stevdan Prints" data-cms-home data-hero-depth>
-  <div class="desire-media" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 720px)" srcset="/images/home/hero-1280.webp" type="image/webp">
-      <img class="desire-bg" data-cms="hero.image" data-parallax-layer="1" src="/images/home/hero.webp" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
-    </picture>
-    <span class="desire-haze" data-parallax-layer="0.4"></span>
-    <span class="desire-sweep" aria-hidden="true"></span>
+<section class="press-stage" aria-label="Stevdan Prints" data-cms-home data-press-stage>
+  <div class="press-stage-glow" aria-hidden="true"></div>
+  <div class="press-stage-copy desire-copy">
+    <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
+    <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
+    <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days. Rush options available.</p>
+    <p class="press-hint press-hint-desktop">Hover a print piece. Click to open the lookbook and start the order.</p>
+    <p class="press-hint press-hint-mobile">Tap a print piece to open the lookbook and start the order.</p>
+    <div class="home-path-grid" aria-label="Start your order">
+      <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><strong>Shop Products</strong><span>Browse live-priced print</span></a>
+      <a class="home-path" data-magnetic href="/studio.html"><strong>Design It Online</strong><span>Build art in the browser</span></a>
+      <a class="home-path" data-magnetic href="/business-cards.html"><strong>Upload a File</strong><span>Start on a product page</span></a>
+      <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html"><strong>Get Design Help</strong><span>A person reviews the job</span></a>
+    </div>
   </div>
-  <div class="desire-shell">
-    <div class="desire-copy">
-      <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
-      <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
-      <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days. Rush options available.</p>
-      <div class="home-path-grid" aria-label="Start your order">
-        <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><strong>Shop Products</strong><span>Browse live-priced print</span></a>
-        <a class="home-path" data-magnetic href="/studio.html"><strong>Design It Online</strong><span>Build art in the browser</span></a>
-        <a class="home-path" data-magnetic href="/business-cards.html"><strong>Upload a File</strong><span>Start on a product page</span></a>
-        <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html"><strong>Get Design Help</strong><span>A person reviews the job</span></a>
-      </div>
+  <div class="press-stage-world" data-press-world>
+    <div class="press-desk" data-press-desk>
+      <span class="press-desk-grain" aria-hidden="true"></span>
+      <span class="press-desk-rule" aria-hidden="true"></span>
+      ${homePressDesk()}
     </div>
   </div>
 </section>
+  <div class="press-lookbook" data-press-lookbook hidden role="dialog" aria-modal="true" aria-labelledby="press-lookbook-title">
+    <button class="press-lookbook-close" type="button" data-press-close>Close lookbook</button>
+    <div class="press-spread">
+      <figure class="press-spread-shot">
+        <img data-press-shot alt="">
+      </figure>
+      <div class="press-spread-copy">
+        <p class="kicker">From the Hicksville press</p>
+        <h2 id="press-lookbook-title" data-press-title>Business cards</h2>
+        <p data-press-blurb></p>
+        <p class="press-spread-price" data-press-price></p>
+        <div class="actions">
+          <a class="button buy" data-press-cta href="/business-cards.html">Start this order</a>
+          <a class="button ghost" href="/shop.html">Shop all products</a>
+        </div>
+      </div>
+    </div>
+  </div>
 <section class="home-assure" aria-label="Why shop Stevdan Prints">
   <div class="wrap home-assure-grid">
     <p data-reveal="rise"><strong>1–3 day ship</strong><span>Most orders leave in 1–3 business days. Rush production is on every product page.</span></p>
