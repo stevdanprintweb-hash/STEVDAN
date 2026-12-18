@@ -10,6 +10,21 @@ export function initPressStage() {
   if (lookbook && lookbook.parentElement !== document.body) document.body.appendChild(lookbook)
   const pieces = [...stage.querySelectorAll('[data-press-piece]')]
   pieces.forEach((piece, index) => piece.style.setProperty('--piece-i', String(index)))
+  stage.classList.add('is-gallery')
+  let active = 0
+  let paused = false
+  const layoutGallery = () => {
+    const count = pieces.length || 1
+    pieces.forEach((piece, index) => {
+      let slot = index - active
+      if (slot > count / 2) slot -= count
+      if (slot < -count / 2) slot += count
+      piece.dataset.slot = String(slot)
+      piece.style.zIndex = String(12 - Math.abs(slot))
+      piece.setAttribute('aria-current', slot === 0 ? 'true' : 'false')
+    })
+  }
+  layoutGallery()
   const mobile = window.matchMedia('(max-width: 979px)')
   const setDeskInView = () => {
     document.documentElement.classList.toggle('press-stage-inview', mobile.matches && stage.getBoundingClientRect().bottom > 80)
@@ -92,11 +107,35 @@ export function initPressStage() {
   )
   stage.addEventListener('pointerleave', resetTilt)
 
-  pieces.forEach((piece) => {
-    piece.addEventListener('pointerenter', () => piece.classList.add('is-hot'))
-    piece.addEventListener('pointerleave', () => piece.classList.remove('is-hot'))
+  pieces.forEach((piece, index) => {
+    piece.addEventListener('pointerenter', () => {
+      piece.classList.add('is-hot')
+      paused = true
+      active = index
+      layoutGallery()
+    })
+    piece.addEventListener('pointerleave', (event) => {
+      piece.classList.remove('is-hot')
+      if (event.relatedTarget && stage.contains(event.relatedTarget)) return
+      paused = false
+    })
+    piece.addEventListener('focus', () => {
+      paused = true
+      active = index
+      layoutGallery()
+    })
+    piece.addEventListener('blur', () => {
+      paused = false
+    })
     piece.addEventListener('click', () => openLookbook(piece))
   })
+  if (!reduce && pieces.length > 1) {
+    window.setInterval(() => {
+      if (paused || open || document.hidden) return
+      active = (active + 1) % pieces.length
+      layoutGallery()
+    }, 2600)
+  }
 
   lookbook?.querySelector('[data-press-close]')?.addEventListener('click', closeLookbook)
   lookbook?.addEventListener('click', (event) => {
