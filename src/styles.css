@@ -6371,3 +6371,157 @@ body.is-home .press-stage.is-gallery .press-piece[data-slot="-2"] { left: 14%; }
   html.has-motion body.is-home .press-stage-copy > *,
   html.has-motion body.is-home .press-stage.is-gallery .press-piece { animation: none !important; }
 }
+
+/* Homepage only: cool grey field, same press motion */
+html:has(body.is-home:not(.admin-page):not(.ops-page)) { background: #f5f5f7; }
+body.is-home:not(.admin-page):not(.ops-page) {
+  --muted: #6e6e73;
+  --press: #1d1d1f;
+  --line: #e5e5ea;
+  --paper-stock: #f5f5f7;
+  --ink-stock: #1d1d1f;
+  background-color: #f5f5f7;
+  background-image: none;
+  color: #1d1d1f;
+}
+body.is-home:not(.admin-page):not(.ops-page) main,
+body.is-home:not(.admin-page):not(.ops-page) h1,
+body.is-home:not(.admin-page):not(.ops-page) h2,
+body.is-home:not(.admin-page):not(.ops-page) h3,
+body.is-home:not(.admin-page):not(.ops-page) h4,
+body.is-home:not(.admin-page):not(.ops-page) p,
+body.is-home:not(.admin-page):not(.ops-page) li,
+body.is-home:not(.admin-page):not(.ops-page) strong,
+body.is-home:not(.admin-page):not(.ops-page) a { color: #1d1d1f; }
+body.is-home:not(.admin-page):not(.ops-page) .lede,
+body.is-home:not(.admin-page):not(.ops-page) .press-hint,
+body.is-home:not(.admin-page):not(.ops-page) .home-catalog-lede,
+body.is-home:not(.admin-page):not(.ops-page) .home-assure-grid span,
+body.is-home:not(.admin-page):not(.ops-page) .home-support-grid span,
+body.is-home:not(.admin-page):not(.ops-page) .home-contact-grid p,
+body.is-home:not(.admin-page):not(.ops-page) .shop-card .card-blurb,
+body.is-home:not(.admin-page):not(.ops-page) .kit-card > span { color: #6e6e73; }
+body.is-home:not(.admin-page):not(.ops-page) .kicker,
+body.is-home:not(.admin-page):not(.ops-page) .press-kicker,
+body.is-home:not(.admin-page):not(.ops-page) .press-hud-read,
+body.is-home:not(.admin-page):not(.ops-page) .home-assure-grid em,
+body.is-home:not(.admin-page):not(.ops-page) .home-path i { color: #1d1d1f; }
+body.is-home:not(.admin-page):not(.ops-page) .mast {
+  background: rgba(245, 245, 247, 0.92);
+  color: #1d1d1f;
+  border-bottom-color: #e5e5ea;
+}
+body.is-home:not(.admin-page):not(.ops-page) .logo,
+body.is-home:not(.admin-page):not(.ops-page) .logo-name,
+body.is-home:not(.admin-page):not(.ops-page) .logo-name em,
+body.is-home:not(.admin-page):not(.ops-page) #site-nav > a,
+body.is-home:not(.admin-page):not(.ops-page) .account-links a:not(.order-link),
+body.is-home:not(.admin-page):not(.ops-page) .mega > button,
+body.is-home:not(.admin-page):not(.ops-page) #site-nav a,
+body.is-home:not(.admin-page):not(.ops-page) .sign-out,
+body.is-home:not(.admin-page):not(.ops-page) .nav-shop { color: #1d1d1f !important; }
+body.is-home:not(.admin-page):not(.ops-page) .nav-shop { box-shadow: inset 0 -1px 0 #1d1d1f; }
+body.is-home:not(.admin-page):not(.ops-page) .logo-name small { color: #6e6e73; }
+body.is-home:not(.admin-page):not(.ops-page) .find input {
+  background: #fff;
+  color: #1d1d1f;
+  border-color: #e5e5ea;
+  caret-color: #1d1d1f;
+  -webkit-text-fill-color: #1d1d1f;
+}
+body.is-home:not(.admin-page):not(.ops-page) .find-go,
+body.is-home:not(.admin-page):not(.ops-page) .order-link,
+body.is-home:not(.admin-page):not(.ops-page) .button.buy {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #f5f5f7;
+}
+body.is-home:not(.admin-page):not(.ops-page) .find-go:hover,
+body.is-home:not(.admin-page):not(.ops-page) .order-link:hover,
+body.is-home:not(.admin-page):not(.ops-page) .button.buy:hover {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+body.is-home:not(.admin-page):not(.ops-page) .button.ghost,
+body.is-home:not(.admin-page):not(.ops-page) .nav-toggle {
+  color: #1d1d1f;
+  border-color: #d2d2d7;
+  background: transparent;
+}
+body.is-home:not(.admin-page):not(.ops-page) .press-stage {
+  color: #1d1d1f;
+  background: #f5f5f7;
+  background-image: none;
+}
+body.is-home .press-stage-glow,
+body.is-home .press-stage-net { opacity: 0; }
+body.is-home .press-frame span { border-color: #1d1d1f; }
+body.is-home .press-hud-read span + span::before { color: #6e6e73; }
+body.is-home .home-path {
+  border-color: #e5e5ea;
+  background: #fff;
+  box-shadow: none;
+  color: #1d1d1f;
+}
+body.is-home .home-path strong { color: #1d1d1f; }
+body.is-home .home-path span { color: #6e6e73; }
+body.is-home .home-path:hover { border-color: #1d1d1f; }
+body.is-home:not(.admin-page):not(.ops-page) .home-assure,
+body.is-home:not(.admin-page):not(.ops-page) .home-flow,
+body.is-home:not(.admin-page):not(.ops-page) .home-business {
+  background: #f5f5f7;
+  border-color: #e5e5ea;
+  color: #1d1d1f;
+}
+body.is-home .home-flow::before { background-image: none; }
+body.is-home .home-commerce-cats a,
+body.is-home .home-catalog .shop-card,
+body.is-home .kit-card,
+body.is-home .home-flow-steps li,
+body.is-home .home-business-points li,
+body.is-home .home-support-grid a,
+body.is-home .home-trust-score {
+  background: #fff;
+  border-color: #e5e5ea;
+  color: #1d1d1f;
+}
+body.is-home .home-flow-steps span,
+body.is-home .home-business-points li,
+body.is-home .home-trust-score span,
+body.is-home .kit-card span { color: #6e6e73; }
+body.is-home .home-business h2,
+body.is-home .home-business p { color: #1d1d1f; }
+body.is-home .home-business .kicker { color: #1d1d1f; }
+body.is-home .press-stage.is-gallery .press-desk-grain {
+  background: #efeff1;
+  border-color: #e5e5ea;
+  box-shadow: none;
+}
+body.is-home .press-stage.is-gallery .press-desk-rule { border-color: #d2d2d7; }
+body.is-home .press-stage.is-gallery .press-piece-body,
+body.is-home .press-stage.is-gallery .press-piece-body img {
+  background: #fff;
+  border-color: #e5e5ea;
+}
+body.is-home:not(.admin-page):not(.ops-page) .foot {
+  background: #f5f5f7;
+  border-top: 1px solid #e5e5ea;
+  color: #1d1d1f;
+}
+body.is-home:not(.admin-page):not(.ops-page) .foot p,
+body.is-home:not(.admin-page):not(.ops-page) .foot a,
+body.is-home:not(.admin-page):not(.ops-page) .foot strong,
+body.is-home:not(.admin-page):not(.ops-page) .foot li { color: #6e6e73; }
+body.is-home:not(.admin-page):not(.ops-page) .foot a:hover { color: #1d1d1f; }
+body.is-home:not(.admin-page):not(.ops-page) .call-fab {
+  background: #1d1d1f;
+  color: #f5f5f7;
+  border-color: #1d1d1f;
+}
+@media (max-width: 899px) {
+  body.is-home:not(.admin-page):not(.ops-page) #site-nav {
+    background: #f5f5f7;
+    border-bottom-color: #e5e5ea;
+  }
+}
