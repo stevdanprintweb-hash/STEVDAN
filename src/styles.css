@@ -6571,11 +6571,11 @@ body.is-home .press-stage.is-gallery .press-piece:nth-of-type(5) { --depth-x: 72
 body.is-home .press-stage.is-gallery .press-piece:nth-of-type(6) { --depth-x: -66px; --depth-y: 48px; --rise: -64px; }
 html.has-motion body.is-home .press-stage.is-gallery .press-stage-copy .brand-lockup,
 html.has-motion body.is-home .press-stage.is-gallery .press-stage-copy h1 {
-  translate: calc(var(--mx, 0) * 22px) calc(var(--my, 0) * 14px);
+  translate: calc(var(--mx, 0) * 36px) calc(var(--my, 0) * 22px);
   transition: translate 0.28s ease-out;
 }
 html.has-motion body.is-home .press-stage.is-gallery .press-stage-copy h1 {
-  translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 9px);
+  translate: calc(var(--mx, 0) * 28px) calc(var(--my, 0) * 16px);
 }
 body.is-home .press-stage.is-gallery .press-piece-body {
   border: 1px solid #e5e5ea;
