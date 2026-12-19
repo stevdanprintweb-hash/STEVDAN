@@ -1504,11 +1504,11 @@ function dragRail(cardsHtml, { hint = 'Drag to browse', trackClass = '' } = {}) 
   </div>`
 }
 
-function pressPiece({ kind, name, href, image, blurb, x, y, z, rot, w }) {
+function pressPiece({ kind, name, href, image, blurb, x, y, z, rot, w, slot, order }) {
   const price = priceLabelForHref(href) || 'Live price'
-  return `<button type="button" class="press-piece press-piece--${kind}" data-press-piece
+  return `<button type="button" class="press-piece press-piece--${kind}" data-press-piece data-slot="${slot}"
       data-name="${esc(name)}" data-href="${href}" data-image="${image}" data-price="${esc(price)}" data-blurb="${esc(blurb)}"
-      style="--x:${x};--y:${y};--z:${z};--rot:${rot};--w:${w}">
+      style="--x:${x};--y:${y};--z:${z};--rot:${rot};--w:${w};--piece-i:${order};z-index:${12 - Math.abs(Number(slot))}">
       <span class="press-piece-cast" aria-hidden="true"></span>
       <span class="press-piece-body">
         <img src="${image}" alt="">
@@ -1520,7 +1520,7 @@ function pressPiece({ kind, name, href, image, blurb, x, y, z, rot, w }) {
 
 function homePressDesk() {
   return [
-    pressPiece({
+    {
       kind: 'cards',
       name: 'Business cards',
       href: '/business-cards.html',
@@ -1531,8 +1531,8 @@ function homePressDesk() {
       z: 48,
       rot: -10,
       w: 30,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'flyer',
       name: 'Flyers',
       href: '/flyers.html',
@@ -1543,8 +1543,8 @@ function homePressDesk() {
       z: 36,
       rot: 5,
       w: 24,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'sticker',
       name: 'Stickers',
       href: '/stickers.html',
@@ -1555,8 +1555,8 @@ function homePressDesk() {
       z: 52,
       rot: 10,
       w: 26,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'banner',
       name: 'Banners',
       href: '/banners.html',
@@ -1567,8 +1567,8 @@ function homePressDesk() {
       z: 18,
       rot: -8,
       w: 26,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'brochure',
       name: 'Brochures',
       href: '/digital/brochures.html',
@@ -1579,8 +1579,8 @@ function homePressDesk() {
       z: 34,
       rot: 2,
       w: 22,
-    }),
-    pressPiece({
+    },
+    {
       kind: 'postcard',
       name: 'Postcards',
       href: '/postcards.html',
@@ -1591,8 +1591,12 @@ function homePressDesk() {
       z: 24,
       rot: -5,
       w: 24,
-    }),
-  ].join('')
+    },
+  ].map((piece, order, list) => {
+    let slot = order
+    if (slot > list.length / 2) slot -= list.length
+    return pressPiece({ ...piece, slot: String(slot), order })
+  }).join('')
 }
 
 function homeRailCards() {
@@ -1633,25 +1637,26 @@ function homePage() {
       description:
         'Stevdan Prints online print store: business cards, flyers, banners, stickers. Live prices, 1–3 day turnaround, free ship at $75, U.S. shipping from Hicksville, NY.',
       path: '/',
+      bodyClass: 'is-home',
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
     },
     `<div class="site-boot" data-site-boot aria-hidden="true"><span data-boot-fill></span></div>
-<section class="press-stage" aria-label="Stevdan Prints" data-cms-home data-press-stage>
+<section class="press-stage is-gallery" aria-label="Stevdan Prints" data-cms-home data-press-stage>
   <div class="press-stage-glow" aria-hidden="true"></div>
   <div class="press-stage-net" aria-hidden="true"></div>
   <div class="press-beam" aria-hidden="true"></div>
   <div class="press-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="press-hud" aria-hidden="true">
     <span class="press-hud-scan"></span>
-    <p class="press-hud-read"><span>Desk online</span><span data-press-clock>Press ready</span><span>Hicksville, NY</span></p>
+    <p class="press-hud-read"><span>On press</span><span data-press-clock>Sheet fed</span><span>Hicksville, NY</span></p>
   </div>
   <div class="press-stage-copy desire-copy">
     <p class="press-kicker">Hicksville press · Nationwide shipping</p>
     <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
     <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
     <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days. Rush options available.</p>
-    <p class="press-hint press-hint-desktop">The gallery turns through the press. Hover to hold a piece. Click to open the lookbook.</p>
-    <p class="press-hint press-hint-mobile">The gallery turns. Tap a print piece to open the lookbook.</p>
+    <p class="press-hint press-hint-desktop">Print samples in motion. Hover to hold one. Click to open the lookbook.</p>
+    <p class="press-hint press-hint-mobile">Print samples in motion. Tap one to open the lookbook.</p>
     <div class="home-path-grid" aria-label="Start your order">
       <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><i>01</i><strong>Shop Products</strong><span>Browse live-priced print</span></a>
       <a class="home-path" data-magnetic href="/studio.html"><i>02</i><strong>Design It Online</strong><span>Build art in the browser</span></a>
