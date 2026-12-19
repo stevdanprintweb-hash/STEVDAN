@@ -67,8 +67,10 @@ export function initPressStage() {
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => {
       stage.classList.add('is-live')
-      desk.style.setProperty('--tilt-x', `${(y * -7).toFixed(2)}deg`)
-      desk.style.setProperty('--tilt-y', `${(x * 9).toFixed(2)}deg`)
+      stage.style.setProperty('--mx', x.toFixed(3))
+      stage.style.setProperty('--my', y.toFixed(3))
+      desk.style.setProperty('--tilt-x', `${(y * -10).toFixed(2)}deg`)
+      desk.style.setProperty('--tilt-y', `${(x * 14).toFixed(2)}deg`)
       world.style.setProperty('--spot-x', `${((x + 0.5) * 100).toFixed(1)}%`)
       world.style.setProperty('--spot-y', `${((y + 0.5) * 100).toFixed(1)}%`)
     })
@@ -76,6 +78,8 @@ export function initPressStage() {
 
   const resetTilt = () => {
     if (!desk || !world) return
+    stage.style.setProperty('--mx', '0')
+    stage.style.setProperty('--my', '0')
     desk.style.setProperty('--tilt-x', '0deg')
     desk.style.setProperty('--tilt-y', '0deg')
     world.style.setProperty('--spot-x', '58%')

@@ -140,6 +140,7 @@ function mountHomeMotion() {
     const span = Math.max(rect.height, 1)
     const recede = Math.min(1, Math.max(0, -rect.top / span))
     stage.style.setProperty('--recede', recede.toFixed(3))
+    stage.style.setProperty('--hero-scroll', recede.toFixed(3))
   }
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
