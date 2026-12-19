@@ -5,17 +5,27 @@ import { cleanMultiline, cleanText, token } from './security.js'
 
 export const DEFAULT_COVERS = {
   'business-cards': '/images/digital/business-cards.webp',
-  postcards: '/images/digital/gallery/thank-you-1.webp',
+  postcards: '/images/digital/postcards.webp',
   'die-cut-postcards': '/images/digital/sticker-diecut.webp',
   flyers: '/images/digital/flyers.webp',
   posters: '/images/digital/tent-card.webp',
   stickers: '/images/digital/sticker-diecut.webp',
-  banners: '/images/digital/door-hanger.webp',
+  banners: '/images/digital/banners.webp',
   stationery: '/images/digital/letterheads.webp',
   'window-graphics': '/images/digital/gallery/door-hanger-2.webp',
-  packaging: '/images/digital/folders.webp',
+  packaging: '/images/digital/packaging-inserts.webp',
   scarves: '/images/scarves/head-main.webp',
   ...Object.fromEntries(digitalProducts().map((item) => [item.slug, `/images/digital/${item.file}`])),
+}
+
+const LEGACY_COVERS = {
+  '/images/digital/gallery/thank-you-1.webp': DEFAULT_COVERS.postcards,
+  '/images/digital/door-hanger.webp': DEFAULT_COVERS.banners,
+  '/images/digital/folders.webp': DEFAULT_COVERS.packaging,
+}
+
+function legacyCover(url) {
+  return LEGACY_COVERS[url] || ''
 }
 
 function decodeDataUrl(dataUrl) {
@@ -42,8 +52,8 @@ export function catalogDefaults() {
 
 const SITE_DEFAULTS = {
   heroBrand: 'Stevdan\nPrints',
-  heroHeadline: 'Shop print online. Live prices. Ships nationwide.',
-  heroLede: 'Most orders ship in 1–3 business days. Rush options available.',
+  heroHeadline: 'Business cards, flyers, banners, and stickers for your next job.',
+  heroLede: 'Most orders ship in 1–3 business days, and rush production is available when you need it sooner. Pickup in Hicksville is free.',
   heroImage: '/images/home/hero.webp',
   heroCtaLabel: 'Shop Products',
   heroCtaHref: '/shop.html',
@@ -57,7 +67,9 @@ const SITE_DEFAULTS = {
 const LEGACY_SITE_COPY = {
   'Stevdan Graphics': SITE_DEFAULTS.heroBrand,
   'Print your next campaign with confidence.': SITE_DEFAULTS.heroHeadline,
+  'Shop print online. Live prices. Ships nationwide.': SITE_DEFAULTS.heroHeadline,
   'Professional business printing, made simple. Printed in New York. Shipped nationwide.': SITE_DEFAULTS.heroLede,
+  'Most orders ship in 1–3 business days. Rush options available.': SITE_DEFAULTS.heroLede,
   'Start a print job': SITE_DEFAULTS.heroCtaLabel,
   'Get business help': SITE_DEFAULTS.heroSecondaryLabel,
   'Reorder-ready products': SITE_DEFAULTS.catalogKicker,
@@ -127,7 +139,7 @@ export async function readProductCms(slug) {
     slug: id,
     base,
     enabled: saved.enabled !== false,
-    imageUrl: saved.imageUrl || defaults.imageUrl,
+    imageUrl: legacyCover(saved.imageUrl) || saved.imageUrl || defaults.imageUrl,
     galleryUrls: Array.isArray(saved.galleryUrls) ? saved.galleryUrls : [],
     copy: Array.isArray(saved.copy) && saved.copy.length ? saved.copy : defaults.copy,
   }

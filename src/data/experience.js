@@ -31,13 +31,13 @@ export const shopGoals = [
     href: '/postcards.html',
     name: 'Reach local customers',
     text: 'Postcards sized for a U.S. mailing.',
-    image: '/images/digital/gallery/thank-you-1.webp',
+    image: '/images/digital/postcards.webp',
   },
   {
     href: '/events.html',
     name: 'Run an event',
     text: 'Entrance banners, posters, and event flyers.',
-    image: '/images/digital/door-hanger.webp',
+    image: '/images/digital/banners.webp',
   },
 ]
 
@@ -67,7 +67,7 @@ export const shopCategories = [
     href: '/banners.html',
     name: 'Signs and banners',
     text: 'Vinyl banners with hem and grommets.',
-    image: '/images/digital/door-hanger.webp',
+    image: '/images/digital/banners.webp',
     ready: 'Priced online',
   },
   {
@@ -81,7 +81,7 @@ export const shopCategories = [
     href: '/postcards.html',
     name: 'Postcards',
     text: '4 × 6 and 5 × 7 campaign cards.',
-    image: '/images/digital/gallery/thank-you-1.webp',
+    image: '/images/digital/postcards.webp',
     ready: 'Priced online',
   },
   {
@@ -96,7 +96,7 @@ export const shopCategories = [
     href: '/packaging.html',
     name: 'Packaging inserts',
     text: 'Mailers, sleeves, and branded insert pieces.',
-    image: '/images/digital/folders.webp',
+    image: '/images/digital/packaging-inserts.webp',
     ready: 'Request a quote',
   },
 ]
@@ -108,7 +108,7 @@ export const homeFocusProducts = [
     href: '/kits/index.html',
     name: 'Multi-location print kits',
     text: 'Starter kits for restaurants, real estate, and campaigns.',
-    image: '/images/digital/brochures.webp',
+    image: '/images/digital/print-kit.webp',
     ready: 'Build a kit',
   },
 ]
@@ -142,7 +142,7 @@ export const materialCompares = [
     href: '/banners.html',
     name: '13 oz vinyl',
     text: 'Outdoor banner stock with hem and grommets.',
-    image: '/images/digital/door-hanger.webp',
+    image: '/images/digital/banners.webp',
   },
 ]
 

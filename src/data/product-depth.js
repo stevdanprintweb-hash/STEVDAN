@@ -42,17 +42,17 @@ export const productDepth = {
       {
         name: '2 × 4 ft',
         text: 'Storefront, fence, or table-front. Readable from the sidewalk.',
-        image: '/images/digital/gallery/door-hanger-1.webp',
+        image: '/images/digital/banners.webp',
       },
       {
         name: '3 × 6 ft',
         text: 'Site entrance or lot. Type should stay about 1 in inside the hem.',
-        image: '/images/digital/gallery/door-hanger-2.webp',
+        image: '/images/digital/banners.webp',
       },
       {
         name: '13 oz vinyl',
         text: 'Outdoor stock. Hem and grommets are included on both sizes.',
-        image: '/images/digital/gallery/door-hanger-3.webp',
+        image: '/images/digital/banners.webp',
       },
     ],
     uses: [
@@ -162,7 +162,7 @@ export const productDepth = {
       {
         name: '4 × 6 in',
         text: 'Can qualify for USPS card postage when thickness is right.',
-        image: '/images/digital/gallery/thank-you-1.webp',
+        image: '/images/digital/postcards.webp',
       },
       {
         name: '5 × 7 in',
