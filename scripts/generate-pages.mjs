@@ -447,15 +447,15 @@ function galleryPhotos(slug, primary) {
 
 const pricedCovers = {
   'business-cards': ['business-cards', '/images/digital/business-cards.webp'],
-  postcards: ['thank-you', '/images/digital/gallery/thank-you-1.webp'],
+  postcards: ['postcards', '/images/digital/postcards.webp'],
   'die-cut-postcards': ['sticker-diecut', '/images/digital/sticker-diecut.webp'],
   flyers: ['flyers', '/images/digital/flyers.webp'],
   posters: ['tent-card', '/images/digital/tent-card.webp'],
   stickers: ['sticker-diecut', '/images/digital/sticker-diecut.webp'],
-  banners: ['door-hanger', '/images/digital/door-hanger.webp'],
+  banners: ['banners', '/images/digital/banners.webp'],
   stationery: ['letterheads', '/images/digital/letterheads.webp'],
   'window-graphics': ['door-hanger', '/images/digital/gallery/door-hanger-2.webp'],
-  packaging: ['folders', '/images/digital/folders.webp'],
+  packaging: ['packaging', '/images/digital/packaging-inserts.webp'],
 }
 
 function productPhotos(slug) {
@@ -547,16 +547,16 @@ function productMenu() {
     '/digital/envelopes.html': '/images/digital/envelopes.webp',
     '/flyers.html': '/images/digital/flyers.webp',
     '/digital/brochures.html': '/images/digital/brochures.webp',
-    '/postcards.html': '/images/digital/gallery/thank-you-1.webp',
+    '/postcards.html': '/images/digital/postcards.webp',
     '/digital/catalogues.html': '/images/digital/catalogues.webp',
-    '/banners.html': '/images/digital/door-hanger.webp',
+    '/banners.html': '/images/digital/banners.webp',
     '/posters.html': '/images/digital/tent-card.webp',
     '/stickers.html': '/images/digital/sticker-diecut.webp',
     '/digital/sticker-paper.html': '/images/digital/sticker-paper.webp',
     '/digital/sticker-roll.html': '/images/digital/sticker-roll.webp',
     '/digital/sticker-uv-dtf.html': '/images/digital/sticker-uv-dtf.webp',
     '/shop.html': '/images/digital/business-cards.webp',
-    '/kits/index.html': '/images/digital/brochures.webp',
+    '/kits/index.html': '/images/digital/print-kit.webp',
     '/compare/index.html': '/images/digital/flyers.webp',
     '/cases/index.html': '/images/digital/folders.webp',
     '/industries.html': '/images/digital/menus.webp',
@@ -618,21 +618,8 @@ function productMenu() {
 }
 
 function promiseBar() {
-  const items = [
-    'Most orders ship in 1–3 business days',
-    'Rush options available',
-    'Free ground shipping at $75',
-    'Live pricing on every product',
-    'Free PDF proof hold',
-    'Secure card checkout',
-    `<a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>`,
-  ]
-  const list = (hidden) =>
-    `<ul class="promise-seq"${hidden ? ' aria-hidden="true"' : ''}>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`
   return `<div class="promise" role="region" aria-label="Store promises">
-  <div class="promise-viewport">
-    <div class="promise-track">${list(false)}${list(true)}</div>
-  </div>
+  <p>Stevdan Prints makes business cards, flyers, banners, and stickers in Hicksville. Most orders ship in 1–3 business days, rush options are available, and local pickup is free. Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>.</p>
 </div>`
 }
 
@@ -664,9 +651,9 @@ ${promiseBar()}
     <header class="call-desk-hero">
       <button class="call-desk-x" type="button" data-close-call aria-label="Close">×</button>
       <span class="call-desk-icon" aria-hidden="true">☎</span>
-      <p class="call-desk-eyebrow">A person · not a bot</p>
-      <h2 id="call-desk-title">Why wait? We'll call you.</h2>
-      <p class="call-desk-lead">Need something cleared up? Leave your number. We ring you within a minute during shop hours.</p>
+      <p class="call-desk-eyebrow">Stevdan Prints · Hicksville</p>
+      <h2 id="call-desk-title">We'll call you</h2>
+      <p class="call-desk-lead">Leave your number and we will call you back during shop hours, usually within a minute.</p>
       <div class="call-desk-pills">
         <span>No hold</span>
         <span>Phone or email</span>
@@ -674,9 +661,6 @@ ${promiseBar()}
       </div>
     </header>
     <div class="call-desk-body">
-      <div class="call-desk-bubble">
-        <p>Why wait? We'll call you. Need a paper stock, a rush, a file check, or what's on press tonight? Leave your number. A person at Stevdan Prints rings you within a minute during shop hours.</p>
-      </div>
       <div class="call-desk-modes" role="tablist" aria-label="How to reach us">
         <a class="call-desk-mode" href="tel:${SHOP.phoneTel}">Call us now</a>
         <button class="call-desk-mode is-active" type="button" data-call-mode="callback" aria-pressed="true">We'll call you</button>
@@ -709,9 +693,8 @@ function footer() {
       <p><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="${SHOP.instagram}">Instagram ${SHOP.instagramHandle}</a></p>
     </div>
     <nav aria-label="Shop"><strong>Shop</strong>${shop}</nav>
-    <nav aria-label="Help"><strong>Help</strong><a href="/stevdan-prints-printing.html">Stevdan Prints printing</a><a href="/about.html">About Stevdan Prints</a><a href="/how-it-works.html">How ordering works</a><a href="/shipping.html">Shipping</a><a href="/nationwide-printing.html">Nationwide printing</a><a href="/nationwide-print-store.html">Nationwide print store</a><a href="/operations.html">Capacity and turnaround</a><a href="/design.html">Design help</a><a href="/studio.html">Browser design tool</a><a href="/proofing.html">Proofing</a><a href="/proof-approval.html">Proof approval</a><a href="/platform.html">Cloud backend</a><a href="/samples.html">Samples</a><a href="/reviews.html">Reviews</a><a href="/seo-ops.html">SEO ops checklist</a><a href="/photo-brief.html">Photo brief</a><a href="/faq.html">FAQ</a><a href="/answers/index.html">Printing answers</a><a href="/policies.html">Proof and reprint</a><a href="/call.html">Call Stevdan Prints</a><a href="/account.html">Sign in</a><a href="/order-status.html">Order status</a></nav>
-    <!-- Staff: /admin.html -->
-    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/compare/index.html">Comparisons</a><a href="/cases/index.html">Work examples</a><a href="/industries.html">Industries</a><a href="/blog/index.html">Print blog</a><a href="/education/index.html">Education library</a><a href="/nationwide-printing.html">Nationwide commercial printing</a><a href="/nationwide-print-store.html">Nationwide print store fact sheet</a><a href="/markets/index.html">U.S. market pages</a><a href="/llms.txt">AI summary (llms.txt)</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/long-island-faster-printing.html">Faster Long Island</a><a href="/nyc-commercial-print-shipping.html">NYC shipping</a><a href="/hicksville.html">Hicksville facility</a><a href="/long-island.html">Long Island</a><a href="/new-york-city.html">New York City</a><a href="/wholesale.html">Business accounts</a><a href="/corporate.html">Corporate rep</a><a href="/launch.html">Turnaround &amp; ordering</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/about.html">About</a><a href="/shipping.html">Shipping</a><a href="/proofing.html">Proofing</a><a href="/faq.html">FAQ</a><a href="/call.html">Contact</a></nav>
+    <nav aria-label="Explore"><strong>Explore</strong><a href="/kits/index.html">Starter kits</a><a href="/cases/index.html">Work examples</a><a href="/wholesale.html">Business accounts</a><a href="/hicksville-print-pickup.html">Hicksville pickup</a><a href="/blog/index.html">Print blog</a></nav>
   </div>
 </footer>
 <button class="call-fab" type="button" data-open-call hidden data-call-fab>We'll call you</button>
@@ -967,7 +950,7 @@ function homeFaqs() {
     ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Prints, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Current hours are on the Google listing.'],
     [
       'How is an order paid?',
-      'Pay by card at checkout when Stripe is connected. Cash on delivery or at pickup stays available as a convenience. Stevdan Prints pages never ask for a raw card number.',
+      'Pay securely online with any major credit or debit card. Cash on delivery or at pickup stays available as a convenience. Stevdan Prints pages never ask for a raw card number.',
     ],
     [
       'How fast do orders ship?',
@@ -1560,7 +1543,7 @@ function homePressDesk() {
       kind: 'banner',
       name: 'Banners',
       href: '/banners.html',
-      image: '/images/digital/door-hanger.webp',
+      image: '/images/digital/banners.webp',
       blurb: 'Vinyl banners with hem and grommets. Upload art and ship nationwide.',
       x: 4,
       y: 14,
@@ -1584,7 +1567,7 @@ function homePressDesk() {
       kind: 'postcard',
       name: 'Postcards',
       href: '/postcards.html',
-      image: '/images/digital/gallery/thank-you-1.webp',
+      image: '/images/digital/postcards.webp',
       blurb: '4 × 6 and 5 × 7 campaign cards with live pricing.',
       x: 62,
       y: 4,
@@ -1651,10 +1634,10 @@ function homePage() {
     <p class="press-hud-read"><span>On press</span><span data-press-clock>Sheet fed</span><span>Hicksville, NY</span></p>
   </div>
   <div class="press-stage-copy desire-copy">
-    <p class="press-kicker">Hicksville press · Nationwide shipping</p>
+    <p class="press-kicker">Printed in Hicksville, New York</p>
     <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
-    <h1 data-cms="hero.headline">Shop print online. Live prices. Ships nationwide.</h1>
-    <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days. Rush options available.</p>
+    <h1 data-cms="hero.headline">Business cards, flyers, banners, and stickers for your next job.</h1>
+    <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days, and rush production is available when you need it sooner. Pickup in Hicksville is free.</p>
     <p class="press-hint press-hint-desktop">Print samples in motion. Hover to hold one. Click to open the lookbook.</p>
     <p class="press-hint press-hint-mobile">Print samples in motion. Tap one to open the lookbook.</p>
     <div class="home-path-grid" aria-label="Start your order">
@@ -1693,7 +1676,7 @@ function homePage() {
 <section class="home-assure" aria-label="Why shop Stevdan Prints">
   <div class="wrap home-assure-grid">
     <p data-reveal="rise"><em>01</em><strong>1–3 day ship</strong><span>Most orders leave in 1–3 business days. Rush production is on every product page.</span></p>
-    <p data-reveal="rise"><em>02</em><strong>Pay by card</strong><span>Checkout with card when Stripe is connected. Cash on delivery or pickup stays available as a convenience.</span></p>
+    <p data-reveal="rise"><em>02</em><strong>Pay by card</strong><span>Pay securely online with any major credit or debit card.</span></p>
     <p data-reveal="rise"><em>03</em><strong>Free PDF proof</strong><span>Hold for a proof before press, plus a free artwork check on every file.</span></p>
     <p data-reveal="rise"><em>04</em><strong>Free shipping at $75</strong><span>Ground is $8.95 — free when the print total reaches $75.</span></p>
   </div>
@@ -1735,12 +1718,11 @@ function homePage() {
 <section class="wrap band" aria-labelledby="work-heading">
   <div class="home-section-head">
     <div>
-      <p class="kicker">Trust signals</p>
-      <h2 id="work-heading">Real product photos, proofs, and completed jobs</h2>
+      <h2 id="work-heading">Product photos, proofs, and completed jobs</h2>
     </div>
     <a class="button ghost" href="/cases/index.html">View project examples</a>
   </div>
-  <p>Stevdan Prints shows real press output from Hicksville — product samples, proofing options, and completed project examples. Named customer stories publish only with written permission.</p>
+  <p>See samples from the Hicksville shop, proofing options, and finished jobs. Customer stories are published only with written permission.</p>
   <div class="home-trust-strip home-trust-signals">
     <a class="home-trust-score" href="/operations.html"><strong>1–3 days</strong><span>Typical ship window · rush available</span></a>
     <a class="home-trust-score" href="/proofing.html"><strong>Free proof</strong><span>PDF proof hold before press</span></a>
@@ -1762,7 +1744,6 @@ function homePage() {
 <section class="wrap band home-samples" aria-labelledby="samples-heading">
   <div class="home-split">
     <div>
-      <p class="kicker">Feel the stock</p>
       <h2 id="samples-heading">Request a material sample kit</h2>
       <p>Compare paper, vinyl, and finishes before a large nationwide run. Samples ship from the Hicksville facility.</p>
       <div class="actions">
@@ -1776,7 +1757,6 @@ function homePage() {
 <section class="home-business" aria-labelledby="business-heading">
   <div class="wrap home-split">
     <div>
-      <p class="kicker">Repeat and multi-location</p>
       <h2 id="business-heading">Business accounts that save time</h2>
       <p>Wholesale production, agency partners, recurring commercial accounts, and multi-location distribution — with a one-business-day reply during shop hours.</p>
       <div class="actions">

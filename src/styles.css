@@ -58,14 +58,21 @@ h2 { font-size: clamp(1.7rem, 2.8vw, 2.35rem); margin: 0 0 0.7rem; }
 .promise {
   background: #101412;
   color: #d5ddd9;
-  text-align: left;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 0;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0.55rem 1rem;
   overflow: hidden;
 }
+.promise p {
+  margin: 0 auto;
+  max-width: 68rem;
+  line-height: 1.45;
+  color: #f3efe6;
+}
+.promise a { color: #f3efe6; }
 .promise-viewport { overflow: hidden; }
 .promise-track {
   display: flex;
@@ -2266,7 +2273,7 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   }
   .brand-lockup { font-size: clamp(3.35rem, 16vw, 4.8rem); }
   .home-launch-item { min-height: 190px; }
-  .promise { font-size: 0.62rem; letter-spacing: 0.08em; padding: 0.42rem 0.7rem; }
+  .promise { font-size: 0.78rem; letter-spacing: 0; padding: 0.5rem 0.85rem; }
   .mega-panel { position: static; width: auto; box-shadow: none; background: transparent; color: var(--ink); padding: 0.2rem 0 0.6rem; border: 0; }
   .mega-panel a, .mega-panel strong { color: var(--ink); }
   .logo-name { font-size: 0.98rem; }
@@ -4313,6 +4320,7 @@ html.press-stage-inview [data-call-fab] { visibility: hidden; }
   .press-stage-copy { padding: 1.1rem 0 0.4rem; }
   .press-stage-copy .brand-lockup { font-size: clamp(2.8rem, 14vw, 4.2rem); }
   .press-stage-copy .lede { display: none; }
+  body.is-home .press-stage-copy .lede { display: block; font-size: 0.95rem; }
   .press-stage .home-path { min-height: 3.6rem; padding: 0.7rem 0.8rem; }
   .press-stage-world { min-height: 20.5rem; padding-bottom: 1.6rem; }
   .press-desk {
@@ -5694,7 +5702,14 @@ body:not(.admin-page):not(.ops-page) .promise {
   background: #1a1814;
   color: #f3efe6;
 }
+body:not(.admin-page):not(.ops-page) .promise p,
 body:not(.admin-page):not(.ops-page) .promise a { color: #f3efe6; }
+body:not(.admin-page):not(.ops-page) .call-desk-hero,
+body:not(.admin-page):not(.ops-page) .call-desk-hero h1,
+body:not(.admin-page):not(.ops-page) .call-desk-hero h2,
+body:not(.admin-page):not(.ops-page) .call-desk-hero p,
+body:not(.admin-page):not(.ops-page) .call-desk-hero .call-desk-lead { color: #f5f5f7; }
+body:not(.admin-page):not(.ops-page) .call-desk-hero .call-desk-eyebrow { color: #d2d2d7; }
 body:not(.admin-page):not(.ops-page) .cmyk span:nth-child(1) { background: #00a3e0; }
 body:not(.admin-page):not(.ops-page) .cmyk span:nth-child(2) { background: #e4007c; }
 body:not(.admin-page):not(.ops-page) .cmyk span:nth-child(3) { background: #ffd100; }
@@ -6522,6 +6537,15 @@ body.is-home:not(.admin-page):not(.ops-page) .call-fab {
   color: #f5f5f7;
   border-color: #1d1d1f;
 }
+body.is-home:not(.admin-page):not(.ops-page) .promise,
+body.is-home:not(.admin-page):not(.ops-page) .promise p,
+body.is-home:not(.admin-page):not(.ops-page) .promise a { color: #f5f5f7; }
+body.is-home:not(.admin-page):not(.ops-page) .call-desk-hero,
+body.is-home:not(.admin-page):not(.ops-page) .call-desk-hero h2,
+body.is-home:not(.admin-page):not(.ops-page) .call-desk-hero p,
+body.is-home:not(.admin-page):not(.ops-page) .call-desk-hero .call-desk-lead,
+body.is-home:not(.admin-page):not(.ops-page) .call-desk-hero .call-desk-eyebrow { color: #f5f5f7; }
+body.is-home:not(.admin-page):not(.ops-page) .call-desk-hero .call-desk-eyebrow { color: #d2d2d7; }
 @media (max-width: 899px) {
   body.is-home:not(.admin-page):not(.ops-page) #site-nav {
     background: #f5f5f7;

@@ -44,7 +44,7 @@ export const facilityExamples = [
     title: 'Labels and packaging pieces',
     label: 'Facility example',
     text: 'Kiss-cut labels, folders, and branded inserts that travel with a product.',
-    image: '/images/digital/sticker-diecut.webp',
+    image: '/images/digital/packaging-inserts.webp',
     images: [
       '/images/digital/gallery/sticker-diecut-1.webp',
       '/images/digital/gallery/folders-1.webp',
@@ -61,10 +61,10 @@ export const facilityExamples = [
     slug: 'signage-and-large-format',
     title: 'Signage and large format',
     label: 'Facility example',
-    text: 'Door hangers, window-facing pieces, and wide graphics from large-format production.',
-    image: '/images/digital/door-hanger.webp',
+    text: 'Vinyl banners, window-facing pieces, and wide graphics from large-format production.',
+    image: '/images/digital/banners.webp',
     images: [
-      '/images/digital/gallery/door-hanger-1.webp',
+      '/images/digital/banners.webp',
       '/images/digital/gallery/door-hanger-2.webp',
       '/images/digital/gallery/brochures-1.webp',
       '/images/digital/gallery/tent-card-2.webp',

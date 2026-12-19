@@ -2472,7 +2472,6 @@ initSiteMotion()
       velocity = 0
       stopGlide()
       track.classList.add('is-dragging')
-      track.setPointerCapture(event.pointerId)
     })
     track.addEventListener('pointermove', (event) => {
       if (!dragging) return
@@ -2483,11 +2482,12 @@ initSiteMotion()
       lastT = now
       const delta = event.clientX - startX
       moved = Math.max(moved, Math.abs(delta))
+      if (moved >= 8 && !track.hasPointerCapture?.(event.pointerId)) track.setPointerCapture(event.pointerId)
       track.scrollLeft = startScroll - delta
     })
     const endDrag = (event) => {
       if (!dragging) return
-      if (event?.pointerId != null) track.releasePointerCapture?.(event.pointerId)
+      if (event?.pointerId != null && track.hasPointerCapture?.(event.pointerId)) track.releasePointerCapture(event.pointerId)
       dragging = false
       track.classList.remove('is-dragging')
       if (reduce || Math.abs(velocity) < 0.04) return
