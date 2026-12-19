@@ -6603,7 +6603,8 @@ html.has-motion body.is-home .press-stage.is-gallery .press-piece.is-hot {
   50% { transform: translate3d(14px, 16px, 32px) rotate(5deg); }
 }
 @media (max-width: 979px) {
-  body.is-home .press-hint { margin-bottom: 0.85rem; }
+  body.is-home .press-hint { margin-bottom: 1.15rem; position: relative; z-index: 4; }
+  body.is-home .home-path-grid { position: relative; z-index: 5; }
   body.is-home .press-stage.is-gallery .press-stage-world { min-height: 22rem; }
   body.is-home .press-stage.is-gallery .press-desk { height: 22rem; }
   body.is-home .press-stage.is-gallery .press-piece,
