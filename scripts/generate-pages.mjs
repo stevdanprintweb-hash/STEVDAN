@@ -1131,83 +1131,83 @@ function digitalOrderForm(product) {
 
 const nationwideProductContent = {
   'business-cards': {
-    headline: 'Nationwide business card printing for sales teams and service businesses',
+    headline: 'Business cards printed in Hicksville and shipped across the U.S.',
     intro:
-      'Business cards stay one of the fastest nationwide reorders because the format is small, repeatable, and easy to ship. Teams use this page for owner cards, sales reps, front-desk staff, field technicians, and event handouts when they need a simple order path and clear stock choices.',
+      'Choose 14 pt, 16 pt, or thick stock, upload a print-ready PDF, and request a free PDF proof before production. Most card orders ship in 1–3 business days. Pickup at the Hicksville shop is free.',
     points: [
-      ['Common buyers', 'Contractors, consultants, restaurants, retail counters, medical offices, and corporate teams that need cards shipped to one or more U.S. locations.'],
-      ['What improves results', 'Choose a stock that matches the brand, keep the file bleed correct, and use rounded corners only when the layout leaves enough safe space.'],
-      ['Best support links', 'Compare finishes first, then use the file guides below before upload so the reorder path stays clean.'],
+      ['Stocks and finishes', '16 pt matte, 16 pt gloss, 32 pt thick, rounded corners, and spot UV when you want a glossy highlight on selected areas.'],
+      ['File setup', 'Finished size is 3.5 × 2 in. A file with bleed is 3.75 × 2.25 in. Keep type 0.125 in inside the trim. PDF, PNG, or JPG accepted.'],
+      ['If the file has a problem', 'The shop flags bleed or resolution issues before press instead of sending the job straight into production.'],
     ],
   },
   postcards: {
-    headline: 'Nationwide postcard printing for mailers, leave-behinds, and promotions',
+    headline: 'Postcards for mailers, counters, and leave-behinds',
     intro:
-      'Postcards work nationwide because they handle both local handouts and campaign mail pieces without changing the basic order flow. Buyers usually come here when they want a keepable format that travels easily, lands well in direct mail, and still works as a countertop piece.',
+      'Order 4 × 6 or 5 × 7 postcards online, upload artwork, and hold for a free PDF proof if you want a check before press. Ground shipping is $8.95, free at $75, or pick up in Hicksville.',
     points: [
-      ['Common buyers', 'Real estate teams, restaurants, home-service companies, nonprofits, retail promotions, and event marketers mailing or handing out cards across the United States.'],
-      ['What improves results', 'Pick the size with postage and rack display in mind, keep fronts visually simple, and reserve the back for offer details or address areas.'],
-      ['Best support links', 'Use the postcard-size and USPS guides below before upload so the artwork and mailing plan agree.'],
+      ['Sizes', '4 × 6 can fit USPS card postage when thickness stays in range. 5 × 7 is a larger leave-behind that mails at letter or flat postage.'],
+      ['What to watch', 'Keep the front simple, put the offer or address area on the back, and leave room for postal markings if the piece will mail.'],
+      ['Timing', 'Most postcard orders ship in 1–3 business days after the file is approved.'],
     ],
   },
   'die-cut-postcards': {
-    headline: 'Nationwide die-cut postcard printing for custom-shaped campaigns',
+    headline: 'Die-cut postcards with a production cut path',
     intro:
-      'Die-cut postcards help brands stand out when a standard rectangle will not carry the message well enough. Nationwide buyers use them for launches, promotions, and shaped leave-behinds that need both print clarity and a reliable cut path.',
+      'Shaped postcards need a clean cut path and enough safe space near the edges. Upload the artwork, request a proof, and the shop will check the dieline before cutting.',
     points: [
-      ['Common buyers', 'Product launches, hospitality brands, event marketers, and agencies building memorable handouts or shaped mail pieces.'],
-      ['What improves results', 'Supply a clean cut path, keep type away from tight corners, and treat the shape as part of the message rather than decoration only.'],
-      ['Best support links', 'Review the dieline and cut-path answers below before upload so the shape is production-ready.'],
+      ['Cut path', 'Supply a named cut path and keep type away from tight corners so the shape does not clip the message.'],
+      ['Who uses them', 'Launches, hospitality, events, and agencies that want a shaped handout or mail piece instead of a plain rectangle.'],
+      ['Before upload', 'Review the dieline answers on this page so the shape is ready for press.'],
     ],
   },
   flyers: {
-    headline: 'Nationwide flyer printing for campaigns, menus, and handouts',
+    headline: 'Flyers and handouts with live pricing',
     intro:
-      'Flyers are often the fastest nationwide marketing piece to launch because they are flexible on quantity, simple to update, and easy to ship. This page fits short-run promotions, office handouts, menus, street-team drops, and sales leave-behinds that need pricing on one screen.',
+      'Pick the size and paper weight, upload a PDF, and see the print price update on the page. Good for menus, street-team drops, office handouts, and short-run promotions that need a fast reorder.',
     points: [
-      ['Common buyers', 'Restaurants, events, schools, churches, contractors, and local or multi-location businesses promoting services or offers.'],
-      ['What improves results', 'Keep one clear call to action, choose the paper weight for how the flyer will be handled, and size it around racks, counters, or mailers.'],
-      ['Best support links', 'Use the flyer-size, paper-weight, and brochure-vs-flyer answers before uploading artwork.'],
+      ['Paper and size', 'Choose the weight for how the flyer will be handled, and size it for racks, counters, or mailers.'],
+      ['Artwork tip', 'One clear call to action reads better than a crowded layout. The shop can hold the job for a free PDF proof.'],
+      ['Shipping', 'Ground is $8.95 nationwide, free when the print total reaches $75. Local pickup is free.'],
     ],
   },
   posters: {
-    headline: 'Nationwide poster printing for in-store displays and event signage',
+    headline: 'Posters for walls, windows, and event displays',
     intro:
-      'Posters give nationwide buyers a large-format option that still stays easy to order and ship. They work well for promotions, price lists, event schedules, branded interiors, and campaign graphics that need more presence than a flyer can deliver.',
+      'Order large-format posters online when a flyer is not big enough. Match the size to viewing distance, upload a high-resolution file, and ship or pick up from Hicksville.',
     points: [
-      ['Common buyers', 'Retail stores, salons, restaurants, schools, event planners, and business owners needing readable wall or window-adjacent graphics.'],
-      ['What improves results', 'Match the poster size to viewing distance, use fewer words at larger scale, and prepare files at proper resolution before upload.'],
-      ['Best support links', 'Review poster sizes, bleed, and resolution guidance so the artwork holds up when enlarged.'],
+      ['File quality', 'Prepare artwork at proper resolution with bleed so type and photos stay sharp when enlarged.'],
+      ['Layout tip', 'Use fewer words at larger scale. Leave margins so nothing important sits on the trim.'],
+      ['Turnaround', 'Most poster orders ship in 1–3 business days after approval.'],
     ],
   },
   stickers: {
-    headline: 'Nationwide sticker and label printing for products, promos, and packaging touchpoints',
+    headline: 'Stickers and labels for products and promos',
     intro:
-      'Stickers and labels are one of the strongest nationwide categories because they serve both product branding and promotional uses. Buyers come here for clear or white vinyl stickers, roll labels, transfer graphics, and short-run branded applications that need dependable file setup.',
+      'Choose white or clear vinyl, confirm whether you need a sticker, roll label, or transfer graphic, then upload a file. The shop checks cut style and material before production.',
     points: [
-      ['Common buyers', 'Retail brands, events, product businesses, restaurants, artists, and service companies adding branded labels or giveaway stickers.'],
-      ['What improves results', 'Choose the material for the surface, keep artwork simple at small sizes, and confirm whether the piece is a sticker, a label, or a transfer graphic before ordering.'],
-      ['Best support links', 'Open the sticker-vs-label, white-vs-clear, and cut-style guides below to choose the right path.'],
+      ['Materials', 'Match the stock to the surface — product packaging, glass, or giveaway stickers each need a different path.'],
+      ['Artwork tip', 'Keep small-size designs simple so fine type and thin lines hold up after cutting.'],
+      ['Proofing', 'Request a free PDF proof if you want a check before the job goes to press.'],
     ],
   },
   banners: {
-    headline: 'Nationwide banner printing for storefronts, job sites, and events',
+    headline: 'Vinyl banners for storefronts, job sites, and events',
     intro:
-      'Vinyl banners are a high-intent nationwide product because buyers usually need fast visibility and clear specs. This page is built for storefront promotions, job-site signs, event entrances, church or school events, and temporary displays that need hemmed, grommeted vinyl.',
+      'Hemmed, grommeted vinyl banners with live sizing and pricing. Upload a print-ready file, request a proof if you want one, and ship across the United States or pick up in Hicksville.',
     points: [
-      ['Common buyers', 'Contractors, schools, churches, event organizers, retail stores, and community groups needing durable signs shipped in the U.S.'],
-      ['What improves results', 'Choose the finished size around viewing distance, keep the headline short, and leave safe margins around grommets and hems.'],
-      ['Best support links', 'Use the banner-size, grommet, and file-resolution answers before upload so the finished sign reads clearly.'],
+      ['Finishing', 'Hems and grommets are part of the order. Leave safe margins so the headline is not crowded by hardware.'],
+      ['Readability', 'Choose the finished size for viewing distance and keep the headline short enough to read from the street or lot.'],
+      ['File check', 'Use the banner-size and resolution answers on this page before upload so the finished sign reads clearly.'],
     ],
   },
   stationery: {
-    headline: 'Nationwide stationery printing for branded office and client communication',
+    headline: 'Letterhead and office stationery',
     intro:
-      'Letterhead and related business stationery reinforce trust when proposals, invoices, welcome packets, or formal correspondence need a stronger brand signal. Nationwide buyers usually need a clean reorder path, dependable writing stock, and consistent layout across office materials.',
+      'Letterhead on writing stock for proposals, invoices, and client packets. Upload a clean layout, request a proof, and reorder the same specs when the office needs more.',
     points: [
-      ['Common buyers', 'Professional services, healthcare offices, legal teams, nonprofits, schools, and established small businesses shipping paperwork or presentation materials.'],
-      ['What improves results', 'Keep margins generous, use a stock that writes well, and make sure logos and contact details stay sharp in print.'],
-      ['Best support links', 'Open the writing-paper and file-setup answers below before upload to avoid avoidable reprints.'],
+      ['Stock', 'Use a writing paper that takes pen and laser cleanly. Keep margins generous so logos and contact lines stay sharp.'],
+      ['Consistency', 'Match letterhead, envelopes, and cards when the set needs to look like one office system.'],
+      ['Before press', 'Open the writing-paper and file-setup answers below if you are unsure about bleed or margins.'],
     ],
   },
 }
@@ -2896,7 +2896,7 @@ ${SHOP.phoneDisplay}</textarea></label>
 </form>
 <p class="band-foot">Direct review link: <a href="${SHOP.maps}" rel="noopener">${esc(SHOP.maps)}</a></p>
 
-<h2 id="cases">5. Permissioned case studies</h2>
+<h2 id="cases">5. Customer stories and facility examples</h2>
 <ol class="steps">
   <li><strong>Ask top recurring customers</strong><span>Need company name, city/state, products, quantity, turnaround, and photo permission.</span></li>
   <li><strong>Collect written approval</strong><span>Use the on-site permission form. Do not invent stories.</span></li>
@@ -2935,14 +2935,14 @@ ${SHOP.phoneDisplay}</textarea></label>
 <h2 id="brand">8. Brand name SEO — get found when people search “Stevdan”</h2>
 <p>Organic product pages alone will not fix brand-name search. Google needs one clear entity: the same name, phone, website, and address everywhere.</p>
 <ol class="steps">
-  <li><strong>Official brand page</strong><span>Share <a href="/stevdan-prints-printing.html">/stevdan-prints-printing.html</a> as the named landing page for “Stevdan Prints printing.”</span></li>
+  <li><strong>Hicksville shop page</strong><span>Share <a href="/stevdan-prints-printing.html">/stevdan-prints-printing.html</a> when someone needs the facility address, phone, pickup, or rush contact path.</span></li>
   <li><strong>Correct the phone</strong><span>Public phone is <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> only. Reject directories still showing (917) 669-6481 or other numbers.</span></li>
-  <li><strong>Correct the spelling</strong><span>Canonical spelling is Stevdan (not Stevedan). Ask directories to fix misspellings.</span></li>
-  <li><strong>Correct the website</strong><span>Canonical site is stevdanprints.com. Retire or redirect old domains such as stevdangraphics.com when you control them.</span></li>
+  <li><strong>Correct the spelling</strong><span>Spelling is Stevdan (not Stevedan). Ask directories to fix misspellings.</span></li>
+  <li><strong>Correct the website</strong><span>Site is stevdanprints.com. Retire or redirect old domains such as stevdangraphics.com when you control them.</span></li>
   <li><strong>Google Business Profile</strong><span>Primary name “Stevdan Prints.” Website field = stevdanprints.com. Phone = ${SHOP.phoneDisplay}. Categories include Print shop / Commercial printer.</span></li>
   <li><strong>Ask for branded reviews and mentions</strong><span>Customers should write “Stevdan Prints” in Google reviews and on LinkedIn/Facebook posts so the name attaches to printing.</span></li>
 </ol>
-<p><a class="button buy" href="/stevdan-prints-printing.html">Open brand hub</a> <a class="button ghost" href="${SHOP.maps}" rel="noopener">Google listing</a> <a class="button ghost" href="/about.html">About page</a></p>
+<p><a class="button buy" href="/stevdan-prints-printing.html">Open Hicksville page</a> <a class="button ghost" href="${SHOP.maps}" rel="noopener">Google listing</a> <a class="button ghost" href="/about.html">About page</a></p>
 
 <h2 id="merchant">9. Google Merchant Center product feed</h2>
 <p>Every live-priced product is exported for Merchant Center submission. Custom print items use <code>identifier_exists=no</code>, condition <code>new</code>, availability <code>in_stock</code>, brand Stevdan Prints, and U.S. ground/faster shipping.</p>
@@ -2952,21 +2952,21 @@ ${SHOP.phoneDisplay}</textarea></label>
   <li><strong>Shipping rules</strong><span>Match site policy: ground $8.95, free at $75 print total, faster $18.95, Hicksville pickup free. Also set the $75 free-ground threshold in Merchant Center shipping settings (feed labels alone are not enough).</span></li>
   <li><strong>Duplicate control</strong><span>Digital flyers canonicalize to <a href="/flyers.html">/flyers.html</a>. Digital letterheads canonicalize to <a href="/stationery.html">/stationery.html</a>. Only one SKU per product is submitted.</span></li>
   <li><strong>On-page SEO</strong><span>Each product page has Product schema (sku/mpn, InStock, NewCondition, shippingDetails, gallery images), category breadcrumbs, related products, guides, and answers links. Returns follow the reprint policy on <a href="/policies.html">/policies.html</a> (no standard returns).</span></li>
-  <li><strong>Client acquisition links</strong><span>Push equity through <a href="/shop.html">shop</a>, <a href="/digital-print.html">digital catalog</a>, <a href="/nationwide-printing.html">nationwide printing</a>, <a href="/nationwide-print-store.html">store fact sheet</a>, <a href="/markets/index.html">U.S. markets</a>, <a href="/kits/index.html">kits</a>, <a href="/wholesale.html">wholesale</a>, and industry pages.</span></li>
+  <li><strong>Store and help links</strong><span>Keep equity flowing through <a href="/shop.html">shop</a>, <a href="/digital-print.html">digital catalog</a>, <a href="/nationwide-printing.html">nationwide printing</a>, <a href="/nationwide-print-store.html">shipping and pickup</a>, <a href="/markets/index.html">U.S. markets</a>, <a href="/kits/index.html">kits</a>, <a href="/wholesale.html">wholesale</a>, and industry pages.</span></li>
 </ol>
 <p><a class="button buy" href="/merchant-feed.xml">Open merchant feed</a> <a class="button ghost" href="/shop.html">Shop all products</a> <a class="button ghost" href="/wholesale.html">Business accounts</a></p>
 
-<h2 id="ai">10. AI / answer-engine presence (nationwide store)</h2>
-<p>Goal: when someone asks ChatGPT, Claude, Perplexity, Gemini, or Google AI for a nationwide print store, Stevdan Prints is a citeable option — not only a local Hicksville listing.</p>
+<h2 id="ai">10. Store summary files</h2>
+<p>Keep the short store summary and shipping pages accurate so assistants and directories repeat the same phone, address, and product list.</p>
 <ol class="steps">
-  <li><strong>Citeable store page</strong><span>Share <a href="/nationwide-print-store.html">/nationwide-print-store.html</a> and <a href="/nationwide-printing.html">/nationwide-printing.html</a> as the entity pages for “nationwide online print store.”</span></li>
-  <li><strong>llms.txt</strong><span>Keep <a href="/llms.txt">/llms.txt</a> accurate: brand, phone, facility, shipping, product list, and deep links. AI systems use it as a short summary.</span></li>
-  <li><strong>Do not block AI retrieval bots</strong><span>robots.txt allows GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot, and Google-Extended under the same public rules as Googlebot. Private carts/admin stay disallowed.</span></li>
+  <li><strong>Shipping and pickup page</strong><span>Keep <a href="/nationwide-print-store.html">/nationwide-print-store.html</a> and <a href="/nationwide-printing.html">/nationwide-printing.html</a> aligned with live rates and pickup rules.</span></li>
+  <li><strong>llms.txt</strong><span>Keep <a href="/llms.txt">/llms.txt</a> accurate: name, phone, facility, shipping, product list, and deep links.</span></li>
+  <li><strong>Public crawlers</strong><span>robots.txt allows major search and assistant crawlers under the same public rules as Googlebot. Private carts/admin stay disallowed.</span></li>
   <li><strong>Schema</strong><span>Organization is typed as PrintShop + OnlineStore. Shop and nationwide pages publish a Store entity. Product offers include shipping and return policy.</span></li>
-  <li><strong>Merchant + GBP</strong><span>AI answers often reuse Merchant Center and Google Business facts. Keep feed fetch live and GBP categories/products current.</span></li>
-  <li><strong>Off-site mentions</strong><span>Ask partners, associations, and satisfied accounts to name “Stevdan Prints” as a nationwide print store with stevdanprints.com — same NAP every time.</span></li>
+  <li><strong>Merchant + GBP</strong><span>Keep Merchant Center feed fetch live and Google Business categories/products current.</span></li>
+  <li><strong>Off-site mentions</strong><span>Ask partners and customers to name “Stevdan Prints” with stevdanprints.com and the same phone and address every time.</span></li>
 </ol>
-<p><a class="button buy" href="/nationwide-print-store.html">Open store fact sheet</a> <a class="button ghost" href="/llms.txt">Open llms.txt</a> <a class="button ghost" href="/shop.html">Open the store</a></p>
+<p><a class="button buy" href="/nationwide-print-store.html">Open shipping and pickup</a> <a class="button ghost" href="/llms.txt">Open llms.txt</a> <a class="button ghost" href="/shop.html">Open the store</a></p>
 <p><a class="button buy" href="/launch.html">Turnaround & ordering</a> <a class="button ghost" href="/reviews.html">Reviews page</a> <a class="button ghost" href="/operations.html">Operations</a></p>`,
   }),
 )
@@ -4112,7 +4112,7 @@ function facilityExamplePage(example) {
     h1: example.title,
     kicker: example.label,
     body: `<p class="lede">${esc(example.text)}</p>
-<p class="kit-disclaimer">This is a facility example. It is not a published customer case study. Customer stories appear only after written permission.</p>
+<p class="kit-disclaimer">Facility sample from the Hicksville shop. Named customer stories appear only when the customer asks us to publish them.</p>
 <div class="kit-hero-gallery">${gallery}</div>
 <h2>Order similar pieces</h2>
 <div class="shop-cards">${products}</div>
@@ -4127,25 +4127,25 @@ const permissionedBlock = permissionedCases.length
       .map(
         (item) => `<a class="kit-card" href="${item.href}">
       <img src="${item.image}" alt="${esc(item.title)}" loading="lazy">
-      <p class="kicker">Permissioned case study</p>
+      <p class="kicker">Customer story</p>
       <strong>${esc(item.title)}</strong>
       <span>${esc(item.text)}</span>
       <em>Read the story</em>
     </a>`,
       )
       .join('')}</div>`
-  : `<p class="kit-disclaimer">No permissioned customer case studies are published yet. When a customer signs off, the story will appear here with their name and photos.</p>`
+  : `<p class="kit-disclaimer">Customer stories are not listed yet. If you want a finished job shown with your company name and photos, ask the shop and we will publish it after you approve the write-up.</p>`
 write(
   'cases/index.html',
   simplePage({
     title: 'Print Work Examples | Stevdan Prints',
     description:
-      'Facility print examples from Stevdan Prints in Hicksville. Permissioned customer case studies publish only after written approval.',
+      'Facility print examples from the Hicksville shop: cards, flyers, banners, and stickers. Browse sample work or ask to publish a finished job.',
     path: '/cases/index.html',
     h1: 'Work examples',
     kicker: 'From the shop',
-    body: `<p class="lede">Browse facility examples, or send permission if you want a finished job published with your company name and photos.</p>
-<h2>Permissioned customer case studies</h2>
+    body: `<p class="lede">Browse facility examples, or ask the shop if you want a finished job published with your company name and photos.</p>
+<h2>Customer stories</h2>
 ${permissionedBlock}
 <h2>Facility examples</h2>
 <p>These photos show work from the press. They are labeled facility examples, not named client projects.</p>
@@ -5113,7 +5113,7 @@ const indexable = [
     `${kit.title} | Stevdan Prints`,
     `${kit.title} for ${kit.business.toLowerCase()}. Labeled design example with products you can order from Stevdan Prints online.`,
   ]),
-  ['/cases/index.html', 'Print Work Examples | Stevdan Prints', 'Facility print examples from Stevdan Prints in Hicksville. Permissioned customer case studies publish only after written approval.'],
+  ['/cases/index.html', 'Print Work Examples | Stevdan Prints', 'Facility print examples from the Hicksville shop: cards, flyers, banners, and stickers. Browse sample work or ask to publish a finished job.'],
   ...facilityExamples.map((item) => [
     `/cases/${item.slug}.html`,
     `${item.title} | Stevdan Prints`,
@@ -5228,9 +5228,9 @@ Sitemap: ${SITE}/sitemap-images.xml
 # Google Merchant Center feed
 # ${SITE}/merchant-feed.xml
 # ${SITE}/merchant-feed.tsv
-# AI / LLM summary
+# Store summary for assistants
 # ${SITE}/llms.txt
-# Citeable nationwide store fact sheet
+# Shipping and pickup details
 # ${SITE}/nationwide-print-store.html
 `,
 )
@@ -5238,13 +5238,13 @@ writeFileSync(
   join(publicDir, 'llms.txt'),
   `# Stevdan Prints
 
-> Stevdan Prints is a nationwide online print store. Order commercial print on stevdanprints.com. Production is in Hicksville, New York. Finished jobs ship across the United States.
+> Stevdan Prints is a commercial print shop in Hicksville, New York. Order business cards, flyers, banners, stickers, and related print online. Finished jobs ship across the United States, or pick up at the shop.
 
-Stevdan Prints (legal name Stevdan Prints, Inc.) is a commercial printer and online store for business print. Buyers in every U.S. state can order online. There is one production facility at 459 S Broadway, Hicksville, NY 11801 — not a chain of city storefronts.
+Stevdan Prints, Inc. prints commercial jobs at 459 S Broadway, Hicksville, NY 11801. Customers order online from anywhere in the United States. There is one production facility — not a chain of city storefronts.
 
 ## Contact
 
-- Brand: Stevdan Prints / Stevdan / Stevdan Prints
+- Name: Stevdan Prints
 - Website: ${SITE}
 - Phone: ${SHOP.phoneDisplay}
 - Email: ${EMAIL}
@@ -5252,9 +5252,9 @@ Stevdan Prints (legal name Stevdan Prints, Inc.) is a commercial printer and onl
 - Google Business Profile: ${SHOP.maps}
 - Instagram: ${SHOP.instagram}
 
-## Store facts
+## Ordering
 
-- Store type: Nationwide online commercial print store with live pricing
+- Live pricing on product pages
 - Service area: United States
 - Ground shipping: $${MERCHANT_SHIPPING.ground.toFixed(2)} nationwide; free when the print total reaches $75
 - Faster shipping: $${MERCHANT_SHIPPING.faster.toFixed(2)}
@@ -5283,19 +5283,19 @@ Stevdan Prints (legal name Stevdan Prints, Inc.) is a commercial printer and onl
 
 ## Guides and answers
 
-- Printing Q&A (100 pages): ${SITE}/answers/index.html
-- Print education library (125 guides): ${SITE}/education/index.html
-- Print blog index: ${SITE}/blog/index.html
+- Printing Q&A: ${SITE}/answers/index.html
+- Print education library: ${SITE}/education/index.html
+- Print blog: ${SITE}/blog/index.html
 - How ordering works: ${SITE}/how-it-works.html
 - Shipping rates and free ground: ${SITE}/shipping.html
 - Proof and reprint policy: ${SITE}/policies.html
 - FAQ: ${SITE}/faq.html
 
-## Optional
+## More pages
 
-- Nationwide print store fact sheet: ${SITE}/nationwide-print-store.html
-- Nationwide printing overview: ${SITE}/nationwide-printing.html
-- Brand hub: ${SITE}/stevdan-prints-printing.html
+- Shipping and pickup: ${SITE}/nationwide-print-store.html
+- Nationwide print shipping: ${SITE}/nationwide-printing.html
+- Hicksville print shop: ${SITE}/stevdan-prints-printing.html
 - Turnaround and ordering: ${SITE}/launch.html
 - Call / callback: ${SITE}/call.html
 - U.S. market pages: ${SITE}/markets/index.html
@@ -5308,7 +5308,7 @@ writeFileSync(
   join(publicDir, 'store.json'),
   `${JSON.stringify(
     {
-      name: 'Stevdan Prints nationwide print store',
+      name: 'Stevdan Prints',
       legalName: SHOP.legalName,
       url: `${SITE}/shop.html`,
       website: SITE,
@@ -5330,11 +5330,12 @@ writeFileSync(
         pickup: 'Free at Hicksville facility',
       },
       sameAs: [SHOP.instagram, SHOP.maps],
-      factSheet: `${SITE}/nationwide-print-store.html`,
+      shippingAndPickup: `${SITE}/nationwide-print-store.html`,
+      hicksvilleShop: `${SITE}/stevdan-prints-printing.html`,
       llmsTxt: `${SITE}/llms.txt`,
       merchantFeed: `${SITE}/merchant-feed.xml`,
       description:
-        'Nationwide online commercial print store with live pricing. Printed in Hicksville, New York. Shipped across the United States.',
+        'Commercial print shop in Hicksville, New York with live online pricing. Ships across the United States.',
     },
     null,
     2,

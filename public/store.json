@@ -1,5 +1,5 @@
 {
-  "name": "Stevdan Prints nationwide print store",
+  "name": "Stevdan Prints",
   "legalName": "Stevdan Prints, Inc.",
   "url": "https://stevdanprints.com/shop.html",
   "website": "https://stevdanprints.com",
@@ -28,8 +28,9 @@
     "https://www.instagram.com/stevdanprints",
     "https://www.google.com/maps/search/?api=1&query=Stevdan+Prints%2C+Inc.+459+S+Broadway+Hicksville+NY+11801"
   ],
-  "factSheet": "https://stevdanprints.com/nationwide-print-store.html",
+  "shippingAndPickup": "https://stevdanprints.com/nationwide-print-store.html",
+  "hicksvilleShop": "https://stevdanprints.com/stevdan-prints-printing.html",
   "llmsTxt": "https://stevdanprints.com/llms.txt",
   "merchantFeed": "https://stevdanprints.com/merchant-feed.xml",
-  "description": "Nationwide online commercial print store with live pricing. Printed in Hicksville, New York. Shipped across the United States."
+  "description": "Commercial print shop in Hicksville, New York with live online pricing. Ships across the United States."
 }
