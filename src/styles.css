@@ -51,9 +51,9 @@ h2 { font-size: clamp(1.7rem, 2.8vw, 2.35rem); margin: 0 0 0.7rem; }
 .skip:focus { top: 0.6rem; }
 
 .cmyk { display: grid; grid-template-columns: repeat(4, 1fr); height: 3px; }
-.cmyk span:nth-child(1) { background: var(--cyan); }
-.cmyk span:nth-child(2) { background: var(--magenta); }
-.cmyk span:nth-child(3) { background: var(--yellow); }
+.cmyk span:nth-child(1) { background: #00a3e0; }
+.cmyk span:nth-child(2) { background: #e4007c; }
+.cmyk span:nth-child(3) { background: #ffd100; }
 .cmyk span:nth-child(4) { background: var(--ink); }
 
 .promise {
@@ -4373,7 +4373,7 @@ html.press-stage-inview [data-call-fab] { visibility: hidden; }
   .press-desk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* —— Sitewide cinematic shell —— */
+/* —— Sitewide page shell —— */
 .cursor-glow {
   position: fixed;
   top: 0;
@@ -5042,7 +5042,7 @@ html.has-motion .kit-card:hover {
   .kit-card img { transform: none !important; }
 }
 
-/* —— Homepage high-tech redesign —— */
+/* —— Homepage press stage —— */
 body.is-home .press-stage {
   background:
     radial-gradient(900px 520px at 78% 18%, rgba(90, 168, 158, 0.16), transparent 58%),
@@ -5614,7 +5614,7 @@ html.has-motion body.is-home .press-stage.is-gallery .press-piece[data-slot="0"]
   }
 }
 
-/* —— Print stock × AI studio palette: paper, ink, electric blue —— */
+/* —— Print stock palette: paper white, ink, navy, muted orange —— */
 html:has(body:not(.admin-page):not(.ops-page)) { background: #f7f5ef; }
 body:not(.admin-page):not(.ops-page) {
   --muted: #5b5a57;

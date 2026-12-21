@@ -189,7 +189,7 @@ export const usMarkets = [
     ],
     faqs: [
       ['Is Seattle covered by nationwide shipping?', 'Yes. Enter a U.S. street address at checkout. Ground shipping is $8.95 and free at $75.'],
-      ['Do you invent local Seattle case studies?', 'No. Facility examples are labeled clearly, and permissioned stories publish only after written approval.'],
+      ['Do you have a Seattle storefront?', 'No. Orders for Seattle ship from the Hicksville, New York facility. Pickup is available there if you are local.'],
     ],
   },
   {

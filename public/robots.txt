@@ -155,7 +155,7 @@ Sitemap: https://stevdanprints.com/sitemap-images.xml
 # Google Merchant Center feed
 # https://stevdanprints.com/merchant-feed.xml
 # https://stevdanprints.com/merchant-feed.tsv
-# AI / LLM summary
+# Store summary for assistants
 # https://stevdanprints.com/llms.txt
-# Citeable nationwide store fact sheet
+# Shipping and pickup details
 # https://stevdanprints.com/nationwide-print-store.html
