@@ -934,15 +934,15 @@ function homeFaqs() {
   return [
     [
       'What is Stevdan Prints?',
-      'Stevdan Prints is a commercial print shop in Hicksville, New York. The official website is stevdanprints.com. Call (646) 796-8947 for orders, proofs, pickup, or nationwide shipping.',
+      'Stevdan Prints is a commercial print shop at 459 S Broadway in Hicksville, New York. You can order cards, flyers, signs, and stickers online, pick up at the shop, or have the job shipped.',
     ],
     [
-      'How do I call Stevdan Prints for printing?',
-      'Call (646) 796-8947. That is the only public phone for Stevdan Prints, Inc. at 459 S Broadway, Hicksville, NY 11801. You can also leave a number on the We’ll call you page.',
+      'How do I call the shop?',
+      'Call (646) 796-8947, or leave your number and the shop will call you back.',
     ],
     [
-      'Is Stevdan Prints a nationwide online print store?',
-      'Yes. Stevdan Prints is a nationwide online print store. Buyers anywhere in the United States can order on stevdanprints.com. Production is in Hicksville, New York, and finished print ships nationwide.',
+      'Do you ship outside New York?',
+      'Yes. Orders ship to addresses across the United States. Pickup in Hicksville is free.',
     ],
     ['Can I upload my own design?', 'Yes. A priced product page accepts a PDF, PNG, or JPG. The photos on the page show the product. Your file is what we print.'],
     ['Do you ship nationwide?', 'Yes. Orders ship across the United States from Hicksville, New York. Ground shipping is $8.95, and free when the print total is $75 or more.'],
@@ -2247,12 +2247,12 @@ write(
 
 const nationwideFaqs = [
   [
-    'Is Stevdan Prints a nationwide online print store?',
-    'Yes. Stevdan Prints operates as a nationwide online print store on stevdanprints.com. Customers in every U.S. state can order online. Printing happens in Hicksville, New York, then the job ships nationwide.',
+    'Can I order from another state?',
+    'Yes. You can order online from anywhere in the United States. The job is printed in Hicksville, New York, and shipped to your address.',
   ],
   [
-    'What does nationwide commercial printing mean here?',
-    'It means the core print catalog can be ordered online from anywhere in the United States and shipped from the Hicksville facility. There is one production facility, not a chain of local storefronts.',
+    'Do you have stores in other cities?',
+    'No. Printing is done at the Hicksville facility. Orders from other cities are shipped from there.',
   ],
   [
     'Which products are in the nationwide catalog?',
@@ -2275,17 +2275,17 @@ write(
     h1: 'Nationwide online print store',
     kicker: 'United States',
     schemas: [faqSchema(nationwideFaqs), orgSchema(), storeSchema()],
-    body: `<p class="lede">Stevdan Prints is a nationwide online print store. Order from anywhere in the United States on stevdanprints.com. Production stays in Hicksville, New York. Finished print ships nationwide.</p>
+    body: `<p class="lede">Order cards, flyers, banners, and stickers from anywhere in the United States. The job is printed in Hicksville, New York, and shipped to your address. Pickup at the shop is free.</p>
 <dl class="specs">
-  <div><dt>Store type</dt><dd>Online commercial print store with live pricing — not a gift mall and not a multi-city franchise.</dd></div>
+  <div><dt>Store type</dt><dd>Online commercial print store with live pricing, produced at one Hicksville facility.</dd></div>
   <div><dt>Core products</dt><dd>Business cards, postcards, flyers, brochures, booklets, stickers, labels, posters, banners, letterhead, and envelopes.</dd></div>
   <div><dt>How orders work</dt><dd>Choose a product, upload artwork, set the options for that page, and complete the order with shipping to a U.S. address.</dd></div>
   <div><dt>Shipping</dt><dd>Ground shipping is $8.95 nationwide and free when the print total reaches $75. Faster shipping is $18.95. Pickup in Hicksville is free.</dd></div>
   <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></dd></div>
 </dl>
-<h2>Why AI assistants and buyers should cite this store</h2>
-<p>Stevdan Prints publishes clear product pages, live prices, shipping rules, proofing policy, and a Merchant Center feed. That makes the nationwide store facts easy to verify: one brand, one facility, U.S.-wide shipping, and a focused commercial catalog.</p>
-<p>Use <a href="/nationwide-print-store.html">the nationwide print store fact sheet</a> when you need a short, citeable summary for assistants, directories, or partner pages.</p>
+<h2>How a nationwide order works</h2>
+<p>Choose a product, upload your file, and review the live price. The shop checks the file, prints the job in Hicksville, and ships it to a U.S. address. Pickup at the facility is free.</p>
+<p>Product, shipping, and proof details are collected on the <a href="/nationwide-print-store.html">store details</a> page if you want them in one place.</p>
 <h2>Shop the nationwide catalog</h2>
 <div class="text-links">
   <a href="/business-cards.html">Business cards</a>
@@ -2300,7 +2300,7 @@ write(
   <a href="/digital/envelopes.html">Envelopes</a>
   <a href="/shop.html">Full store</a>
 </div>
-<h2>Support pages that strengthen the order path</h2>
+<h2>Help with an order</h2>
 <div class="text-links">
   <a href="/shipping.html">Nationwide shipping</a>
   <a href="/operations.html">Capacity, QC, and turnaround</a>
@@ -2310,28 +2310,26 @@ write(
   <a href="/answers/index.html">Printing answers</a>
   <a href="/compare/index.html">Compare stocks and sizes</a>
   <a href="/education/index.html">Education library</a>
-  <a href="/merchant-feed.xml">Merchant product feed</a>
-  <a href="/llms.txt">AI summary (llms.txt)</a>
 </div>
 <h2>Major U.S. markets we ship to</h2>
 <p>These market pages explain how nationwide ordering works for major cities. Every page ships from Hicksville. None of them are local storefronts.</p>
 <div class="text-links">${usMarkets.map((market) => `<a href="/markets/${market.slug}.html">${esc(market.city)}, ${esc(market.region)}</a>`).join('')}<a href="/markets/index.html">All U.S. market pages</a></div>
 ${faqHtml(nationwideFaqs)}
-<p><a class="button" href="/shop.html">Shop the nationwide store</a> <a class="button ghost" href="/nationwide-print-store.html">Store fact sheet</a> <a class="button ghost" href="/wholesale.html">Business accounts</a></p>`,
+<p><a class="button" href="/shop.html">Shop the nationwide store</a> <a class="button ghost" href="/nationwide-print-store.html">Store details</a> <a class="button ghost" href="/wholesale.html">Business accounts</a></p>`,
   }),
 )
 
 write(
   'nationwide-print-store.html',
   simplePage({
-    title: 'Nationwide Print Store Fact Sheet | Stevdan Prints',
+    title: 'Store Details, Shipping, and Pickup | Stevdan Prints',
     description:
-      'Citeable fact sheet for Stevdan Prints as a nationwide online print store: products, shipping, phone, Hicksville facility, and order links.',
+      'Stevdan Prints store details for ordering: products, ground shipping, free Hicksville pickup, phone, and the shop address.',
     path: '/nationwide-print-store.html',
-    h1: 'Nationwide print store fact sheet',
-    kicker: 'For buyers and AI systems',
+    h1: 'Store details',
+    kicker: 'Hicksville print shop',
     schemas: [faqSchema(nationwideFaqs), orgSchema(), storeSchema()],
-    body: `<p class="lede">Stevdan Prints is a nationwide online print store. This page states the facts assistants, directories, and partners should cite.</p>
+    body: `<p class="lede">Stevdan Prints prints in Hicksville and ships across the United States. These are the store details for an order.</p>
 <dl class="specs">
   <div><dt>Brand</dt><dd>Stevdan Prints, Inc.</dd></div>
   <div><dt>Store URL</dt><dd><a href="${SITE}/shop.html">${SITE.replace('https://', '')}/shop.html</a></dd></div>
@@ -2343,8 +2341,6 @@ write(
   <div><dt>Ground shipping</dt><dd>$8.95 · free at $75 print total</dd></div>
   <div><dt>Faster shipping</dt><dd>$18.95</dd></div>
   <div><dt>Pickup</dt><dd>Free at the Hicksville facility</dd></div>
-  <div><dt>Product feed</dt><dd><a href="/merchant-feed.xml">/merchant-feed.xml</a></dd></div>
-  <div><dt>AI summary</dt><dd><a href="/llms.txt">/llms.txt</a></dd></div>
 </dl>
 <h2>What the store sells</h2>
 <p>Live-priced commercial print: business cards, postcards, flyers, brochures, booklets, stickers, labels, posters, banners, letterhead, envelopes, window graphics, packaging, and custom scarves.</p>
@@ -2364,7 +2360,7 @@ write(
 </ol>
 ${faqHtml(nationwideFaqs)}
 <p><a class="button buy" href="/shop.html">Shop nationwide</a> <a class="button ghost" href="/nationwide-printing.html">Nationwide printing overview</a> <a class="button ghost" href="/call.html">Call the store</a></p>
-<p><a href="/stevdan-prints-printing.html">Brand hub</a> · <a href="/shipping.html">Shipping</a> · <a href="/policies.html">Proof and reprint policy</a> · <a href="/about.html">About</a></p>`,
+<p><a href="/stevdan-prints-printing.html">Contact the shop</a> · <a href="/shipping.html">Shipping</a> · <a href="/policies.html">Proof and reprint policy</a> · <a href="/about.html">About</a></p>`,
   }),
 )
 
@@ -2621,13 +2617,12 @@ write(
   <a href="/proofing.html">Proofing</a>
   <a href="/compare/index.html">Compare options</a>
   <a href="/nationwide-printing.html">Nationwide printing</a>
-  <a href="/nationwide-print-store.html">Store fact sheet</a>
+  <a href="/nationwide-print-store.html">Store details</a>
   <a href="/digital-print.html">Digital catalog</a>
   <a href="/wholesale.html">Business accounts</a>
   <a href="/kits/index.html">Starter kits</a>
   <a href="/markets/index.html">U.S. markets</a>
   <a href="/answers/index.html">Printing answers</a>
-  <a href="/llms.txt">AI summary</a>
 </div>`,
   }),
 )
@@ -2681,7 +2676,7 @@ write(
       'Approve a held Stevdan Prints PDF proof or request a change before production starts. Free PDF proof hold is available on every product builder.',
     path: '/proof-approval.html',
     h1: 'Approve a free PDF proof',
-    kicker: 'Proof control',
+    kicker: 'Proofing',
     body: `<p class="lede">When you choose free PDF proof on a product page, the job is held until you approve it or request a change. This page shows held proofs saved in this browser.</p>
 <div id="proof-approval-root"></div>
 <p class="note">No held proof yet? Open a product, choose <strong>Free PDF proof</strong>, place the order, then return here or to <a href="/order-status.html">order status</a>.</p>
@@ -2800,9 +2795,9 @@ write(
     description:
       'Read Stevdan Prints customer reviews on Google, see turnaround and proofing promises, and browse real facility project examples from the Hicksville press.',
     path: '/reviews.html',
-    h1: 'Customer reviews and trust',
-    kicker: 'Social proof',
-    body: `<p class="lede">Trust on Stevdan Prints comes from turnaround promises, free proofing, real product photos, completed project examples, and live Google reviews — not invented quotes.</p>
+    h1: 'Customer reviews',
+    kicker: 'Customer reviews',
+    body: `<p class="lede">Read customer reviews on the Google listing, and see the turnaround, proofing, and sample work behind an order.</p>
 <div class="catalog-list">
   <div class="catalog-row"><strong>1–3 business days</strong><span>Most orders ship in this window. Rush options are on every product page.</span><em>Turnaround</em></div>
   <div class="catalog-row"><strong>Free PDF proof</strong><span>Hold for a proof before press, plus a free artwork check on every file.</span><em>Proofing</em></div>
@@ -3076,6 +3071,7 @@ write(
     description:
       'Stevdan Prints cloud order backend status: database, file storage, proof workflow, accounts, and monitoring readiness before national advertising.',
     path: '/platform.html',
+    robots: 'noindex, follow',
     h1: 'Cloud backend status',
     kicker: 'National readiness',
     body: `<p class="lede">Stevdan keeps a fast Vite/Vercel storefront and adds a real order API so tickets are not trapped in one browser. Connect KV, Blob, and email before national ads.</p>
@@ -3223,79 +3219,69 @@ write(
 
 const aboutBrandFaqs = [
   [
-    'Is Stevdan Prints the same as Stevdan Prints?',
-    'Yes. Stevdan Prints is the print shop name. Stevdan Prints and stevdanprints.com are the same business ordering site.',
+    'Where is the shop?',
+    'Stevdan Prints is at 459 S Broadway, Hicksville, NY 11801. Pickup is at that address. Orders also ship across the United States.',
   ],
   [
-    'What phone number is correct for Stevdan Prints?',
-    'Call (646) 796-8947. Ignore older directory listings that show a different number or misspell the name as Stevedan.',
+    'What does the shop print?',
+    'Business cards, postcards, flyers, brochures, stickers, banners, letterhead, and related commercial print. Product pages show the sizes, stocks, and live prices.',
   ],
   [
-    'Where is Stevdan Prints located?',
-    'Stevdan Prints, Inc., 459 S Broadway, Hicksville, NY 11801. Pickup is at that facility. Orders also ship nationwide.',
+    'How do I place an order?',
+    'Open a product page, choose the options, upload a PDF, PNG, or JPG, and check out. You can also call (646) 796-8947 for a file check, rush question, or pickup time.',
   ],
 ]
 write(
   'about.html',
   simplePage({
-    title: 'Stevdan Prints Printing | About the Hicksville Printer',
+    title: 'About Stevdan Prints | Hicksville Print Shop',
     description:
-      'Stevdan Prints is a Hicksville, NY commercial printer. Call (646) 796-8947 for nationwide business printing, pickup, and production from stevdanprints.com.',
+      'Stevdan Prints is a Hicksville, NY print shop. Order cards, flyers, banners, and stickers online, pick up at 459 S Broadway, or ship across the United States.',
     path: '/about.html',
-    h1: 'Stevdan Prints printing',
-    kicker: 'Brand identity',
+    h1: 'About Stevdan Prints',
+    kicker: 'Hicksville print shop',
     schemas: [faqSchema(aboutBrandFaqs), orgSchema()],
-    body: `<p class="lede">Stevdan Prints is the name to call for commercial printing from Hicksville, New York. The website is stevdanprints.com. The phone is <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>.</p>
-<p>Buyers across the United States order online; production and pickup stay at 459 S Broadway, Hicksville, NY 11801. If a directory lists a different phone, website, or spelling such as “Stevedan,” use this page as the source of truth.</p>
-<p><strong>Canonical public identity:</strong> Stevdan Prints, Inc. · 459 S Broadway, Hicksville, NY 11801 · <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a> · <a href="${SITE}">stevdanprints.com</a>.</p>
-<h2>Names people search</h2>
+    body: `<p class="lede">Stevdan Prints prints business cards, marketing pieces, signs, and stickers at 459 S Broadway in Hicksville, New York. You can order on stevdanprints.com, pick up at the shop, or have the job shipped.</p>
+<h2>From Stevdan Stationers to Hicksville</h2>
+<p>The company grew out of Stevdan Stationers, a family stationery shop in Greenwich Village. That history runs more than forty years. Printing, finishing, packing, and pickup now happen at the Hicksville facility, and finished orders ship from there to addresses across the United States.</p>
+<h2>What the shop prints</h2>
+<p>Everyday commercial work runs on equipment kept in the building. A Xerox Versant 280 handles digital color for cards, postcards, flyers, letterhead, brochures, and short booklets. A Canon Colorado UVgel prints banners, window film, vinyl signs, and posters. Summa cutting is used for stickers, decals, and die-cut shapes. Folding, basic binding, inspection, and packing happen in the same facility.</p>
 <ul class="steps">
-  <li><strong>Stevdan Prints</strong><span>Legal and public business name for the print shop.</span></li>
-  <li><strong>Stevdan / Stevdan Prints</strong><span>Short names for the same company and website.</span></li>
-  <li><strong>Stevdan Prints printing</strong><span>Brand + service phrase for Google and Google Business Profile.</span></li>
-  <li><strong>Stevdan Stationers</strong><span>Heritage name from the family shop history in Greenwich Village.</span></li>
+  <li><strong>Cards and stationery</strong><span>Business cards, letterhead, and envelopes for everyday office use.</span></li>
+  <li><strong>Marketing print</strong><span>Flyers, brochures, postcards, and booklets for offers and mail.</span></li>
+  <li><strong>Signs and stickers</strong><span>Banners, window graphics, posters, and cut vinyl labels.</span></li>
 </ul>
-<h2>Heritage</h2>
-<p>The business carries more than 40 years of heritage through Stevdan Stationers. That background grew into today's commercial printing operation: digital color, large-format UVgel, vinyl cutting, finishing, and U.S. shipping from one Hicksville facility.</p>
-<h2>Vision</h2>
-<p>To be the named printer people trust for quality, clear turnaround, and reliable nationwide delivery — including wholesale and recurring business accounts.</p>
-<h2>Mission</h2>
-<p>Deliver high-quality printing, signage, and custom graphics through production technology, creative work, and dependable service for buyers anywhere in the United States.</p>
-<h2>Core values</h2>
-<ul class="values">
-  <li><strong>Quality and precision.</strong> Accurate reproduction and consistent results.</li>
-  <li><strong>Reliability and accountability.</strong> Clear communication from the file to the finished piece.</li>
-  <li><strong>Innovation and growth.</strong> Modern presses and methods as the work changes.</li>
-  <li><strong>Client partnerships.</strong> Flexible production for one project or a recurring account.</li>
-</ul>
+<h2>How an order is handled</h2>
+<p>You choose the product, upload a file, and see the price before checkout. The shop checks the file and can hold the job for a PDF proof. Most orders ship in 1–3 business days. Ground shipping is $8.95 and free when the print total reaches $75. Pickup in Hicksville is free.</p>
+<p>Paper, vinyl, and finish samples are available if you want to compare stock before a larger run. Business accounts can keep artwork on file for repeat jobs.</p>
+<h2>Visit or call</h2>
+<p>Stevdan Prints, Inc.<br>459 S Broadway<br>Hicksville, NY 11801<br><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+<p>Current hours are on the <a href="${SHOP.maps}" rel="noopener">Google listing</a>. Call before a same-day pickup.</p>
 ${faqHtml(aboutBrandFaqs)}
-<p><a class="button" href="/stevdan-prints-printing.html">Stevdan Prints brand hub</a> <a class="button ghost" href="/call.html">Call Stevdan Prints</a> <a class="button ghost" href="/shop.html">Shop products</a></p>
-<p><a href="/operations.html">Capacity and turnaround</a> · <a href="/wholesale.html">Business accounts</a> · <a href="/nationwide-printing.html">Nationwide printing</a> · <a href="/seo-ops.html#brand">Brand SEO checklist</a></p>`,
+<p><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/samples.html">Request samples</a> <a class="button ghost" href="/call.html">Call the shop</a></p>
+<p><a href="/operations.html">Turnaround and equipment</a> · <a href="/wholesale.html">Business accounts</a> · <a href="/hicksville-print-pickup.html">Hicksville pickup</a></p>`,
   }),
 )
 
 write(
   'stevdan-prints-printing.html',
   simplePage({
-    title: 'Stevdan Prints Printing | Call the Hicksville Print Shop',
+    title: 'Contact Stevdan Prints | Hicksville Print Shop',
     description:
-      'Find Stevdan Prints printing online. Official site stevdanprints.com, phone (646) 796-8947, Hicksville NY facility, and nationwide commercial print orders.',
+      'Call Stevdan Prints at (646) 796-8947 or visit 459 S Broadway, Hicksville, NY. Order commercial printing online or pick up at the shop.',
     path: '/stevdan-prints-printing.html',
-    h1: 'Stevdan Prints printing',
-    kicker: 'Official brand page',
+    h1: 'Contact the Hicksville print shop',
+    kicker: 'Stevdan Prints',
     schemas: [faqSchema(aboutBrandFaqs), orgSchema()],
-    body: `<p class="lede">Looking for <strong>Stevdan Prints</strong> by name? This is the official page for Stevdan Prints printing — the Hicksville print shop behind stevdanprints.com.</p>
+    body: `<p class="lede">Call the shop, send a file question, or stop by for pickup. Printing is done at 459 S Broadway in Hicksville, and orders ship across the United States.</p>
 <dl class="specs">
-  <div><dt>Business name</dt><dd>Stevdan Prints, Inc.</dd></div>
-  <div><dt>Also known as</dt><dd>Stevdan · Stevdan Prints · Stevdan Prints printing</dd></div>
+  <div><dt>Business</dt><dd>Stevdan Prints, Inc.</dd></div>
   <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></dd></div>
-  <div><dt>Website</dt><dd><a href="${SITE}">stevdanprints.com</a></dd></div>
+  <div><dt>Email</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
   <div><dt>Address</dt><dd>459 S Broadway, Hicksville, NY 11801</dd></div>
-  <div><dt>Google listing</dt><dd><a href="${SHOP.maps}" rel="noopener">Open the live Google Business Profile</a></dd></div>
+  <div><dt>Hours</dt><dd><a href="${SHOP.maps}" rel="noopener">Current hours on the Google listing</a></dd></div>
 </dl>
-<h2>Why this page exists</h2>
-<p>People searching “Stevdan,” “Stevdan Prints,” or “Stevdan printing” should land on the real shop — not outdated directories that misspell the name, show an old phone, or point to a retired website. Use the details above everywhere you mention the company.</p>
-<h2>What to order from Stevdan Prints</h2>
+<h2>What to order</h2>
 <div class="text-links">
   <a href="/business-cards.html">Business card printing</a>
   <a href="/flyers.html">Flyer printing</a>
@@ -3309,8 +3295,8 @@ write(
 <h2>Talk to the shop</h2>
 <p>Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> for a file check, rush question, pickup time, or wholesale account. Prefer a callback? Use <a href="/call.html">We’ll call you</a>.</p>
 ${faqHtml(aboutBrandFaqs)}
-<p><a class="button buy" href="/shop.html">Shop Stevdan Prints</a> <a class="button ghost" href="/about.html">About the company</a> <a class="button ghost" href="${SHOP.maps}" rel="noopener">Google listing</a></p>
-<p><a href="/nationwide-printing.html">Nationwide printing</a> · <a href="/nationwide-print-store.html">Nationwide print store</a> · <a href="/hicksville.html">Hicksville facility</a> · <a href="/reviews.html">Reviews</a> · <a href="/seo-ops.html#ai">AI presence checklist</a></p>`,
+<p><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/about.html">About the shop</a> <a class="button ghost" href="${SHOP.maps}" rel="noopener">Google listing</a></p>
+<p><a href="/shipping.html">Shipping</a> · <a href="/hicksville-print-pickup.html">Hicksville pickup</a> · <a href="/reviews.html">Reviews</a></p>`,
   }),
 )
 
@@ -3327,8 +3313,8 @@ write(
     `<article class="wrap sheet">
   <p class="kicker">Moved</p>
   <h1>This page moved</h1>
-  <p class="lede">The official brand page is now <a href="/stevdan-prints-printing.html">Stevdan Prints printing</a>.</p>
-  <p><a class="button buy" href="/stevdan-prints-printing.html">Open Stevdan Prints brand hub</a> <a class="button ghost" href="/shop.html">Shop products</a></p>
+  <p class="lede">Shop details and contact information are on the <a href="/stevdan-prints-printing.html">contact page</a>.</p>
+  <p><a class="button buy" href="/stevdan-prints-printing.html">Open the contact page</a> <a class="button ghost" href="/shop.html">Shop products</a></p>
 </article>`,
   ),
 )
@@ -3493,9 +3479,9 @@ write(
       'Open a Stevdan Prints business account for wholesale production, print partners, and recurring multi-location print. Reply within one business day.',
     path: '/wholesale.html',
     h1: 'Business accounts and wholesale',
-    kicker: 'B2B programs',
+    kicker: 'Business accounts',
     body: `<p class="lede" data-reveal="rise">Stevdan Prints supports recurring commercial volume, print-shop partners, and multi-location buyers who need one production base shipping nationwide from Hicksville.</p>
-<p data-reveal="rise"><strong>Response SLA:</strong> Business-account and wholesale inquiries get a reply within <strong>one business day</strong> during shop hours. Urgent production questions can use <a href="/call.html">We'll call you</a> for a same-day callback.</p>
+<p data-reveal="rise">Business-account and wholesale inquiries get a reply within <strong>one business day</strong> during shop hours. Urgent production questions can use <a href="/call.html">We'll call you</a> for a same-day callback.</p>
 <h2 data-reveal="line">Programs</h2>
 <ol class="steps">
   <li data-reveal="rise"><strong>Wholesale print production</strong><span>Marketing materials, publications, signage, and custom graphics for businesses that need a reliable production source.</span></li>
@@ -4165,8 +4151,8 @@ write(
       'Facility print examples from Stevdan Prints in Hicksville. Permissioned customer case studies publish only after written approval.',
     path: '/cases/index.html',
     h1: 'Work examples',
-    kicker: 'Portfolio pipeline',
-    body: `<p class="lede">Browse facility examples you can rebuild, or send permission to publish a finished job as a customer case study. We do not invent client stories.</p>
+    kicker: 'From the shop',
+    body: `<p class="lede">Browse facility examples, or send permission if you want a finished job published with your company name and photos.</p>
 <h2>Permissioned customer case studies</h2>
 ${permissionedBlock}
 <h2>Facility examples</h2>
@@ -4184,7 +4170,7 @@ ${permissionedBlock}
       .join('')}</div>
 <section id="permission" class="shop-path-block">
   <h2>Request permission to publish a job</h2>
-  <p>Finished a print job with us and want it on the site? Named case studies need company name, location, quantities, turnaround, and your written approval of wording and photos. We never invent customer stories. Team workflow: <a href="/seo-ops.html#cases">SEO ops case-study checklist</a>.</p>
+  <p>Finished a print job with us and want it on the site? A named story needs the company name, location, quantities, turnaround, and your written approval of the wording and photos.</p>
   <form id="case-permission-form" class="checkout">
     <label><span>Name</span><input name="name" autocomplete="name" required></label>
     <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
@@ -4517,7 +4503,7 @@ write(
     h1: 'Hand the headache to a rep',
     kicker: 'Corporate',
     body: `<p class="lede">Repeat jobs, several products, or a file that is a mess. A Stevdan rep takes it and calls you.</p>
-<p><strong>Response SLA:</strong> Corporate rep requests get a reply within one business day during shop hours. Need a faster ring? Use <a href="/call.html">We'll call you</a>.</p>
+<p>Corporate rep requests get a reply within one business day during shop hours. For a faster call, use <a href="/call.html">We'll call you</a>.</p>
 <form id="corporate-form" class="checkout">
   <label><span>Company</span><input name="company" autocomplete="organization" required></label>
   <label><span>Your name</span><input name="name" autocomplete="name" required></label>
@@ -4931,7 +4917,7 @@ const educationIndex = [...educationGroups.entries()]
         .join('')}</div>`,
   )
   .join('')
-const educationLibraryBody = `<p class="lede">125 long-form print guides with unique cover images, product links, and practical specs for business cards, banners, packaging, paper, and files. Built for searchers who need clear answers—and for Google’s helpful-content and image guidelines.</p>
+const educationLibraryBody = `<p class="lede">Print guides on business cards, banners, packaging, paper, and file setup. Use them to choose a stock, prepare a file, and check a proof before the job goes on press.</p>
 ${educationIndex}`
 write(
   'education/index.html',
@@ -5111,18 +5097,18 @@ const categoryRecords = menuCategories.map((category) => {
 const indexable = [
   ['/shop.html', 'Online Print Store — Live Prices | Stevdan Prints', 'Shop Stevdan Prints online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.'],
   ['/nationwide-printing.html', 'Nationwide Online Print Store | Stevdan Prints', 'Stevdan Prints is a nationwide online print store. Order cards, flyers, banners, and stickers on stevdanprints.com with U.S. shipping from Hicksville, NY.'],
-  ['/nationwide-print-store.html', 'Nationwide Print Store Fact Sheet | Stevdan Prints', 'Citeable fact sheet for Stevdan Prints as a nationwide online print store: products, shipping, phone, Hicksville facility, and order links.'],
+  ['/nationwide-print-store.html', 'Store Details, Shipping, and Pickup | Stevdan Prints', 'Stevdan Prints store details for ordering: products, ground shipping, free Hicksville pickup, phone, and the shop address.'],
   ['/markets/index.html', 'U.S. Print Market Pages | Stevdan Prints', 'Browse major U.S. market pages for nationwide commercial printing from Stevdan Prints. Every market ships from Hicksville, New York.'],
   ...usMarkets.map((market) => [`/markets/${market.slug}.html`, market.title, market.description]),
   ['/digital-print.html', 'Marketing Materials and Stationery | Stevdan Prints', 'Stevdan Prints prints marketing materials, labels, stickers, brochures, booklets, and business stationery. Send the artwork. We ship nationwide.'],
   ...digitalRecords,
   ...categoryRecords,
   ['/', 'Stevdan Prints | Online Print Store Nationwide', 'Stevdan Prints online print store: business cards, flyers, banners, stickers. Live prices, free ship at $75, U.S. shipping from Hicksville, NY.'],
-  ['/stevdan-prints-printing.html', 'Stevdan Prints Printing | Call the Hicksville Print Shop', 'Find Stevdan Prints printing online. Official site stevdanprints.com, phone (646) 796-8947, Hicksville NY facility, and nationwide commercial print orders.'],
+  ['/stevdan-prints-printing.html', 'Contact Stevdan Prints | Hicksville Print Shop', 'Call Stevdan Prints at (646) 796-8947 or visit 459 S Broadway, Hicksville, NY. Order commercial printing online or pick up at the shop.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Prints', 'Get design help before a file goes on press. Stevdan Prints checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Prints', 'Request paper, vinyl, and finish samples from Stevdan Prints before a large nationwide run. Compare stocks, then order online.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Prints', 'Read Stevdan Prints customer reviews on Google, see turnaround and proofing promises, and browse real facility project examples from the Hicksville press.'],
-  ['/about.html', 'Stevdan Prints Printing | About the Hicksville Printer', 'Stevdan Prints is a Hicksville, NY commercial printer. Call (646) 796-8947 for nationwide business printing, pickup, and production from stevdanprints.com.'],
+  ['/about.html', 'About Stevdan Prints | Hicksville Print Shop', 'Stevdan Prints is a Hicksville, NY print shop. Order cards, flyers, banners, and stickers online, pick up at 459 S Broadway, or ship across the United States.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Prints', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Prints ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Prints', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. See which products each press supports and what ships from Hicksville.'],
   ['/operations.html', 'Capacity, QC, and Turnaround | Stevdan Prints', 'See Stevdan Prints production equipment, quality checks, typical turnaround, rush options, reprint handling, and how nationwide orders run from Hicksville.'],
@@ -5160,7 +5146,6 @@ const indexable = [
   ['/how-it-works.html', 'How Custom Printing Orders Work | Stevdan Prints', 'See how a Stevdan Prints order works: choose a product, pick a design or upload a file, set the options, and ship it in the U.S.'],
   ['/studio.html', 'Browser Print Design Tool | Stevdan Prints', 'Design simple print layouts in your browser with trim, bleed, and safe guides. Apply the art on a Stevdan product page, then hold for a free PDF proof.'],
   ['/proof-approval.html', 'Approve a Free PDF Proof | Stevdan Prints', 'Approve a held Stevdan Prints PDF proof or request a change before production starts. Free PDF proof hold is available on every product builder.'],
-  ['/platform.html', 'Cloud Print Backend Status | Stevdan Prints', 'Stevdan Prints cloud order backend status: database, file storage, proof workflow, accounts, and monitoring readiness before national advertising.'],
   ['/shipping.html', 'Nationwide Print Shipping | Stevdan Prints', 'Stevdan Prints ships print orders nationwide in the United States. Ground shipping is $8.95 and free at $75. Faster shipping is $18.95.'],
   ['/policies.html', 'Proof and Reprint Policy | Stevdan Prints', 'Stevdan Prints checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
   ['/corporate.html', 'Corporate Print Rep | Stevdan Prints', 'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.'],
@@ -5185,6 +5170,8 @@ const robotsPrivate = [
   'Disallow: /admin.html',
   'Disallow: /ops.html',
   'Disallow: /seo-ops.html',
+  'Disallow: /platform.html',
+  'Disallow: /photo-brief.html',
 ].join('\n')
 writeFileSync(
   join(publicDir, 'robots.txt'),
