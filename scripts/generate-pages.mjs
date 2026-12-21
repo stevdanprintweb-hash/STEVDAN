@@ -2268,24 +2268,22 @@ const nationwideFaqs = [
 write(
   'nationwide-printing.html',
   simplePage({
-    title: 'Nationwide Online Print Store | Stevdan Prints',
+    title: 'Nationwide Print Shipping | Stevdan Prints',
     description:
-      'Stevdan Prints is a nationwide online print store. Order cards, flyers, banners, and stickers on stevdanprints.com with U.S. shipping from Hicksville, NY.',
+      'Order cards, flyers, banners, and stickers online from Stevdan Prints. Jobs print in Hicksville, NY, and ship across the United States. Pickup is free.',
     path: '/nationwide-printing.html',
-    h1: 'Nationwide online print store',
+    h1: 'Print online and ship nationwide',
     kicker: 'United States',
     schemas: [faqSchema(nationwideFaqs), orgSchema(), storeSchema()],
     body: `<p class="lede">Order cards, flyers, banners, and stickers from anywhere in the United States. The job is printed in Hicksville, New York, and shipped to your address. Pickup at the shop is free.</p>
 <dl class="specs">
-  <div><dt>Store type</dt><dd>Online commercial print store with live pricing, produced at one Hicksville facility.</dd></div>
-  <div><dt>Core products</dt><dd>Business cards, postcards, flyers, brochures, booklets, stickers, labels, posters, banners, letterhead, and envelopes.</dd></div>
+  <div><dt>What we print</dt><dd>Business cards, postcards, flyers, brochures, booklets, stickers, labels, posters, banners, letterhead, and envelopes.</dd></div>
   <div><dt>How orders work</dt><dd>Choose a product, upload artwork, set the options for that page, and complete the order with shipping to a U.S. address.</dd></div>
   <div><dt>Shipping</dt><dd>Ground shipping is $8.95 nationwide and free when the print total reaches $75. Faster shipping is $18.95. Pickup in Hicksville is free.</dd></div>
-  <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></dd></div>
 </dl>
 <h2>How a nationwide order works</h2>
 <p>Choose a product, upload your file, and review the live price. The shop checks the file, prints the job in Hicksville, and ships it to a U.S. address. Pickup at the facility is free.</p>
-<p>Product, shipping, and proof details are collected on the <a href="/nationwide-print-store.html">store details</a> page if you want them in one place.</p>
+<p>Shipping rates and pickup details are collected on the <a href="/nationwide-print-store.html">shipping and pickup</a> page if you want them in one place.</p>
 <h2>Shop the nationwide catalog</h2>
 <div class="text-links">
   <a href="/business-cards.html">Business cards</a>
@@ -2315,34 +2313,28 @@ write(
 <p>These market pages explain how nationwide ordering works for major cities. Every page ships from Hicksville. None of them are local storefronts.</p>
 <div class="text-links">${usMarkets.map((market) => `<a href="/markets/${market.slug}.html">${esc(market.city)}, ${esc(market.region)}</a>`).join('')}<a href="/markets/index.html">All U.S. market pages</a></div>
 ${faqHtml(nationwideFaqs)}
-<p><a class="button" href="/shop.html">Shop the nationwide store</a> <a class="button ghost" href="/nationwide-print-store.html">Store details</a> <a class="button ghost" href="/wholesale.html">Business accounts</a></p>`,
+<p><a class="button" href="/shop.html">Shop the nationwide store</a> <a class="button ghost" href="/nationwide-print-store.html">Shipping and pickup</a> <a class="button ghost" href="/wholesale.html">Business accounts</a></p>`,
   }),
 )
 
 write(
   'nationwide-print-store.html',
   simplePage({
-    title: 'Store Details, Shipping, and Pickup | Stevdan Prints',
+    title: 'Shipping and Pickup | Stevdan Prints',
     description:
-      'Stevdan Prints store details for ordering: products, ground shipping, free Hicksville pickup, phone, and the shop address.',
+      'Stevdan Prints shipping and pickup details: ground rates, free ship at $75, free Hicksville pickup, and how to place an online print order.',
     path: '/nationwide-print-store.html',
-    h1: 'Store details',
+    h1: 'Shipping and pickup',
     kicker: 'Hicksville print shop',
     schemas: [faqSchema(nationwideFaqs), orgSchema(), storeSchema()],
-    body: `<p class="lede">Stevdan Prints prints in Hicksville and ships across the United States. These are the store details for an order.</p>
+    body: `<p class="lede">Orders print in Hicksville and ship across the United States. Use this page for shipping rates, pickup, and how an online order moves.</p>
 <dl class="specs">
-  <div><dt>Brand</dt><dd>Stevdan Prints, Inc.</dd></div>
-  <div><dt>Store URL</dt><dd><a href="${SITE}/shop.html">${SITE.replace('https://', '')}/shop.html</a></dd></div>
-  <div><dt>Website</dt><dd><a href="${SITE}">stevdanprints.com</a></dd></div>
-  <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></dd></div>
-  <div><dt>Facility</dt><dd>459 S Broadway, Hicksville, NY 11801</dd></div>
-  <div><dt>Service area</dt><dd>United States nationwide shipping</dd></div>
-  <div><dt>Store model</dt><dd>One online commercial catalog + one New York production facility</dd></div>
   <div><dt>Ground shipping</dt><dd>$8.95 · free at $75 print total</dd></div>
   <div><dt>Faster shipping</dt><dd>$18.95</dd></div>
-  <div><dt>Pickup</dt><dd>Free at the Hicksville facility</dd></div>
+  <div><dt>Pickup</dt><dd>Free at 459 S Broadway, Hicksville, NY 11801</dd></div>
+  <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></dd></div>
 </dl>
-<h2>What the store sells</h2>
+<h2>What you can order</h2>
 <p>Live-priced commercial print: business cards, postcards, flyers, brochures, booklets, stickers, labels, posters, banners, letterhead, envelopes, window graphics, packaging, and custom scarves.</p>
 <div class="text-links">
   <a href="/business-cards.html">Business cards</a>
@@ -2617,7 +2609,7 @@ write(
   <a href="/proofing.html">Proofing</a>
   <a href="/compare/index.html">Compare options</a>
   <a href="/nationwide-printing.html">Nationwide printing</a>
-  <a href="/nationwide-print-store.html">Store details</a>
+  <a href="/nationwide-print-store.html">Shipping and pickup</a>
   <a href="/digital-print.html">Digital catalog</a>
   <a href="/wholesale.html">Business accounts</a>
   <a href="/kits/index.html">Starter kits</a>
@@ -3241,7 +3233,7 @@ write(
     h1: 'About Stevdan Prints',
     kicker: 'Hicksville print shop',
     schemas: [faqSchema(aboutBrandFaqs), orgSchema()],
-    body: `<p class="lede">Stevdan Prints prints business cards, marketing pieces, signs, and stickers at 459 S Broadway in Hicksville, New York. You can order on stevdanprints.com, pick up at the shop, or have the job shipped.</p>
+    body: `<p class="lede">Stevdan Prints is a commercial print shop in Hicksville, New York. We produce business cards, flyers, banners, stickers, signage, brochures, and other printed materials for local businesses and customers across the United States. Customers can order online, upload artwork, request a proof, ship nationwide, or pick up locally.</p>
 <h2>From Stevdan Stationers to Hicksville</h2>
 <p>The company grew out of Stevdan Stationers, a family stationery shop in Greenwich Village. That history runs more than forty years. Printing, finishing, packing, and pickup now happen at the Hicksville facility, and finished orders ship from there to addresses across the United States.</p>
 <h2>What the shop prints</h2>
@@ -3252,12 +3244,13 @@ write(
   <li><strong>Signs and stickers</strong><span>Banners, window graphics, posters, and cut vinyl labels.</span></li>
 </ul>
 <h2>How an order is handled</h2>
-<p>You choose the product, upload a file, and see the price before checkout. The shop checks the file and can hold the job for a PDF proof. Most orders ship in 1–3 business days. Ground shipping is $8.95 and free when the print total reaches $75. Pickup in Hicksville is free.</p>
+<p>You choose the product, upload a file, and see the price before checkout. The shop checks the file and can hold the job for a PDF proof. If the artwork has a bleed or resolution problem, the shop flags it before press instead of sending it straight into production. Most orders ship in 1–3 business days. Ground shipping is $8.95 and free when the print total reaches $75. Pickup in Hicksville is free.</p>
 <p>Paper, vinyl, and finish samples are available if you want to compare stock before a larger run. Business accounts can keep artwork on file for repeat jobs.</p>
 <h2>Visit or call</h2>
 <p>Stevdan Prints, Inc.<br>459 S Broadway<br>Hicksville, NY 11801<br><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 <p>Current hours are on the <a href="${SHOP.maps}" rel="noopener">Google listing</a>. Call before a same-day pickup.</p>
 ${faqHtml(aboutBrandFaqs)}
+<p class="note">This website and online ordering system were developed with AI-assisted tools. All artwork review, customer support, production, and fulfillment are handled by the Stevdan Prints team.</p>
 <p><a class="button buy" href="/shop.html">Shop products</a> <a class="button ghost" href="/samples.html">Request samples</a> <a class="button ghost" href="/call.html">Call the shop</a></p>
 <p><a href="/operations.html">Turnaround and equipment</a> · <a href="/wholesale.html">Business accounts</a> · <a href="/hicksville-print-pickup.html">Hicksville pickup</a></p>`,
   }),
@@ -3266,16 +3259,15 @@ ${faqHtml(aboutBrandFaqs)}
 write(
   'stevdan-prints-printing.html',
   simplePage({
-    title: 'Contact Stevdan Prints | Hicksville Print Shop',
+    title: 'Hicksville Print Shop | Stevdan Prints',
     description:
-      'Call Stevdan Prints at (646) 796-8947 or visit 459 S Broadway, Hicksville, NY. Order commercial printing online or pick up at the shop.',
+      'Visit or contact the Stevdan Prints Hicksville facility for pickup, file checks, rush questions, and commercial print orders shipped across the United States.',
     path: '/stevdan-prints-printing.html',
-    h1: 'Contact the Hicksville print shop',
-    kicker: 'Stevdan Prints',
+    h1: 'Hicksville print shop and nationwide ordering',
+    kicker: 'Hicksville facility',
     schemas: [faqSchema(aboutBrandFaqs), orgSchema()],
-    body: `<p class="lede">Call the shop, send a file question, or stop by for pickup. Printing is done at 459 S Broadway in Hicksville, and orders ship across the United States.</p>
+    body: `<p class="lede">Visit or contact our Hicksville facility for pickup, file checks, rush questions, and commercial print orders shipped across the United States.</p>
 <dl class="specs">
-  <div><dt>Business</dt><dd>Stevdan Prints, Inc.</dd></div>
   <div><dt>Phone</dt><dd><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></dd></div>
   <div><dt>Email</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
   <div><dt>Address</dt><dd>459 S Broadway, Hicksville, NY 11801</dd></div>
@@ -3304,8 +3296,8 @@ write(
   'stevdan-graphics-printing.html',
   shell(
     {
-      title: 'Brand page moved | Stevdan Prints',
-      description: 'This brand page moved to the official Stevdan Prints printing hub on stevdanprints.com.',
+      title: 'Page moved | Stevdan Prints',
+      description: 'This page moved. Contact the Hicksville print shop or open the product shop on stevdanprints.com.',
       path: '/stevdan-graphics-printing.html',
       robots: 'noindex, follow',
       schemas: [],
@@ -3313,8 +3305,8 @@ write(
     `<article class="wrap sheet">
   <p class="kicker">Moved</p>
   <h1>This page moved</h1>
-  <p class="lede">Shop details and contact information are on the <a href="/stevdan-prints-printing.html">contact page</a>.</p>
-  <p><a class="button buy" href="/stevdan-prints-printing.html">Open the contact page</a> <a class="button ghost" href="/shop.html">Shop products</a></p>
+  <p class="lede">Contact details for the Hicksville shop are on the <a href="/stevdan-prints-printing.html">Hicksville print shop</a> page.</p>
+  <p><a class="button buy" href="/stevdan-prints-printing.html">Open the Hicksville page</a> <a class="button ghost" href="/shop.html">Shop products</a></p>
 </article>`,
   ),
 )
@@ -5096,15 +5088,15 @@ const categoryRecords = menuCategories.map((category) => {
 
 const indexable = [
   ['/shop.html', 'Online Print Store — Live Prices | Stevdan Prints', 'Shop Stevdan Prints online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.'],
-  ['/nationwide-printing.html', 'Nationwide Online Print Store | Stevdan Prints', 'Stevdan Prints is a nationwide online print store. Order cards, flyers, banners, and stickers on stevdanprints.com with U.S. shipping from Hicksville, NY.'],
-  ['/nationwide-print-store.html', 'Store Details, Shipping, and Pickup | Stevdan Prints', 'Stevdan Prints store details for ordering: products, ground shipping, free Hicksville pickup, phone, and the shop address.'],
+  ['/nationwide-printing.html', 'Nationwide Print Shipping | Stevdan Prints', 'Order cards, flyers, banners, and stickers online from Stevdan Prints. Jobs print in Hicksville, NY, and ship across the United States. Pickup is free.'],
+  ['/nationwide-print-store.html', 'Shipping and Pickup | Stevdan Prints', 'Stevdan Prints shipping and pickup details: ground rates, free ship at $75, free Hicksville pickup, and how to place an online print order.'],
   ['/markets/index.html', 'U.S. Print Market Pages | Stevdan Prints', 'Browse major U.S. market pages for nationwide commercial printing from Stevdan Prints. Every market ships from Hicksville, New York.'],
   ...usMarkets.map((market) => [`/markets/${market.slug}.html`, market.title, market.description]),
   ['/digital-print.html', 'Marketing Materials and Stationery | Stevdan Prints', 'Stevdan Prints prints marketing materials, labels, stickers, brochures, booklets, and business stationery. Send the artwork. We ship nationwide.'],
   ...digitalRecords,
   ...categoryRecords,
   ['/', 'Stevdan Prints | Online Print Store Nationwide', 'Stevdan Prints online print store: business cards, flyers, banners, stickers. Live prices, free ship at $75, U.S. shipping from Hicksville, NY.'],
-  ['/stevdan-prints-printing.html', 'Contact Stevdan Prints | Hicksville Print Shop', 'Call Stevdan Prints at (646) 796-8947 or visit 459 S Broadway, Hicksville, NY. Order commercial printing online or pick up at the shop.'],
+  ['/stevdan-prints-printing.html', 'Hicksville Print Shop | Stevdan Prints', 'Visit or contact the Stevdan Prints Hicksville facility for pickup, file checks, rush questions, and commercial print orders shipped across the United States.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Prints', 'Get design help before a file goes on press. Stevdan Prints checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Prints', 'Request paper, vinyl, and finish samples from Stevdan Prints before a large nationwide run. Compare stocks, then order online.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Prints', 'Read Stevdan Prints customer reviews on Google, see turnaround and proofing promises, and browse real facility project examples from the Hicksville press.'],
