@@ -517,7 +517,7 @@ function head({
   <meta name="twitter:image" content="${esc(imageUrl)}">
   <meta name="twitter:image:alt" content="${esc(imageAlt)}">
   <meta property="og:locale" content="en_US">
-  <meta name="theme-color" content="#121614">
+  <meta name="theme-color" content="#111318">
   <script>
     (function () {
       try {
