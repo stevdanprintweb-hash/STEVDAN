@@ -896,6 +896,14 @@ if (builder) {
   })
   paintStudio()
 
+  document.querySelector('[data-open-studio]')?.addEventListener('click', () => {
+    const studio = document.querySelector('#studio')
+    if (!studio) return
+    studio.open = true
+    studio.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    document.querySelector('#studio-headline')?.focus()
+  })
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
     const design = builder.querySelector('.design[aria-pressed="true"]')
@@ -1018,36 +1026,27 @@ function paymentCopy(method, payment = 'cod') {
     return {
       label: 'Paid by card',
       due: 'Paid',
-      ticket: 'Card payment completed through Stripe Checkout. Keep this ticket for the facility.',
+      ticket: 'Card payment is recorded on this ticket. Keep it for the facility.',
     }
   }
-  if (payment === 'card') {
+  if (payment === 'card' || payment === 'card-test') {
     return {
-      label: 'Pay by card (Stripe Checkout)',
-      due: 'Pay by card',
-      ticket:
-        'Card checkout uses Stripe when STRIPE_SECRET_KEY is set on the host. Apple Pay and Google Pay appear in Stripe Checkout when Stripe enables them for the account.',
-    }
-  }
-  if (payment === 'card-test') {
-    return {
-      label: 'Card (browser test). No charge on this ticket.',
-      due: 'Card test · no charge',
-      ticket:
-        'This ticket is marked for card billing in test mode. No card was charged. Add STRIPE_SECRET_KEY on the host for live card checkout.',
+      label: 'Payment needs the shop',
+      due: 'Call the shop',
+      ticket: 'Card payment is not open on this order. Call (646) 796-8947 and the shop will help with payment.',
     }
   }
   if (method === 'pickup') {
     return {
-      label: 'Cash at pickup — convenient if you prefer not to pay online.',
+      label: 'Cash at pickup. Pay when you collect the order in Hicksville.',
       due: 'Due at pickup',
-      ticket: 'Pay this amount in cash when you pick up the order. Card checkout is available when Stripe is connected.',
+      ticket: 'Pay this amount in cash when you pick up the order. Call (646) 796-8947 if you need help.',
     }
   }
   return {
-    label: 'Cash on delivery — pay when the order arrives if you prefer.',
+    label: 'Cash on delivery. Pay when the order arrives.',
     due: 'Due on delivery',
-    ticket: 'Pay this amount in cash when the order is delivered. Card checkout is available when Stripe is connected.',
+    ticket: 'Pay this amount in cash when the order is delivered. Call (646) 796-8947 if you need help.',
   }
 }
 
@@ -1068,7 +1067,7 @@ if (cartRoot) {
     cartRoot.innerHTML = `${items.map((item) => lineMarkup(item, { removable: true })).join('')}
       <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
       <p class="price">Print ${money(total)} + shipping ${money(shipping)} = ${money(total + shipping)}</p>
-      <p>Pay by card at checkout when Stripe is connected. Cash on delivery or pickup stays available as a convenience.</p>
+      <p>Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help with the order.</p>
       <div class="actions">
         <a class="button" href="/checkout.html">Checkout</a>
         <a class="button ghost" href="/shop.html">Keep shopping</a>
@@ -1109,12 +1108,7 @@ if (checkout) {
     return 'ground'
   }
 
-  const payMethod = () => {
-    const value = checkout.pay?.value
-    if (value === 'card') return 'card'
-    if (value === 'card-test') return 'card-test'
-    return 'cod'
-  }
+  const payMethod = () => 'cod'
 
   const paintTotal = () => {
     if (!readCart().length) return
@@ -1133,28 +1127,11 @@ if (checkout) {
     if (codLabel && payment === 'cod') codLabel.textContent = copy.label
     const payNote = document.querySelector('#pay-note')
     if (payNote) {
-      payNote.textContent =
-        payment === 'card'
-          ? 'Card opens Stripe Checkout when STRIPE_SECRET_KEY is set. Apple Pay and Google Pay appear there when enabled on the Stripe account. Without a key, the order saves as card-ready with no charge.'
-          : payment === 'card-test'
-            ? 'Card test mode saves the order without charging.'
-            : 'Cash remains available. Card checkout is preferred when Stripe is connected.'
+      payNote.textContent = 'Pay cash when the order arrives or when you pick it up in Hicksville. Call (646) 796-8947 if you need help with payment.'
     }
-    checkout.querySelector('button').textContent =
-      payment === 'card'
-        ? 'Continue to card payment'
-        : payment === 'card-test'
-          ? 'Place card-test order'
-          : pickup
-            ? 'Place cash at pickup order'
-            : 'Place cash on delivery order'
+    checkout.querySelector('button').textContent = pickup ? 'Place cash at pickup order' : 'Place cash on delivery order'
     totalNode.textContent = `Print ${money(goods)} + shipping ${money(shipping)} = ${money(due)}`
-    dueNode.textContent =
-      payment === 'card'
-        ? `${copy.due}: ${money(due)}. You finish payment on Stripe.`
-        : payment === 'card-test'
-          ? `${copy.due}. Print + shipping total ${money(due)}.`
-          : `${copy.due}: ${money(due)}. No card is charged.`
+    dueNode.textContent = `${copy.due}: ${money(due)}. Pay cash when the order arrives or at pickup.`
   }
   checkout.addEventListener('change', paintTotal)
   paintTotal()
@@ -1173,14 +1150,6 @@ if (checkout) {
     if (emailInput && !emailInput.value) emailInput.value = session.email
   }
 
-  // Prefer cash when Stripe is not the active path for test/live COD flow.
-  const codRadio = checkout.querySelector('input[name="pay"][value="cod"]')
-  const cardRadio = checkout.querySelector('input[name="pay"][value="card"]')
-  if (codRadio && cardRadio?.checked) {
-    cardRadio.checked = false
-    codRadio.checked = true
-  }
-
   checkout.addEventListener('submit', async (event) => {
     event.preventDefault()
     const current = readCart()
@@ -1190,8 +1159,8 @@ if (checkout) {
     }
     const data = new FormData(checkout)
     const pay = String(data.get('pay') || 'cod')
-    if (!['cod', 'card', 'card-test'].includes(pay)) {
-      errorNode.textContent = 'Choose cash on delivery, card, or card test mode.'
+    if (pay !== 'cod') {
+      errorNode.textContent = 'Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help with payment.'
       return
     }
     const customer = {
@@ -1227,21 +1196,14 @@ if (checkout) {
     }
     const goods = subtotal(current)
     const shipping = shipCost(goods, method)
-    const payment = pay === 'card' ? 'card' : pay === 'card-test' ? 'card-test' : 'cod'
+    const payment = 'cod'
     const order = {
       id: `SD-${Math.floor(100000 + Math.random() * 900000)}`,
       items: current,
       customer,
       method,
       payment,
-      paymentLabel:
-        payment === 'card'
-          ? 'Card · Stripe Checkout'
-          : payment === 'card-test'
-            ? 'Card (browser test) · no charge'
-            : method === 'pickup'
-              ? 'Cash at pickup'
-              : 'Cash on delivery',
+      paymentLabel: method === 'pickup' ? 'Cash at pickup' : 'Cash on delivery',
       shipping,
       total: Math.round((goods + shipping) * 100) / 100,
       placedAt: new Date().toISOString(),
@@ -1280,12 +1242,12 @@ if (checkout) {
             : 'page-check',
         printing: 'waiting',
         shipped: 'waiting',
-        payment: payment === 'card' ? 'pending' : payment === 'card-test' ? 'test' : 'cod',
+        payment: 'cod',
       },
     }
     const button = checkout.querySelector('button')
     button.disabled = true
-    errorNode.textContent = payment === 'card' ? 'Starting card payment…' : 'Saving the order…'
+    errorNode.textContent = 'Saving the order…'
     order.email = { ok: false, error: 'Confirmation email pending cloud save.' }
     const saved = JSON.stringify(order)
     sessionStorage.setItem(ORDER_KEY, saved)
@@ -1313,51 +1275,6 @@ if (checkout) {
     localStorage.setItem(ORDER_KEY, synced)
     localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
 
-    if (payment === 'card') {
-      try {
-        const response = await fetch('/api/checkout', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            orderId: order.id,
-            email: customer.email,
-            total: order.total,
-            items: [
-              ...current.map((item) => ({ name: item.name || item.design || 'Print item', price: item.price })),
-              ...(shipping > 0 ? [{ name: 'Shipping', price: shipping }] : []),
-            ],
-          }),
-        })
-        const result = await response.json()
-        if (result?.url) {
-          localStorage.removeItem(CART_KEY)
-          paintCount([])
-          window.location.href = result.url
-          return
-        }
-        order.payment = 'card-test'
-        order.paymentLabel = 'Card-ready · Stripe not connected · no charge'
-        order.status = { ...order.status, payment: 'mock' }
-        order.email = { ok: false, error: result?.reason || 'Stripe is not connected. Order saved without a charge.' }
-        const fallback = JSON.stringify(order)
-        sessionStorage.setItem(ORDER_KEY, fallback)
-        localStorage.setItem(ORDER_KEY, fallback)
-        history[0] = order
-        localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
-        errorNode.textContent = result?.reason || 'Stripe is not connected. Saving as card-ready without a charge.'
-      } catch {
-        order.payment = 'card-test'
-        order.paymentLabel = 'Card-ready · checkout API unreachable · no charge'
-        order.status = { ...order.status, payment: 'mock' }
-        const fallback = JSON.stringify(order)
-        sessionStorage.setItem(ORDER_KEY, fallback)
-        localStorage.setItem(ORDER_KEY, fallback)
-        history[0] = order
-        localStorage.setItem('stevdan-orders', JSON.stringify(history.slice(0, 20)))
-        errorNode.textContent = 'Card checkout could not start. Order saved as card-ready without a charge.'
-      }
-    }
-
     localStorage.removeItem(CART_KEY)
     paintCount([])
     window.location.href = '/order.html'
@@ -1375,7 +1292,7 @@ if (orderRoot && document.querySelector('body') && window.location.pathname.ends
   const paidParams = new URLSearchParams(window.location.search)
   if (order?.id && paidParams.get('paid') === '1') {
     order.payment = 'card-paid'
-    order.paymentLabel = 'Paid by card · Stripe'
+    order.paymentLabel = 'Paid by card'
     order.status = { ...(order.status || {}), payment: 'paid' }
     const saved = JSON.stringify(order)
     sessionStorage.setItem(ORDER_KEY, saved)

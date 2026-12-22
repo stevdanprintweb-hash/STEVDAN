@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 850.0 1100">
+  <title>Letterhead</title>
+  <rect width="850.0" height="1100" fill="#f7f4ed"/>
+  <rect x="0.5" y="0.5" width="849.0" height="1099" fill="none" stroke="#d94b32" stroke-width="1" stroke-dasharray="6 4"/>
+  <rect x="0" y="0" width="850.0" height="1100" fill="none" stroke="#15171a" stroke-width="1.5"/>
+  <rect x="50.0" y="50.0" width="750.0" height="1000.0" fill="none" stroke="#162b45" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="425.0" y="542.0" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#15171a">Letterhead</text>
+  <text x="425.0" y="562.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#68707a">Finished 8.5 x 11 in. Keep type inside the margin.</text>
+  <text x="8" y="14" font-family="Arial, sans-serif" font-size="9" fill="#d94b32">Bleed</text>
+  <text x="6" y="14" font-family="Arial, sans-serif" font-size="9" fill="#15171a">Trim</text>
+  <text x="56.0" y="64.0" font-family="Arial, sans-serif" font-size="9" fill="#162b45">Safe</text>
+</svg>

@@ -119,6 +119,13 @@
     <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
     <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
   </div>
+  <ol class="order-path" aria-label="How this order works">
+    <li><strong>Choose</strong><span>Pick the product and the options.</span></li>
+    <li><strong>Configure</strong><span>Set size, stock, quantity, and speed.</span></li>
+    <li><strong>Upload</strong><span>Send a file or design it online.</span></li>
+    <li><strong>Proof</strong><span>Artwork check, or hold for a free PDF proof.</span></li>
+    <li><strong>Print</strong><span>Ship in the U.S. or pick up in Hicksville.</span></li>
+  </ol>
   <div class="builder" id="builder" data-slug="die-cut-postcards" data-name="Die-cut postcards" data-prices='{"4x6-die":{"16pt-matte":{"100":55,"250":85,"500":128},"16pt-gloss":{"100":60.5,"250":93.5,"500":140.8}},"5x7-die":{"16pt-matte":{"100":77,"250":119,"500":179.2},"16pt-gloss":{"100":84.7,"250":130.9,"500":197.12}}}' data-unit="in" data-base-w="4" data-base-h="6" data-max-w="24" data-max-h="36">
     <div>
       <p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p><div class="photo-set" data-photo-set>
@@ -127,11 +134,17 @@
   </div>
       <div class="upload-panel">
         <p class="upload-kicker">Three ways to start</p>
+        <div class="product-start">
+          <a class="button buy" href="#file">Upload my design</a>
+          <button class="button ghost" type="button" data-open-studio>Design online</button>
+          <a class="button ghost" href="/account.html">Reorder</a>
+        </div>
         <ol class="upload-ways">
           <li><strong>Upload artwork</strong><span>PDF, PNG, or JPG. Automatic file review runs instantly.</span></li>
-          <li><strong>Design in browser</strong><span>Build a simple layout with trim and bleed guides, then apply it.</span></li>
-          <li><strong>Get design help</strong><span><a href="/design.html">Ask the desk</a> when the file is not press-ready.</span></li>
+          <li><strong>Design online</strong><span>Build a simple layout with trim and bleed guides, then apply it.</span></li>
+          <li><strong>Reorder</strong><span>Save this job, then order the same options again. Upload the file again.</span></li>
         </ol>
+        <p class="choose-guide">Need help with artwork? <a href="/design.html">Ask the desk</a> or call <a href="tel:+16467968947">(646) 796-8947</a>. A person checks the file before it goes to press.</p>
         <label class="upload">
           <span>Upload a PDF, PNG, or JPG</span>
           <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
@@ -162,7 +175,7 @@
     </div>
     <form class="options order-panel" id="options">
       <h2>Build this order</h2>
-      <p class="order-panel-note">Custom size → live price → upload or browser design → automatic file review → free PDF proof if needed → cart.</p>
+      <p class="order-panel-note">Choose the product, set the options, upload the file, approve the proof path, then add it to the cart. Quantities run from 100 to 500.</p>
       <label><span>Size</span><select name="size"><option value="4x6-die" data-note="The cut stays inside a 4 × 6 in box, with 0.125 in bleed past the cut." selected>Fits in 4 × 6 in</option><option value="5x7-die" data-note="The cut stays inside a 5 × 7 in box.">Fits in 5 × 7 in</option><option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
       <p id="size-note" class="note">The cut stays inside a 4 × 6 in box, with 0.125 in bleed past the cut.</p>
       <div class="custom-size" id="custom-size" hidden>
@@ -206,16 +219,36 @@
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">55.00</span></p>
-      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay by card at checkout when Stripe is connected. Cash on delivery or pickup stays available if you prefer not to pay online.</p>
+      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help before you order.</p>
       <p id="form-error" class="error" role="alert"></p>
       <div class="actions">
         <button class="button" id="add-to-order" type="submit">Add to cart</button>
         <button class="button ghost" id="save-design" type="button">Save for reorder</button>
       </div>
       <p id="save-note" class="note" aria-live="polite"></p>
-      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/answers/how-to-reorder-the-same-print-job.html">reorder the same print job</a> or <a href="/order-status.html">order status</a>.</p>
+      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/account.html">your account</a>, <a href="/order-status.html">order status</a>, or <a href="/answers/how-to-reorder-the-same-print-job.html">the reorder guide</a>.</p>
     </form>
   </div>
+  <section class="proof-band" aria-labelledby="proof-die-cut-postcards">
+    <h2 id="proof-die-cut-postcards">Proofing for this product</h2>
+    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
+    <ul class="steps">
+      <li><strong>Free artwork check</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
+      <li><strong>Free PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change on the proof approval page before ink hits the stock.</span></li>
+      <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
+    </ul>
+  </section>
+  <section class="proof-band timing-band" aria-labelledby="timing-die-cut-postcards">
+    <h2 id="timing-die-cut-postcards">Turnaround and delivery</h2>
+    <ul class="steps">
+      <li><strong>Standard production</strong><span>Typically 3–5 business days after the file is approved for press.</span></li>
+      <li><strong>Faster production</strong><span>Typically 1–2 business days after approval. Raises the print price and shortens the press schedule only.</span></li>
+      <li><strong>Shipping is separate</strong><span>Ground is $8.95 and free at $75. Faster shipping is $18.95. Pickup at the Hicksville facility is free when ready.</span></li>
+      <li><strong>In-hand date</strong><span>The facility confirms the expected in-hand date before printing when the schedule is tight.</span></li>
+    </ul>
+    <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
+    <p>Long Island and New York City orders use the same product page. See <a href="/long-island-places.html">Long Island towns</a> and <a href="/nyc-neighborhoods.html">NYC neighborhoods</a>.</p>
+  </section>
   <section class="materials-band" aria-labelledby="materials-die-cut-postcards">
     <h2 id="materials-die-cut-postcards">Materials and finishes</h2>
     <p>Compare what you can select on this product. <a href="/samples.html">Request samples</a> if you want to feel the stock first.</p>
@@ -226,6 +259,13 @@
         <strong>16 pt gloss</strong>
         <span>Brighter color. More reflection.</span>
       </div><div class="material-tile"><strong>Square or rounded corners</strong><span>Rounded corners are cut after printing. Keep type out of the corners.</span></div></div>
+    <h3>Which option should I choose?</h3>
+    <ul class="steps"><li><strong>16 pt matte</strong><span>Choose this when people need to write on the piece or you want a softer look.</span></li><li><strong>16 pt gloss</strong><span>Choose this when color should look brighter and a little shine is fine.</span></li></ul>
+  </section>
+  <section class="proof-band" aria-labelledby="specs-die-cut-postcards">
+    <h2 id="specs-die-cut-postcards">Specifications</h2>
+    <dl class="specs"><div><dt>Cut path</dt><dd>Vector path named Cut</dd></div><div><dt>Bleed</dt><dd>0.125 in past the cut</dd></div><div><dt>Safe zone</dt><dd>0.125 in inside the cut</dd></div><div><dt>File types</dt><dd>PDF with the cut path, or PNG/JPG for a standard outline</dd></div></dl>
+    <p>Accepted files are PDF, PNG, or JPG. Quantities run from 100 to 500. <a href="/guides/print-ready-pdf.html">File preparation guide</a>.</p>
   </section>
   <section class="depth-band" aria-labelledby="depth-die-cut-postcards">
     <h2 id="depth-die-cut-postcards">How to set up a die-cut postcard</h2>
@@ -247,26 +287,6 @@
     <h3>File tips</h3>
     <ul class="steps"><li><span>Name the cut path Cut. Do not put the cut on the artwork layer.</span></li><li><span>Extend color past the cut so the edge stays filled.</span></li><li><span>Confirm postage class if the finished piece will mail.</span></li></ul>
   </section>
-  <section class="proof-band timing-band" aria-labelledby="timing-die-cut-postcards">
-    <h2 id="timing-die-cut-postcards">Turnaround and delivery</h2>
-    <ul class="steps">
-      <li><strong>Standard production</strong><span>Typically 3–5 business days after the file is approved for press.</span></li>
-      <li><strong>Faster production</strong><span>Typically 1–2 business days after approval. Raises the print price and shortens the press schedule only.</span></li>
-      <li><strong>Shipping is separate</strong><span>Ground is $8.95 and free at $75. Faster shipping is $18.95. Pickup at the Hicksville facility is free when ready.</span></li>
-      <li><strong>In-hand date</strong><span>The facility confirms the expected in-hand date before printing when the schedule is tight.</span></li>
-    </ul>
-    <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
-    <p>Long Island and New York City orders use the same product page. See <a href="/long-island-places.html">Long Island towns</a> and <a href="/nyc-neighborhoods.html">NYC neighborhoods</a>.</p>
-  </section>
-  <section class="proof-band" aria-labelledby="proof-die-cut-postcards">
-    <h2 id="proof-die-cut-postcards">Proofing for this product</h2>
-    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
-    <ul class="steps">
-      <li><strong>Free artwork check</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
-      <li><strong>Free PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change on the proof approval page before ink hits the stock.</span></li>
-      <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
-    </ul>
-  </section>
   <section class="proof-band" aria-labelledby="nationwide-die-cut-postcards">
     <h2 id="nationwide-die-cut-postcards">Die-cut postcards with a production cut path</h2>
     <p>Shaped postcards need a clean cut path and enough safe space near the edges. Upload the artwork, request a proof, and the shop will check the dieline before cutting.</p>
@@ -274,7 +294,6 @@
     <p><a href="/nationwide-printing.html">Nationwide commercial printing</a> · <a href="/shipping.html">Shipping and delivery</a> · <a href="/how-it-works.html">How ordering works</a></p>
   </section>
   <p data-cms-copy>Die-cut postcard printing uses your outline instead of a plain rectangle. Draw the cut as a vector path and name that layer Cut. Extend artwork 0.125 in past the cut so the edge does not show paper.</p><p data-cms-copy>A PNG or JPG can start the job, and we will follow a simple outline. A PDF with a real cut path is the file to send for a custom shape.</p>
-  <dl class="specs"><div><dt>Cut path</dt><dd>Vector path named Cut</dd></div><div><dt>Bleed</dt><dd>0.125 in past the cut</dd></div><div><dt>Safe zone</dt><dd>0.125 in inside the cut</dd></div><div><dt>File types</dt><dd>PDF with the cut path, or PNG/JPG for a standard outline</dd></div></dl>
   
   <h2>Related products</h2>
   <div class="drag-rail" data-drag-rail data-reveal="rise">

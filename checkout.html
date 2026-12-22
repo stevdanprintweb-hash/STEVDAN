@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout | Stevdan Prints</title>
-  <meta name="description" content="Enter a U.S. address. Pay by card through Stripe Checkout when connected, or pay cash on delivery or at pickup.">
+  <meta name="description" content="Enter a U.S. address. Pay cash on delivery or cash at pickup. Call the Hicksville shop if you need help with the order.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://stevdanprints.com/checkout.html">
   <meta property="og:title" content="Checkout | Stevdan Prints">
-  <meta property="og:description" content="Enter a U.S. address. Pay by card through Stripe Checkout when connected, or pay cash on delivery or at pickup.">
+  <meta property="og:description" content="Enter a U.S. address. Pay cash on delivery or cash at pickup. Call the Hicksville shop if you need help with the order.">
   <meta property="og:url" content="https://stevdanprints.com/checkout.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Stevdan Prints">
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="Stevdan Prints">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Checkout | Stevdan Prints">
-  <meta name="twitter:description" content="Enter a U.S. address. Pay by card through Stripe Checkout when connected, or pay cash on delivery or at pickup.">
+  <meta name="twitter:description" content="Enter a U.S. address. Pay cash on delivery or cash at pickup. Call the Hicksville shop if you need help with the order.">
   <meta name="twitter:image" content="https://stevdanprints.com/og/mark.svg">
   <meta name="twitter:image:alt" content="Stevdan Prints">
   <meta property="og:locale" content="en_US">
@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Checkout | Stevdan Prints","description":"Enter a U.S. address. Pay by card through Stripe Checkout when connected, or pay cash on delivery or at pickup.","url":"https://stevdanprints.com/checkout.html","isPartOf":{"@type":"WebSite","name":"Stevdan Prints","url":"https://stevdanprints.com"},"about":{"@type":"PrintShop","name":"Stevdan Prints","url":"https://stevdanprints.com"},"inLanguage":"en-US"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Checkout | Stevdan Prints","description":"Enter a U.S. address. Pay cash on delivery or cash at pickup. Call the Hicksville shop if you need help with the order.","url":"https://stevdanprints.com/checkout.html","isPartOf":{"@type":"WebSite","name":"Stevdan Prints","url":"https://stevdanprints.com"},"about":{"@type":"PrintShop","name":"Stevdan Prints","url":"https://stevdanprints.com"},"inLanguage":"en-US"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -108,7 +108,7 @@
 <main id="main">
 <article class="wrap sheet">
   <h1>Checkout</h1>
-  <p class="lede">Look at the artwork, enter contact details, then place the order. Guest checkout works. Pay cash on delivery / pickup, or by card through Stripe when connected. This site never asks for a raw card number.</p>
+  <p class="lede">Look at the artwork, enter contact details, then place the order. Guest checkout works. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help with the order.</p>
   <div id="checkout-account"></div>
   <form id="checkout" class="checkout">
     <h2>Your artwork</h2>
@@ -135,11 +135,7 @@
     <fieldset>
       <legend>Payment</legend>
       <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery or cash at pickup. Pay when the order arrives or when you collect it.</span></label>
-      <label class="choice"><input type="radio" name="pay" value="card-test"> Card (browser test). No charge — saves a ticket for the admin board.</label>
-      <label class="choice"><input type="radio" name="pay" value="card"> Pay by card / Stripe Checkout</label>
-      <label class="choice"><input type="radio" name="pay" value="apple" disabled> Apple Pay. Appears inside Stripe Checkout when enabled on the Stripe account.</label>
-      <label class="choice"><input type="radio" name="pay" value="google" disabled> Google Pay. Appears inside Stripe Checkout when enabled on the Stripe account.</label>
-      <p id="pay-note" class="note">Cash and card-test save straight to the cloud dashboard. Card opens Stripe when STRIPE_SECRET_KEY is set.</p>
+      <p id="pay-note" class="note">Pay cash when the order arrives or when you pick it up in Hicksville. Call (646) 796-8947 if you need help with payment.</p>
     </fieldset>
     <p id="checkout-total" class="price" aria-live="polite"></p>
     <p id="checkout-due" class="note"></p>
