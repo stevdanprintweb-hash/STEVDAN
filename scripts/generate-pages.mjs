@@ -529,7 +529,7 @@ function head({
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
   ${schemas.map((schema) => jsonLd(schema)).join('\n  ')}
 </head>`
@@ -1638,8 +1638,8 @@ function homePage() {
     <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
     <h1 data-cms="hero.headline">Business cards, flyers, banners, and stickers for your next job.</h1>
     <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days, and rush production is available when you need it sooner. Pickup in Hicksville is free.</p>
-    <p class="press-hint press-hint-desktop">Print samples in motion. Hover to hold one. Click to open the lookbook.</p>
-    <p class="press-hint press-hint-mobile">Print samples in motion. Tap one to open the lookbook.</p>
+    <p class="press-hint press-hint-desktop">Print samples in motion. Drag to rotate. Hover to hold one. Click to open the lookbook.</p>
+    <p class="press-hint press-hint-mobile">Print samples in motion. Drag to rotate. Tap one to open the lookbook.</p>
     <div class="home-path-grid" aria-label="Start your order">
       <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><i>01</i><strong>Shop Products</strong><span>Browse live-priced print</span></a>
       <a class="home-path" data-magnetic href="/studio.html"><i>02</i><strong>Design It Online</strong><span>Build art in the browser</span></a>
