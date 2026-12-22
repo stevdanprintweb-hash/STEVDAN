@@ -70,23 +70,6 @@ function mountCursor() {
 
 function mountParallax() {
   if (reduceMotion() || !finePointer()) return
-  const photo = document.querySelector('.photo-main')
-  if (photo) {
-    const set = photo.closest('.photo-set') || photo.parentElement
-    set?.addEventListener(
-      'pointermove',
-      (event) => {
-        const rect = set.getBoundingClientRect()
-        const x = (event.clientX - rect.left) / rect.width - 0.5
-        const y = (event.clientY - rect.top) / rect.height - 0.5
-        photo.style.transform = `scale(1.06) translate3d(${(x * -18).toFixed(2)}px, ${(y * -14).toFixed(2)}px, 0)`
-      },
-      { passive: true },
-    )
-    set?.addEventListener('pointerleave', () => {
-      photo.style.transform = ''
-    })
-  }
 
   document.querySelectorAll('.store-card .shot img, .shop-card img, .edu-card img, .kit-card img').forEach((img) => {
     const card = img.closest('a, article, .store-card, .shop-card, .edu-card, .kit-card')
