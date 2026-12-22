@@ -111,7 +111,7 @@ export const nycNeighborhoods = [
 
   place('manhattan', 'harlem', 'Harlem', 'Harlem is an Upper Manhattan neighborhood of avenues, brownstones, and apartment buildings, north of Central Park and south of Washington Heights.', 'Restaurants, churches, and shops order menus, flyers, and window film.', ['east-harlem', 'hamilton-heights', 'morningside-heights', 'central-harlem-skip'], '10027'),
   place('manhattan', 'east-harlem', 'East Harlem', 'East Harlem is a Manhattan neighborhood east of Fifth Avenue and north of the Upper East Side, with shops and residential buildings.', 'Local restaurants and shops order menus, flyers, and window film.', ['harlem', 'upper-east-side', 'randalls-skip'], '10029'),
-  place('manhattan', 'washington-heights', 'Washington Heights', 'Washington Heights is a northern Manhattan neighborhood of apartment buildings and shops, between Harlem and Inwood.', 'Local shops and restaurants order menus, cards, and window film.', ['inwood', 'harlem', 'hamilton-heights', 'hudson-heights-skip'], '10032'),
+  place('manhattan', 'washington-heights', 'Washington Heights', 'Washington Heights is a northern Manhattan neighborhood of apartment buildings and shops, between Harlem and Inwood.', 'Local shops and restaurants order menus, cards, and window film.', ['inwood-manhattan', 'harlem', 'hamilton-heights', 'hudson-heights-skip'], '10032'),
   place('manhattan', 'inwood-manhattan', 'Inwood, Manhattan', 'Inwood in Manhattan is the northern tip of the borough, with parks, apartment streets, and shops. It is not the Nassau hamlet of Inwood.', 'Local shops order menus, cards, and window film. The job ships from Hicksville.', ['washington-heights', 'marble-hill'], '10034'),
   place('manhattan', 'hamilton-heights', 'Hamilton Heights', 'Hamilton Heights is a Manhattan neighborhood on the west side, between Harlem and Washington Heights, with brownstones and shops.', 'Local shops and restaurants order menus, cards, and window film.', ['harlem', 'washington-heights', 'morningside-heights'], '10031'),
   place('manhattan', 'morningside-heights', 'Morningside Heights', 'Morningside Heights is a Manhattan neighborhood around the university campuses, south of Hamilton Heights and north of the Upper West Side.', 'Campus-area shops and offices order posters, cards, and window film.', ['harlem', 'hamilton-heights', 'upper-west-side'], '10027'),
@@ -247,6 +247,6 @@ export const nycNeighborhoods = [
 export function cleanNycNeighborhoods(list) {
   return list.map((item) => ({
     ...item,
-    nearby: item.nearby.filter((slug) => !slug.endsWith('-skip')),
+    nearby: item.nearby.filter((slug) => !slug.endsWith('-hold')),
   }))
 }

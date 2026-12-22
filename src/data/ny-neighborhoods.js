@@ -4,6 +4,7 @@
 // or a person can drive to Hicksville. No local counters, vans, or drive times.
 
 import { cleanNycNeighborhoods, nycNeighborhoods } from './nyc-neighborhoods.js'
+import { cleanMoreNeighborhoods, moreNeighborhoods } from './more-neighborhoods.js'
 
 export const neighborhoodRegions = {
   nassau: {
@@ -153,10 +154,10 @@ const nassau = [
 
 // Fix the accidental placeholders before export.
 nassau.find((item) => item.slug === 'rockville-centre').nearby = ['baldwin', 'oceanside', 'lynbrook', 'west-hempstead']
-nassau.find((item) => item.slug === 'inwood').nearby = ['lawrence', 'hewlett', 'valley-stream', 'cedarhurst']
-nassau.find((item) => item.slug === 'atlantic-beach').nearby = ['long-beach', 'lawrence', 'east-rockaway']
+nassau.find((item) => item.slug === 'inwood').nearby = ['lawrence', 'far-rockaway', 'hewlett', 'valley-stream']
+nassau.find((item) => item.slug === 'atlantic-beach').nearby = ['long-beach', 'lawrence', 'east-atlantic-beach']
 nassau.find((item) => item.slug === 'point-lookout').nearby = ['lido-beach', 'long-beach', 'island-park']
-nassau.find((item) => item.slug === 'east-norwich').nearby = ['oyster-bay', 'syosset', 'locust-valley']
+nassau.find((item) => item.slug === 'east-norwich').nearby = ['oyster-bay', 'syosset', 'cold-spring-harbor', 'locust-valley']
 const nassauClean = nassau
 
 const suffolk = [
@@ -258,15 +259,60 @@ const suffolk = [
   place('suffolk', 'brookhaven', 'Brookhaven', 'Brookhaven is a hamlet on the South Shore, not the whole town, with a small downtown and bay streets. Town of Brookhaven jobs still ship from Hicksville.', 'Local shops order cards, menus, and banners.', ['bellport', 'shirley', 'yaphank', 'mastic'], '11719'),
 ]
 
-function cleanNearby(list) {
-  return list.map((item) => ({
-    ...item,
-    nearby: item.nearby.filter((slug) => !slug.endsWith('-skip')),
-  }))
+const skipAliases = {
+  'chelsea-si': 'chelsea-staten-island',
+  heartland: 'heartland-village',
+  randalls: 'randalls-island',
+  'battery-park': 'battery-park-city',
+  lynnbrook: 'lynbrook',
+  'montauk-harbor': 'montauk',
 }
 
-export const neighborhoods = [
-  ...cleanNearby(nassauClean),
-  ...cleanNearby(suffolk),
-  ...cleanNycNeighborhoods(nycNeighborhoods),
+function listedPlaces(list) {
+  return list
+    .filter((item) => item.slug && !item.slug.endsWith('-hold') && item.name !== 'SKIP')
+    .map((item) => ({ ...item, nearby: [...item.nearby] }))
+}
+
+function resolveNearby(list) {
+  const known = new Set(list.map((item) => item.slug))
+  known.add('hicksville')
+  return list.map((item) => {
+    const nearby = []
+    for (const slug of item.nearby) {
+      if (slug.endsWith('-hold')) continue
+      const target = slug.endsWith('-skip') ? skipAliases[slug.slice(0, -5)] || slug.slice(0, -5) : slug
+      if (slug.endsWith('-skip') && !known.has(target)) continue
+      if (target === item.slug || nearby.includes(target)) continue
+      nearby.push(target)
+    }
+    return { ...item, nearby }
+  })
+}
+
+function linkAddedPlaces(list, addedSlugs) {
+  const bySlug = new Map(list.map((item) => [item.slug, item]))
+  for (const slug of addedSlugs) {
+    const place = bySlug.get(slug)
+    if (!place) continue
+    for (const near of place.nearby) {
+      const other = bySlug.get(near)
+      if (!other || other.nearby.includes(slug) || other.nearby.length >= 6) continue
+      other.nearby.push(slug)
+    }
+  }
+  return list
+}
+
+const addedPlaces = cleanMoreNeighborhoods(moreNeighborhoods)
+const neighborhoodsRaw = [
+  ...listedPlaces(nassauClean),
+  ...listedPlaces(suffolk),
+  ...listedPlaces(cleanNycNeighborhoods(nycNeighborhoods)),
+  ...listedPlaces(addedPlaces),
 ]
+
+export const neighborhoods = linkAddedPlaces(
+  resolveNearby(neighborhoodsRaw),
+  addedPlaces.map((place) => place.slug),
+)

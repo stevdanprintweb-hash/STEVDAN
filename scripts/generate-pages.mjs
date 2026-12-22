@@ -1773,6 +1773,11 @@ function homePage() {
     </ul>
   </div>
 </section>
+<section class="wrap band" aria-labelledby="local-places-heading">
+  <h2 id="local-places-heading">Long Island towns and New York City neighborhoods</h2>
+  <p>Orders print at 459 S Broadway, Hicksville. Nassau can pick up there. Suffolk and the five boroughs ship, or someone drives to the facility.</p>
+  <p><a href="/long-island-places.html">Long Island towns</a> · <a href="/nyc-neighborhoods.html">NYC neighborhoods</a> · <a href="/hicksville.html">Hicksville facility</a> · <a href="/long-island.html">Long Island</a> · <a href="/new-york-city.html">New York City</a></p>
+</section>
 <section class="wrap band home-contact" aria-labelledby="contact-heading">
   <h2 id="contact-heading">Location, shipping, and support</h2>
   <div class="home-contact-grid">
@@ -2056,6 +2061,7 @@ function productPage(product) {
       <li><strong>In-hand date</strong><span>The facility confirms the expected in-hand date before printing when the schedule is tight.</span></li>
     </ul>
     <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
+    <p>Long Island and New York City orders use the same product page. See <a href="/long-island-places.html">Long Island towns</a> and <a href="/nyc-neighborhoods.html">NYC neighborhoods</a>.</p>
   </section>
   <section class="proof-band" aria-labelledby="proof-${product.slug}">
     <h2 id="proof-${product.slug}">Proofing for this product</h2>
@@ -4422,6 +4428,21 @@ ${localList}
 
 for (const place of neighborhoods) write(`${place.slug}.html`, neighborhoodPage(place))
 
+function placeListSchema(name, places) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: places.length,
+    itemListElement: places.map((place, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: place.name,
+      url: `${SITE}/${place.slug}.html`,
+    })),
+  }
+}
+
 function directorySection(regionKey) {
   const region = neighborhoodRegions[regionKey]
   const heading = region.label === 'the Bronx' ? 'The Bronx' : region.label
@@ -4438,6 +4459,7 @@ write(
     path: '/long-island-places.html',
     h1: 'Long Island towns we print for',
     kicker: 'Long Island',
+    schemas: [placeListSchema('Long Island towns', neighborhoods.filter((place) => place.region === 'nassau' || place.region === 'suffolk'))],
     body: `<p class="lede">Nassau and Suffolk towns do not each have a Stevdan counter. Every order is printed at 459 S Broadway, Hicksville. Nassau can pick up there. Suffolk usually ships.</p>
 <p><a href="/nassau-county.html">Nassau County</a> · <a href="/suffolk-county.html">Suffolk County</a> · <a href="/long-island.html">Long Island hub</a> · <a href="/hicksville.html">Hicksville facility</a></p>
 ${directorySection('nassau')}
@@ -4455,6 +4477,7 @@ write(
     path: '/nyc-neighborhoods.html',
     h1: 'New York City neighborhoods we print for',
     kicker: 'New York City',
+    schemas: [placeListSchema('New York City neighborhoods', neighborhoods.filter((place) => place.region !== 'nassau' && place.region !== 'suffolk'))],
     body: `<p class="lede">A neighborhood page names the place and says how the job arrives. Production stays in Hicksville. City orders ship, or someone drives to 459 S Broadway for pickup.</p>
 <p><a href="/new-york-city.html">New York City hub</a> · <a href="/queens.html">Queens</a> · <a href="/brooklyn.html">Brooklyn</a> · <a href="/manhattan.html">Manhattan</a> · <a href="/bronx.html">Bronx</a> · <a href="/staten-island.html">Staten Island</a></p>
 ${directorySection('queens')}
