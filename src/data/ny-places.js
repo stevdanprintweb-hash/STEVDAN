@@ -1,5 +1,6 @@
-// seoIndex: keep only distinctive local pages in Google. Thin far-region
-// pages stay live for links and humans, but are noindex and off the sitemap.
+// County, borough, and upstate pages. Neighborhood and town pages live in
+// ny-neighborhoods.js. Upstate region pages stay noindex. Bronx and Staten
+// Island are indexed with the other New York City boroughs.
 export const nyPlaces = [
   {
     slug: 'hicksville',
@@ -30,7 +31,7 @@ export const nyPlaces = [
       ['Drive to the facility', 'Mineola, Garden City, Westbury, Bethpage, and Hicksville are a local drive to the facility. The job is not delivered by a Stevdan van.'],
       ['Or ship it', 'Hempstead, Levittown, Massapequa, and the rest of Nassau can use ground shipping. It is $8.95 and free at $75.'],
       ['What people order', 'Agents order cards and listing flyers. Restaurants order menus. Contractors order site banners.'],
-      ['Not a town-by-town facility', 'There is one printing facility. A page for every Nassau village would say the same thing. Pickup is in Hicksville.'],
+      ['Town pages', 'Each Nassau town page says how that place gets the job. The facility is still only in Hicksville. See the Long Island town list.'],
     ],
   },
   {
@@ -99,7 +100,7 @@ export const nyPlaces = [
   },
   {
     slug: 'bronx',
-    seoIndex: false,
+    seoIndex: true,
     title: 'Bronx Printing from Hicksville | Stevdan Prints',
     description:
       'Bronx print jobs are printed in Hicksville and shipped to the Bronx. There is no Bronx facility. Ground shipping is $8.95 and free at $75.',
@@ -115,7 +116,7 @@ export const nyPlaces = [
   },
   {
     slug: 'staten-island',
-    seoIndex: false,
+    seoIndex: true,
     title: 'Staten Island Printing | Stevdan Prints',
     description:
       'Staten Island print jobs ship from Hicksville. The ferry is not a delivery route. There is no Staten Island facility. Ground shipping is $8.95.',
