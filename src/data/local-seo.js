@@ -85,9 +85,11 @@ export const hicksvilleHub = {
   nearby: [
     ['/nassau-county.html', 'Nassau County'],
     ['/long-island.html', 'Long Island'],
+    ['/long-island-places.html', 'Long Island towns'],
     ['/queens.html', 'Queens'],
     ['/brooklyn.html', 'Brooklyn'],
     ['/new-york-city.html', 'New York City'],
+    ['/nyc-neighborhoods.html', 'NYC neighborhoods'],
   ],
 }
 
@@ -289,7 +291,7 @@ export const nassauHub = {
     'Commercial printing in Nassau County from our Hicksville facility. Order business cards, signs, menus, packaging, and direct mail for pickup or shipping.',
   h1: 'Commercial printing for Nassau County',
   kicker: 'Nassau County',
-  lede: 'Hicksville is in Nassau County, so this is the county where the press sits. Garden City, Mineola, Hempstead, Levittown, and the rest of Nassau can choose pickup at our Hicksville facility or ship the job.',
+  lede: 'Hicksville is in Nassau County, so this is the county where the press sits. Garden City, Mineola, Hempstead, Levittown, and the other Nassau towns can choose pickup at our Hicksville facility or ship the job.',
 }
 
 export const longIslandHubExtra = {
