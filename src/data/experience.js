@@ -61,7 +61,7 @@ export const shopCategories = [
     name: 'Brochures',
     text: 'Folded service pieces for a product line.',
     image: '/images/digital/brochures.webp',
-    ready: 'Request a quote',
+    ready: 'Priced online',
   },
   {
     href: '/banners.html',
@@ -97,7 +97,7 @@ export const shopCategories = [
     name: 'Packaging inserts',
     text: 'Mailers, sleeves, and branded insert pieces.',
     image: '/images/digital/packaging-inserts.webp',
-    ready: 'Request a quote',
+    ready: 'Priced online',
   },
 ]
 

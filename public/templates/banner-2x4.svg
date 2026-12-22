@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2ft" height="4ft" viewBox="0 0 200 400">
+  <title>Banner 2 x 4 ft</title>
+  <rect width="200" height="400" fill="#f7f4ed"/>
+  <rect x="0.5" y="0.5" width="199" height="399" fill="none" stroke="#d94b32" stroke-width="1" stroke-dasharray="6 4"/>
+  <rect x="0" y="0" width="200" height="400" fill="none" stroke="#15171a" stroke-width="1.5"/>
+  <rect x="8.333333333333332" y="8.333333333333332" width="183.33333333333334" height="383.3333333333333" fill="none" stroke="#162b45" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="100.0" y="192.0" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#15171a">Banner 2 x 4 ft</text>
+  <text x="100.0" y="212.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#68707a">Finished 2 x 4 ft. Keep type 1 in inside.</text>
+  <text x="8" y="14" font-family="Arial, sans-serif" font-size="9" fill="#d94b32">Bleed</text>
+  <text x="6" y="14" font-family="Arial, sans-serif" font-size="9" fill="#15171a">Trim</text>
+  <text x="14.333333333333332" y="22.333333333333332" font-family="Arial, sans-serif" font-size="9" fill="#162b45">Safe</text>
+</svg>

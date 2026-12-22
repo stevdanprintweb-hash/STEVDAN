@@ -951,7 +951,7 @@ function homeFaqs() {
     ['Where is pickup?', 'Pickup at our Hicksville facility: Stevdan Prints, Inc., 459 S Broadway, Hicksville, NY 11801. Call (646) 796-8947. Current hours are on the Google listing.'],
     [
       'How is an order paid?',
-      'Pay securely online with any major credit or debit card. Cash on delivery or at pickup stays available as a convenience. Stevdan Prints pages never ask for a raw card number.',
+      'Pay cash when the order is delivered, or pay cash when you pick it up in Hicksville. Call (646) 796-8947 if you need help before you order.',
     ],
     [
       'How fast do orders ship?',
@@ -1122,7 +1122,7 @@ function digitalOrderForm(product) {
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="File name, colors, or a cut path called Cut"></textarea></label>
       <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
-      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75.</p>
+      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help before you order.</p>
       <div class="actions">
         <button class="button" type="submit" id="add-cart">Add to cart</button>
         <a class="button ghost" href="/design.html">Get design help</a>
@@ -1304,6 +1304,13 @@ function writeDigitalProducts() {
     <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
     <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
   </div>
+  <ol class="order-path" aria-label="How this order works">
+    <li><strong>Choose</strong><span>Pick the product and the options.</span></li>
+    <li><strong>Configure</strong><span>Set size, stock, quantity, and speed.</span></li>
+    <li><strong>Upload</strong><span>Send a file or design it online.</span></li>
+    <li><strong>Proof</strong><span>Artwork check, or hold for a free PDF proof.</span></li>
+    <li><strong>Print</strong><span>Ship in the U.S. or pick up in Hicksville.</span></li>
+  </ol>
   ${
     canonicalOverride?.excludeDigital
       ? `<p class="note">Looking for the main ${esc(canonicalOverride.label || item.name.toLowerCase())} order page? <a href="${canonicalOverride.path}">Open ${esc(canonicalOverride.label || item.name.toLowerCase())} printing with live pricing</a>.</p>`
@@ -1314,6 +1321,13 @@ function writeDigitalProducts() {
       <p class="sample-banner"><span class="sample-label">Product sample</span> Design example photo. Not a named customer project.</p>
       ${photoSet(galleryPhotos(item.slug, `/images/digital/${item.file}`), `${item.name} product sample printed by Stevdan Prints`)}
       <div class="upload-panel">
+        <p class="upload-kicker">Three ways to start</p>
+        <div class="product-start">
+          <a class="button buy" href="#file">Upload my design</a>
+          <a class="button ghost" href="/studio.html">Design online</a>
+          <a class="button ghost" href="/account.html">Reorder</a>
+        </div>
+        <p class="choose-guide">Need help with artwork? <a href="/design.html">Ask the desk</a> or call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>. A person checks the file before it goes to press.</p>
         <label class="upload">
           <span>Upload a PDF, PNG, or JPG</span>
           <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
@@ -1411,7 +1425,7 @@ function quoteForm(name) {
     <label><span>Proof</span><select name="proof"><option>No separate proof — print after the facility checks the file</option><option>PDF proof — hold for a proof file before the run</option><option>Design review — a person reviews layout before printing</option></select></label>
     <p class="note"><a href="/proofing.html">How proofing works</a></p>
     <label><span>Artwork notes</span><textarea name="notes" maxlength="500" placeholder="File name, colors, or a cut path called Cut"></textarea></label>
-    <p class="assume">This product is quoted. The price is confirmed before printing and is not invented on this page. Ground shipping is $8.95 and free at $75. Pay by card at checkout when Stripe is connected. Prefer cash? Cash on delivery or at pickup is available as a convenience — this site never asks for a raw card number.</p>
+    <p class="assume">This product is quoted. The price is confirmed before printing. Ground shipping is $8.95 and free at $75. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help before you order.</p>
     <p><a href="/design.html">Get design help</a></p>
     <button class="button" type="submit">Request a quote</button>
   </form>`
@@ -1557,7 +1571,7 @@ function homePressDesk() {
       name: 'Brochures',
       href: '/digital/brochures.html',
       image: '/images/digital/brochures.webp',
-      blurb: 'Folded service pieces. Request a quote or configure the job online.',
+      blurb: 'Folded service pieces. Choose the fold, upload art, and see the print price.',
       x: 40,
       y: 34,
       z: 34,
@@ -1619,7 +1633,7 @@ function homePage() {
     {
       title: 'Stevdan Prints | Online Print Store Nationwide',
       description:
-        'Stevdan Prints online print store: business cards, flyers, banners, stickers. Live prices, 1–3 day turnaround, free ship at $75, U.S. shipping from Hicksville, NY.',
+        'Stevdan Prints online print store: business cards, flyers, banners, and stickers. Live prices, free Hicksville pickup, and U.S. shipping.',
       path: '/',
       bodyClass: 'is-home',
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
@@ -1637,15 +1651,15 @@ function homePage() {
   <div class="press-stage-copy desire-copy">
     <p class="press-kicker">Printed in Hicksville, New York</p>
     <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
-    <h1 data-cms="hero.headline">Business cards, flyers, banners, and stickers for your next job.</h1>
-    <p class="lede" data-cms="hero.lede">Most orders ship in 1–3 business days, and rush production is available when you need it sooner. Pickup in Hicksville is free.</p>
+    <h1 data-cms="hero.headline">Print it right. Pick it up in Hicksville or ship it anywhere.</h1>
+    <p class="lede" data-cms="hero.lede">Upload your file, choose the stock, and see the price before you order. A person checks the artwork before it goes to press.</p>
     <p class="press-hint press-hint-desktop">Print samples in motion. Drag to rotate. Hover to hold one. Click to open the lookbook.</p>
     <p class="press-hint press-hint-mobile">Print samples in motion. Drag to rotate. Tap one to open the lookbook.</p>
     <div class="home-path-grid" aria-label="Start your order">
-      <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><i>01</i><strong>Shop Products</strong><span>Browse live-priced print</span></a>
-      <a class="home-path" data-magnetic href="/studio.html"><i>02</i><strong>Design It Online</strong><span>Build art in the browser</span></a>
-      <a class="home-path" data-magnetic href="/business-cards.html"><i>03</i><strong>Upload a File</strong><span>Start on a product page</span></a>
-      <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html"><i>04</i><strong>Get Design Help</strong><span>A person reviews the job</span></a>
+      <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><i>01</i><strong>Shop products</strong><span>See live prices and start an order</span></a>
+      <a class="home-path" data-magnetic href="/business-cards.html"><i>02</i><strong>Upload artwork</strong><span>Send a PDF, PNG, or JPG</span></a>
+      <a class="home-path" data-magnetic href="/studio.html"><i>03</i><strong>Design online</strong><span>Build a layout in the browser</span></a>
+      <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html"><i>04</i><strong>Get design help</strong><span>A person reviews the job</span></a>
     </div>
   </div>
   <div class="press-stage-world" data-press-world>
@@ -1674,20 +1688,12 @@ function homePage() {
       </div>
     </div>
   </div>
-<section class="home-assure" aria-label="Why shop Stevdan Prints">
-  <div class="wrap home-assure-grid">
-    <p data-reveal="rise"><em>01</em><strong>1–3 day ship</strong><span>Most orders leave in 1–3 business days. Rush production is on every product page.</span></p>
-    <p data-reveal="rise"><em>02</em><strong>Pay by card</strong><span>Pay securely online with any major credit or debit card.</span></p>
-    <p data-reveal="rise"><em>03</em><strong>Free PDF proof</strong><span>Hold for a proof before press, plus a free artwork check on every file.</span></p>
-    <p data-reveal="rise"><em>04</em><strong>Free shipping at $75</strong><span>Ground is $8.95 — free when the print total reaches $75.</span></p>
-  </div>
-</section>
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
   <div class="home-section-head" data-reveal="rise">
     <div>
       <p class="kicker" data-cms="catalog.kicker">Shop bestsellers</p>
-      <h2 id="shop-heading" data-cms="catalog.heading">Products ready to order online</h2>
-      <p class="home-catalog-lede" data-cms="catalog.lede">Drag the rail, pick a product, upload your file, and check out with live pricing.</p>
+      <h2 id="shop-heading" data-cms="catalog.heading">Business cards, flyers, stickers, banners, brochures, and menus</h2>
+      <p class="home-catalog-lede" data-cms="catalog.lede">Pick a product, upload your file, and see the print price before you order.</p>
     </div>
     <a class="button buy" data-magnetic href="/shop.html">Shop all products</a>
   </div>
@@ -1701,20 +1707,26 @@ function homePage() {
   </nav>
   ${dragRail(homeRailCards(), { hint: 'Drag to shop bestsellers', trackClass: 'home-product-grid' })}
 </section>
-<section class="home-flow" aria-labelledby="flow-heading">
-  <div class="wrap">
-    <p class="kicker" data-reveal="rise">How it works</p>
-    <h2 id="flow-heading" data-reveal="line">Three steps to press</h2>
-    <ol class="home-flow-steps">
-      <li data-reveal="rise"><strong>Choose the product</strong><span>Cards, flyers, brochures, signs, stickers, postcards, menus, or kits.</span></li>
-      <li data-reveal="rise"><strong>Configure and upload</strong><span>Set custom size, paper, quantity, and turnaround. Upload a file or design in the browser.</span></li>
-      <li data-reveal="rise"><strong>Proof and ship</strong><span>Automatic file review, free PDF proof when held, then ship nationwide or pick up in Hicksville.</span></li>
-    </ol>
-    <div class="actions">
-      <a class="button buy" href="/shop.html">Shop products</a>
-      <a class="button ghost" href="/how-it-works.html">How ordering works</a>
-    </div>
+<section class="home-assure" aria-label="Why shop Stevdan Prints">
+  <div class="wrap home-assure-grid">
+    <p data-reveal="rise"><em>01</em><strong>Hicksville pickup</strong><span>Print at 459 S Broadway. Pickup is free when the job is ready.</span></p>
+    <p data-reveal="rise"><em>02</em><strong>1–3 day ship</strong><span>Most orders leave in 1–3 business days. Rush production is on every product page.</span></p>
+    <p data-reveal="rise"><em>03</em><strong>Free artwork check</strong><span>A person checks size, bleed, and the file before the job goes to press.</span></p>
+    <p data-reveal="rise"><em>04</em><strong>Free PDF proof</strong><span>Hold the job for a proof file and approve it before printing.</span></p>
   </div>
+</section>
+<section class="wrap band" aria-labelledby="materials-heading">
+  <h2 id="materials-heading">Choose the material</h2>
+  <p>Matte is easier to write on. Gloss makes color brighter. Thick stock feels rigid. Spot UV adds shine on a logo or line. Labels and banner vinyl are separate products.</p>
+  <div class="material-grid">
+    <a class="material-tile" href="/business-cards.html"><strong>Matte</strong><span>Soft card stock. Easier to write on.</span></a>
+    <a class="material-tile" href="/business-cards.html"><strong>Gloss</strong><span>Brighter color and more reflection.</span></a>
+    <a class="material-tile" href="/business-cards.html"><strong>Thick stock</strong><span>32 pt cards that feel rigid in the hand.</span></a>
+    <a class="material-tile" href="/business-cards.html"><strong>Spot UV</strong><span>Shine on a logo or line while the rest stays soft.</span></a>
+    <a class="material-tile" href="/stickers.html"><strong>Labels</strong><span>Die-cut, clear, and roll labels.</span></a>
+    <a class="material-tile" href="/banners.html"><strong>Banner vinyl</strong><span>13 oz vinyl with hem and grommets.</span></a>
+  </div>
+  <p><a href="/samples.html">Request samples</a> if you want to feel the stock before a large run.</p>
 </section>
 <section class="wrap band" aria-labelledby="work-heading">
   <div class="home-section-head">
@@ -1741,6 +1753,23 @@ function homePage() {
     </a>`,
     )
     .join('')}</div>
+</section>
+<section class="home-flow" aria-labelledby="flow-heading">
+  <div class="wrap">
+    <p class="kicker" data-reveal="rise">How it works</p>
+    <h2 id="flow-heading" data-reveal="line">Choose, configure, upload, proof, print</h2>
+    <ol class="home-flow-steps">
+      <li data-reveal="rise"><strong>Choose</strong><span>Pick cards, flyers, stickers, banners, brochures, menus, or a kit.</span></li>
+      <li data-reveal="rise"><strong>Configure</strong><span>Set size, stock, quantity, finish, and production speed. The print price updates on the page.</span></li>
+      <li data-reveal="rise"><strong>Upload</strong><span>Send a PDF, PNG, or JPG, or design the piece in the browser.</span></li>
+      <li data-reveal="rise"><strong>Proof</strong><span>The file is checked. Hold for a free PDF proof if you want to approve it before press.</span></li>
+      <li data-reveal="rise"><strong>Print</strong><span>The job prints in Hicksville, then ships in the U.S. or waits for free pickup.</span></li>
+    </ol>
+    <div class="actions">
+      <a class="button buy" href="/shop.html">Shop products</a>
+      <a class="button ghost" href="/how-it-works.html">How ordering works</a>
+    </div>
+  </div>
 </section>
 <section class="wrap band home-samples" aria-labelledby="samples-heading">
   <div class="home-split">
@@ -1798,6 +1827,14 @@ function homePage() {
       <p><a href="/operations.html">Turnaround standards</a><br><a href="/policies.html">Proof and reprint policy</a><br><a href="/proofing.html">Proofing options</a></p>
     </div>
   </div>
+</section>
+<section class="wrap band" aria-labelledby="start-heading">
+  <h2 id="start-heading">Start an order or ask the print desk</h2>
+  <p>Upload your file, choose the stock, and see the price before you order. Pick up in Hicksville or ship anywhere in the U.S.</p>
+  <div class="actions">
+    <a class="button buy" href="/shop.html">Start an order</a>
+    <a class="button ghost" href="/call.html">Ask the print desk</a>
+  </div>
 </section>`,
   )
 }
@@ -1820,6 +1857,21 @@ function parseSizeDims(size) {
 
 function productUnit(product) {
   return product.slug === 'banners' ? 'ft' : 'in'
+}
+
+function productTemplate(slug) {
+  const files = {
+    'business-cards': ['/templates/business-card.svg', 'blank business card template'],
+    postcards: ['/templates/postcard-4x6.svg', 'blank 4 × 6 postcard template'],
+    flyers: ['/templates/flyer-letter.svg', 'blank letter flyer template'],
+    stickers: ['/templates/sticker-2x2.svg', 'blank 2 × 2 sticker template'],
+    banners: ['/templates/banner-2x4.svg', 'blank 2 × 4 ft banner template'],
+    stationery: ['/templates/letterhead.svg', 'blank letterhead template'],
+    posters: ['/templates/poster-18x24.svg', 'blank 18 × 24 poster template'],
+  }
+  const file = files[slug]
+  if (!file) return ''
+  return ` · <a href="${file[0]}" download>Download a ${file[1]}</a>`
 }
 
 function customSizeMax(product) {
@@ -1934,6 +1986,8 @@ function productPage(product) {
     if (next.length >= 120 && next.length <= 160) return next
     return product.description
   })()
+  const qtyKeys = Object.keys(product.base)
+  const templateLink = productTemplate(product.slug)
   return shell(
     {
       title: product.title,
@@ -1952,16 +2006,29 @@ function productPage(product) {
     <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
     <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
   </div>
+  <ol class="order-path" aria-label="How this order works">
+    <li><strong>Choose</strong><span>Pick the product and the options.</span></li>
+    <li><strong>Configure</strong><span>Set size, stock, quantity, and speed.</span></li>
+    <li><strong>Upload</strong><span>Send a file or design it online.</span></li>
+    <li><strong>Proof</strong><span>Artwork check, or hold for a free PDF proof.</span></li>
+    <li><strong>Print</strong><span>Ship in the U.S. or pick up in Hicksville.</span></li>
+  </ol>
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}' data-unit="${esc(unit)}" data-base-w="${baseDims.w}" data-base-h="${baseDims.h}" data-max-w="${customMax.w}" data-max-h="${customMax.h}">
     <div>
       ${photos.length ? `<p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p>${photoSet(photos, `${product.name} product sample printed by Stevdan Prints`)}` : `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`}
       <div class="upload-panel">
         <p class="upload-kicker">Three ways to start</p>
+        <div class="product-start">
+          <a class="button buy" href="#file">Upload my design</a>
+          <button class="button ghost" type="button" data-open-studio>Design online</button>
+          <a class="button ghost" href="/account.html">Reorder</a>
+        </div>
         <ol class="upload-ways">
           <li><strong>Upload artwork</strong><span>PDF, PNG, or JPG. Automatic file review runs instantly.</span></li>
-          <li><strong>Design in browser</strong><span>Build a simple layout with trim and bleed guides, then apply it.</span></li>
-          <li><strong>Get design help</strong><span><a href="/design.html">Ask the desk</a> when the file is not press-ready.</span></li>
+          <li><strong>Design online</strong><span>Build a simple layout with trim and bleed guides, then apply it.</span></li>
+          <li><strong>Reorder</strong><span>Save this job, then order the same options again. Upload the file again.</span></li>
         </ol>
+        <p class="choose-guide">Need help with artwork? <a href="/design.html">Ask the desk</a> or call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>. A person checks the file before it goes to press.</p>
         <label class="upload">
           <span>Upload a PDF, PNG, or JPG</span>
           <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
@@ -1992,7 +2059,7 @@ function productPage(product) {
     </div>
     <form class="options order-panel" id="options">
       <h2>Build this order</h2>
-      <p class="order-panel-note">Custom size → live price → upload or browser design → automatic file review → free PDF proof if needed → cart.</p>
+      <p class="order-panel-note">Choose the product, set the options, upload the file, approve the proof path, then add it to the cart. Quantities run from ${esc(qtyKeys[0])} to ${esc(qtyKeys.at(-1))}.</p>
       <label><span>Size</span><select name="size">${sizeOptions}<option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
       <p id="size-note" class="note">${esc(product.sizes[0].note)}</p>
       <div class="custom-size" id="custom-size" hidden>
@@ -2036,22 +2103,25 @@ function productPage(product) {
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
-      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay by card at checkout when Stripe is connected. Cash on delivery or pickup stays available if you prefer not to pay online.</p>
+      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help before you order.</p>
       <p id="form-error" class="error" role="alert"></p>
       <div class="actions">
         <button class="button" id="add-to-order" type="submit">Add to cart</button>
         <button class="button ghost" id="save-design" type="button">Save for reorder</button>
       </div>
       <p id="save-note" class="note" aria-live="polite"></p>
-      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/answers/how-to-reorder-the-same-print-job.html">reorder the same print job</a> or <a href="/order-status.html">order status</a>.</p>
+      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/account.html">your account</a>, <a href="/order-status.html">order status</a>, or <a href="/answers/how-to-reorder-the-same-print-job.html">the reorder guide</a>.</p>
     </form>
   </div>
-  <section class="materials-band" aria-labelledby="materials-${product.slug}">
-    <h2 id="materials-${product.slug}">Materials and finishes</h2>
-    <p>Compare what you can select on this product. <a href="/samples.html">Request samples</a> if you want to feel the stock first.</p>
-    <div class="material-grid">${materialTiles}${finishNote}</div>
+  <section class="proof-band" aria-labelledby="proof-${product.slug}">
+    <h2 id="proof-${product.slug}">Proofing for this product</h2>
+    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
+    <ul class="steps">
+      <li><strong>Free artwork check</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
+      <li><strong>Free PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change on the proof approval page before ink hits the stock.</span></li>
+      <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
+    </ul>
   </section>
-  ${depthBlock}
   <section class="proof-band timing-band" aria-labelledby="timing-${product.slug}">
     <h2 id="timing-${product.slug}">Turnaround and delivery</h2>
     <ul class="steps">
@@ -2063,18 +2133,41 @@ function productPage(product) {
     <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
     <p>Long Island and New York City orders use the same product page. See <a href="/long-island-places.html">Long Island towns</a> and <a href="/nyc-neighborhoods.html">NYC neighborhoods</a>.</p>
   </section>
-  <section class="proof-band" aria-labelledby="proof-${product.slug}">
-    <h2 id="proof-${product.slug}">Proofing for this product</h2>
-    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
-    <ul class="steps">
-      <li><strong>Free artwork check</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
-      <li><strong>Free PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change on the proof approval page before ink hits the stock.</span></li>
-      <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
-    </ul>
+  <section class="materials-band" aria-labelledby="materials-${product.slug}">
+    <h2 id="materials-${product.slug}">Materials and finishes</h2>
+    <p>Compare what you can select on this product. <a href="/samples.html">Request samples</a> if you want to feel the stock first.</p>
+    <div class="material-grid">${materialTiles}${finishNote}</div>
+    <h3>Which option should I choose?</h3>
+    <ul class="steps">${product.stocks
+      .map((stock) => {
+        const tip =
+          /matte/i.test(stock.label)
+            ? 'Choose this when people need to write on the piece or you want a softer look.'
+            : /gloss/i.test(stock.label)
+              ? 'Choose this when color should look brighter and a little shine is fine.'
+              : /spot\s*uv|uv/i.test(stock.label)
+                ? 'Choose this when one logo or line should shine and the rest of the piece stays soft.'
+                : /32\s*pt|thick/i.test(stock.label)
+                  ? 'Choose this when the card should feel rigid and heavier in the hand.'
+                  : /vinyl|banner/i.test(stock.label)
+                    ? 'Choose this for an outdoor or event banner that needs hem and grommets.'
+                    : /film|clear/i.test(stock.label)
+                      ? 'Choose this when the surface behind the print should still show.'
+                      : /kraft|uncoated/i.test(stock.label)
+                        ? 'Choose this for a natural paper feel on packaging or tags.'
+                        : 'Select this option in the builder if it matches the job.'
+        return `<li><strong>${esc(stock.label)}</strong><span>${esc(tip)}</span></li>`
+      })
+      .join('')}</ul>
   </section>
+  <section class="proof-band" aria-labelledby="specs-${product.slug}">
+    <h2 id="specs-${product.slug}">Specifications</h2>
+    <dl class="specs">${specs}</dl>
+    <p>Accepted files are PDF, PNG, or JPG. Quantities run from ${esc(qtyKeys[0])} to ${esc(qtyKeys.at(-1))}. <a href="/guides/print-ready-pdf.html">File preparation guide</a>${templateLink}.</p>
+  </section>
+  ${depthBlock}
   ${nationwideProductSection(product)}
   ${copy}
-  <dl class="specs">${specs}</dl>
   ${kitLinks}
   <h2>Related products</h2>
   ${relatedProductCards(product.slug, 6)}
@@ -2225,7 +2318,7 @@ write(
   <li><strong>Upload the file</strong><span>Send a PDF, PNG, or JPG. The photos on the page show the product. Your file is what we print.</span></li>
   <li><strong>Set size, stock, and quantity</strong><span>The price changes when those change. Notes are for names, colors, or a cut path.</span></li>
   <li><strong>Ship it nationwide</strong><span>Ground shipping is $8.95, or free at $75. Faster shipping is $18.95.</span></li>
-  <li><strong>Pay by card — or cash if you prefer</strong><span>Checkout with card when Stripe is connected. Cash on delivery or at pickup is available as a convenience for buyers who want to pay when the job arrives.</span></li>
+  <li><strong>Pay cash on delivery or at pickup</strong><span>Pay when the order arrives, or pay when you collect it in Hicksville. Call (646) 796-8947 if you need help before you order.</span></li>
 </ol>
 ${faqHtml(howFaqs)}`,
   }),
@@ -2247,7 +2340,7 @@ write(
   <div><dt>Faster</dt><dd>$18.95 carrier upgrade. Not free at $75.</dd></div>
   <div><dt>Hours</dt><dd><a href="${SHOP.maps}">Current hours are on the Google listing</a>. Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> before a same-day pickup.</dd></div>
 </dl>
-<p>We email tracking when a shipped order leaves, or when a pickup order is ready. Pay by card at checkout when Stripe is connected. Cash on delivery or pickup remains available as a convenience. Production starts after the facility reviews the file.</p>
+<p>We email tracking when a shipped order leaves, or when a pickup order is ready. Pay cash on delivery or cash at pickup. Production starts after the facility reviews the file.</p>
 <p><a class="button" href="/shop.html">Shop products</a> <a class="button ghost" href="/call.html">Ask about shipping</a></p>`,
   }),
 )
@@ -3031,7 +3124,7 @@ write(
   simplePage({
     title: 'Print Turnaround & Online Ordering | Stevdan Prints',
     description:
-      'Order print online from Stevdan Prints today. Most orders ship in 1–3 business days. Rush options available. Pay by card or choose cash on delivery.',
+      'Order print online from Stevdan Prints today. Most orders ship in 1–3 business days. Rush options available. Pay cash on delivery or at pickup.',
     path: '/launch.html',
     robots: 'index, follow',
     h1: 'Order online now — most jobs ship in 1–3 days',
@@ -3049,9 +3142,9 @@ write(
 </ol>
 <h2>Payment that feels normal</h2>
 <ol class="steps">
-  <li><strong>Pay by card</strong><span>Stripe Checkout connects when the live key is on the host — the standard online checkout path.</span></li>
-  <li><strong>Cash on delivery or pickup</strong><span>Available as a convenience if you prefer to pay when the job arrives or when you collect it in Hicksville.</span></li>
-  <li><strong>No raw card fields on this site</strong><span>Stevdan Prints never asks for a raw card number on product pages.</span></li>
+  <li><strong>Cash on delivery</strong><span>Pay when the shipped order arrives.</span></li>
+  <li><strong>Cash at pickup</strong><span>Pay when you collect the job at 459 S Broadway, Hicksville.</span></li>
+  <li><strong>Need help first</strong><span>Call (646) 796-8947 or leave a number and the shop will call you back.</span></li>
 </ol>
 <h2>Proofing and quality</h2>
 <ol class="steps">
@@ -3571,13 +3664,13 @@ write(
   shell(
     {
       title: 'Checkout | Stevdan Prints',
-      description: 'Enter a U.S. address. Pay by card through Stripe Checkout when connected, or pay cash on delivery or at pickup.',
+      description: 'Enter a U.S. address. Pay cash on delivery or cash at pickup. Call the Hicksville shop if you need help with the order.',
       path: '/checkout.html',
       robots: 'noindex, follow',
     },
     `<article class="wrap sheet">
   <h1>Checkout</h1>
-  <p class="lede">Look at the artwork, enter contact details, then place the order. Guest checkout works. Pay cash on delivery / pickup, or by card through Stripe when connected. This site never asks for a raw card number.</p>
+  <p class="lede">Look at the artwork, enter contact details, then place the order. Guest checkout works. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help with the order.</p>
   <div id="checkout-account"></div>
   <form id="checkout" class="checkout">
     <h2>Your artwork</h2>
@@ -3604,11 +3697,7 @@ write(
     <fieldset>
       <legend>Payment</legend>
       <label class="choice"><input type="radio" name="pay" value="cod" checked> <span id="cod-label">Cash on delivery or cash at pickup. Pay when the order arrives or when you collect it.</span></label>
-      <label class="choice"><input type="radio" name="pay" value="card-test"> Card (browser test). No charge — saves a ticket for the admin board.</label>
-      <label class="choice"><input type="radio" name="pay" value="card"> Pay by card / Stripe Checkout</label>
-      <label class="choice"><input type="radio" name="pay" value="apple" disabled> Apple Pay. Appears inside Stripe Checkout when enabled on the Stripe account.</label>
-      <label class="choice"><input type="radio" name="pay" value="google" disabled> Google Pay. Appears inside Stripe Checkout when enabled on the Stripe account.</label>
-      <p id="pay-note" class="note">Cash and card-test save straight to the cloud dashboard. Card opens Stripe when STRIPE_SECRET_KEY is set.</p>
+      <p id="pay-note" class="note">Pay cash when the order arrives or when you pick it up in Hicksville. Call (646) 796-8947 if you need help with payment.</p>
     </fieldset>
     <p id="checkout-total" class="price" aria-live="polite"></p>
     <p id="checkout-due" class="note"></p>
@@ -4828,7 +4917,7 @@ write(
 <h2>Who prints it</h2>
 <p>Stevdan Prints, Inc. prints the work at 459 S Broadway, Hicksville, NY 11801, and ships it to U.S. addresses. The layouts on each product page are starting points. Your upload replaces them.</p>
 <h2>Payment and delivery</h2>
-<p>Pay by card through Stripe Checkout when <code>STRIPE_SECRET_KEY</code> is set on the host. Apple Pay and Google Pay appear inside Stripe Checkout when the Stripe account enables them. Cash on delivery and cash at pickup stay available. Stevdan pages never ask for a raw card number. We email you when a shipped order leaves, or when a pickup order is ready.</p>
+<p>Pay cash on delivery or cash at pickup. We email you when a shipped order leaves, or when a pickup order is ready. Call (646) 796-8947 if you need help with payment.</p>
 <h2>Escalation contacts</h2>
 <p>For live job issues, press mismatches, or shipping damage: call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a>. Operating targets for production and response times are published on <a href="/operations.html">capacity, QC, and turnaround</a>.</p>
 <p><a class="button" href="/shop.html">Order now</a> <a class="button ghost" href="/operations.html">Service targets</a></p>`,
@@ -5378,7 +5467,7 @@ const indexable = [
   ['/policies.html', 'Proof and Reprint Policy | Stevdan Prints', 'Stevdan Prints checks the file before printing. A press error is reprinted. A mistake in your file is not. Cash is due on delivery.'],
   ['/corporate.html', 'Corporate Print Rep | Stevdan Prints', 'A Stevdan rep takes corporate print jobs: repeat orders, messy files, and multi-product runs. Leave a number and we call you.'],
   ['/call.html', 'Call Stevdan Prints | (646) 796-8947 Print Shop', 'Call Stevdan Prints at (646) 796-8947 for printing help, or leave your number for a callback about files, rush jobs, pickup, and nationwide orders.'],
-  ['/launch.html', 'Print Turnaround & Online Ordering | Stevdan Prints', 'Order print online from Stevdan Prints today. Most orders ship in 1–3 business days. Rush options available. Pay by card or choose cash on delivery.'],
+  ['/launch.html', 'Print Turnaround & Online Ordering | Stevdan Prints', 'Order print online from Stevdan Prints today. Most orders ship in 1–3 business days. Rush options available. Pay cash on delivery or at pickup.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Prints', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Prints order ticket is saved.'],
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Prints', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Prints.'],
   ...answerRecords,

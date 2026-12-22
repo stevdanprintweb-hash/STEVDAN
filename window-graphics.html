@@ -119,6 +119,13 @@
     <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
     <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
   </div>
+  <ol class="order-path" aria-label="How this order works">
+    <li><strong>Choose</strong><span>Pick the product and the options.</span></li>
+    <li><strong>Configure</strong><span>Set size, stock, quantity, and speed.</span></li>
+    <li><strong>Upload</strong><span>Send a file or design it online.</span></li>
+    <li><strong>Proof</strong><span>Artwork check, or hold for a free PDF proof.</span></li>
+    <li><strong>Print</strong><span>Ship in the U.S. or pick up in Hicksville.</span></li>
+  </ol>
   <div class="builder" id="builder" data-slug="window-graphics" data-name="Window graphics" data-prices='{"24x36":{"clear":{"1":42,"2":76,"4":135},"white":{"1":38.64,"2":69.92,"4":124.2}},"48x36":{"clear":{"1":75.6,"2":136.8,"4":243},"white":{"1":69.55,"2":125.86,"4":223.56}}}' data-unit="in" data-base-w="24" data-base-h="36" data-max-w="48" data-max-h="96">
     <div>
       <p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p><div class="photo-set" data-photo-set>
@@ -127,11 +134,17 @@
   </div>
       <div class="upload-panel">
         <p class="upload-kicker">Three ways to start</p>
+        <div class="product-start">
+          <a class="button buy" href="#file">Upload my design</a>
+          <button class="button ghost" type="button" data-open-studio>Design online</button>
+          <a class="button ghost" href="/account.html">Reorder</a>
+        </div>
         <ol class="upload-ways">
           <li><strong>Upload artwork</strong><span>PDF, PNG, or JPG. Automatic file review runs instantly.</span></li>
-          <li><strong>Design in browser</strong><span>Build a simple layout with trim and bleed guides, then apply it.</span></li>
-          <li><strong>Get design help</strong><span><a href="/design.html">Ask the desk</a> when the file is not press-ready.</span></li>
+          <li><strong>Design online</strong><span>Build a simple layout with trim and bleed guides, then apply it.</span></li>
+          <li><strong>Reorder</strong><span>Save this job, then order the same options again. Upload the file again.</span></li>
         </ol>
+        <p class="choose-guide">Need help with artwork? <a href="/design.html">Ask the desk</a> or call <a href="tel:+16467968947">(646) 796-8947</a>. A person checks the file before it goes to press.</p>
         <label class="upload">
           <span>Upload a PDF, PNG, or JPG</span>
           <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
@@ -162,7 +175,7 @@
     </div>
     <form class="options order-panel" id="options">
       <h2>Build this order</h2>
-      <p class="order-panel-note">Custom size → live price → upload or browser design → automatic file review → free PDF proof if needed → cart.</p>
+      <p class="order-panel-note">Choose the product, set the options, upload the file, approve the proof path, then add it to the cart. Quantities run from 1 to 4.</p>
       <label><span>Size</span><select name="size"><option value="24x36" data-note="One panel. Say the window size in the notes if it is different." selected>24 × 36 in panel</option><option value="48x36" data-note="A wider storefront panel.">48 × 36 in panel</option><option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
       <p id="size-note" class="note">One panel. Say the window size in the notes if it is different.</p>
       <div class="custom-size" id="custom-size" hidden>
@@ -203,16 +216,36 @@
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">42.00</span></p>
-      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay by card at checkout when Stripe is connected. Cash on delivery or pickup stays available if you prefer not to pay online.</p>
+      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help before you order.</p>
       <p id="form-error" class="error" role="alert"></p>
       <div class="actions">
         <button class="button" id="add-to-order" type="submit">Add to cart</button>
         <button class="button ghost" id="save-design" type="button">Save for reorder</button>
       </div>
       <p id="save-note" class="note" aria-live="polite"></p>
-      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/answers/how-to-reorder-the-same-print-job.html">reorder the same print job</a> or <a href="/order-status.html">order status</a>.</p>
+      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/account.html">your account</a>, <a href="/order-status.html">order status</a>, or <a href="/answers/how-to-reorder-the-same-print-job.html">the reorder guide</a>.</p>
     </form>
   </div>
+  <section class="proof-band" aria-labelledby="proof-window-graphics">
+    <h2 id="proof-window-graphics">Proofing for this product</h2>
+    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
+    <ul class="steps">
+      <li><strong>Free artwork check</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
+      <li><strong>Free PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change on the proof approval page before ink hits the stock.</span></li>
+      <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
+    </ul>
+  </section>
+  <section class="proof-band timing-band" aria-labelledby="timing-window-graphics">
+    <h2 id="timing-window-graphics">Turnaround and delivery</h2>
+    <ul class="steps">
+      <li><strong>Standard production</strong><span>Typically 3–5 business days after the file is approved for press.</span></li>
+      <li><strong>Faster production</strong><span>Typically 1–2 business days after approval. Raises the print price and shortens the press schedule only.</span></li>
+      <li><strong>Shipping is separate</strong><span>Ground is $8.95 and free at $75. Faster shipping is $18.95. Pickup at the Hicksville facility is free when ready.</span></li>
+      <li><strong>In-hand date</strong><span>The facility confirms the expected in-hand date before printing when the schedule is tight.</span></li>
+    </ul>
+    <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
+    <p>Long Island and New York City orders use the same product page. See <a href="/long-island-places.html">Long Island towns</a> and <a href="/nyc-neighborhoods.html">NYC neighborhoods</a>.</p>
+  </section>
   <section class="materials-band" aria-labelledby="materials-window-graphics">
     <h2 id="materials-window-graphics">Materials and finishes</h2>
     <p>Compare what you can select on this product. <a href="/samples.html">Request samples</a> if you want to feel the stock first.</p>
@@ -223,6 +256,13 @@
         <strong>White vinyl</strong>
         <span>Outdoor-ready with hem and grommets when ordered as a banner.</span>
       </div></div>
+    <h3>Which option should I choose?</h3>
+    <ul class="steps"><li><strong>Clear window film</strong><span>Choose this when the surface behind the print should still show.</span></li><li><strong>White vinyl</strong><span>Choose this for an outdoor or event banner that needs hem and grommets.</span></li></ul>
+  </section>
+  <section class="proof-band" aria-labelledby="specs-window-graphics">
+    <h2 id="specs-window-graphics">Specifications</h2>
+    <dl class="specs"><div><dt>Shipping</dt><dd>Nationwide in the United States</dd></div><div><dt>Use</dt><dd>Storefront and window graphics</dd></div><div><dt>File</dt><dd>PDF or PNG, with the finished panel size</dd></div><div><dt>Install notes</dt><dd>Write the window size in the order notes</dd></div></dl>
+    <p>Accepted files are PDF, PNG, or JPG. Quantities run from 1 to 4. <a href="/guides/print-ready-pdf.html">File preparation guide</a>.</p>
   </section>
   <section class="depth-band" aria-labelledby="depth-window-graphics">
     <h2 id="depth-window-graphics">How to choose window film</h2>
@@ -244,29 +284,8 @@
     <h3>File tips</h3>
     <ul class="steps"><li><span>Installation is done at the storefront. The film ships to you.</span></li><li><span>Use a PNG with a real transparent background for clear film.</span></li><li><span>Write the pane size in the notes.</span></li></ul>
   </section>
-  <section class="proof-band timing-band" aria-labelledby="timing-window-graphics">
-    <h2 id="timing-window-graphics">Turnaround and delivery</h2>
-    <ul class="steps">
-      <li><strong>Standard production</strong><span>Typically 3–5 business days after the file is approved for press.</span></li>
-      <li><strong>Faster production</strong><span>Typically 1–2 business days after approval. Raises the print price and shortens the press schedule only.</span></li>
-      <li><strong>Shipping is separate</strong><span>Ground is $8.95 and free at $75. Faster shipping is $18.95. Pickup at the Hicksville facility is free when ready.</span></li>
-      <li><strong>In-hand date</strong><span>The facility confirms the expected in-hand date before printing when the schedule is tight.</span></li>
-    </ul>
-    <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
-    <p>Long Island and New York City orders use the same product page. See <a href="/long-island-places.html">Long Island towns</a> and <a href="/nyc-neighborhoods.html">NYC neighborhoods</a>.</p>
-  </section>
-  <section class="proof-band" aria-labelledby="proof-window-graphics">
-    <h2 id="proof-window-graphics">Proofing for this product</h2>
-    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
-    <ul class="steps">
-      <li><strong>Free artwork check</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
-      <li><strong>Free PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change on the proof approval page before ink hits the stock.</span></li>
-      <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
-    </ul>
-  </section>
   
   <p data-cms-copy>Window graphics ship nationwide: custom film and vinyl for storefront glass, plus signage and posters.</p><p data-cms-copy>Use them for store hours, temporary promotions, privacy bands, salon branding, office logos, and seasonal offers that need to install directly on the glass instead of behind it.</p><p data-cms-copy>Upload the artwork or start from a layout. Ground shipping is $8.95, and free when the print total is $75 or more.</p>
-  <dl class="specs"><div><dt>Shipping</dt><dd>Nationwide in the United States</dd></div><div><dt>Use</dt><dd>Storefront and window graphics</dd></div><div><dt>File</dt><dd>PDF or PNG, with the finished panel size</dd></div><div><dt>Install notes</dt><dd>Write the window size in the order notes</dd></div></dl>
   
   <h2>Related products</h2>
   <div class="drag-rail" data-drag-rail data-reveal="rise">

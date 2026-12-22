@@ -119,6 +119,13 @@
     <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
     <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
   </div>
+  <ol class="order-path" aria-label="How this order works">
+    <li><strong>Choose</strong><span>Pick the product and the options.</span></li>
+    <li><strong>Configure</strong><span>Set size, stock, quantity, and speed.</span></li>
+    <li><strong>Upload</strong><span>Send a file or design it online.</span></li>
+    <li><strong>Proof</strong><span>Artwork check, or hold for a free PDF proof.</span></li>
+    <li><strong>Print</strong><span>Ship in the U.S. or pick up in Hicksville.</span></li>
+  </ol>
   <div class="builder" id="builder" data-slug="posters" data-name="Posters" data-prices='{"18x24":{"satin":{"1":26,"5":90,"10":160,"25":360},"gloss":{"1":27.3,"5":94.5,"10":168,"25":378}},"24x36":{"satin":{"1":40.3,"5":139.5,"10":248,"25":558},"gloss":{"1":42.32,"5":146.48,"10":260.4,"25":585.9}}}' data-unit="in" data-base-w="18" data-base-h="24" data-max-w="48" data-max-h="96">
     <div>
       <p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p><div class="photo-set" data-photo-set>
@@ -127,11 +134,17 @@
   </div>
       <div class="upload-panel">
         <p class="upload-kicker">Three ways to start</p>
+        <div class="product-start">
+          <a class="button buy" href="#file">Upload my design</a>
+          <button class="button ghost" type="button" data-open-studio>Design online</button>
+          <a class="button ghost" href="/account.html">Reorder</a>
+        </div>
         <ol class="upload-ways">
           <li><strong>Upload artwork</strong><span>PDF, PNG, or JPG. Automatic file review runs instantly.</span></li>
-          <li><strong>Design in browser</strong><span>Build a simple layout with trim and bleed guides, then apply it.</span></li>
-          <li><strong>Get design help</strong><span><a href="/design.html">Ask the desk</a> when the file is not press-ready.</span></li>
+          <li><strong>Design online</strong><span>Build a simple layout with trim and bleed guides, then apply it.</span></li>
+          <li><strong>Reorder</strong><span>Save this job, then order the same options again. Upload the file again.</span></li>
         </ol>
+        <p class="choose-guide">Need help with artwork? <a href="/design.html">Ask the desk</a> or call <a href="tel:+16467968947">(646) 796-8947</a>. A person checks the file before it goes to press.</p>
         <label class="upload">
           <span>Upload a PDF, PNG, or JPG</span>
           <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
@@ -162,7 +175,7 @@
     </div>
     <form class="options order-panel" id="options">
       <h2>Build this order</h2>
-      <p class="order-panel-note">Custom size → live price → upload or browser design → automatic file review → free PDF proof if needed → cart.</p>
+      <p class="order-panel-note">Choose the product, set the options, upload the file, approve the proof path, then add it to the cart. Quantities run from 1 to 25.</p>
       <label><span>Size</span><select name="size"><option value="18x24" data-note="File with bleed is 18.25 × 24.25 in." selected>18 × 24 in</option><option value="24x36" data-note="File with bleed is 24.25 × 36.25 in.">24 × 36 in</option><option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
       <p id="size-note" class="note">File with bleed is 18.25 × 24.25 in.</p>
       <div class="custom-size" id="custom-size" hidden>
@@ -203,16 +216,36 @@
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
       <p class="price-label">Live print price</p>
       <p class="price">$<span id="price" aria-live="polite">26.00</span></p>
-      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay by card at checkout when Stripe is connected. Cash on delivery or pickup stays available if you prefer not to pay online.</p>
+      <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help before you order.</p>
       <p id="form-error" class="error" role="alert"></p>
       <div class="actions">
         <button class="button" id="add-to-order" type="submit">Add to cart</button>
         <button class="button ghost" id="save-design" type="button">Save for reorder</button>
       </div>
       <p id="save-note" class="note" aria-live="polite"></p>
-      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/answers/how-to-reorder-the-same-print-job.html">reorder the same print job</a> or <a href="/order-status.html">order status</a>.</p>
+      <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/account.html">your account</a>, <a href="/order-status.html">order status</a>, or <a href="/answers/how-to-reorder-the-same-print-job.html">the reorder guide</a>.</p>
     </form>
   </div>
+  <section class="proof-band" aria-labelledby="proof-posters">
+    <h2 id="proof-posters">Proofing for this product</h2>
+    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
+    <ul class="steps">
+      <li><strong>Free artwork check</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
+      <li><strong>Free PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change on the proof approval page before ink hits the stock.</span></li>
+      <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
+    </ul>
+  </section>
+  <section class="proof-band timing-band" aria-labelledby="timing-posters">
+    <h2 id="timing-posters">Turnaround and delivery</h2>
+    <ul class="steps">
+      <li><strong>Standard production</strong><span>Typically 3–5 business days after the file is approved for press.</span></li>
+      <li><strong>Faster production</strong><span>Typically 1–2 business days after approval. Raises the print price and shortens the press schedule only.</span></li>
+      <li><strong>Shipping is separate</strong><span>Ground is $8.95 and free at $75. Faster shipping is $18.95. Pickup at the Hicksville facility is free when ready.</span></li>
+      <li><strong>In-hand date</strong><span>The facility confirms the expected in-hand date before printing when the schedule is tight.</span></li>
+    </ul>
+    <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
+    <p>Long Island and New York City orders use the same product page. See <a href="/long-island-places.html">Long Island towns</a> and <a href="/nyc-neighborhoods.html">NYC neighborhoods</a>.</p>
+  </section>
   <section class="materials-band" aria-labelledby="materials-posters">
     <h2 id="materials-posters">Materials and finishes</h2>
     <p>Compare what you can select on this product. <a href="/samples.html">Request samples</a> if you want to feel the stock first.</p>
@@ -223,6 +256,13 @@
         <strong>Gloss poster</strong>
         <span>Brighter color. More reflection.</span>
       </div></div>
+    <h3>Which option should I choose?</h3>
+    <ul class="steps"><li><strong>Satin poster</strong><span>Select this option in the builder if it matches the job.</span></li><li><strong>Gloss poster</strong><span>Choose this when color should look brighter and a little shine is fine.</span></li></ul>
+  </section>
+  <section class="proof-band" aria-labelledby="specs-posters">
+    <h2 id="specs-posters">Specifications</h2>
+    <dl class="specs"><div><dt>Sizes</dt><dd>18 × 24 in or 24 × 36 in</dd></div><div><dt>Resolution</dt><dd>150–300 ppi at finished size</dd></div><div><dt>Bleed</dt><dd>0.125 in</dd></div><div><dt>File types</dt><dd>PDF, PNG, or JPG</dd></div></dl>
+    <p>Accepted files are PDF, PNG, or JPG. Quantities run from 1 to 25. <a href="/guides/print-ready-pdf.html">File preparation guide</a> · <a href="/templates/poster-18x24.svg" download>Download a blank 18 × 24 poster template</a>.</p>
   </section>
   <section class="depth-band" aria-labelledby="depth-posters">
     <h2 id="depth-posters">How to choose a poster finish</h2>
@@ -244,26 +284,6 @@
     <h3>File tips</h3>
     <ul class="steps"><li><span>150 pixels per inch at finished size is enough for posters read from a few feet.</span></li><li><span>Keep type out of the trim. Bleed is still 0.125 in.</span></li><li><span>Ask for satin when the room is bright.</span></li></ul>
   </section>
-  <section class="proof-band timing-band" aria-labelledby="timing-posters">
-    <h2 id="timing-posters">Turnaround and delivery</h2>
-    <ul class="steps">
-      <li><strong>Standard production</strong><span>Typically 3–5 business days after the file is approved for press.</span></li>
-      <li><strong>Faster production</strong><span>Typically 1–2 business days after approval. Raises the print price and shortens the press schedule only.</span></li>
-      <li><strong>Shipping is separate</strong><span>Ground is $8.95 and free at $75. Faster shipping is $18.95. Pickup at the Hicksville facility is free when ready.</span></li>
-      <li><strong>In-hand date</strong><span>The facility confirms the expected in-hand date before printing when the schedule is tight.</span></li>
-    </ul>
-    <p><a href="/compare/standard-vs-faster-production.html">Compare standard vs faster production</a> · <a href="/shipping.html">Shipping details</a> · <a href="/samples.html">Request samples</a></p>
-    <p>Long Island and New York City orders use the same product page. See <a href="/long-island-places.html">Long Island towns</a> and <a href="/nyc-neighborhoods.html">NYC neighborhoods</a>.</p>
-  </section>
-  <section class="proof-band" aria-labelledby="proof-posters">
-    <h2 id="proof-posters">Proofing for this product</h2>
-    <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
-    <ul class="steps">
-      <li><strong>Free artwork check</strong><span>You confirm the file on this page. The facility still checks size, bleed, and cut paths, then prints.</span></li>
-      <li><strong>Free PDF proof</strong><span>We hold the run and send a proof file. You approve or request a change on the proof approval page before ink hits the stock.</span></li>
-      <li><strong>Design review</strong><span>A person reviews layout, margins, and readability. Use this when the file is close but not finished.</span></li>
-    </ul>
-  </section>
   <section class="proof-band" aria-labelledby="nationwide-posters">
     <h2 id="nationwide-posters">Posters for walls, windows, and event displays</h2>
     <p>Order large-format posters online when a flyer is not big enough. Match the size to viewing distance, upload a high-resolution file, and ship or pick up from Hicksville.</p>
@@ -271,7 +291,6 @@
     <p><a href="/nationwide-printing.html">Nationwide commercial printing</a> · <a href="/shipping.html">Shipping and delivery</a> · <a href="/how-it-works.html">How ordering works</a></p>
   </section>
   <p data-cms-copy>Poster printing is sold at 18 × 24 in and 24 × 36 in. A poster file can be 150 pixels per inch at full size. 300 is better when the viewer will stand close.</p><p data-cms-copy>Upload the file or start from a layout. Large JPG files are fine if the pixel size matches the poster.</p>
-  <dl class="specs"><div><dt>Sizes</dt><dd>18 × 24 in or 24 × 36 in</dd></div><div><dt>Resolution</dt><dd>150–300 ppi at finished size</dd></div><div><dt>Bleed</dt><dd>0.125 in</dd></div><div><dt>File types</dt><dd>PDF, PNG, or JPG</dd></div></dl>
   <h2>Starter kits that use posters</h2>
   <div class="kit-grid"><a class="kit-card" href="/kits/restaurant-opening-kit.html">
       <img src="/images/digital/brochures.webp" alt="Restaurant opening kit design example" loading="lazy">

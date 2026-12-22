@@ -911,6 +911,49 @@ legend { font-weight: 700; padding: 0 0.3rem; }
   border-bottom: 1px solid var(--line);
 }
 .upload-ways strong { font-family: var(--serif); font-size: 1.05rem; }
+.upload-ways a, .upload-ways button.linkish {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.product-start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.8rem 0 1rem;
+}
+.choose-guide { margin: 0.4rem 0 0; }
+.order-path {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  counter-reset: order-path;
+}
+.order-path li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.15rem 0 0.55rem;
+  border-bottom: 1px solid var(--line);
+  counter-increment: order-path;
+}
+.order-path li::before {
+  content: counter(order-path, decimal-leading-zero);
+  font-family: var(--serif);
+  color: var(--muted);
+}
+.order-path strong { font-family: var(--serif); font-weight: 400; }
+.order-path span { color: var(--muted); font-size: 0.92rem; }
+@media (min-width: 800px) {
+  .order-path { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; }
+  .order-path li { border-bottom: 0; border-right: 1px solid var(--line); padding-right: 0.7rem; }
+  .order-path li:last-child { border-right: 0; padding-right: 0; }
+}
 .upload-ways span { color: var(--muted); font-size: 0.94rem; }
 .upload { border: 1px dashed var(--ink); padding: 0.8rem; margin-top: 0.8rem; display: grid; gap: 0.45rem; }
 .ship-zip-box {
@@ -2288,7 +2331,7 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   .home-signal-row { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .home-launch-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); min-height: 380px; }
   .home-launch-item { min-height: 380px; }
-  .home-flow-steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .home-flow-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
   .home-flow-steps li {
     border-bottom: 0;
     border-right: 1px solid rgba(244, 246, 244, 0.16);
@@ -5316,6 +5359,8 @@ html.has-motion body.is-home .home-flow-steps li.is-in::after {
 }
 html.has-motion body.is-home .home-flow-steps li:nth-child(2).is-in::after { animation-delay: 0.12s; }
 html.has-motion body.is-home .home-flow-steps li:nth-child(3).is-in::after { animation-delay: 0.24s; }
+html.has-motion body.is-home .home-flow-steps li:nth-child(4).is-in::after { animation-delay: 0.36s; }
+html.has-motion body.is-home .home-flow-steps li:nth-child(5).is-in::after { animation-delay: 0.48s; }
 @keyframes flow-line {
   from { width: 0; }
   to { width: 100%; }
@@ -7544,6 +7589,33 @@ body:not(.admin-page):not(.ops-page) .pick-list .pick-row.is-selected strong {
   color: #fff;
 }
 body:not(.admin-page):not(.ops-page) .catalog-preview em { color: #cfcfcf; }
+body:not(.admin-page):not(.ops-page) .order-success-metrics article,
+body:not(.admin-page):not(.ops-page) .order-success-metrics span,
+body:not(.admin-page):not(.ops-page) .order-success-metrics strong,
+body:not(.admin-page):not(.ops-page) .order-success-metrics small,
+body:not(.admin-page):not(.ops-page) .order-success-panel,
+body:not(.admin-page):not(.ops-page) .order-success-panel h2,
+body:not(.admin-page):not(.ops-page) .order-success-panel h3,
+body:not(.admin-page):not(.ops-page) .order-success-panel p,
+body:not(.admin-page):not(.ops-page) .order-success-panel li,
+body:not(.admin-page):not(.ops-page) .order-success-panel strong,
+body:not(.admin-page):not(.ops-page) .order-success-panel small,
+body:not(.admin-page):not(.ops-page) .order-success-line,
+body:not(.admin-page):not(.ops-page) .order-success-line strong,
+body:not(.admin-page):not(.ops-page) .order-success-line p,
+body:not(.admin-page):not(.ops-page) .order-success-line b,
+body:not(.admin-page):not(.ops-page) .order-success-address p,
+body:not(.admin-page):not(.ops-page) .order-success-steps strong,
+body:not(.admin-page):not(.ops-page) .order-success-steps span {
+  color: #111318;
+}
+body:not(.admin-page):not(.ops-page) .order-success-metrics span,
+body:not(.admin-page):not(.ops-page) .order-success-metrics small,
+body:not(.admin-page):not(.ops-page) .order-success-panel .note,
+body:not(.admin-page):not(.ops-page) .order-success-line p,
+body:not(.admin-page):not(.ops-page) .order-success-address p {
+  color: #5b5a57;
+}
 body.is-home:not(.admin-page):not(.ops-page) .product-index-row,
 body.is-home:not(.admin-page):not(.ops-page) .product-index-row strong,
 body.is-home:not(.admin-page):not(.ops-page) .product-index-row em,
@@ -7602,4 +7674,17 @@ body.is-home:not(.admin-page):not(.ops-page) .home-path:nth-child(2) i,
 body.is-home:not(.admin-page):not(.ops-page) .home-path:nth-child(3) i,
 body.is-home:not(.admin-page):not(.ops-page) .home-path:nth-child(4) i {
   color: #cfcfcf;
+}
+body:not(.admin-page):not(.ops-page) a.material-tile,
+body:not(.admin-page):not(.ops-page) a.material-tile:hover {
+  color: #f4f4f4;
+  text-decoration: none;
+}
+body:not(.admin-page):not(.ops-page) .material-tile span {
+  color: #c5cdc9;
+}
+body:not(.admin-page):not(.ops-page) .materials-band .steps li::before,
+body:not(.admin-page):not(.ops-page) .proof-band .steps li::before,
+body:not(.admin-page):not(.ops-page) .depth-band .steps li::before {
+  color: #8a8a8a;
 }

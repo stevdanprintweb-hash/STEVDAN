@@ -45,9 +45,9 @@ export const products = [
       ['File types', 'PDF, PNG, or JPG'],
     ],
     copy: [
-      'Business card printing at STEVDAN starts with a finished size of 3.5 × 2 inches. Choose one of three press layouts and type your details, or upload a print-ready file.',
-      'Choose 16 pt matte, 16 pt gloss, 32 pt thick, or spot UV, set the quantity, and the print price updates on the page. Contractors, salons, agents, restaurants, and office teams use this path when they need cards without waiting on a quote.',
-      'The price on this page is the print price for the quantity and stock you select. Shipping is added in the order, and ground shipping is free at $75. If you are local, you can also pick the cards up in Hicksville.',
+      'Business cards finish at 3.5 × 2 in. Upload a print-ready file, or design the card in the browser.',
+      'Choose 16 pt matte, 16 pt gloss, 32 pt thick, or spot UV. The print price updates with stock and quantity.',
+      'Shipping is added at checkout. Ground shipping is free at $75. Pickup in Hicksville is free.',
     ],
     faqs: [
       ['Can I upload my own business card design?', 'Yes. Upload a PDF, PNG, or JPG. A card file with bleed is 3.75 × 2.25 in. You can also start from a layout on this page.'],

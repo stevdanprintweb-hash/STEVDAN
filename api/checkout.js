@@ -53,10 +53,10 @@ export async function checkoutResult(body, origin = SITE) {
   const key = process.env.STRIPE_SECRET_KEY
   if (!key) {
     return {
-      status: 200,
-      ok: true,
-      mode: 'mock',
-      reason: 'Stripe is not connected on this host. Order saved as card-ready without a charge.',
+      status: 503,
+      ok: false,
+      mode: 'unavailable',
+      reason: 'Card payment is not open. Pay cash on delivery or cash at pickup, or call (646) 796-8947.',
       url: null,
     }
   }

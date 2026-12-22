@@ -35,7 +35,7 @@ Live storefront overlays come from `GET /api/cms` (homepage + product name/blurb
 1. Open a priced product page (for example `/business-cards.html`).
 2. Upload a PDF/PNG/JPG, use the browser design tool, or pick options, then add to cart.
 3. Create an account or sign in on `/account.html`.
-4. Checkout with cash on delivery, pickup, or Stripe when connected.
+4. Checkout with cash on delivery or cash at pickup.
 5. Keep the job ticket on `/order.html` and track it on `/order-status.html`.
 
 ## Pricing

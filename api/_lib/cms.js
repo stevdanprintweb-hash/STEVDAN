@@ -52,29 +52,33 @@ export function catalogDefaults() {
 
 const SITE_DEFAULTS = {
   heroBrand: 'Stevdan\nPrints',
-  heroHeadline: 'Business cards, flyers, banners, and stickers for your next job.',
-  heroLede: 'Most orders ship in 1–3 business days, and rush production is available when you need it sooner. Pickup in Hicksville is free.',
+  heroHeadline: 'Print it right. Pick it up in Hicksville or ship it anywhere.',
+  heroLede: 'Upload your file, choose the stock, and see the price before you order. A person checks the artwork before it goes to press.',
   heroImage: '/images/home/hero.webp',
   heroCtaLabel: 'Shop Products',
   heroCtaHref: '/shop.html',
   heroSecondaryLabel: 'Get Design Help',
   heroSecondaryHref: '/design.html',
   catalogKicker: 'Shop bestsellers',
-  catalogHeading: 'Products ready to order online',
-  catalogLede: 'Drag the rail, pick a product, upload your file, and check out with live pricing.',
+  catalogHeading: 'Business cards, flyers, stickers, banners, brochures, and menus',
+  catalogLede: 'Pick a product, upload your file, and see the print price before you order.',
 }
 
 const LEGACY_SITE_COPY = {
   'Stevdan Graphics': SITE_DEFAULTS.heroBrand,
   'Print your next campaign with confidence.': SITE_DEFAULTS.heroHeadline,
   'Shop print online. Live prices. Ships nationwide.': SITE_DEFAULTS.heroHeadline,
+  'Business cards, flyers, banners, and stickers for your next job.': SITE_DEFAULTS.heroHeadline,
   'Professional business printing, made simple. Printed in New York. Shipped nationwide.': SITE_DEFAULTS.heroLede,
   'Most orders ship in 1–3 business days. Rush options available.': SITE_DEFAULTS.heroLede,
+  'Most orders ship in 1–3 business days, and rush production is available when you need it sooner. Pickup in Hicksville is free.': SITE_DEFAULTS.heroLede,
   'Start a print job': SITE_DEFAULTS.heroCtaLabel,
   'Get business help': SITE_DEFAULTS.heroSecondaryLabel,
   'Reorder-ready products': SITE_DEFAULTS.catalogKicker,
   'What businesses print again and again': SITE_DEFAULTS.catalogHeading,
+  'Products ready to order online': SITE_DEFAULTS.catalogHeading,
   'A focused commercial catalog — not a gift mall. Start with the products teams reorder.': SITE_DEFAULTS.catalogLede,
+  'Drag the rail, pick a product, upload your file, and check out with live pricing.': SITE_DEFAULTS.catalogLede,
   // Soft 900×700 product thumbs used as full-bleed heroes look muddy — map to HD hero.
   '/images/digital/business-cards.webp': SITE_DEFAULTS.heroImage,
   'https://stevdanprints.com/images/digital/business-cards.webp': SITE_DEFAULTS.heroImage,
