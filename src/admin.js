@@ -86,6 +86,64 @@ if (!root) {
     })
   }
 
+  function loadBitmap(file) {
+    if (window.createImageBitmap) return createImageBitmap(file)
+    return new Promise((resolve, reject) => {
+      const image = new Image()
+      const url = URL.createObjectURL(file)
+      image.onload = () => {
+        URL.revokeObjectURL(url)
+        resolve(image)
+      }
+      image.onerror = () => {
+        URL.revokeObjectURL(url)
+        reject(new Error('Could not read that image.'))
+      }
+      image.src = url
+    })
+  }
+
+  function canvasBlob(canvas, quality) {
+    return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality))
+  }
+
+  async function prepareImage(file) {
+    if (!(file instanceof File) || !file.size) throw new Error('Choose a picture to upload.')
+    if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) throw new Error('Use a JPG, PNG, or WebP picture.')
+    if (file.size > 40 * 1024 * 1024) throw new Error('That picture is over 40 MB. Export a smaller file and try again.')
+    const bitmap = await loadBitmap(file)
+    const width = bitmap.width || bitmap.naturalWidth
+    const height = bitmap.height || bitmap.naturalHeight
+    const longEdge = Math.max(width, height)
+    const targetBytes = 2.6 * 1024 * 1024
+    if (file.size <= targetBytes && longEdge <= 6000) {
+      bitmap.close?.()
+      return { dataUrl: await fileToDataUrl(file), width, height, fileName: file.name }
+    }
+    let edge = Math.min(longEdge, 5000)
+    let quality = 0.9
+    let blob = null
+    let outW = width
+    let outH = height
+    for (let step = 0; step < 8; step += 1) {
+      const scale = edge / longEdge
+      outW = Math.max(1, Math.round(width * scale))
+      outH = Math.max(1, Math.round(height * scale))
+      const canvas = document.createElement('canvas')
+      canvas.width = outW
+      canvas.height = outH
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, outW, outH)
+      blob = await canvasBlob(canvas, quality)
+      if (blob && blob.size <= targetBytes) break
+      if (quality > 0.72) quality -= 0.06
+      else edge = Math.round(edge * 0.85)
+    }
+    bitmap.close?.()
+    if (!blob || blob.size > 3.4 * 1024 * 1024) throw new Error('Could not prepare that picture for upload.')
+    const prepared = new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' })
+    return { dataUrl: await fileToDataUrl(prepared), width: outW, height: outH, fileName: prepared.name }
+  }
+
   const ICONS = {
     overview:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
@@ -97,6 +155,8 @@ if (!root) {
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5c.6-1 1.5-1.5 2.5-1.5s2 .7 2 1.8c0 2.2-4 1.6-4 3.9 0 1.1.9 1.8 2 1.8s1.9-.5 2.5-1.5"/></svg>',
     media:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 15-4.5-4.5L8 19"/></svg>',
+    work:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 15 3-3 2.5 2.5L16 11l4 4"/></svg>',
     homepage:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 10.5V19h12v-8.5"/></svg>',
     shipping:
@@ -120,6 +180,7 @@ if (!root) {
     { id: 'products', label: 'Products', group: 'Catalog' },
     { id: 'prices', label: 'Prices', group: 'Catalog' },
     { id: 'media', label: 'Pictures', group: 'Catalog' },
+    { id: 'work', label: 'Work', group: 'Catalog' },
     { id: 'homepage', label: 'Homepage', group: 'Website' },
     { id: 'shipping', label: 'Shipping', group: 'Website' },
     { id: 'health', label: 'Settings', group: 'Website' },
@@ -128,7 +189,8 @@ if (!root) {
   const PAGE = {
     overview: { title: 'Dashboard', kicker: 'Today at the facility' },
     orders: { title: 'Orders', kicker: 'Confirm, proof, and ship' },
-    products: { title: 'Products', kicker: 'Names, pictures, and prices' },
+    products: { title: 'Products', kicker: 'Add, edit, and remove catalog items' },
+    work: { title: 'Work', kicker: 'Upload and edit shop examples' },
     homepage: { title: 'Homepage', kicker: 'Hero and catalog copy' },
     media: { title: 'Pictures', kicker: 'Upload once, use anywhere' },
     prices: { title: 'Prices', kicker: 'Quantity price book' },
@@ -664,22 +726,57 @@ if (!root) {
   function productsView() {
     if (state.product) return productDetail(state.product)
     const products = state.cms?.products || []
+    const categories = state.cms?.categories || []
     return `<section class="admin-panel">
       <div class="admin-panel-head">
         <div>
           <h2>Catalog</h2>
-          <p>Edit any priced product. Changes go live on the next page load.</p>
+          <p>Add a product, edit sizes and rates, or remove an item. Changes go live on the next page load.</p>
         </div>
       </div>
+      <form id="admin-add-product" class="checkout admin-edit">
+        <h3>Add product</h3>
+        <label><span>Name</span><input name="name" required placeholder="Yard signs"></label>
+        <label><span>Web address</span><input name="slug" placeholder="yard-signs"></label>
+        <label><span>Category</span>
+          <select name="family">${categories.map((item) => `<option value="${esc(item.id)}">${esc(item.label)}</option>`).join('')}</select>
+        </label>
+        <label><span>Starting quantity</span><input name="qty" value="100" inputmode="numeric"></label>
+        <label><span>Starting price ($)</span><input name="price" type="number" step="0.01" min="0" required placeholder="45"></label>
+        <label><span>Short blurb</span><input name="blurb" placeholder="What this product is"></label>
+        <button class="button" type="submit">Add product</button>
+      </form>
+      <form id="admin-categories" class="checkout admin-edit">
+        <h3>Categories</h3>
+        <p class="note">Rename, add, or remove shop categories. Products keep their category id until you change it.</p>
+        <div class="admin-qty-list">
+          ${categories
+            .map(
+              (item, index) => `<div class="admin-qty-row">
+                <label><span>Name</span><input name="catLabel:${index}" value="${esc(item.label)}"></label>
+                <label><span>Id</span><input name="catId:${index}" value="${esc(item.id)}"></label>
+                <button type="button" class="button ghost" data-remove-category="${index}">Remove</button>
+              </div>`,
+            )
+            .join('')}
+        </div>
+        <div class="admin-qty-add">
+          <label><span>New category</span><input id="new-category-label" placeholder="Apparel"></label>
+          <button type="button" class="button ghost" id="add-category">Add category</button>
+        </div>
+        <button class="button" type="submit">Save categories</button>
+      </form>
       <div class="admin-table-wrap"><table class="admin-table">
-        <thead><tr><th>Image</th><th>Product</th><th>Status</th><th>From</th><th></th></tr></thead>
+        <thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Status</th><th>From</th><th></th></tr></thead>
         <tbody>
           ${products
             .map((product) => {
               const firstQty = Object.keys(product.base || {})[0]
+              const category = categories.find((item) => item.id === product.family)
               return `<tr>
                 <td><img class="admin-thumb" src="${esc(product.imageUrl || '')}" alt=""></td>
                 <td><strong>${esc(product.name)}</strong><br><small>${esc(product.slug)}</small><br><span>${esc(product.blurb || '')}</span></td>
+                <td>${esc(category?.label || product.family || '—')}</td>
                 <td>${product.enabled === false ? '<span class="admin-badge admin-badge-canceled">hidden</span>' : '<span class="admin-badge admin-badge-confirmed">live</span>'}</td>
                 <td>${firstQty ? money(product.base[firstQty]) : '—'}</td>
                 <td><button type="button" class="button ghost" data-open-product="${esc(product.slug)}">Edit</button></td>
@@ -726,10 +823,33 @@ if (!root) {
         </div>`,
       )
       .join('')
+    const categories = state.cms?.categories || []
+    const sizeRows = (product.sizes || [])
+      .map(
+        (size) => `<div class="admin-option-row" data-size-row>
+          <input type="hidden" data-size-id value="${esc(size.id || '')}">
+          <label><span>Size</span><input data-size-label value="${esc(size.label || '')}"></label>
+          <label><span>Price factor</span><input data-size-factor type="number" step="0.01" min="0.01" value="${esc(size.factor ?? 1)}"></label>
+          <label><span>Note</span><input data-size-note value="${esc(size.note || '')}"></label>
+          <button type="button" class="button ghost" data-remove-size="${(product.sizes || []).indexOf(size)}">Remove</button>
+        </div>`,
+      )
+      .join('')
+    const stockRows = (product.stocks || [])
+      .map(
+        (stock) => `<div class="admin-option-row" data-stock-row>
+          <input type="hidden" data-stock-id value="${esc(stock.id || '')}">
+          <label><span>Material</span><input data-stock-label value="${esc(stock.label || '')}"></label>
+          <label><span>Price factor</span><input data-stock-factor type="number" step="0.01" min="0.01" value="${esc(stock.factor ?? 1)}"></label>
+          <button type="button" class="button ghost" data-remove-stock="${(product.stocks || []).indexOf(stock)}">Remove</button>
+        </div>`,
+      )
+      .join('')
     return `<section class="admin-panel admin-detail">
       <div class="actions admin-actions">
         <button class="button ghost" type="button" id="back-products">Back to products</button>
-        <a class="button ghost" href="/${esc(product.slug)}.html" target="_blank" rel="noopener">Open product page</a>
+        <a class="button ghost" href="${esc(product.path || `/${product.slug}.html`)}" target="_blank" rel="noopener">Open product page</a>
+        <button class="button ghost" type="button" id="delete-product">${product.custom ? 'Remove product' : 'Hide from shop'}</button>
       </div>
       <div class="admin-product-hero">
         <img class="admin-product-image" src="${esc(product.imageUrl || '')}" alt="">
@@ -742,7 +862,7 @@ if (!root) {
       <div class="admin-panel-head">
         <div>
           <h2>Pictures</h2>
-          <p>Add or remove photos. Cover shows first on the product page and shop cards.</p>
+          <p>Upload high-resolution JPG, PNG, or WebP photos up to 40 MB. Large pictures are kept sharp and prepared for the store. Cover shows first.</p>
         </div>
       </div>
       ${productGallery(product)}
@@ -772,6 +892,14 @@ if (!root) {
             <option value="false"${product.enabled === false ? ' selected' : ''}>Hidden</option>
           </select>
         </label>
+        <label><span>Category</span>
+          <select name="family">${categories
+            .map(
+              (item) =>
+                `<option value="${esc(item.id)}"${item.id === product.family ? ' selected' : ''}>${esc(item.label)}</option>`,
+            )
+            .join('')}</select>
+        </label>
         <label><span>Name</span><input name="name" required value="${esc(product.name || '')}"></label>
         <label><span>Page headline (H1)</span><input name="h1" value="${esc(product.h1 || '')}"></label>
         <label><span>Short blurb</span><textarea name="blurb" rows="2">${esc(product.blurb || '')}</textarea></label>
@@ -779,6 +907,30 @@ if (!root) {
         <label><span>Page title</span><input name="title" value="${esc(product.title || '')}"></label>
         <label><span>Body copy (one paragraph per line)</span><textarea name="copyText" rows="6">${esc((product.copy || []).join('\n'))}</textarea></label>
         <input type="hidden" name="imageUrl" value="${esc(product.imageUrl || '')}">
+        <div class="admin-panel-head">
+          <div>
+            <h3>Sizes</h3>
+            <p>Add, edit, or remove sizes. The price factor multiplies the quantity price. 1 keeps the base rate.</p>
+          </div>
+        </div>
+        <div id="admin-size-list" class="admin-qty-list">${sizeRows}</div>
+        <div class="admin-qty-add">
+          <label><span>New size</span><input id="new-size-label" placeholder="5 × 7 in"></label>
+          <label><span>Factor</span><input id="new-size-factor" type="number" step="0.01" min="0.01" value="1"></label>
+          <button type="button" class="button ghost" id="add-size-row">Add size</button>
+        </div>
+        <div class="admin-panel-head">
+          <div>
+            <h3>Materials and options</h3>
+            <p>Add, edit, or remove paper and material choices. The factor changes the print price.</p>
+          </div>
+        </div>
+        <div id="admin-stock-list" class="admin-qty-list">${stockRows}</div>
+        <div class="admin-qty-add">
+          <label><span>New material</span><input id="new-stock-label" placeholder="18 pt silk"></label>
+          <label><span>Factor</span><input id="new-stock-factor" type="number" step="0.01" min="0.01" value="1"></label>
+          <button type="button" class="button ghost" id="add-stock-row">Add material</button>
+        </div>
         <div class="admin-panel-head">
           <div>
             <h3>Quantity prices</h3>
@@ -793,6 +945,43 @@ if (!root) {
         </div>
         <button class="button" type="submit">Save product</button>
       </form>
+    </section>`
+  }
+
+  function workView() {
+    const items = state.cms?.work || []
+    return `<section class="admin-panel">
+      <div class="admin-panel-head">
+        <div>
+          <h2>Work examples</h2>
+          <p>Upload shop photos and edit the work shown on the cases page. These stay labeled as facility examples.</p>
+        </div>
+      </div>
+      <form id="admin-work-add" class="checkout admin-edit">
+        <label><span>Title</span><input name="title" required placeholder="Menu set"></label>
+        <label><span>Short description</span><input name="text" placeholder="What the photos show"></label>
+        <label><span>Photo</span><input name="file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <button class="button" type="submit">Add work example</button>
+      </form>
+      <div class="admin-gallery-grid">
+        ${
+          items.length
+            ? items
+                .map(
+                  (item, index) => `<article class="admin-gallery-card">
+                    <img src="${esc(item.image || '')}" alt="">
+                    <label><span>Title</span><input data-work-title="${index}" value="${esc(item.title || '')}"></label>
+                    <label><span>Description</span><input data-work-text="${index}" value="${esc(item.text || '')}"></label>
+                    <div class="admin-actions">
+                      <button type="button" class="button ghost" data-save-work="${index}">Save</button>
+                      <button type="button" class="button ghost" data-remove-work="${index}">Remove</button>
+                    </div>
+                  </article>`,
+                )
+                .join('')
+            : '<div class="admin-empty">No work examples yet.</div>'
+        }
+      </div>
     </section>`
   }
 
@@ -839,7 +1028,7 @@ if (!root) {
         </div>
       </div>
       <form id="admin-media-upload" class="checkout admin-edit">
-        <label><span>Image file</span><input name="file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <label><span>Image file (high-resolution JPG, PNG, or WebP, up to 40 MB)</span><input name="file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
         <label><span>Assign to</span>
           <select name="assign">
             <option value="">Library only</option>
@@ -867,7 +1056,9 @@ if (!root) {
                     <div class="admin-actions">
                       <button type="button" class="button ghost" data-copy-url="${esc(item.url)}">Copy URL</button>
                       <button type="button" class="button ghost" data-use-hero="${esc(item.url)}">Use as hero</button>
+                      <button type="button" class="button ghost" data-remove-media="${esc(item.id)}">Remove</button>
                     </div>
+                    ${item.width && item.height ? `<p class="note">${esc(item.width)} × ${esc(item.height)} px</p>` : ''}
                   </article>`,
                 )
                 .join('')
@@ -1054,7 +1245,273 @@ if (!root) {
     })
   }
 
+  function readSizeRows() {
+    return [...document.querySelectorAll('[data-size-row]')].map((row) => ({
+      id: row.querySelector('[data-size-id]')?.value || '',
+      label: row.querySelector('[data-size-label]')?.value || '',
+      factor: Number(row.querySelector('[data-size-factor]')?.value || 1),
+      note: row.querySelector('[data-size-note]')?.value || '',
+    }))
+  }
+
+  function readStockRows() {
+    return [...document.querySelectorAll('[data-stock-row]')].map((row) => ({
+      id: row.querySelector('[data-stock-id]')?.value || '',
+      label: row.querySelector('[data-stock-label]')?.value || '',
+      factor: Number(row.querySelector('[data-stock-factor]')?.value || 1),
+    }))
+  }
+
+  function captureProductForm() {
+    const form = document.querySelector('#admin-product-form')
+    if (!form || !state.product) return
+    const data = new FormData(form)
+    const base = {}
+    for (const [key, value] of data.entries()) {
+      if (!key.startsWith('qtyKey:')) continue
+      const oldKey = key.slice('qtyKey:'.length)
+      const qty = String(value || '').trim()
+      const price = Number(data.get(`qtyVal:${oldKey}`))
+      if (!qty || !Number.isFinite(price) || price < 0) continue
+      base[qty] = price
+    }
+    state.product = {
+      ...state.product,
+      enabled: data.get('enabled') !== 'false',
+      name: data.get('name') || state.product.name,
+      h1: data.get('h1') || state.product.h1,
+      blurb: data.get('blurb') || state.product.blurb,
+      description: data.get('description') || state.product.description,
+      title: data.get('title') || state.product.title,
+      copy: String(data.get('copyText') || '')
+        .split(/\n+/)
+        .map((line) => line.trim())
+        .filter(Boolean),
+      family: data.get('family') || state.product.family,
+      sizes: readSizeRows(),
+      stocks: readStockRows(),
+      base: Object.keys(base).length ? base : state.product.base,
+    }
+  }
+
   function bindCmsHandlers() {
+    document.querySelector('#admin-add-product')?.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const form = new FormData(event.currentTarget)
+      try {
+        setNote('Adding product…')
+        const result = await api('create-product', {
+          name: form.get('name'),
+          slug: form.get('slug'),
+          family: form.get('family'),
+          qty: form.get('qty'),
+          price: Number(form.get('price')),
+          blurb: form.get('blurb'),
+        })
+        state.cms = await api('products-cms')
+        state.product = result.product
+        setNote(result.reason || 'Product added.')
+        render()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+    document.querySelector('#add-category')?.addEventListener('click', () => {
+      const label = String(document.querySelector('#new-category-label')?.value || '').trim()
+      if (!label) {
+        setNote('Enter a category name.')
+        return
+      }
+      const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+      state.cms = {
+        ...(state.cms || {}),
+        categories: [...(state.cms?.categories || []), { id, label }],
+      }
+      setNote('Category added. Click Save categories to keep it.')
+      render()
+    })
+    root.querySelectorAll('[data-remove-category]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.removeCategory)
+        const categories = [...(state.cms?.categories || [])]
+        categories.splice(index, 1)
+        state.cms = { ...(state.cms || {}), categories }
+        setNote('Category removed. Click Save categories to keep the change.')
+        render()
+      })
+    })
+    document.querySelector('#admin-categories')?.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const form = new FormData(event.currentTarget)
+      const categories = []
+      for (const [key, value] of form.entries()) {
+        if (!key.startsWith('catId:')) continue
+        const index = key.slice('catId:'.length)
+        categories.push({ id: String(value || ''), label: String(form.get(`catLabel:${index}`) || '') })
+      }
+      try {
+        setNote('Saving categories…')
+        const result = await api('save-categories', { categories })
+        state.cms = await api('products-cms')
+        setNote(result.reason || 'Categories saved.')
+        render()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+    document.querySelector('#delete-product')?.addEventListener('click', async () => {
+      if (!state.product) return
+      try {
+        setNote(state.product.custom ? 'Removing product…' : 'Hiding product…')
+        const result = await api('delete-product', { slug: state.product.slug })
+        state.cms = await api('products-cms')
+        state.product = result.removed ? null : result.product
+        setNote(result.reason || 'Product updated.')
+        render()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+    document.querySelector('#add-size-row')?.addEventListener('click', () => {
+      const label = String(document.querySelector('#new-size-label')?.value || '').trim()
+      const factor = Number(document.querySelector('#new-size-factor')?.value || 1)
+      if (!label) {
+        setNote('Enter a size name.')
+        return
+      }
+      state.product = {
+        ...state.product,
+        sizes: [...readSizeRows(), { id: '', label, factor, note: '' }],
+        stocks: readStockRows(),
+      }
+      setNote('Size added. Click Save product to keep it.')
+      render()
+    })
+    document.querySelector('#add-stock-row')?.addEventListener('click', () => {
+      const label = String(document.querySelector('#new-stock-label')?.value || '').trim()
+      const factor = Number(document.querySelector('#new-stock-factor')?.value || 1)
+      if (!label) {
+        setNote('Enter a material name.')
+        return
+      }
+      state.product = {
+        ...state.product,
+        sizes: readSizeRows(),
+        stocks: [...readStockRows(), { id: '', label, factor }],
+      }
+      setNote('Material added. Click Save product to keep it.')
+      render()
+    })
+    root.querySelectorAll('[data-remove-size]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.removeSize)
+        const next = readSizeRows().filter((_, rowIndex) => rowIndex !== index)
+        if (next.length < 1) {
+          setNote('Keep at least one size.')
+          return
+        }
+        state.product = { ...state.product, sizes: next, stocks: readStockRows() }
+        setNote('Size removed. Click Save product to keep the change.')
+        render()
+      })
+    })
+    root.querySelectorAll('[data-remove-stock]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.removeStock)
+        const next = readStockRows().filter((_, rowIndex) => rowIndex !== index)
+        if (next.length < 1) {
+          setNote('Keep at least one material.')
+          return
+        }
+        state.product = { ...state.product, sizes: readSizeRows(), stocks: next }
+        setNote('Material removed. Click Save product to keep the change.')
+        render()
+      })
+    })
+    document.querySelector('#admin-work-add')?.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const form = event.currentTarget
+      const file = form.file?.files?.[0]
+      if (!file) return
+      try {
+        setNote('Uploading work photo…')
+        const prepared = await prepareImage(file)
+        const uploaded = await api('upload-media', {
+          fileName: prepared.fileName,
+          dataUrl: prepared.dataUrl,
+          width: prepared.width,
+          height: prepared.height,
+        })
+        const items = [
+          ...(state.cms?.work || []),
+          {
+            id: '',
+            title: form.title.value,
+            text: form.text.value,
+            label: 'Facility example',
+            image: uploaded.media?.url || '',
+            images: uploaded.media?.url ? [uploaded.media.url] : [],
+          },
+        ]
+        const result = await api('save-work', { items })
+        state.cms = await api('products-cms')
+        state.cms.work = result.work || state.cms.work
+        setNote(result.reason || 'Work example added.')
+        render()
+      } catch (error) {
+        setNote(error.message)
+      }
+    })
+    root.querySelectorAll('[data-save-work]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const index = Number(button.dataset.saveWork)
+        const items = [...(state.cms?.work || [])]
+        if (!items[index]) return
+        items[index] = {
+          ...items[index],
+          title: document.querySelector(`[data-work-title="${index}"]`)?.value || items[index].title,
+          text: document.querySelector(`[data-work-text="${index}"]`)?.value || items[index].text,
+        }
+        try {
+          setNote('Saving work example…')
+          const result = await api('save-work', { items })
+          state.cms = await api('products-cms')
+          setNote(result.reason || 'Work example saved.')
+          render()
+        } catch (error) {
+          setNote(error.message)
+        }
+      })
+    })
+    root.querySelectorAll('[data-remove-work]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const index = Number(button.dataset.removeWork)
+        const items = [...(state.cms?.work || [])]
+        items.splice(index, 1)
+        try {
+          setNote('Removing work example…')
+          const result = await api('save-work', { items })
+          state.cms = await api('products-cms')
+          setNote(result.reason || 'Work example removed.')
+          render()
+        } catch (error) {
+          setNote(error.message)
+        }
+      })
+    })
+    root.querySelectorAll('[data-remove-media]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          setNote('Removing picture…')
+          const result = await api('remove-media', { id: button.dataset.removeMedia })
+          state.cms = await api('products-cms')
+          setNote(result.reason || 'Picture removed.')
+          render()
+        } catch (error) {
+          setNote(error.message)
+        }
+      })
+    })
     root.querySelectorAll('[data-open-product]').forEach((button) => {
       button.addEventListener('click', async () => {
         try {
@@ -1098,6 +1555,9 @@ if (!root) {
           copyText: form.get('copyText'),
           imageUrl: form.get('imageUrl') || state.product.imageUrl,
           galleryUrls: state.product.galleryUrls || [],
+          family: form.get('family'),
+          sizes: readSizeRows(),
+          stocks: readStockRows(),
           base,
         })
         state.product = result.product
@@ -1140,17 +1600,21 @@ if (!root) {
       try {
         setNote(`Uploading ${files.length} picture${files.length > 1 ? 's' : ''}…`)
         let last = null
+        captureProductForm()
         for (const file of files.slice(0, 8)) {
-          const dataUrl = await fileToDataUrl(file)
+          const prepared = await prepareImage(file)
           last = await api('upload-media', {
-            fileName: file.name,
-            dataUrl,
+            fileName: prepared.fileName,
+            dataUrl: prepared.dataUrl,
+            width: prepared.width,
+            height: prepared.height,
             assignSlug: state.product.slug,
             assignMode,
           })
-          if (last.product) state.product = last.product
+          if (last.product) state.product = { ...state.product, ...last.product, sizes: state.product.sizes, stocks: state.product.stocks, base: state.product.base }
         }
-        state.product = (await api('product-cms', { slug: state.product.slug })).product
+        const fresh = (await api('product-cms', { slug: state.product.slug })).product
+        state.product = { ...fresh, sizes: state.product.sizes, stocks: state.product.stocks, base: state.product.base, name: state.product.name, family: state.product.family }
         state.cms = await api('products-cms')
         setNote(last?.reason || 'Pictures uploaded.')
         render()
@@ -1162,11 +1626,13 @@ if (!root) {
       button.addEventListener('click', async () => {
         try {
           setNote('Removing picture…')
+          captureProductForm()
+          const kept = state.product
           const result = await api('remove-product-image', {
             slug: state.product.slug,
             imageUrl: button.dataset.removeImage,
           })
-          state.product = result.product
+          state.product = { ...result.product, sizes: kept.sizes, stocks: kept.stocks, base: kept.base, name: kept.name, family: kept.family }
           state.cms = await api('products-cms')
           setNote(result.reason || 'Picture removed.')
           render()
@@ -1179,11 +1645,13 @@ if (!root) {
       button.addEventListener('click', async () => {
         try {
           setNote('Updating cover…')
+          captureProductForm()
+          const kept = state.product
           const result = await api('set-product-cover', {
             slug: state.product.slug,
             imageUrl: button.dataset.setCover,
           })
-          state.product = result.product
+          state.product = { ...result.product, sizes: kept.sizes, stocks: kept.stocks, base: kept.base, name: kept.name, family: kept.family }
           state.cms = await api('products-cms')
           setNote(result.reason || 'Cover updated.')
           render()
@@ -1211,8 +1679,14 @@ if (!root) {
       if (!file) return
       try {
         setNote('Uploading hero…')
-        const dataUrl = await fileToDataUrl(file)
-        const result = await api('upload-media', { fileName: file.name, dataUrl, assignSite: 'hero' })
+        const prepared = await prepareImage(file)
+        const result = await api('upload-media', {
+          fileName: prepared.fileName,
+          dataUrl: prepared.dataUrl,
+          width: prepared.width,
+          height: prepared.height,
+          assignSite: 'hero',
+        })
         state.cms = await api('products-cms')
         setNote(result.reason || 'Hero image updated.')
         render()
@@ -1228,8 +1702,13 @@ if (!root) {
         const assign = String(form.get('assign') || '')
       try {
         setNote('Uploading…')
-        const dataUrl = await fileToDataUrl(file)
-        const payload = { fileName: file.name, dataUrl }
+        const prepared = await prepareImage(file)
+        const payload = {
+          fileName: prepared.fileName,
+          dataUrl: prepared.dataUrl,
+          width: prepared.width,
+          height: prepared.height,
+        }
         if (assign === 'hero') payload.assignSite = 'hero'
         if (assign.startsWith('cover:')) {
           payload.assignSlug = assign.slice('cover:'.length)
@@ -1355,7 +1834,7 @@ if (!root) {
       if ((state.tab === 'prices' || state.tab === 'shipping') && (!state.prices || force)) {
         state.prices = await api('prices')
       }
-      if (['products', 'homepage', 'media'].includes(state.tab) && (!state.cms || force)) {
+      if (['products', 'homepage', 'media', 'work'].includes(state.tab) && (!state.cms || force)) {
         state.cms = await api('products-cms')
       }
       setNote(force ? 'Refreshed.' : state.note)
@@ -1382,7 +1861,9 @@ if (!root) {
               ? homepageView()
               : state.tab === 'media'
                 ? mediaView()
-                : state.tab === 'prices'
+                : state.tab === 'work'
+                  ? workView()
+                  : state.tab === 'prices'
                   ? pricesView()
                   : state.tab === 'shipping'
                     ? shippingView()

@@ -48,7 +48,7 @@ Live qty bases in `src/data/catalog.js` are benchmarked against UPrinting and Vi
 - `/shop.html` organizes the catalog by product, goal, and industry.
 - `/kits/` holds labeled design-example starter kits (not published client case studies).
 - `/cases/` holds facility work examples plus a permission form for real customer case studies.
-- `/admin.html` is the facility CMS — sign in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` to manage orders, products, pictures, homepage copy, prices, and shipping.
+- `/admin.html` is the facility CMS — sign in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` to manage orders, products, sizes, materials, categories, pictures, work examples, homepage copy, prices, and shipping.
 - `/platform.html` covers cloud backend status; `/ops.html` is a simple optional staff-key form.
 - Local intent pages: Hicksville pickup, faster Long Island printing, NYC commercial shipping.
 

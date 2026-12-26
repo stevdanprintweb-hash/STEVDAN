@@ -1,17 +1,30 @@
 import { storeGet, storeMode } from './_lib/store.js'
-import { products } from '../src/data/catalog.js'
-import { allSellableProducts } from '../src/data/digital.js'
+import { listProductCms } from './_lib/cms.js'
 
 const DEFAULT_SHIPPING = { ground: 8.95, faster: 18.95, freeAt: 75 }
 
-export function catalogSnapshot() {
-  return allSellableProducts(products).map((product) => ({
-    slug: product.slug,
-    name: product.name,
-    base: { ...product.base },
-    sizes: product.sizes.map((size) => ({ id: size.id, label: size.label })),
-    stocks: product.stocks.map((stock) => ({ id: stock.id, label: stock.label, factor: stock.factor })),
-  }))
+export async function catalogSnapshot() {
+  const products = await listProductCms()
+  return products
+    .filter((product) => product.enabled !== false)
+    .map((product) => ({
+      slug: product.slug,
+      name: product.name,
+      base: { ...product.base },
+      sizes: (product.sizes || []).map((size) => ({
+        id: size.id,
+        label: size.label,
+        factor: size.factor,
+        note: size.note || '',
+      })),
+      stocks: (product.stocks || []).map((stock) => ({
+        id: stock.id,
+        label: stock.label,
+        factor: stock.factor,
+      })),
+      family: product.family,
+      path: product.path,
+    }))
 }
 
 export async function readPriceBook() {
@@ -22,7 +35,7 @@ export async function readPriceBook() {
     notes: saved.notes || '',
     updatedAt: saved.updatedAt || null,
     updatedBy: saved.updatedBy || null,
-    catalog: catalogSnapshot(),
+    catalog: await catalogSnapshot(),
     mode: storeMode(),
   }
 }

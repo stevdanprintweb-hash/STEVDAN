@@ -3641,6 +3641,20 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   grid-template-columns: 1fr 1fr auto;
   align-items: end;
 }
+.admin-option-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1.4fr auto;
+  gap: 0.65rem;
+  align-items: end;
+  padding: 0.75rem;
+  border: 1px solid var(--admin-line);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.55);
+}
+.admin-option-row:has([data-stock-row]),
+.admin-option-row[data-stock-row] {
+  grid-template-columns: 1.4fr 0.7fr auto;
+}
 .admin-qty-row {
   display: grid;
   gap: 0.65rem;

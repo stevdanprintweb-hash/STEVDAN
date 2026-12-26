@@ -20,6 +20,7 @@ async function applyPriceBook(slug, prices) {
       if (Number.isFinite(Number(book.shipping.faster))) FASTER = Number(book.shipping.faster)
       if (Number.isFinite(Number(book.shipping.freeAt))) FREE_AT = Number(book.shipping.freeAt)
     }
+    if (document.querySelector('#builder')?.dataset.cmsCatalog === '1') return prices
     const override = book?.base || book?.bases?.[slug]
     if (!prices || !override || !slug) return prices
     const sizeIds = Object.keys(prices)
@@ -480,14 +481,14 @@ document.querySelectorAll('[data-ready-filter]').forEach((button) => {
   })
 })
 
-document.querySelectorAll('[data-family-filter]').forEach((button) => {
-  button.addEventListener('click', () => {
-    familyFilter = button.dataset.familyFilter || 'all'
-    document.querySelectorAll('[data-family-filter]').forEach((node) => {
-      node.setAttribute('aria-pressed', String(node === button))
-    })
-    filterCards(searchBox?.value || query || '')
+document.querySelector('.family-filters')?.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-family-filter]')
+  if (!button) return
+  familyFilter = button.dataset.familyFilter || 'all'
+  document.querySelectorAll('[data-family-filter]').forEach((node) => {
+    node.setAttribute('aria-pressed', String(node === button))
   })
+  filterCards(searchBox?.value || query || '')
 })
 
 function paintSuggestions(term) {
@@ -499,6 +500,7 @@ function paintSuggestions(term) {
     return
   }
   const ranked = searchIndex
+    .filter((item) => !item.hidden)
     .map((item) => ({ ...item, score: scoreItem(item, needle) }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
@@ -572,6 +574,12 @@ searchBox?.addEventListener('keydown', (event) => {
 })
 
 const builder = document.querySelector('#builder')
+if (builder && location.pathname.endsWith('/product.html')) {
+  const slug = new URLSearchParams(location.search).get('slug') || ''
+  if (slug) builder.dataset.slug = slug
+  const article = document.querySelector('[data-cms-product]')
+  if (article && slug) article.dataset.cmsProduct = slug
+}
 if (builder) {
   const form = document.querySelector('#options')
   let prices = JSON.parse(builder.dataset.prices)
@@ -704,8 +712,17 @@ if (builder) {
   syncCustomSize()
   paintPrice()
   applyPriceBook(builder.dataset.slug, prices).then((next) => {
+    if (builder.dataset.cmsCatalog === '1') return
     prices = next || prices
     firstSizeId = Object.keys(prices)[0]
+    paintPrice()
+  })
+  builder.addEventListener('stevdan-catalog', (event) => {
+    prices = event.detail?.prices || prices
+    firstSizeId = Object.keys(prices)[0]
+    builder.dataset.cmsCatalog = '1'
+    if (event.detail?.product?.name) builder.dataset.name = event.detail.product.name
+    syncCustomSize()
     paintPrice()
   })
 
@@ -2125,7 +2142,31 @@ document.querySelector('#quote-form')?.addEventListener('submit', (event) => {
   mailDesk(form, `Quote: ${form.dataset.product || 'Print'}`)
 })
 
-applyCms()
+applyCms().then((data) => {
+  if (!data?.products) return
+  for (const product of data.products) {
+    const existing = searchIndex.find((item) => item.href.includes(product.slug))
+    if (product.enabled === false) {
+      if (existing) existing.hidden = true
+      continue
+    }
+    if (existing) {
+      existing.name = product.name || existing.name
+      existing.blurb = product.blurb || existing.blurb
+      existing.haystack = `${product.name} ${product.blurb || ''} ${product.slug.replace(/-/g, ' ')}`.toLowerCase()
+      continue
+    }
+    if (product.custom) {
+      searchIndex.push({
+        name: product.name,
+        href: product.path || `/product.html?slug=${encodeURIComponent(product.slug)}`,
+        blurb: product.blurb || '',
+        haystack: `${product.name} ${product.blurb || ''} ${product.slug.replace(/-/g, ' ')}`.toLowerCase(),
+      })
+    }
+  }
+  filterCards(searchBox?.value || query || '')
+})
 initSiteMotion()
 
 /* —— Reference interaction tech: Poppr / Basement / Roger / Lusion —— */
