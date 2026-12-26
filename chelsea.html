@@ -20,12 +20,12 @@
   <meta name="twitter:image" content="https://stevdanprints.com/og/mark.svg">
   <meta name="twitter:image:alt" content="Stevdan Prints">
   <meta property="og:locale" content="en_US">
-  <meta name="theme-color" content="#111318">
+  <meta name="theme-color" content="#14324d">
   <script>
     (function () {
       try {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        document.documentElement.classList.toggle('has-motion', !reduce)
+        document.documentElement.classList.remove('has-motion')
       } catch (e) {}
     })()
   </script>
@@ -34,6 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/store.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stevdanprints.com/"},{"@type":"ListItem","position":2,"name":"Manhattan","item":"https://stevdanprints.com/manhattan.html"},{"@type":"ListItem","position":3,"name":"Chelsea","item":"https://stevdanprints.com/chelsea.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Commercial printing for Chelsea","serviceType":"Commercial printing","provider":{"@id":"https://stevdanprints.com/#organization"},"areaServed":{"@type":"Place","name":"Chelsea, Manhattan, New York"},"description":"Commercial printing for Chelsea, Manhattan. ZIP 10011. Chelsea orders ship from Hicksville. No local counter. Ground is $8.95 and free at $75."}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a Stevdan print shop in Chelsea?","acceptedAnswer":{"@type":"Answer","text":"No. Production and pickup are only at 459 S Broadway, Hicksville, NY 11801. There is no second facility in Chelsea."}},{"@type":"Question","name":"Can a Chelsea order be picked up?","acceptedAnswer":{"@type":"Answer","text":"Pickup is only in Hicksville, at 459 S Broadway. Most Chelsea jobs ship instead. Ground shipping is $8.95 and free when the print total is $75."}},{"@type":"Question","name":"How much is shipping to Chelsea?","acceptedAnswer":{"@type":"Answer","text":"Ground shipping is $8.95 and free at a $75 print total. Faster shipping is $18.95 and is a carrier upgrade, not a local van."}}]}</script>
@@ -73,6 +74,18 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
 </header>
+<nav class="store-nav" aria-label="Shop categories">
+  <div class="wrap store-nav-inner">
+    <a href="/business-cards.html">Business cards</a>
+    <a href="/flyers.html">Flyers</a>
+    <a href="/digital/brochures.html">Brochures</a>
+    <a href="/postcards.html">Postcards</a>
+    <a href="/stickers.html">Stickers</a>
+    <a href="/banners.html">Banners</a>
+    <a href="/stationery.html">Stationery</a>
+    <a href="/shop.html">All products</a>
+  </div>
+</nav>
 <dialog id="call-desk" class="call-desk" aria-labelledby="call-desk-title">
   <div class="call-desk-panel">
     <header class="call-desk-hero">

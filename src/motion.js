@@ -176,17 +176,6 @@ function mountStageScroll() {
 
 export function initSiteMotion() {
   if (document.body.classList.contains('admin-page') || document.body.classList.contains('ops-page')) return
-  const reduce = reduceMotion()
-  document.documentElement.classList.toggle('has-motion', !reduce)
-  dressPage()
+  document.documentElement.classList.remove('has-motion')
   document.body.classList.add('page-ready')
-  if (reduce) return
-  mountCursor()
-  mountParallax()
-  mountStageLight()
-  mountMagnets()
-  mountHomeMotion()
-  mountPressClock()
-  mountHomeSheen()
-  mountStageScroll()
 }

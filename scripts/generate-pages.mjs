@@ -518,12 +518,12 @@ function head({
   <meta name="twitter:image" content="${esc(imageUrl)}">
   <meta name="twitter:image:alt" content="${esc(imageAlt)}">
   <meta property="og:locale" content="en_US">
-  <meta name="theme-color" content="#111318">
+  <meta name="theme-color" content="#14324d">
   <script>
     (function () {
       try {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        document.documentElement.classList.toggle('has-motion', !reduce)
+        document.documentElement.classList.remove('has-motion')
       } catch (e) {}
     })()
   </script>
@@ -532,6 +532,7 @@ function head({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/store.css">
   ${schemas.map((schema) => jsonLd(schema)).join('\n  ')}
 </head>`
 }
@@ -647,6 +648,18 @@ ${promiseBar()}
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
 </header>
+<nav class="store-nav" aria-label="Shop categories">
+  <div class="wrap store-nav-inner">
+    <a href="/business-cards.html">Business cards</a>
+    <a href="/flyers.html">Flyers</a>
+    <a href="/digital/brochures.html">Brochures</a>
+    <a href="/postcards.html">Postcards</a>
+    <a href="/stickers.html">Stickers</a>
+    <a href="/banners.html">Banners</a>
+    <a href="/stationery.html">Stationery</a>
+    <a href="/shop.html">All products</a>
+  </div>
+</nav>
 <dialog id="call-desk" class="call-desk" aria-labelledby="call-desk-title">
   <div class="call-desk-panel">
     <header class="call-desk-hero">
@@ -1638,56 +1651,57 @@ function homePage() {
       bodyClass: 'is-home',
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
     },
-    `<div class="site-boot" data-site-boot aria-hidden="true"><span data-boot-fill></span></div>
-<section class="press-stage is-gallery" aria-label="Stevdan Prints" data-cms-home data-press-stage>
-  <div class="press-stage-glow" aria-hidden="true"></div>
-  <div class="press-stage-net" aria-hidden="true"></div>
-  <div class="press-beam" aria-hidden="true"></div>
-  <div class="press-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-  <div class="press-hud" aria-hidden="true">
-    <span class="press-hud-scan"></span>
-    <p class="press-hud-read"><span>On press</span><span data-press-clock>Sheet fed</span><span>Hicksville, NY</span></p>
-  </div>
-  <div class="press-stage-copy desire-copy">
-    <p class="press-kicker">Printed in Hicksville, New York</p>
-    <p class="brand-lockup" data-cms="hero.brand">Stevdan<br>Prints</p>
-    <h1 data-cms="hero.headline">Print it right. Pick it up in Hicksville or ship it anywhere.</h1>
-    <p class="lede" data-cms="hero.lede">Upload your file, choose the stock, and see the price before you order. A person checks the artwork before it goes to press.</p>
-    <p class="press-hint press-hint-desktop">Print samples in motion. Drag to rotate. Hover to hold one. Click to open the lookbook.</p>
-    <p class="press-hint press-hint-mobile">Print samples in motion. Drag to rotate. Tap one to open the lookbook.</p>
-    <div class="home-path-grid" aria-label="Start your order">
-      <a class="home-path" data-cms="hero.cta" data-magnetic href="/shop.html"><i>01</i><strong>Shop products</strong><span>See live prices and start an order</span></a>
-      <a class="home-path" data-magnetic href="/business-cards.html"><i>02</i><strong>Upload artwork</strong><span>Send a PDF, PNG, or JPG</span></a>
-      <a class="home-path" data-magnetic href="/studio.html"><i>03</i><strong>Design online</strong><span>Build a layout in the browser</span></a>
-      <a class="home-path" data-cms="hero.secondary" data-magnetic href="/design.html"><i>04</i><strong>Get design help</strong><span>A person reviews the job</span></a>
+    `<section class="store-hero" data-cms-home>
+  <div class="wrap store-hero-grid">
+    <div>
+      <p class="kicker">Printed in Hicksville, New York</p>
+      <h1 data-cms="hero.headline">Print it right. Pick it up in Hicksville or ship it anywhere.</h1>
+      <p class="lede" data-cms="hero.lede">Upload your file, choose the stock, and see the price before you order. A person checks the artwork before it goes to press.</p>
+      <div class="actions">
+        <a class="button buy" data-cms="hero.cta" href="/shop.html">Shop products</a>
+        <a class="button ghost" href="/business-cards.html">Upload artwork</a>
+        <a class="button ghost" data-cms="hero.secondary" href="/design.html">Get design help</a>
+      </div>
+      <ul class="store-hero-points">
+        <li>Live print prices</li>
+        <li>Free Hicksville pickup</li>
+        <li>Free artwork check</li>
+      </ul>
     </div>
-  </div>
-  <div class="press-stage-world" data-press-world>
-    <div class="press-desk" data-press-desk>
-      <span class="press-desk-grain" aria-hidden="true"></span>
-      <span class="press-desk-rule" aria-hidden="true"></span>
-      ${homePressDesk()}
-    </div>
+    <a class="store-hero-shot" href="/business-cards.html">
+      <img src="/images/digital/business-cards.webp" alt="Business cards printed by Stevdan Prints">
+      <span>Business cards · ${esc(priceLabelForHref('/business-cards.html') || 'From $21.00')}</span>
+    </a>
   </div>
 </section>
-  <div class="press-lookbook" data-press-lookbook hidden role="dialog" aria-modal="true" aria-labelledby="press-lookbook-title">
-    <button class="press-lookbook-close" type="button" data-press-close>Close lookbook</button>
-    <div class="press-spread">
-      <figure class="press-spread-shot">
-        <img data-press-shot alt="">
-      </figure>
-      <div class="press-spread-copy">
-        <p class="kicker">From the Hicksville press</p>
-        <h2 id="press-lookbook-title" data-press-title>Business cards</h2>
-        <p data-press-blurb></p>
-        <p class="press-spread-price" data-press-price></p>
-        <div class="actions">
-          <a class="button buy" data-press-cta href="/business-cards.html">Start this order</a>
-          <a class="button ghost" href="/shop.html">Shop all products</a>
-        </div>
-      </div>
+<section class="wrap band" aria-labelledby="category-heading">
+  <div class="home-section-head">
+    <div>
+      <p class="kicker">Shop by product</p>
+      <h2 id="category-heading">Start with a product and see the price</h2>
     </div>
+    <a class="button ghost" href="/shop.html">All products</a>
   </div>
+  <div class="store-category-grid">
+    ${[
+      ['/business-cards.html', 'Business cards', '/images/digital/business-cards.webp'],
+      ['/flyers.html', 'Flyers', '/images/digital/flyers.webp'],
+      ['/digital/brochures.html', 'Brochures', '/images/digital/brochures.webp'],
+      ['/postcards.html', 'Postcards', '/images/digital/postcards.webp'],
+      ['/stickers.html', 'Stickers and labels', '/images/digital/sticker-diecut.webp'],
+      ['/banners.html', 'Banners', '/images/digital/banners.webp'],
+    ]
+      .map(
+        ([href, name, image]) => `<a class="store-category-card" href="${href}">
+      <img src="${image}" alt="${esc(name)} printed by Stevdan Prints" loading="lazy">
+      <strong>${esc(name)}</strong>
+      <span>Starting at</span>
+      <em>${esc(priceLabelForHref(href) || 'See price')}</em>
+    </a>`,
+      )
+      .join('')}
+  </div>
+</section>
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
   <div class="home-section-head" data-reveal="rise">
     <div>
@@ -1705,7 +1719,7 @@ function homePage() {
     <a href="/c/stationery.html">Stationery</a>
     <a href="/shop.html">All products</a>
   </nav>
-  ${dragRail(homeRailCards(), { hint: 'Drag to shop bestsellers', trackClass: 'home-product-grid' })}
+  <div class="shop-cards home-product-grid store-product-grid">${homeRailCards()}</div>
 </section>
 <section class="home-assure" aria-label="Why shop Stevdan Prints">
   <div class="wrap home-assure-grid">
@@ -2645,17 +2659,6 @@ write(
   </div>
 </div>
 <div class="shop-dock" aria-label="Store shortcuts">
-  <nav class="category-chips" aria-label="Product families">
-    <a href="/c/cards.html">Cards</a>
-    <a href="/c/marketing.html">Marketing</a>
-    <a href="/c/signs.html">Signs</a>
-    <a href="/c/stickers.html">Stickers</a>
-    <a href="/c/stationery.html">Stationery</a>
-  </nav>
-  <div class="ready-filters" role="group" aria-label="Filter by order readiness">
-    <button type="button" class="ready-filter" data-ready-filter="all" aria-pressed="true">All</button>
-    <button type="button" class="ready-filter" data-ready-filter="ready" aria-pressed="false">Live pricing</button>
-  </div>
   <div class="family-filters" role="group" aria-label="Filter by category">
     <button type="button" class="ready-filter" data-family-filter="all" aria-pressed="true">Every category</button>
     <button type="button" class="ready-filter" data-family-filter="cards" aria-pressed="false">Cards</button>

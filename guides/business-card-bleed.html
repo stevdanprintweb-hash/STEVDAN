@@ -20,12 +20,12 @@
   <meta name="twitter:image" content="https://stevdanprints.com/og/mark.svg">
   <meta name="twitter:image:alt" content="Stevdan Prints">
   <meta property="og:locale" content="en_US">
-  <meta name="theme-color" content="#111318">
+  <meta name="theme-color" content="#14324d">
   <script>
     (function () {
       try {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        document.documentElement.classList.toggle('has-motion', !reduce)
+        document.documentElement.classList.remove('has-motion')
       } catch (e) {}
     })()
   </script>
@@ -34,6 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/store.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stevdanprints.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://stevdanprints.com/guides/print-ready-pdf.html"},{"@type":"ListItem","position":3,"name":"Business card size and bleed","item":"https://stevdanprints.com/guides/business-card-bleed.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Business card size and bleed","description":"U.S. business cards finish at 3.5 × 2 in. See the bleed file size, the safe zone, and which file to upload before you order.","step":[{"@type":"HowToStep","position":1,"name":"Finished size","text":"3.5 × 2 in. That is the card after it is cut."},{"@type":"HowToStep","position":2,"name":"Bleed size","text":"3.75 × 2.25 in. That extra 0.125 in on each side is cut off."},{"@type":"HowToStep","position":3,"name":"Safe zone","text":"Keep names and phone numbers 0.125 in inside the 3.5 × 2 in trim."},{"@type":"HowToStep","position":4,"name":"Resolution","text":"300 pixels per inch at 3.75 × 2.25 in is 1125 × 675 pixels."}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Business card size and bleed","description":"U.S. business cards finish at 3.5 × 2 in. See the bleed file size, the safe zone, and which file to upload before you order.","datePublished":"2026-11-28","dateModified":"2026-11-28","author":{"@type":"Organization","name":"Stevdan Prints","url":"https://stevdanprints.com"},"mainEntityOfPage":"https://stevdanprints.com/guides/business-card-bleed.html"}</script>
@@ -73,6 +74,18 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
 </header>
+<nav class="store-nav" aria-label="Shop categories">
+  <div class="wrap store-nav-inner">
+    <a href="/business-cards.html">Business cards</a>
+    <a href="/flyers.html">Flyers</a>
+    <a href="/digital/brochures.html">Brochures</a>
+    <a href="/postcards.html">Postcards</a>
+    <a href="/stickers.html">Stickers</a>
+    <a href="/banners.html">Banners</a>
+    <a href="/stationery.html">Stationery</a>
+    <a href="/shop.html">All products</a>
+  </div>
+</nav>
 <dialog id="call-desk" class="call-desk" aria-labelledby="call-desk-title">
   <div class="call-desk-panel">
     <header class="call-desk-hero">

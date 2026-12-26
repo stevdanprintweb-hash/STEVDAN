@@ -1,0 +1,837 @@
+/* Professional print-store theme: light catalog, clear prices, quiet motion. */
+
+html:has(body:not(.admin-page):not(.ops-page)),
+body:not(.admin-page):not(.ops-page) {
+  --store-ink: #1c2430;
+  --store-muted: #5c6773;
+  --store-line: #e2e6ea;
+  --store-paper: #ffffff;
+  --store-wash: #f5f7f8;
+  --store-navy: #14324d;
+  --store-blue: #1d5f9a;
+  --store-blue-dark: #164a78;
+  background: var(--store-paper);
+  color: var(--store-ink);
+  font-family: Inter, "Avenir Next", "Segoe UI", sans-serif;
+}
+
+body:not(.admin-page):not(.ops-page) {
+  background: var(--store-paper);
+  color: var(--store-ink);
+}
+
+body:not(.admin-page):not(.ops-page) h1,
+body:not(.admin-page):not(.ops-page) h2,
+body:not(.admin-page):not(.ops-page) h3,
+body:not(.admin-page):not(.ops-page) .brand-lockup {
+  font-family: Inter, "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  line-height: 1.15;
+  color: var(--store-ink);
+}
+
+body:not(.admin-page):not(.ops-page) h1 {
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  max-width: 16ch;
+}
+
+body:not(.admin-page):not(.ops-page) h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+}
+
+body:not(.admin-page):not(.ops-page) a { color: inherit; }
+body:not(.admin-page):not(.ops-page) .lede,
+body:not(.admin-page):not(.ops-page) .note,
+body:not(.admin-page):not(.ops-page) .muted,
+body:not(.admin-page):not(.ops-page) p,
+body:not(.admin-page):not(.ops-page) li,
+body:not(.admin-page):not(.ops-page) span,
+body:not(.admin-page):not(.ops-page) small,
+body:not(.admin-page):not(.ops-page) strong,
+body:not(.admin-page):not(.ops-page) label {
+  color: inherit;
+}
+
+body:not(.admin-page):not(.ops-page) .kicker,
+body:not(.admin-page):not(.ops-page) .press-kicker {
+  color: var(--store-blue);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 650;
+}
+
+.site-boot,
+.scroll-progress,
+.cursor-glow,
+.archive-tip,
+.catalog-preview,
+.press-lookbook {
+  display: none !important;
+}
+
+html.has-motion body:not(.admin-page):not(.ops-page) [data-reveal],
+html.has-motion body:not(.admin-page):not(.ops-page) [data-reveal="line"],
+html.has-motion body:not(.admin-page):not(.ops-page) [data-reveal="line"] > .line-rise,
+body:not(.admin-page):not(.ops-page) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+body:not(.admin-page):not(.ops-page) .promise {
+  background: var(--store-navy);
+  color: #f4f7fa;
+  padding: 0.48rem 1rem;
+  font-size: 0.84rem;
+}
+body:not(.admin-page):not(.ops-page) .promise p,
+body:not(.admin-page):not(.ops-page) .promise a { color: #f4f7fa; }
+
+body:not(.admin-page):not(.ops-page) .mast {
+  background: #fff;
+  color: var(--store-ink);
+  border-bottom: 1px solid var(--store-line);
+  box-shadow: none;
+}
+body:not(.admin-page):not(.ops-page) .logo,
+body:not(.admin-page):not(.ops-page) .logo-name,
+body:not(.admin-page):not(.ops-page) .logo-name em,
+body:not(.admin-page):not(.ops-page) .brand-mark,
+body:not(.admin-page):not(.ops-page) #site-nav > a,
+body:not(.admin-page):not(.ops-page) #site-nav a,
+body:not(.admin-page):not(.ops-page) .account-links a:not(.order-link),
+body:not(.admin-page):not(.ops-page) .mega > button,
+body:not(.admin-page):not(.ops-page) .sign-out,
+body:not(.admin-page):not(.ops-page) .nav-shop {
+  color: var(--store-ink) !important;
+}
+body:not(.admin-page):not(.ops-page) .logo-name small { color: var(--store-muted); }
+body:not(.admin-page):not(.ops-page) .brand-mark circle:last-of-type { fill: var(--store-blue); }
+body:not(.admin-page):not(.ops-page) .nav-shop { box-shadow: none; font-weight: 650; }
+body:not(.admin-page):not(.ops-page) .find input,
+body:not(.admin-page):not(.ops-page) input,
+body:not(.admin-page):not(.ops-page) select,
+body:not(.admin-page):not(.ops-page) textarea {
+  background: #fff;
+  color: var(--store-ink);
+  border: 1px solid #cfd6dd;
+  caret-color: var(--store-ink);
+  -webkit-text-fill-color: var(--store-ink);
+}
+body:not(.admin-page):not(.ops-page) .find input::placeholder {
+  color: #7b8692;
+  -webkit-text-fill-color: #7b8692;
+}
+body:not(.admin-page):not(.ops-page) .find-go,
+body:not(.admin-page):not(.ops-page) .order-link,
+body:not(.admin-page):not(.ops-page) .button,
+body:not(.admin-page):not(.ops-page) .button.buy,
+body:not(.admin-page):not(.ops-page) #add-to-order,
+body:not(.admin-page):not(.ops-page) .checkout .button {
+  background: var(--store-blue);
+  border-color: var(--store-blue);
+  color: #fff;
+}
+body:not(.admin-page):not(.ops-page) .find-go:hover,
+body:not(.admin-page):not(.ops-page) .order-link:hover,
+body:not(.admin-page):not(.ops-page) .button:hover,
+body:not(.admin-page):not(.ops-page) .button.buy:hover,
+body:not(.admin-page):not(.ops-page) #add-to-order:hover {
+  background: var(--store-blue-dark);
+  border-color: var(--store-blue-dark);
+  color: #fff;
+}
+body:not(.admin-page):not(.ops-page) .button.ghost,
+body:not(.admin-page):not(.ops-page) .button.ghost:hover {
+  background: #fff;
+  border: 1px solid #c5ced6;
+  color: var(--store-navy);
+}
+body:not(.admin-page):not(.ops-page) .mast .nav-toggle {
+  color: var(--store-ink);
+  border-color: #cfd6dd;
+}
+@media (max-width: 899px) {
+  body:not(.admin-page):not(.ops-page) #site-nav {
+    background: #fff;
+    border-bottom-color: var(--store-line);
+  }
+}
+
+.store-nav {
+  background: var(--store-wash);
+  border-bottom: 1px solid var(--store-line);
+}
+.store-nav-inner {
+  display: flex;
+  gap: 0.35rem 1.15rem;
+  overflow-x: auto;
+  padding: 0.7rem 0;
+}
+.store-nav a {
+  color: var(--store-navy);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.store-nav a:hover { color: var(--store-blue); }
+
+body:not(.admin-page):not(.ops-page) .mega-panel {
+  background: #fff;
+  color: var(--store-ink);
+  border: 1px solid var(--store-line);
+  box-shadow: 0 16px 40px rgba(20, 50, 77, 0.12);
+}
+body:not(.admin-page):not(.ops-page) .mega-panel a,
+body:not(.admin-page):not(.ops-page) .mega-panel strong { color: var(--store-ink); }
+
+body:not(.admin-page):not(.ops-page) main { background: transparent; }
+body:not(.admin-page):not(.ops-page) .crumbs,
+body:not(.admin-page):not(.ops-page) .crumbs a { color: var(--store-muted); }
+
+.store-hero {
+  background:
+    linear-gradient(180deg, #f7fafc 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--store-line);
+  padding: 2.4rem 0 2.2rem;
+}
+.store-hero-grid {
+  display: grid;
+  gap: 1.6rem;
+  align-items: center;
+}
+.store-hero h1 { max-width: 14ch; margin: 0.35rem 0 0.8rem; }
+.store-hero .lede {
+  max-width: 38rem;
+  color: var(--store-muted);
+  font-size: 1.05rem;
+}
+.store-hero .actions { margin-top: 1.15rem; }
+.store-hero-shot {
+  display: grid;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--store-ink);
+  background: #fff;
+  border: 1px solid var(--store-line);
+  padding: 0.8rem;
+}
+.store-hero-shot img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--store-wash);
+}
+.store-hero-shot span { font-weight: 650; }
+.store-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--store-muted);
+  font-size: 0.92rem;
+}
+@media (min-width: 900px) {
+  .store-hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 2.4rem; }
+}
+
+.store-category-grid,
+.store-product-grid,
+body:not(.admin-page):not(.ops-page) .store-grid,
+body:not(.admin-page):not(.ops-page) .home-product-grid,
+body:not(.admin-page):not(.ops-page) .shop-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (min-width: 760px) {
+  .store-category-grid,
+  .store-product-grid,
+  body:not(.admin-page):not(.ops-page) .store-grid,
+  body:not(.admin-page):not(.ops-page) .home-product-grid,
+  body:not(.admin-page):not(.ops-page) .shop-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  body:not(.admin-page):not(.ops-page) .store-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.store-category-card,
+body:not(.admin-page):not(.ops-page) .store-card,
+body:not(.admin-page):not(.ops-page) .shop-card,
+body:not(.admin-page):not(.ops-page) .kit-card,
+body:not(.admin-page):not(.ops-page) .material-tile {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  background: #fff;
+  border: 1px solid var(--store-line);
+  color: var(--store-ink);
+  text-decoration: none;
+  padding: 0;
+  min-height: 0;
+  box-shadow: none;
+}
+.store-category-card img,
+body:not(.admin-page):not(.ops-page) .store-card .shot,
+body:not(.admin-page):not(.ops-page) .shop-card .shot {
+  display: block;
+  background: var(--store-wash);
+}
+.store-category-card img,
+body:not(.admin-page):not(.ops-page) .store-card img,
+body:not(.admin-page):not(.ops-page) .shop-card img,
+body:not(.admin-page):not(.ops-page) .kit-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.store-category-card,
+body:not(.admin-page):not(.ops-page) .shop-card .card-copy,
+body:not(.admin-page):not(.ops-page) .store-card .info {
+  padding: 0.85rem 0.9rem 1rem;
+}
+.store-category-card strong,
+body:not(.admin-page):not(.ops-page) .store-card strong,
+body:not(.admin-page):not(.ops-page) .shop-card strong {
+  color: var(--store-ink);
+  font-size: 1.02rem;
+}
+.store-category-card span,
+body:not(.admin-page):not(.ops-page) .store-card .info > span:not(.buy):not(.ready-badge),
+body:not(.admin-page):not(.ops-page) .shop-card .card-blurb,
+body:not(.admin-page):not(.ops-page) .material-tile span {
+  color: var(--store-muted);
+}
+body:not(.admin-page):not(.ops-page) .store-card .ready-badge,
+html body:not(.admin-page):not(.ops-page) .store-card .ready-badge {
+  color: var(--store-blue);
+}
+body:not(.admin-page):not(.ops-page) .store-card .buy,
+html body:not(.admin-page):not(.ops-page) .store-card .buy,
+body:not(.admin-page):not(.ops-page) .cat-card .buy {
+  background: var(--store-blue);
+  color: #ffffff;
+}
+.store-category-card em,
+body:not(.admin-page):not(.ops-page) .store-card em,
+body:not(.admin-page):not(.ops-page) .shop-card .card-price,
+body:not(.admin-page):not(.ops-page) .shop-card .ready {
+  color: var(--store-navy);
+  font-style: normal;
+  font-weight: 700;
+}
+body:not(.admin-page):not(.ops-page) .store-card:hover,
+body:not(.admin-page):not(.ops-page) .shop-card:hover,
+.store-category-card:hover {
+  border-color: #b7c6d4;
+}
+
+body:not(.admin-page):not(.ops-page) .band,
+body:not(.admin-page):not(.ops-page) .home-catalog,
+body:not(.admin-page):not(.ops-page) .home-assure,
+body:not(.admin-page):not(.ops-page) .home-flow,
+body:not(.admin-page):not(.ops-page) .home-business {
+  background: transparent;
+  color: var(--store-ink);
+}
+body:not(.admin-page):not(.ops-page) .home-assure {
+  background: var(--store-wash);
+  border-block: 1px solid var(--store-line);
+  padding: 1.3rem 0;
+}
+body:not(.admin-page):not(.ops-page) .home-assure-grid span,
+body:not(.admin-page):not(.ops-page) .home-catalog-lede,
+body:not(.admin-page):not(.ops-page) .home-contact-grid p,
+body:not(.admin-page):not(.ops-page) .home-flow-steps span {
+  color: var(--store-muted);
+}
+body:not(.admin-page):not(.ops-page) .home-assure-grid strong,
+body:not(.admin-page):not(.ops-page) .home-flow-steps strong,
+body:not(.admin-page):not(.ops-page) .home-assure-grid em,
+body:not(.admin-page):not(.ops-page) .home-flow-steps li::before {
+  color: var(--store-navy);
+}
+body:not(.admin-page):not(.ops-page) .home-commerce-cats a,
+body:not(.admin-page):not(.ops-page) .category-chips a,
+body:not(.admin-page):not(.ops-page) .ready-filter {
+  background: #fff;
+  color: var(--store-navy);
+  border: 1px solid var(--store-line);
+}
+body:not(.admin-page):not(.ops-page) .shop-dock {
+  background: #fff;
+  border-bottom: 1px solid var(--store-line);
+}
+body:not(.admin-page):not(.ops-page) a.home-trust-score {
+  background: #fff;
+  color: var(--store-ink);
+  border: 1px solid var(--store-line);
+}
+body:not(.admin-page):not(.ops-page) a.home-trust-score span { color: var(--store-muted); }
+
+body:not(.admin-page):not(.ops-page) .product,
+body:not(.admin-page):not(.ops-page) .builder,
+body:not(.admin-page):not(.ops-page) .options,
+body:not(.admin-page):not(.ops-page) .order-panel,
+body:not(.admin-page):not(.ops-page) .upload-panel,
+body:not(.admin-page):not(.ops-page) .specs,
+body:not(.admin-page):not(.ops-page) details,
+body:not(.admin-page):not(.ops-page) .checkout,
+body:not(.admin-page):not(.ops-page) .card,
+body:not(.admin-page):not(.ops-page) fieldset {
+  background: #fff;
+  color: var(--store-ink);
+  border-color: var(--store-line);
+  box-shadow: none;
+}
+body:not(.admin-page):not(.ops-page) .product-trust span,
+body:not(.admin-page):not(.ops-page) .order-panel-note,
+body:not(.admin-page):not(.ops-page) .assume,
+body:not(.admin-page):not(.ops-page) .upload-ways span,
+body:not(.admin-page):not(.ops-page) .order-path span,
+body:not(.admin-page):not(.ops-page) .specs dt {
+  color: var(--store-muted);
+}
+body:not(.admin-page):not(.ops-page) .price,
+body:not(.admin-page):not(.ops-page) .price-label {
+  color: var(--store-navy);
+}
+body:not(.admin-page):not(.ops-page) .order-path li {
+  border-color: var(--store-line);
+}
+body:not(.admin-page):not(.ops-page) .order-path li::before,
+body:not(.admin-page):not(.ops-page) .steps li::before {
+  color: var(--store-blue);
+}
+body:not(.admin-page):not(.ops-page) .photo-main,
+body:not(.admin-page):not(.ops-page) .photo-set {
+  background: var(--store-wash);
+}
+body:not(.admin-page):not(.ops-page) .sample-banner,
+body:not(.admin-page):not(.ops-page) .sample-label {
+  color: var(--store-muted);
+  background: transparent;
+}
+
+body:not(.admin-page):not(.ops-page) .foot {
+  background: var(--store-navy);
+  color: #d7e0e8;
+  border-top: 0;
+}
+body:not(.admin-page):not(.ops-page) .foot a,
+body:not(.admin-page):not(.ops-page) .foot strong,
+body:not(.admin-page):not(.ops-page) .foot p {
+  color: #f4f7fa;
+}
+body:not(.admin-page):not(.ops-page) .call-fab,
+body:not(.admin-page):not(.ops-page) .call-desk-panel {
+  background: #fff;
+  color: var(--store-ink);
+  border-color: var(--store-line);
+}
+body:not(.admin-page):not(.ops-page) .call-fab {
+  background: var(--store-blue);
+  color: #fff;
+  border: 0;
+}
+
+body:not(.admin-page):not(.ops-page) .find-results {
+  background: #fff;
+  color: var(--store-ink);
+  border: 1px solid var(--store-line);
+}
+body:not(.admin-page):not(.ops-page) .find-hit { color: var(--store-ink); }
+
+@media (max-width: 720px) {
+  .store-hero { padding: 1.4rem 0 1.5rem; }
+  body:not(.admin-page):not(.ops-page) h1 { max-width: none; }
+}
+
+/* Beat the later dark homepage and sheet rules in styles.css. */
+html:has(body:not(.admin-page):not(.ops-page)),
+html:has(body.is-home:not(.admin-page):not(.ops-page)),
+html body:not(.admin-page):not(.ops-page),
+html body.is-home:not(.admin-page):not(.ops-page) {
+  --ink: #1c2430;
+  --paper: #ffffff;
+  --paper-2: #f5f7f8;
+  --muted: #5c6773;
+  --press: #1d5f9a;
+  --line: #e2e6ea;
+  --ivory: #ffffff;
+  background: #ffffff;
+  background-image: none;
+  color: #1c2430;
+}
+
+html body:not(.admin-page):not(.ops-page),
+html body.is-home:not(.admin-page):not(.ops-page) {
+  background-color: #ffffff;
+}
+
+html body:not(.admin-page):not(.ops-page) main,
+html body:not(.admin-page):not(.ops-page) h1,
+html body:not(.admin-page):not(.ops-page) h2,
+html body:not(.admin-page):not(.ops-page) h3,
+html body:not(.admin-page):not(.ops-page) h4,
+html body:not(.admin-page):not(.ops-page) p,
+html body:not(.admin-page):not(.ops-page) li,
+html body:not(.admin-page):not(.ops-page) label,
+html body:not(.admin-page):not(.ops-page) legend,
+html body:not(.admin-page):not(.ops-page) td,
+html body:not(.admin-page):not(.ops-page) th,
+html body:not(.admin-page):not(.ops-page) dt,
+html body:not(.admin-page):not(.ops-page) dd,
+html body:not(.admin-page):not(.ops-page) strong,
+html body:not(.admin-page):not(.ops-page) summary,
+html body:not(.admin-page):not(.ops-page) a,
+html body.is-home:not(.admin-page):not(.ops-page) main,
+html body.is-home:not(.admin-page):not(.ops-page) h1,
+html body.is-home:not(.admin-page):not(.ops-page) h2,
+html body.is-home:not(.admin-page):not(.ops-page) h3,
+html body.is-home:not(.admin-page):not(.ops-page) h4,
+html body.is-home:not(.admin-page):not(.ops-page) p,
+html body.is-home:not(.admin-page):not(.ops-page) li,
+html body.is-home:not(.admin-page):not(.ops-page) strong,
+html body.is-home:not(.admin-page):not(.ops-page) a {
+  color: #1c2430;
+}
+
+html body:not(.admin-page):not(.ops-page) .lede,
+html body:not(.admin-page):not(.ops-page) .note,
+html body:not(.admin-page):not(.ops-page) .muted,
+html body:not(.admin-page):not(.ops-page) small,
+html body:not(.admin-page):not(.ops-page) figcaption,
+html body:not(.admin-page):not(.ops-page) .crumbs,
+html body:not(.admin-page):not(.ops-page) .crumbs a,
+html body.is-home:not(.admin-page):not(.ops-page) .lede,
+html body.is-home:not(.admin-page):not(.ops-page) .home-contact-grid p,
+html body.is-home:not(.admin-page):not(.ops-page) .home-catalog-lede {
+  color: #5c6773;
+}
+
+html body:not(.admin-page):not(.ops-page) .kicker,
+html body.is-home:not(.admin-page):not(.ops-page) .kicker,
+html body.is-home:not(.admin-page):not(.ops-page) .press-kicker {
+  color: #1d5f9a;
+}
+
+html body:not(.admin-page):not(.ops-page) h1,
+html body.is-home:not(.admin-page):not(.ops-page) h1 {
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+html body:not(.admin-page):not(.ops-page) .promise,
+html body.is-home:not(.admin-page):not(.ops-page) .promise {
+  background: #14324d;
+  border-bottom: 0;
+}
+html body:not(.admin-page):not(.ops-page) .promise p,
+html body:not(.admin-page):not(.ops-page) .promise a,
+html body.is-home:not(.admin-page):not(.ops-page) .promise p,
+html body.is-home:not(.admin-page):not(.ops-page) .promise a {
+  color: #f4f7fa;
+}
+
+html body:not(.admin-page):not(.ops-page) .mast,
+html body.is-home:not(.admin-page):not(.ops-page) .mast {
+  background: #ffffff;
+  color: #1c2430;
+  border-bottom-color: #e2e6ea;
+}
+html body:not(.admin-page):not(.ops-page) .logo,
+html body:not(.admin-page):not(.ops-page) .logo-name,
+html body:not(.admin-page):not(.ops-page) .logo-name em,
+html body:not(.admin-page):not(.ops-page) #site-nav > a,
+html body:not(.admin-page):not(.ops-page) #site-nav a,
+html body:not(.admin-page):not(.ops-page) .account-links a:not(.order-link),
+html body:not(.admin-page):not(.ops-page) .mega > button,
+html body:not(.admin-page):not(.ops-page) .sign-out,
+html body:not(.admin-page):not(.ops-page) .nav-shop,
+html body.is-home:not(.admin-page):not(.ops-page) .logo,
+html body.is-home:not(.admin-page):not(.ops-page) .logo-name,
+html body.is-home:not(.admin-page):not(.ops-page) .logo-name em,
+html body.is-home:not(.admin-page):not(.ops-page) #site-nav > a,
+html body.is-home:not(.admin-page):not(.ops-page) #site-nav a,
+html body.is-home:not(.admin-page):not(.ops-page) .account-links a:not(.order-link),
+html body.is-home:not(.admin-page):not(.ops-page) .mega > button,
+html body.is-home:not(.admin-page):not(.ops-page) .sign-out,
+html body.is-home:not(.admin-page):not(.ops-page) .nav-shop {
+  color: #1c2430 !important;
+}
+html body.is-home:not(.admin-page):not(.ops-page) .nav-shop { box-shadow: none; }
+
+html body:not(.admin-page):not(.ops-page) .find input,
+html body.is-home:not(.admin-page):not(.ops-page) .find input {
+  background: #ffffff;
+  color: #1c2430;
+  border-color: #cfd6dd;
+  -webkit-text-fill-color: #1c2430;
+}
+
+html body:not(.admin-page):not(.ops-page) .find-go,
+html body:not(.admin-page):not(.ops-page) .order-link,
+html body:not(.admin-page):not(.ops-page) .button,
+html body:not(.admin-page):not(.ops-page) .button.buy,
+html body.is-home:not(.admin-page):not(.ops-page) .find-go,
+html body.is-home:not(.admin-page):not(.ops-page) .order-link,
+html body.is-home:not(.admin-page):not(.ops-page) .button.buy,
+html body.is-home:not(.admin-page):not(.ops-page) .button {
+  background: #1d5f9a;
+  border-color: #1d5f9a;
+  color: #ffffff;
+}
+html body:not(.admin-page):not(.ops-page) .button.ghost,
+html body:not(.admin-page):not(.ops-page) .button.ghost:hover,
+html body.is-home:not(.admin-page):not(.ops-page) .button.ghost,
+html body.is-home:not(.admin-page):not(.ops-page) .nav-toggle {
+  background: #ffffff;
+  border: 1px solid #c5ced6;
+  color: #14324d;
+}
+
+html body:not(.admin-page):not(.ops-page) .store-nav a,
+html body.is-home:not(.admin-page):not(.ops-page) .store-nav a {
+  color: #14324d;
+}
+
+html body:not(.admin-page):not(.ops-page) .sheet,
+html body:not(.admin-page):not(.ops-page) .shop-page,
+html body:not(.admin-page):not(.ops-page) .product,
+html body:not(.admin-page):not(.ops-page) .page-stage,
+html body:not(.admin-page):not(.ops-page) .timing-band,
+html body:not(.admin-page):not(.ops-page) .shop-rail,
+html body:not(.admin-page):not(.ops-page) .visit,
+html body.is-home:not(.admin-page):not(.ops-page) .home-flow,
+html body.is-home:not(.admin-page):not(.ops-page) .home-assure,
+html body.is-home:not(.admin-page):not(.ops-page) .home-business,
+html body.is-home:not(.admin-page):not(.ops-page) .home-contact,
+html body.is-home:not(.admin-page):not(.ops-page) .kit-card,
+html body.is-home:not(.admin-page):not(.ops-page) .home-flow-steps li,
+html body.is-home:not(.admin-page):not(.ops-page) .home-business-points li {
+  background: #ffffff;
+  color: #1c2430;
+  border-color: #e2e6ea;
+}
+html body.is-home:not(.admin-page):not(.ops-page) .home-business-points li,
+html body.is-home:not(.admin-page):not(.ops-page) .home-flow-steps strong,
+html body.is-home:not(.admin-page):not(.ops-page) .home-flow-steps span {
+  color: #1c2430;
+}
+html body:not(.admin-page):not(.ops-page) #by-product {
+  scroll-margin-top: 8.5rem;
+}
+html body:not(.admin-page):not(.ops-page) .page-stage h1,
+html body:not(.admin-page):not(.ops-page) .page-stage .lede,
+html body:not(.admin-page):not(.ops-page) .page-stage .crumbs,
+html body:not(.admin-page):not(.ops-page) .page-stage .crumbs a,
+html body:not(.admin-page):not(.ops-page) .timing-band h2,
+html body:not(.admin-page):not(.ops-page) .timing-band p,
+html body:not(.admin-page):not(.ops-page) .timing-band li,
+html body:not(.admin-page):not(.ops-page) .timing-band strong {
+  color: #1c2430;
+}
+
+html body:not(.admin-page):not(.ops-page) .shop-dock,
+html body:not(.admin-page):not(.ops-page) .ready-filter,
+html body:not(.admin-page):not(.ops-page) .category-chips a,
+html body.is-home:not(.admin-page):not(.ops-page) .home-commerce-cats a {
+  background: #ffffff;
+  color: #14324d;
+  border-color: #e2e6ea;
+}
+html body:not(.admin-page):not(.ops-page) .ready-filter[aria-pressed="true"] {
+  background: #14324d;
+  border-color: #14324d;
+  color: #ffffff;
+}
+
+html body:not(.admin-page):not(.ops-page) .shop-card,
+html body.is-home:not(.admin-page):not(.ops-page) .shop-card,
+html body.is-home:not(.admin-page):not(.ops-page) .kit-card {
+  background: #ffffff;
+  color: #1c2430;
+}
+html body:not(.admin-page):not(.ops-page) .shop-card strong,
+html body:not(.admin-page):not(.ops-page) .shop-card .ready,
+html body.is-home:not(.admin-page):not(.ops-page) .shop-card .ready,
+html body:not(.admin-page):not(.ops-page) a.material-tile,
+html body:not(.admin-page):not(.ops-page) .material-tile strong,
+html body:not(.admin-page):not(.ops-page) .material-tile span,
+html body.is-home:not(.admin-page):not(.ops-page) .kit-card em,
+html body.is-home:not(.admin-page):not(.ops-page) a.home-trust-score strong,
+html body.is-home:not(.admin-page):not(.ops-page) a.home-trust-score span {
+  color: #1c2430;
+}
+html body:not(.admin-page):not(.ops-page) .shop-card .card-price,
+html body.is-home:not(.admin-page):not(.ops-page) .shop-card .card-price {
+  color: #14324d;
+  font-weight: 700;
+}
+html body:not(.admin-page):not(.ops-page) .store-card .buy,
+html body:not(.admin-page):not(.ops-page) .cat-card .buy {
+  background: #1d5f9a;
+  color: #ffffff;
+}
+html body:not(.admin-page):not(.ops-page) .store-card .ready-badge {
+  color: #1d5f9a;
+}
+html body:not(.admin-page):not(.ops-page) .category-chips {
+  display: none;
+}
+html body.is-home:not(.admin-page):not(.ops-page) a.home-trust-score,
+html body.is-home:not(.admin-page):not(.ops-page) a.home-trust-score strong,
+html body.is-home:not(.admin-page):not(.ops-page) a.home-trust-score span {
+  background: #ffffff;
+  border-color: #e2e6ea;
+}
+html body.is-home:not(.admin-page):not(.ops-page) a.home-trust-score {
+  border: 1px solid #e2e6ea;
+}
+html body.is-home:not(.admin-page):not(.ops-page) a.home-trust-score strong { color: #14324d; }
+html body.is-home:not(.admin-page):not(.ops-page) a.home-trust-score span { color: #5c6773; }
+html body:not(.admin-page):not(.ops-page) .material-tile {
+  background: #ffffff;
+  border: 1px solid #e2e6ea;
+}
+
+html body:not(.admin-page):not(.ops-page) .foot,
+html body.is-home:not(.admin-page):not(.ops-page) .foot {
+  background: #14324d;
+  color: #d7e0e8;
+  border-top: 0;
+}
+html body:not(.admin-page):not(.ops-page) .foot p,
+html body:not(.admin-page):not(.ops-page) .foot a,
+html body:not(.admin-page):not(.ops-page) .foot strong,
+html body:not(.admin-page):not(.ops-page) .foot li,
+html body.is-home:not(.admin-page):not(.ops-page) .foot p,
+html body.is-home:not(.admin-page):not(.ops-page) .foot a,
+html body.is-home:not(.admin-page):not(.ops-page) .foot strong,
+html body.is-home:not(.admin-page):not(.ops-page) .foot li {
+  color: #f4f7fa;
+}
+
+html body:not(.admin-page):not(.ops-page) .call-fab,
+html body.is-home:not(.admin-page):not(.ops-page) .call-fab {
+  background: #1d5f9a;
+  color: #ffffff;
+  border-color: #1d5f9a;
+}
+
+html body:not(.admin-page):not(.ops-page) .mega-panel,
+html body:not(.admin-page):not(.ops-page) .mega-panel a,
+html body:not(.admin-page):not(.ops-page) .mega-panel strong,
+html body:not(.admin-page):not(.ops-page) #site-nav {
+  background: #ffffff;
+  color: #1c2430;
+}
+
+html body:not(.admin-page):not(.ops-page) .find-results,
+html body:not(.admin-page):not(.ops-page) .find-hit {
+  background: #ffffff;
+  color: #1c2430;
+}
+
+html body:not(.admin-page):not(.ops-page) .sample-banner {
+  background: transparent;
+  color: #5c6773;
+  border-color: #e2e6ea;
+}
+html body:not(.admin-page):not(.ops-page) .sample-label {
+  background: rgba(20, 50, 77, 0.82);
+  color: #ffffff;
+}
+html body:not(.admin-page):not(.ops-page) .shop-dock {
+  top: 3.75rem;
+  z-index: 6;
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(20, 50, 77, 0.06);
+}
+html body:not(.admin-page):not(.ops-page) .store-card,
+html body:not(.admin-page):not(.ops-page) .shop-card {
+  height: 100%;
+  grid-template-rows: auto 1fr;
+  align-content: stretch;
+}
+html body:not(.admin-page):not(.ops-page) .store-card .info,
+html body:not(.admin-page):not(.ops-page) .shop-card .card-copy {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+html body:not(.admin-page):not(.ops-page) .store-card em,
+html body:not(.admin-page):not(.ops-page) .shop-card .card-price {
+  margin-top: auto;
+}
+html body:not(.admin-page):not(.ops-page) .store-card .buy,
+html body:not(.admin-page):not(.ops-page) .shop-card .ready {
+  margin-top: 0.45rem;
+}
+html body:not(.admin-page):not(.ops-page) .shop-card .card-copy:not(:has(.card-price)) .ready {
+  margin-top: auto;
+}
+html body:not(.admin-page):not(.ops-page) .store-card:hover .info,
+html body:not(.admin-page):not(.ops-page) .shop-card:hover .card-copy,
+html body:not(.admin-page):not(.ops-page) .store-card:hover .buy,
+html body:not(.admin-page):not(.ops-page) .shop-card:hover .ready,
+html body:not(.admin-page):not(.ops-page) .store-card:hover .shot img,
+html body:not(.admin-page):not(.ops-page) .shop-card:hover img {
+  transform: none;
+}
+html body:not(.admin-page):not(.ops-page) .store-card em,
+html body:not(.admin-page):not(.ops-page) .shop-card .card-price {
+  white-space: nowrap;
+}
+html body:not(.admin-page):not(.ops-page) {
+  padding-bottom: 4.5rem;
+}
+@media (max-width: 899px) {
+  html body:not(.admin-page):not(.ops-page) .shop-dock {
+    position: static;
+    box-shadow: none;
+  }
+  html body:not(.admin-page):not(.ops-page) .sample-label {
+    white-space: nowrap;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    padding: 0.7rem 0.45rem 0.35rem;
+  }
+  html body:not(.admin-page):not(.ops-page) .call-fab {
+    right: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.82rem;
+  }
+}
+
+html body:not(.admin-page):not(.ops-page) input,
+html body:not(.admin-page):not(.ops-page) select,
+html body:not(.admin-page):not(.ops-page) textarea {
+  background: #ffffff;
+  color: #1c2430;
+  border-color: #cfd6dd;
+  -webkit-text-fill-color: #1c2430;
+}
+
+@media (max-width: 979px) {
+  html body:not(.admin-page):not(.ops-page) #site-nav,
+  html body.is-home:not(.admin-page):not(.ops-page) #site-nav {
+    background: #ffffff;
+  }
+}
