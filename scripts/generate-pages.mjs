@@ -608,7 +608,7 @@ function productMenu() {
     })
     .join('')
   return `<div class="mega">
-    <button type="button" data-mega aria-expanded="false" aria-controls="product-menu" aria-haspopup="true">Products</button>
+    <button type="button" data-mega aria-expanded="false" aria-controls="product-menu" aria-haspopup="true">All products</button>
     <div id="product-menu" class="mega-panel" hidden>
       ${columns}
       <aside class="mega-preview" aria-hidden="true">
@@ -621,7 +621,13 @@ function productMenu() {
 
 function promiseBar() {
   return `<div class="promise" role="region" aria-label="Store promises">
-  <p>Stevdan Prints makes business cards, flyers, banners, and stickers in Hicksville. Most orders ship in 1–3 business days, rush options are available, and local pickup is free. Call <a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a>.</p>
+  <ul class="promise-list">
+    <li>Free Hicksville pickup</li>
+    <li>Free artwork check</li>
+    <li>Free PDF proof hold</li>
+    <li>Ground $8.95 · free at $75</li>
+    <li><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></li>
+  </ul>
 </div>`
 }
 
@@ -632,13 +638,16 @@ ${promiseBar()}
 <header class="mast">
   <div class="bar">
     <a class="logo" href="/">${brandMark()}<span class="logo-name">Stevdan <em>Prints</em><small>Printed in New York · Shipped nationwide</small></span></a>
-    <nav id="site-nav" aria-label="Shop"><a class="nav-shop" href="/shop.html">Shop</a>${productMenu()}<a href="/how-it-works.html">How it works</a><a href="/samples.html">Samples</a><a href="/wholesale.html">Business</a><a href="/call.html">Support</a></nav>
     <form class="find" action="/shop.html" role="search" data-product-search>
       <label class="sr" for="q">Search products</label>
-      <input id="q" name="q" type="search" placeholder="Search the store" autocomplete="off" enterkeyhint="search">
+      <input id="q" name="q" type="search" placeholder="Search business cards, flyers, stickers" autocomplete="off" enterkeyhint="search">
       <button class="find-go" type="submit" aria-label="Search products">Search</button>
       <div class="find-results" id="search-results" hidden role="listbox" aria-label="Product suggestions"></div>
     </form>
+    <a class="mast-phone" href="tel:${SHOP.phoneTel}">
+      <span>Customer service</span>
+      <strong>${SHOP.phoneDisplay}</strong>
+    </a>
     <nav class="account-links" aria-label="Account">
       <a href="/account.html" data-account-link>Sign in</a>
       <button class="sign-out" type="button" data-sign-out hidden>Log out</button>
@@ -647,9 +656,8 @@ ${promiseBar()}
     </nav>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
-</header>
-<nav class="store-nav" aria-label="Shop categories">
-  <div class="wrap store-nav-inner">
+  <nav id="site-nav" aria-label="Shop">
+    <a class="nav-shop" href="/shop.html">All products</a>
     <a href="/business-cards.html">Business cards</a>
     <a href="/flyers.html">Flyers</a>
     <a href="/digital/brochures.html">Brochures</a>
@@ -657,7 +665,23 @@ ${promiseBar()}
     <a href="/stickers.html">Stickers</a>
     <a href="/banners.html">Banners</a>
     <a href="/stationery.html">Stationery</a>
-    <a href="/shop.html">All products</a>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/samples.html">Samples</a>
+    <a href="/wholesale.html">Business accounts</a>
+    <a href="/call.html">Support</a>
+  </nav>
+</header>
+<nav class="store-nav" aria-label="Shop categories">
+  <div class="wrap store-nav-inner">
+    ${productMenu()}
+    <a href="/business-cards.html">Business cards</a>
+    <a href="/flyers.html">Flyers</a>
+    <a href="/c/marketing.html">Marketing</a>
+    <a href="/postcards.html">Postcards</a>
+    <a href="/stickers.html">Stickers</a>
+    <a href="/c/signs.html">Signs and banners</a>
+    <a href="/stationery.html">Stationery</a>
+    <a href="/shop.html">Shop all</a>
   </div>
 </nav>
 <dialog id="call-desk" class="call-desk" aria-labelledby="call-desk-title">
@@ -699,7 +723,15 @@ ${promiseBar()}
 
 function footer() {
   const shop = shopNav.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')
-  return `<footer class="foot">
+  return `<section class="store-service" aria-label="Store services">
+  <div class="wrap store-service-grid">
+    <p><strong>Call the print desk</strong><a href="tel:${SHOP.phoneTel}">${SHOP.phoneDisplay}</a></p>
+    <p><strong>Free Hicksville pickup</strong><span>${SHOP.street}, ${SHOP.city}</span></p>
+    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95.</span></p>
+    <p><strong>Artwork and proof</strong><span>Free file check. Hold for a free PDF proof.</span></p>
+  </div>
+</section>
+<footer class="foot">
   <div class="wrap foot-grid">
     <div>
       <strong>Stevdan Prints</strong>
@@ -1012,14 +1044,13 @@ function storeCards() {
                   ? 'stationery'
                   : 'more'
       return `<a class="store-card" data-reveal="rise" href="/${product.slug}.html" data-product-slug="${product.slug}" data-ready="ready" data-family="${family}" data-search="${esc(haystack)}">
-        <span class="shot">${productShot(product)}<span class="sample-label">Product sample</span></span>
+        <span class="shot">${productShot(product)}</span>
         <span class="info">
-          <span class="ready-badge">Live pricing</span>
           <strong>${esc(product.name)}</strong>
           <span>${esc(product.blurb)}</span>
           <em>From $${money(low)}</em>
-          <span class="price-note">Instant options · U.S. shipping</span>
-          <span class="buy">Start order</span>
+          <span class="price-note">Live print price · ships or pickup</span>
+          <span class="buy">Shop now</span>
         </span>
       </a>`
     })
@@ -1087,8 +1118,16 @@ function digitalOrderForm(product) {
     `${product.slug} ${product.name}`,
   )
   return `<form class="options order-panel" id="options">
-      <h2>Build this order</h2>
-      <p class="order-panel-note">Live price from $${money(low)}. Choose options, upload artwork, then add to cart.</p>
+      <h2>Configure and price</h2>
+      <p class="order-panel-note">Live price from $${money(low)}. Options update the print price. Shipping is added at checkout.</p>
+      <div class="buy-total">
+        <p class="price-label">Your print price</p>
+        <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
+        <div class="actions">
+          <button class="button" type="submit" id="add-cart">Add to cart</button>
+          <a class="button ghost" href="#file">Upload artwork</a>
+        </div>
+      </div>
       <label><span>Size</span><select name="size">${sizeOptions}<option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
       <p id="size-note" class="note">${esc(product.sizes[0].note || '')}</p>
       <div class="custom-size" id="custom-size" hidden>
@@ -1133,11 +1172,9 @@ function digitalOrderForm(product) {
         <option value="design" data-factor="1.08">Design review — a person reviews layout before printing</option>
       </select></label>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="File name, colors, or a cut path called Cut"></textarea></label>
-      <p class="price-label">Live print price</p>
-      <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
       <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help before you order.</p>
       <div class="actions">
-        <button class="button" type="submit" id="add-cart">Add to cart</button>
+        <button class="button" type="submit">Add to cart</button>
         <a class="button ghost" href="/design.html">Get design help</a>
       </div>
     </form>`
@@ -1309,21 +1346,11 @@ function writeDigitalProducts() {
         },
         `${crumb.html}
 <article class="wrap product" style="--accent:${item.color || '#1d4e89'}" data-cms-product="${item.slug}">
-  <p class="kicker">${esc(item.category)} · Live pricing</p>
-  <h1>${esc(item.h1 || item.name)}</h1>
-  <div class="product-trust" aria-label="Why buyers order this product online">
-    <p><strong>Live pricing</strong><span>From $${money(low)}. Updates as you change options.</span></p>
-    <p><strong>Free artwork check</strong><span>Size, bleed, and cut paths reviewed before press.</span></p>
-    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
-    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
+  <div class="product-head">
+    <p class="kicker">${esc(item.category)} · Live pricing</p>
+    <h1>${esc(item.h1 || item.name)}</h1>
+    <p class="product-from">From $${money(low)} · Free artwork check · Pickup or U.S. shipping</p>
   </div>
-  <ol class="order-path" aria-label="How this order works">
-    <li><strong>Choose</strong><span>Pick the product and the options.</span></li>
-    <li><strong>Configure</strong><span>Set size, stock, quantity, and speed.</span></li>
-    <li><strong>Upload</strong><span>Send a file or design it online.</span></li>
-    <li><strong>Proof</strong><span>Artwork check, or hold for a free PDF proof.</span></li>
-    <li><strong>Print</strong><span>Ship in the U.S. or pick up in Hicksville.</span></li>
-  </ol>
   ${
     canonicalOverride?.excludeDigital
       ? `<p class="note">Looking for the main ${esc(canonicalOverride.label || item.name.toLowerCase())} order page? <a href="${canonicalOverride.path}">Open ${esc(canonicalOverride.label || item.name.toLowerCase())} printing with live pricing</a>.</p>`
@@ -1333,8 +1360,8 @@ function writeDigitalProducts() {
     <div>
       <p class="sample-banner"><span class="sample-label">Product sample</span> Design example photo. Not a named customer project.</p>
       ${photoSet(galleryPhotos(item.slug, `/images/digital/${item.file}`), `${item.name} product sample printed by Stevdan Prints`)}
-      <div class="upload-panel">
-        <p class="upload-kicker">Three ways to start</p>
+      <div class="upload-panel" id="artwork">
+        <p class="upload-kicker">Upload or design</p>
         <div class="product-start">
           <a class="button buy" href="#file">Upload my design</a>
           <a class="button ghost" href="/studio.html">Design online</a>
@@ -1354,6 +1381,19 @@ function writeDigitalProducts() {
     </div>
     ${digitalOrderForm(item)}
   </div>
+  <div class="product-trust" aria-label="Why buyers order this product online">
+    <p><strong>Live pricing</strong><span>From $${money(low)}. Updates as you change options.</span></p>
+    <p><strong>Free artwork check</strong><span>Size, bleed, and cut paths reviewed before press.</span></p>
+    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
+    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
+  </div>
+  <ol class="order-path" aria-label="How this order works">
+    <li><strong>Choose</strong><span>Pick the product and the options.</span></li>
+    <li><strong>Configure</strong><span>Set size, stock, quantity, and speed.</span></li>
+    <li><strong>Upload</strong><span>Send a file or design it online.</span></li>
+    <li><strong>Proof</strong><span>Artwork check, or hold for a free PDF proof.</span></li>
+    <li><strong>Print</strong><span>Ship in the U.S. or pick up in Hicksville.</span></li>
+  </ol>
   ${specs ? `<h2>Specs</h2><dl class="specs">${specs}</dl>` : ''}
   ${faqs ? `<h2>Questions about ${esc(item.name.toLowerCase())}</h2>${faqs}` : ''}
   ${depthBlock}
@@ -1409,14 +1449,13 @@ ${blocks}
 function scarfCard() {
   const { low } = range(scarfProduct)
   return `<a class="store-card" data-reveal="rise" href="/scarves.html" data-product-slug="scarves" data-ready="ready" data-family="more" data-search="scarves scarf head neck twill printed fabric apparel ready-to-order priced">
-        <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf product sample"><span class="sample-label">Product sample</span></span>
+        <span class="shot"><img src="/images/scarves/head-main.webp" alt="Printed head scarf product sample"></span>
         <span class="info">
-          <span class="ready-badge">Live pricing</span>
           <strong>Scarves</strong>
           <span>Head, neck, and twill scarves printed with your artwork.</span>
           <em>From $${money(low)}</em>
-          <span class="price-note">Instant options · U.S. shipping</span>
-          <span class="buy">Start order</span>
+          <span class="price-note">Live print price · ships or pickup</span>
+          <span class="buy">Shop now</span>
         </span>
       </a>`
 }
@@ -1615,7 +1654,7 @@ function homeRailCards() {
     .map((item) =>
       shopTile({
         ...item,
-        ready: item.ready === 'Priced online' ? 'Start order' : item.ready,
+        ready: item.ready === 'Priced online' ? 'Shop now' : item.ready,
         cms: item.cms !== false,
       }),
     )
@@ -1653,32 +1692,48 @@ function homePage() {
     },
     `<section class="store-hero" data-cms-home>
   <div class="wrap store-hero-grid">
-    <div>
-      <p class="kicker">Printed in Hicksville, New York</p>
-      <h1 data-cms="hero.headline">Print it right. Pick it up in Hicksville or ship it anywhere.</h1>
-      <p class="lede" data-cms="hero.lede">Upload your file, choose the stock, and see the price before you order. A person checks the artwork before it goes to press.</p>
+    <div class="store-hero-copy">
+      <p class="kicker">Online print store · Hicksville, New York</p>
+      <h1 data-cms="hero.headline">Business printing with the price on the page.</h1>
+      <p class="lede" data-cms="hero.lede">Choose cards, flyers, stickers, or banners, upload your file, and see the print price before you order. A person checks the artwork before press.</p>
+      <div class="hero-pills" aria-label="Shop popular products">
+        <a href="/business-cards.html">Business cards</a>
+        <a href="/flyers.html">Flyers</a>
+        <a href="/stickers.html">Stickers</a>
+        <a href="/banners.html">Banners</a>
+      </div>
       <div class="actions">
         <a class="button buy" data-cms="hero.cta" href="/shop.html">Shop products</a>
-        <a class="button ghost" href="/business-cards.html">Upload artwork</a>
-        <a class="button ghost" data-cms="hero.secondary" href="/design.html">Get design help</a>
+        <a class="button ghost" data-cms="hero.secondary" href="/business-cards.html">Upload artwork</a>
       </div>
       <ul class="store-hero-points">
         <li>Live print prices</li>
         <li>Free Hicksville pickup</li>
         <li>Free artwork check</li>
+        <li>Ships nationwide</li>
       </ul>
     </div>
-    <a class="store-hero-shot" href="/business-cards.html">
-      <img src="/images/digital/business-cards.webp" alt="Business cards printed by Stevdan Prints">
-      <span>Business cards · ${esc(priceLabelForHref('/business-cards.html') || 'From $21.00')}</span>
-    </a>
+    <div class="store-hero-mosaic" aria-label="Product photos">
+      <a class="store-hero-shot is-lead" href="/business-cards.html">
+        <img src="/images/digital/business-cards.webp" alt="Business cards product sample printed by Stevdan Prints">
+        <span>Business cards · ${esc(priceLabelForHref('/business-cards.html') || 'From $21.00')}</span>
+      </a>
+      <a class="store-hero-shot" href="/flyers.html">
+        <img src="/images/digital/flyers.webp" alt="Flyers product sample printed by Stevdan Prints">
+        <span>Flyers · ${esc(priceLabelForHref('/flyers.html') || 'See price')}</span>
+      </a>
+      <a class="store-hero-shot" href="/stickers.html">
+        <img src="/images/digital/sticker-diecut.webp" alt="Stickers product sample printed by Stevdan Prints">
+        <span>Stickers · ${esc(priceLabelForHref('/stickers.html') || 'See price')}</span>
+      </a>
+    </div>
   </div>
 </section>
-<section class="wrap band" aria-labelledby="category-heading">
+<section class="wrap band store-aisle" aria-labelledby="category-heading">
   <div class="home-section-head">
     <div>
       <p class="kicker">Shop by product</p>
-      <h2 id="category-heading">Start with a product and see the price</h2>
+      <h2 id="category-heading">Popular print products</h2>
     </div>
     <a class="button ghost" href="/shop.html">All products</a>
   </div>
@@ -1690,13 +1745,15 @@ function homePage() {
       ['/postcards.html', 'Postcards', '/images/digital/postcards.webp'],
       ['/stickers.html', 'Stickers and labels', '/images/digital/sticker-diecut.webp'],
       ['/banners.html', 'Banners', '/images/digital/banners.webp'],
+      ['/stationery.html', 'Stationery', '/images/digital/letterheads.webp'],
+      ['/posters.html', 'Posters', '/images/digital/tent-card.webp'],
     ]
       .map(
         ([href, name, image]) => `<a class="store-category-card" href="${href}">
       <img src="${image}" alt="${esc(name)} printed by Stevdan Prints" loading="lazy">
       <strong>${esc(name)}</strong>
-      <span>Starting at</span>
       <em>${esc(priceLabelForHref(href) || 'See price')}</em>
+      <span>Shop now</span>
     </a>`,
       )
       .join('')}
@@ -1705,8 +1762,8 @@ function homePage() {
 <section class="wrap band home-catalog" aria-labelledby="shop-heading">
   <div class="home-section-head" data-reveal="rise">
     <div>
-      <p class="kicker" data-cms="catalog.kicker">Shop bestsellers</p>
-      <h2 id="shop-heading" data-cms="catalog.heading">Business cards, flyers, stickers, banners, brochures, and menus</h2>
+      <p class="kicker" data-cms="catalog.kicker">Ready to order</p>
+      <h2 id="shop-heading" data-cms="catalog.heading">Products with live print prices</h2>
       <p class="home-catalog-lede" data-cms="catalog.lede">Pick a product, upload your file, and see the print price before you order.</p>
     </div>
     <a class="button buy" data-magnetic href="/shop.html">Shop all products</a>
@@ -2012,26 +2069,16 @@ function productPage(product) {
     },
     `${crumb.html}
 <article class="wrap product" style="--accent:${product.color}" data-cms-product="${product.slug}">
-  <p class="kicker">Custom printing · Nationwide shipping</p>
-  <h1>${esc(product.h1)}</h1>
-  <div class="product-trust" aria-label="Why buyers order this product online">
-    <p><strong>Live pricing</strong><span>From $${money(low)}. Updates as you change options.</span></p>
-    <p><strong>Free artwork check</strong><span>Size, bleed, and cut paths reviewed before press.</span></p>
-    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
-    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
+  <div class="product-head">
+    <p class="kicker">Custom printing · Nationwide shipping</p>
+    <h1>${esc(product.h1)}</h1>
+    <p class="product-from">From $${money(low)} · Free artwork check · Pickup or U.S. shipping</p>
   </div>
-  <ol class="order-path" aria-label="How this order works">
-    <li><strong>Choose</strong><span>Pick the product and the options.</span></li>
-    <li><strong>Configure</strong><span>Set size, stock, quantity, and speed.</span></li>
-    <li><strong>Upload</strong><span>Send a file or design it online.</span></li>
-    <li><strong>Proof</strong><span>Artwork check, or hold for a free PDF proof.</span></li>
-    <li><strong>Print</strong><span>Ship in the U.S. or pick up in Hicksville.</span></li>
-  </ol>
   <div class="builder" id="builder" data-slug="${product.slug}" data-name="${esc(product.name)}" data-prices='${JSON.stringify(matrix)}' data-unit="${esc(unit)}" data-base-w="${baseDims.w}" data-base-h="${baseDims.h}" data-max-w="${customMax.w}" data-max-h="${customMax.h}">
     <div>
       ${photos.length ? `<p class="sample-banner"><span class="sample-label">Product sample</span> Design example photos. Not a named customer project.</p>${photoSet(photos, `${product.name} product sample printed by Stevdan Prints`)}` : `<div class="piece paper card" role="img" aria-label="${esc(product.name)}"><b>${esc(product.name)}</b></div>`}
-      <div class="upload-panel">
-        <p class="upload-kicker">Three ways to start</p>
+      <div class="upload-panel" id="artwork">
+        <p class="upload-kicker">Upload or design</p>
         <div class="product-start">
           <a class="button buy" href="#file">Upload my design</a>
           <button class="button ghost" type="button" data-open-studio>Design online</button>
@@ -2072,8 +2119,16 @@ function productPage(product) {
       </div>
     </div>
     <form class="options order-panel" id="options">
-      <h2>Build this order</h2>
-      <p class="order-panel-note">Choose the product, set the options, upload the file, approve the proof path, then add it to the cart. Quantities run from ${esc(qtyKeys[0])} to ${esc(qtyKeys.at(-1))}.</p>
+      <h2>Configure and price</h2>
+      <p class="order-panel-note">Choose size, stock, quantity, and speed. The print price updates here. Quantities run from ${esc(qtyKeys[0])} to ${esc(qtyKeys.at(-1))}.</p>
+      <div class="buy-total">
+        <p class="price-label">Your print price</p>
+        <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
+        <div class="actions">
+          <button class="button" id="add-to-order" type="submit">Add to cart</button>
+          <a class="button ghost" href="#file">Upload artwork</a>
+        </div>
+      </div>
       <label><span>Size</span><select name="size">${sizeOptions}<option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
       <p id="size-note" class="note">${esc(product.sizes[0].note)}</p>
       <div class="custom-size" id="custom-size" hidden>
@@ -2115,18 +2170,29 @@ function productPage(product) {
       </select></label>
       <p class="note">Artwork check is free on every order. PDF proof is free when you hold the job. Approve held proofs on <a href="/proof-approval.html">proof approval</a>. <a href="/proofing.html">How proofing works</a>.</p>
       <label><span>Notes for the press</span><textarea name="notes" maxlength="500" placeholder="Names, colors, or a cut path called Cut"></textarea></label>
-      <p class="price-label">Live print price</p>
-      <p class="price">$<span id="price" aria-live="polite">${defaultPrice}</span></p>
       <p class="assume">This live print price updates with size, material, sides, finish, production speed, and quantity. Shipping is added at checkout. Ground is $8.95 and free at $75. Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help before you order.</p>
       <p id="form-error" class="error" role="alert"></p>
       <div class="actions">
-        <button class="button" id="add-to-order" type="submit">Add to cart</button>
+        <button class="button" type="submit">Add to cart</button>
         <button class="button ghost" id="save-design" type="button">Save for reorder</button>
       </div>
       <p id="save-note" class="note" aria-live="polite"></p>
       <p class="reorder-hint">Need the same job again later? Save this design, keep the approved PDF, and use <a href="/account.html">your account</a>, <a href="/order-status.html">order status</a>, or <a href="/answers/how-to-reorder-the-same-print-job.html">the reorder guide</a>.</p>
     </form>
   </div>
+  <div class="product-trust" aria-label="Why buyers order this product online">
+    <p><strong>Live pricing</strong><span>From $${money(low)}. Updates as you change options.</span></p>
+    <p><strong>Free artwork check</strong><span>Size, bleed, and cut paths reviewed before press.</span></p>
+    <p><strong>Typical production</strong><span>Standard 3–5 business days. Faster 1–2 after approval.</span></p>
+    <p><strong>U.S. shipping</strong><span>Ground $8.95, free at $75. Faster $18.95. Pickup free.</span></p>
+  </div>
+  <ol class="order-path" aria-label="How this order works">
+    <li><strong>Choose</strong><span>Pick the product and the options.</span></li>
+    <li><strong>Configure</strong><span>Set size, stock, quantity, and speed.</span></li>
+    <li><strong>Upload</strong><span>Send a file or design it online.</span></li>
+    <li><strong>Proof</strong><span>Artwork check, or hold for a free PDF proof.</span></li>
+    <li><strong>Print</strong><span>Ship in the U.S. or pick up in Hicksville.</span></li>
+  </ol>
   <section class="proof-band" aria-labelledby="proof-${product.slug}">
     <h2 id="proof-${product.slug}">Proofing for this product</h2>
     <p>Choose a mode in the builder above. Production does not start until the chosen path is clear. <a href="/proofing.html">Read the full proofing guide</a> · <a href="/proof-approval.html">Approve a held PDF proof</a>.</p>
@@ -2646,19 +2712,16 @@ write(
     description:
       'Shop Stevdan Prints online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.',
     path: '/shop.html',
-    h1: 'Shop print online',
-    kicker: 'Nationwide store · Live pricing',
+    h1: 'Shop print products',
+    kicker: 'Live print prices',
     articleClass: 'wrap sheet shop-page',
     schemas: [orgSchema(), storeSchema(), shopCatalogSchema()],
-    body: `<div class="storefront-hero">
-  <p class="lede">Live pricing on cards, flyers, banners, and stickers. Upload your file, add to cart, and ship nationwide from Hicksville, NY — free ground at $75.</p>
-  <div class="storefront-actions">
-    <a class="button buy" href="#by-product">Shop products</a>
-    <a class="button ghost" href="/cart.html">View cart</a>
-    <a class="button ghost" href="/samples.html">Request samples</a>
-  </div>
+    body: `<div class="storefront-hero shop-intro">
+  <p class="lede">Choose a product, see the print price, upload your file, and ship nationwide or pick up in Hicksville. Ground shipping is $8.95, free at $75.</p>
 </div>
+<div class="shop-layout">
 <div class="shop-dock" aria-label="Store shortcuts">
+  <p class="shop-rail-label">Shop by category</p>
   <div class="family-filters" role="group" aria-label="Filter by category">
     <button type="button" class="ready-filter" data-family-filter="all" aria-pressed="true">Every category</button>
     <button type="button" class="ready-filter" data-family-filter="cards" aria-pressed="false">Cards</button>
@@ -2671,8 +2734,8 @@ write(
 <section id="by-product" class="shop-path-block" aria-labelledby="product-shop-heading">
   <div class="shop-section-head">
     <div>
-      <h2 id="product-shop-heading">Shop products</h2>
-      <p>Every product shows live print pricing. Photos are product samples — upload your file on the product page.</p>
+      <h2 id="product-shop-heading">All products</h2>
+      <p>Live print prices. Product photos are samples. Upload your file on the product page.</p>
     </div>
     <p class="shop-count" id="shop-count" aria-live="polite"></p>
   </div>
@@ -2683,19 +2746,19 @@ write(
       const { low } = range(item)
       const haystack = `${item.name} ${item.category} ${item.text} ${item.slug} ready-to-order priced`.toLowerCase()
       return `<a class="store-card" data-reveal="rise" href="/digital/${item.slug}.html" data-product-slug="${item.slug}" data-ready="ready" data-family="${/sticker|label/i.test(item.slug + item.category) ? 'stickers' : /letterhead|envelope|stationery/i.test(item.slug + item.category) ? 'stationery' : /brochure|catalogue|booklet|flyer/i.test(item.slug + item.category) ? 'marketing' : 'more'}" data-search="${esc(haystack)}">
-        <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy"><span class="sample-label">Product sample</span></span>
+        <span class="shot"><img src="/images/digital/${item.file}" alt="${esc(item.name)} product sample" loading="lazy"></span>
         <span class="info">
-          <span class="ready-badge">Live pricing</span>
           <strong>${esc(item.name)}</strong>
           <span>${esc(item.category)}. ${esc(item.text)}</span>
           <em>From $${money(low)}</em>
-          <span class="price-note">Instant options · U.S. shipping</span>
-          <span class="buy">Start order</span>
+          <span class="price-note">Live print price · ships or pickup</span>
+          <span class="buy">Shop now</span>
         </span>
       </a>`
     })
     .join('')}</div>
 </section>
+</div>
 <section id="by-goal" class="shop-path-block" aria-labelledby="goal-shop-heading">
   <h2 id="goal-shop-heading">Shop by goal</h2>
   <p>Need a job done fast? Start with the outcome, then open the matching products.</p>
@@ -3654,10 +3717,11 @@ write(
       path: '/cart.html',
       robots: 'noindex, follow',
     },
-    `<article class="wrap sheet">
-  <h1>Your order</h1>
+    `<article class="wrap sheet cart-page">
+  <p class="kicker">Your cart</p>
+  <h1>Review your print order</h1>
   <div id="cart-root"></div>
-  <p id="cart-empty">The order is empty. <a href="/business-cards.html">Start with business cards</a>.</p>
+  <p id="cart-empty">The cart is empty. <a href="/shop.html">Shop products</a> or <a href="/business-cards.html">start with business cards</a>.</p>
 </article>`,
   ),
 )

@@ -1061,14 +1061,21 @@ if (cartRoot) {
     const total = subtotal(items)
     const shipping = total >= FREE_AT ? 0 : GROUND
     const away = Math.max(0, FREE_AT - total)
-    cartRoot.innerHTML = `${items.map((item) => lineMarkup(item, { removable: true })).join('')}
-      <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
-      <p class="price">Print ${money(total)} + shipping ${money(shipping)} = ${money(total + shipping)}</p>
-      <p>Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help with the order.</p>
-      <div class="actions">
-        <a class="button" href="/checkout.html">Checkout</a>
-        <a class="button ghost" href="/shop.html">Keep shopping</a>
-      </div>`
+    cartRoot.innerHTML = `<div class="cart-layout">
+      <div class="cart-lines">${items.map((item) => lineMarkup(item, { removable: true })).join('')}</div>
+      <aside class="cart-summary">
+        <h2>Order summary</h2>
+        <p><span>Print</span><strong>${money(total)}</strong></p>
+        <p><span>Ground shipping</span><strong>${shipping === 0 ? 'Free' : money(shipping)}</strong></p>
+        <p class="cart-summary-total"><span>Estimated total</span><strong>${money(total + shipping)}</strong></p>
+        <p>${away === 0 ? 'Nationwide ground shipping is free on this order.' : `${money(away)} more in print for free nationwide shipping.`}</p>
+        <p>Pay cash on delivery or cash at pickup. Call (646) 796-8947 if you need help with the order.</p>
+        <div class="actions">
+          <a class="button" href="/checkout.html">Checkout</a>
+          <a class="button ghost" href="/shop.html">Keep shopping</a>
+        </div>
+      </aside>
+    </div>`
   }
   cartRoot.addEventListener('click', (event) => {
     const button = event.target.closest('[data-remove]')
