@@ -680,7 +680,9 @@ if (builder) {
     if (customSize) customSize.hidden = !custom
     if (sizeNote) {
       sizeNote.textContent = custom
-        ? `Enter width and height in ${unit}. Price scales from ${baseW} × ${baseH} ${unit}.`
+        ? baseW && baseH
+          ? `Enter width and height (${unit}). Price scales from ${baseW} × ${baseH} ${unit}.`
+          : `Enter width and height (${unit}). The facility confirms the size before press.`
         : form.size.selectedOptions[0].dataset.note || ''
     }
   }

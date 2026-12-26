@@ -23,7 +23,7 @@ Stevdan Prints, Inc. prints commercial jobs at 459 S Broadway, Hicksville, NY 11
 - Pickup: Free at the Hicksville facility
 - Artwork: PDF, PNG, or JPG upload; free artwork check before press
 - Proofing: Free PDF proof hold available before production
-- Payment: Cash or credit card; cash due on delivery for COD jobs
+- Payment: Cash on delivery or cash at pickup
 - Reprint policy: Press error caused by Stevdan is reprinted; customer file mistakes are not free reprints
 
 ## Products
@@ -47,7 +47,7 @@ Stevdan Prints, Inc. prints commercial jobs at 459 S Broadway, Hicksville, NY 11
 
 - Printing Q&A: https://www.stevdanprints.com/answers/index.html
 - Print education library: https://www.stevdanprints.com/education/index.html
-- Print blog: https://www.stevdanprints.com/blog/index.html
+- Print blog: https://www.stevdanprints.com/education/index.html
 - How ordering works: https://www.stevdanprints.com/how-it-works.html
 - Shipping rates and free ground: https://www.stevdanprints.com/shipping.html
 - Proof and reprint policy: https://www.stevdanprints.com/policies.html
@@ -56,8 +56,8 @@ Stevdan Prints, Inc. prints commercial jobs at 459 S Broadway, Hicksville, NY 11
 ## More pages
 
 - Shipping and pickup: https://www.stevdanprints.com/nationwide-print-store.html
-- Nationwide print shipping: https://www.stevdanprints.com/nationwide-printing.html
-- Hicksville print shop: https://www.stevdanprints.com/stevdan-prints-printing.html
+- Nationwide commercial printing: https://www.stevdanprints.com/nationwide-printing.html
+- Hicksville print shop: https://www.stevdanprints.com/hicksville.html
 - Long Island towns: https://www.stevdanprints.com/long-island-places.html
 - New York City neighborhoods: https://www.stevdanprints.com/nyc-neighborhoods.html
 - Turnaround and ordering: https://www.stevdanprints.com/launch.html

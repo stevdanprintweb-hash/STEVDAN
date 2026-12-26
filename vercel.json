@@ -6,6 +6,9 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "routes": [
+    { "src": "/blog", "status": 308, "headers": { "Location": "/education/" } },
+    { "src": "/blog/", "status": 308, "headers": { "Location": "/education/" } },
+    { "src": "/blog/index.html", "status": 308, "headers": { "Location": "/education/" } },
     { "src": "/kits", "dest": "/kits/index.html" },
     { "src": "/kits/", "dest": "/kits/index.html" },
     { "src": "/cases", "dest": "/cases/index.html" },

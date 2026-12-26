@@ -208,12 +208,12 @@
           <a class="button ghost" href="#file">Upload artwork</a>
         </div>
       </div>
-      <label><span>Size</span><select name="size"><option value="standard" data-note="Finished size set by the shop." selected>Standard</option><option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
+      <label><span>Size</span><select name="size"><option value="standard" data-note="Finished size set by the shop." selected>Standard</option><option value="custom" data-note="Enter custom width and height below. The facility confirms the size before press.">Custom size</option></select></label>
       <p id="size-note" class="note">Finished size set by the shop.</p>
       <div class="custom-size" id="custom-size" hidden>
-        <label><span>Width (in)</span><input id="custom-w" name="customW" type="number" inputmode="decimal" min="0.5" step="0.125" max="24" placeholder="0"></label>
-        <label><span>Height (in)</span><input id="custom-h" name="customH" type="number" inputmode="decimal" min="0.5" step="0.125" max="36" placeholder="0"></label>
-        <p class="note">Custom sizes are quoted from area vs 0 × 0 in. Max 24 × 36 in. Facility confirms unusual sizes before press.</p>
+        <label><span>Width (in)</span><input id="custom-w" name="customW" type="number" inputmode="decimal" min="0.5" step="0.125" max="24" placeholder=""></label>
+        <label><span>Height (in)</span><input id="custom-h" name="customH" type="number" inputmode="decimal" min="0.5" step="0.125" max="36" placeholder=""></label>
+        <p class="note">Custom sizes are confirmed by the facility before press. Max 24 × 36 in.</p>
       </div>
       <label><span>Paper or material</span><select name="stock"><option value="standard" selected>Standard stock</option></select></label>
       <label><span>Color sides</span><select name="sides">
