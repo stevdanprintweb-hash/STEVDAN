@@ -173,11 +173,12 @@ export const localRanking = [
       ['/call.html', "We'll call you"],
     ],
     sections: [
-      ['Where to pick up', 'Stevdan Prints, Inc., 459 S Broadway, Hicksville, NY 11801. Use the order number on the ticket.'],
-      ['When pickup is free', 'Facility pickup is free on priced products. Choose pickup at checkout instead of ground shipping.'],
-      ['Who uses pickup', 'Nassau businesses that want the job the same day it finishes, without waiting on a carrier.'],
-      ['If you are not local', 'Ground shipping is $8.95 and free at a $75 print total. Faster shipping is $18.95.'],
-      ['Before you drive', 'Wait for the facility to confirm the job is ready. Call (646) 796-8947 with the order number if the date is tight.'],
+      ['Where to pick up', 'Stevdan Prints, Inc., 459 S Broadway, Hicksville, NY 11801. Use the order number on the ticket. This is the production facility, not a separate retail counter.'],
+      ['When pickup is free', 'Facility pickup is free on priced products. Choose pickup at checkout instead of ground shipping. Pay cash when you collect the job.'],
+      ['Who uses pickup', 'Nassau businesses that want the job the same day it finishes, without waiting on a carrier. Suffolk and New York City jobs can still pick up in Hicksville if that is easier than shipping.'],
+      ['If you are not local', 'Ground shipping is $8.95 and free at a $75 print total. Faster shipping is $18.95. The free-ground rule uses the print total only.'],
+      ['Before you drive', 'Wait for the facility to confirm the job is ready. Current hours are on the Google listing. Call (646) 796-8947 with the order number if the date is tight.'],
+      ['What to bring', 'The order number, and cash for the ticket. The facility can confirm stock, size, and whether the file passed the artwork check before you leave.'],
     ],
   },
   {
