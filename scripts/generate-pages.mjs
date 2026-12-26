@@ -2376,6 +2376,46 @@ write(
 )
 rmSync(join(publicDir, '404.html'), { force: true })
 for (const product of products) write(`${product.slug}.html`, productPage(product))
+noindexRootProducts.add('product')
+write(
+  'product.html',
+  productPage({
+    slug: 'product',
+    name: 'Print product',
+    h1: 'Print product',
+    title: 'Print Product | Stevdan Prints',
+    description:
+      'Order a print product from Stevdan Prints. Choose size, material, and quantity, upload your file, and see the print price.',
+    blurb: 'Choose size, material, and quantity.',
+    color: '#1d4e89',
+    sizes: [{ id: 'standard', label: 'Standard', factor: 1, note: 'Finished size set by the shop.' }],
+    stocks: [{ id: 'standard', label: 'Standard stock', factor: 1 }],
+    base: { 100: 25 },
+    specs: [['File types', 'PDF, PNG, or JPG']],
+    copy: [
+      'Upload your file and choose the options for this product.',
+      'The price updates as you choose size, material, and quantity.',
+    ],
+    faqs: [['Can I upload my own artwork?', 'Yes. Upload a PDF, PNG, or JPG. A person checks the file before press.']],
+  }),
+)
+write(
+  'work.html',
+  simplePage({
+    title: 'Work Example | Stevdan Prints',
+    description: 'Facility print example from Stevdan Prints in Hicksville. Photos show shop work, not a named customer story.',
+    path: '/work.html',
+    h1: 'Work example',
+    kicker: 'Facility example',
+    robots: 'noindex, follow',
+    articleClass: 'wrap sheet',
+    body: `<div data-cms-work>
+  <p class="lede">Facility example from the Hicksville shop.</p>
+  <div class="kit-hero-gallery"></div>
+  <p class="actions"><a class="button buy" href="/cases/index.html">All work examples</a></p>
+</div>`,
+  }),
+)
 for (const guide of guides) write(`guides/${guide.slug}.html`, guidePage(guide))
 
 const howFaqs = [
@@ -2729,6 +2769,7 @@ write(
     <button type="button" class="ready-filter" data-family-filter="signs" aria-pressed="false">Signs</button>
     <button type="button" class="ready-filter" data-family-filter="stickers" aria-pressed="false">Stickers</button>
     <button type="button" class="ready-filter" data-family-filter="stationery" aria-pressed="false">Stationery</button>
+    <button type="button" class="ready-filter" data-family-filter="more" aria-pressed="false">More</button>
   </div>
 </div>
 <section id="by-product" class="shop-path-block" aria-labelledby="product-shop-heading">
@@ -4312,7 +4353,7 @@ write(
 ${permissionedBlock}
 <h2>Facility examples</h2>
 <p>These photos show work from the press. They are labeled facility examples, not named client projects.</p>
-<div class="kit-grid">${facilityExamples
+<div class="kit-grid" id="cms-work">${facilityExamples
       .map(
         (item) => `<a class="kit-card" href="/cases/${item.slug}.html">
       <img src="${item.image}" alt="${esc(item.title)}" loading="lazy">

@@ -1,6 +1,15 @@
 import { listIds, storeGet, storeMode, storeSet } from './_lib/store.js'
 import { cleanText, rateLimited } from './_lib/security.js'
 import {
+  createProductCms,
+  deleteProductCms,
+  readCategories,
+  readWork,
+  removeMedia,
+  saveCategories,
+  saveWork,
+} from './_lib/cms.js'
+import {
   adminAuthorized,
   changeAdminPassword,
   createAdminSession,
@@ -299,7 +308,7 @@ async function savePrices(body) {
   return withStoreMeta({
     status: 200,
     ok: true,
-    pricebook: { ...book, catalog: catalogSnapshot() },
+    pricebook: { ...book, catalog: await catalogSnapshot() },
     reason: durableNotice('Price book saved. Storefront picks up overrides on the next product-page load.'),
   })
 }
@@ -340,6 +349,8 @@ export async function adminResult(req, body = {}, query = {}) {
       products: await listProductCms(),
       media: await listMedia(),
       site: await readSiteCms(),
+      categories: await readCategories(),
+      work: (await readWork()).items,
     })
   }
   if (action === 'product-cms') {
@@ -394,6 +405,52 @@ export async function adminResult(req, body = {}, query = {}) {
         mode: result.mode || storeMode(),
         media: result.media,
         product: result.product,
+        reason: result.ok ? durableNotice(result.reason) : result.reason,
+      })
+    }
+    if (action === 'create-product') {
+      const result = await createProductCms(body, auth.username)
+      return withStoreMeta({
+        status: result.ok ? 200 : 400,
+        ok: result.ok,
+        product: result.product,
+        reason: result.ok ? durableNotice('Product added. It shows on the shop after the next page load.') : result.reason,
+      })
+    }
+    if (action === 'delete-product') {
+      const result = await deleteProductCms(body.slug, auth.username)
+      return withStoreMeta({
+        status: result.ok ? 200 : 400,
+        ok: result.ok,
+        product: result.product || null,
+        removed: Boolean(result.removed),
+        reason: result.ok ? durableNotice(result.reason) : result.reason,
+      })
+    }
+    if (action === 'save-categories') {
+      const result = await saveCategories(body, auth.username)
+      return withStoreMeta({
+        status: result.ok ? 200 : 400,
+        ok: result.ok,
+        categories: result.categories,
+        reason: result.ok ? durableNotice('Categories saved. Shop filters update on the next page load.') : result.reason,
+      })
+    }
+    if (action === 'save-work') {
+      const result = await saveWork(body, auth.username)
+      return withStoreMeta({
+        status: result.ok ? 200 : 400,
+        ok: result.ok,
+        work: result.items,
+        reason: result.ok ? durableNotice('Work examples saved. The cases page updates on the next load.') : result.reason,
+      })
+    }
+    if (action === 'remove-media') {
+      const result = await removeMedia(body.id, auth.username)
+      return withStoreMeta({
+        status: result.ok ? 200 : 400,
+        ok: result.ok,
+        media: result.media,
         reason: result.ok ? durableNotice(result.reason) : result.reason,
       })
     }
