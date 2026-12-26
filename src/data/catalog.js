@@ -1,4 +1,4 @@
-export const SITE = 'https://stevdanprints.com'
+export const SITE = 'https://www.stevdanprints.com'
 export const SITE_NAME = 'Stevdan Prints'
 export const EMAIL = 'gstevdan@gmail.com'
 
@@ -21,10 +21,10 @@ export const products = [
   {
     slug: 'business-cards',
     name: 'Business cards',
-    h1: 'Business card printing, shipped nationwide',
-    title: 'Business Cards Online — Live Prices | Stevdan Prints',
+    h1: 'Business cards printed in Hicksville',
+    title: 'Business Card Printing in Hicksville | Stevdan Prints',
     description:
-      'Order business cards online with live pricing. Free ground shipping at $75. Upload PDF, PNG, or JPG — or pick up in Hicksville, NY.',
+      'Order business cards printed in Hicksville, NY. Live prices, free pickup at 459 S Broadway, and U.S. shipping. Upload a PDF, PNG, or JPG.',
     blurb: '3.5 × 2 in cards with a design on the page or your own file.',
     color: '#1d4e89',
     sizes: [
@@ -58,10 +58,10 @@ export const products = [
   {
     slug: 'postcards',
     name: 'Postcards',
-    h1: 'Postcard printing, shipped nationwide',
-    title: 'Postcard Printing Online | Stevdan Prints',
+    h1: 'Postcards printed in Hicksville',
+    title: 'Postcard Printing in Hicksville | Stevdan Prints',
     description:
-      'Order postcards online with live pricing in 4×6 or 5×7. Free ground shipping at $75. Upload your file or pick up in Hicksville, NY.',
+      'Order 4×6 or 5×7 postcards printed in Hicksville, NY. Live prices, free pickup, and U.S. shipping. Ground shipping is free at $75.',
     blurb: '4 × 6 and 5 × 7 postcards, including a size that can qualify for USPS card postage.',
     color: '#c4310c',
     sizes: [
@@ -94,10 +94,10 @@ export const products = [
   {
     slug: 'die-cut-postcards',
     name: 'Die-cut postcards',
-    h1: 'Die-cut postcard printing, shipped nationwide',
-    title: 'Die-Cut Postcards Online | Stevdan Prints',
+    h1: 'Die-cut postcards printed in Hicksville',
+    title: 'Die-Cut Postcards in Hicksville | Stevdan Prints',
     description:
-      'Order die-cut postcards online with live pricing. Upload a cut-path file, get free ground shipping at $75, or pick up in Hicksville, NY.',
+      'Order die-cut postcards printed in Hicksville, NY. Upload a cut-path file, pick up free, or ship in the U.S. Ground is free at $75.',
     blurb: 'A custom outline. Put the cut on its own path named Cut.',
     color: '#9d2458',
     sizes: [
@@ -129,10 +129,10 @@ export const products = [
   {
     slug: 'flyers',
     name: 'Flyers',
-    h1: 'Flyer printing, shipped nationwide',
-    title: 'Flyer Printing Online — Live Prices | Stevdan Prints',
+    h1: 'Flyers printed in Hicksville',
+    title: 'Flyer Printing in Hicksville | Stevdan Prints',
     description:
-      'Order flyers online with live pricing in half-letter or letter size. Free ground shipping at $75. Upload your file or pick up in Hicksville.',
+      'Order half-letter or letter flyers printed in Hicksville, NY. Live prices, free pickup at the shop, and U.S. shipping from the same press.',
     blurb: 'Half-letter and letter flyers for an event, a menu, or a sale.',
     color: '#0f6e56',
     sizes: [
@@ -165,10 +165,10 @@ export const products = [
   {
     slug: 'posters',
     name: 'Posters',
-    h1: 'Poster printing, shipped nationwide',
-    title: 'Poster Printing Online — Live Prices | Stevdan Prints',
+    h1: 'Posters printed in Hicksville',
+    title: 'Poster Printing in Hicksville | Stevdan Prints',
     description:
-      'Order posters online with live pricing in 18×24 or 24×36. Free ground shipping at $75. Upload a large file or pick up in Hicksville, NY.',
+      'Order 18×24 or 24×36 posters printed in Hicksville, NY. Live prices, free pickup, and U.S. shipping. Upload a large print file.',
     blurb: '18 × 24 and 24 × 36 in posters, priced by size and quantity.',
     color: '#8a6408',
     sizes: [
@@ -200,10 +200,10 @@ export const products = [
   {
     slug: 'stickers',
     name: 'Stickers',
-    h1: 'Sticker printing, shipped nationwide',
-    title: 'Custom Stickers Online — Live Prices | Stevdan Prints',
+    h1: 'Stickers printed in Hicksville',
+    title: 'Custom Sticker Printing in Hicksville | Stevdan Prints',
     description:
-      'Order custom stickers online with live pricing on white or clear vinyl. Free ground shipping at $75. Upload art or pick up in Hicksville, NY.',
+      'Order kiss-cut stickers on white or clear vinyl, printed in Hicksville, NY. Live prices, free pickup, and U.S. shipping.',
     blurb: 'Kiss-cut stickers at 2 × 2 or 3 × 3 in.',
     color: '#0c7c86',
     sizes: [
@@ -236,10 +236,10 @@ export const products = [
   {
     slug: 'banners',
     name: 'Banners',
-    h1: 'Banner printing, shipped nationwide',
-    title: 'Vinyl Banners Online — Live Prices | Stevdan Prints',
+    h1: 'Vinyl banners printed in Hicksville',
+    title: 'Vinyl Banner Printing in Hicksville | Stevdan Prints',
     description:
-      'Order vinyl banners online with live pricing. Hem and grommets included. Free ground shipping at $75, or pick up in Hicksville, NY.',
+      'Order vinyl banners printed in Hicksville, NY. Hem and grommets are included. Live prices, free pickup, and U.S. shipping.',
     blurb: '2 × 4 ft and 3 × 6 ft vinyl banners with hems and grommets.',
     color: '#3f4d22',
     sizes: [
@@ -271,10 +271,10 @@ export const products = [
   {
     slug: 'stationery',
     name: 'Stationery',
-    h1: 'Stationery printing, shipped nationwide',
-    title: 'Letterhead Printing Online | Stevdan Prints',
+    h1: 'Letterhead printed in Hicksville',
+    title: 'Letterhead Printing in Hicksville | Stevdan Prints',
     description:
-      'Order letterhead online with live pricing on business writing paper. Free ground shipping at $75. Upload your file or pick up in Hicksville, NY.',
+      'Order letterhead printed in Hicksville, NY on business writing paper. Live prices, free pickup at 459 S Broadway, and U.S. shipping.',
     blurb: 'Letterhead on 8.5 × 11 in, with a layout or your file.',
     color: '#5c4a3a',
     sizes: [
@@ -305,10 +305,10 @@ export const products = [
   {
     slug: 'window-graphics',
     name: 'Window graphics',
-    h1: 'Window graphics, shipped nationwide',
-    title: 'Window Graphics Online | Stevdan Prints',
+    h1: 'Window graphics printed in Hicksville',
+    title: 'Window Graphics in Hicksville | Stevdan Prints',
     description:
-      'Order window graphics online with live pricing for storefront glass. Free ground shipping at $75. Upload art or pick up in Hicksville, NY.',
+      'Order storefront window graphics printed in Hicksville, NY. Live prices for clear film or white vinyl, with free pickup or U.S. shipping.',
     blurb: 'Storefront and window graphics, printed for the glass.',
     color: '#243b8f',
     sizes: [
@@ -341,10 +341,10 @@ export const products = [
   {
     slug: 'packaging',
     name: 'Packaging',
-    h1: 'Custom packaging, shipped nationwide',
-    title: 'Custom Packaging Online | Stevdan Prints',
+    h1: 'Custom packaging printed in Hicksville',
+    title: 'Custom Packaging in Hicksville | Stevdan Prints',
     description:
-      'Order custom packaging online with live pricing for mailers and sleeves. Free ground shipping at $75. Upload a dieline or pick up in Hicksville.',
+      'Order mailers and sleeves printed in Hicksville, NY. Live prices, a dieline upload or size in the notes, free pickup, and U.S. shipping.',
     blurb: 'Custom packaging and corporate marketing pieces.',
     color: '#6b3f1f',
     sizes: [

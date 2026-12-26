@@ -22,7 +22,7 @@ function limited(key) {
 export function welcomeHtml(name) {
   const safe = cleanName(name) || 'there'
   const shot = (file, alt) =>
-    `<img src="https://stevdanprints.com/images/digital/${file}" alt="${alt}" width="168" height="126" style="display:block;width:168px;height:126px;object-fit:cover;border-radius:12px;border:0;">`
+    `<img src="https://www.stevdanprints.com/images/digital/${file}" alt="${alt}" width="168" height="126" style="display:block;width:168px;height:126px;object-fit:cover;border-radius:12px;border:0;">`
   return `<!DOCTYPE html>
 <html lang="en">
 <body style="margin:0;background:#15131d;">
@@ -47,7 +47,7 @@ export function welcomeHtml(name) {
           Hello ${safe}. Your account is ready. Upload the artwork, look at it large on the page, then check out.
         </td></tr>
         <tr><td style="padding:22px 32px 8px;">
-          <a href="https://stevdanprints.com/shop.html" style="background:#ffd84d;color:#15131d;text-decoration:none;font-family:Arial,sans-serif;font-weight:700;padding:14px 22px;border-radius:999px;display:inline-block;">Shop products</a>
+          <a href="https://www.stevdanprints.com/shop.html" style="background:#ffd84d;color:#15131d;text-decoration:none;font-family:Arial,sans-serif;font-weight:700;padding:14px 22px;border-radius:999px;display:inline-block;">Shop products</a>
         </td></tr>
         <tr><td style="padding:8px 32px 28px;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#5c5348;">
           Cards, brochures, signs, labels, and packaging. Ground shipping is free at $75. A proof is available before the run.

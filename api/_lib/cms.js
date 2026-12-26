@@ -261,8 +261,8 @@ export async function saveWork(body = {}, username = 'admin') {
 
 const SITE_DEFAULTS = {
   heroBrand: 'Stevdan\nPrints',
-  heroHeadline: 'Business printing with the price on the page.',
-  heroLede: 'Choose cards, flyers, stickers, or banners, upload your file, and see the print price before you order. A person checks the artwork before press.',
+  heroHeadline: 'Business printing, printed in Hicksville.',
+  heroLede: 'See the print price, upload your file, and pick the job up at 459 S Broadway or ship it anywhere in the U.S. A person checks the artwork before press.',
   heroImage: '/images/digital/business-cards.webp',
   heroCtaLabel: 'Shop products',
   heroCtaHref: '/shop.html',
@@ -279,6 +279,7 @@ const LEGACY_SITE_COPY = {
   'Shop print online. Live prices. Ships nationwide.': SITE_DEFAULTS.heroHeadline,
   'Business cards, flyers, banners, and stickers for your next job.': SITE_DEFAULTS.heroHeadline,
   'Print it right. Pick it up in Hicksville or ship it anywhere.': SITE_DEFAULTS.heroHeadline,
+  'Business printing with the price on the page.': SITE_DEFAULTS.heroHeadline,
   'Upload your file, choose the stock, and see the price before you order. A person checks the artwork before it goes to press.': SITE_DEFAULTS.heroLede,
   'Shop Products': SITE_DEFAULTS.heroCtaLabel,
   'Get Design Help': SITE_DEFAULTS.heroSecondaryLabel,
@@ -287,6 +288,7 @@ const LEGACY_SITE_COPY = {
   'Professional business printing, made simple. Printed in New York. Shipped nationwide.': SITE_DEFAULTS.heroLede,
   'Most orders ship in 1–3 business days. Rush options available.': SITE_DEFAULTS.heroLede,
   'Most orders ship in 1–3 business days, and rush production is available when you need it sooner. Pickup in Hicksville is free.': SITE_DEFAULTS.heroLede,
+  'Choose cards, flyers, stickers, or banners, upload your file, and see the print price before you order. A person checks the artwork before press.': SITE_DEFAULTS.heroLede,
   'Start a print job': SITE_DEFAULTS.heroCtaLabel,
   'Get business help': SITE_DEFAULTS.heroSecondaryLabel,
   'Reorder-ready products': SITE_DEFAULTS.catalogKicker,
