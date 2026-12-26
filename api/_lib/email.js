@@ -1,4 +1,4 @@
-const SITE = process.env.SITE_URL || 'https://stevdanprints.com'
+const SITE = process.env.SITE_URL || 'https://www.stevdanprints.com'
 
 function money(value) {
   const n = Number(value)

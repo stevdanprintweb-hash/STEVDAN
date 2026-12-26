@@ -490,9 +490,9 @@ function head({
   path,
   robots = 'index, follow',
   schemas = [],
-  image = `${SITE}/og/mark.svg`,
+  image = `${SITE}/images/digital/business-cards.webp`,
   ogType = 'website',
-  imageAlt = SITE_NAME,
+  imageAlt = 'Business cards printed at Stevdan Prints in Hicksville',
 }) {
   const url = `${SITE}${normalizePublicPath(path)}`
   const imageUrl = image.startsWith('http') ? image : `${SITE}${image}`
@@ -810,15 +810,7 @@ function orgSchema() {
     '@type': ['PrintShop', 'OnlineStore', 'LocalBusiness', 'Organization'],
     '@id': `${SITE}/#organization`,
     name: SITE_NAME,
-    alternateName: [
-      'Stevdan',
-      'StevdanPrints',
-      'Stevdan Prints printing',
-      'Stevdan Prints Hicksville',
-      'Stevdan Stationers',
-      'Stevdan nationwide print store',
-      'Stevdan online print store',
-    ],
+    alternateName: ['Stevdan', 'Stevdan Stationers'],
     legalName: SHOP.legalName,
     slogan: 'Professional business printing, made simple. Printed in New York. Shipped nationwide.',
     url: SITE,
@@ -829,17 +821,14 @@ function orgSchema() {
     sameAs: [SHOP.instagram, SHOP.maps],
     priceRange: '$$',
     currenciesAccepted: 'USD',
-    paymentAccepted: 'Cash, Credit Card',
-    foundingDate: '1980',
+    paymentAccepted: 'Cash',
     knowsAbout: [
       'commercial printing',
-      'nationwide online print store',
       'business card printing',
       'flyer printing',
       'banner printing',
       'sticker printing',
       'brochure printing',
-      'nationwide print shipping',
       'Hicksville NY print shop',
     ],
     contactPoint: [
@@ -911,14 +900,7 @@ function orgSchema() {
       },
     },
     description:
-      'Stevdan Prints is a nationwide online print store based in Hicksville, New York. Order business cards, flyers, banners, stickers, and more on stevdanprints.com for U.S. shipping, or call (646) 796-8947.',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: SHOP.googleRating,
-      reviewCount: String(SHOP.googleReviewCount),
-      bestRating: '5',
-      worstRating: '1',
-    },
+      'Stevdan Prints prints business cards, flyers, banners, stickers, and more at 459 S Broadway, Hicksville, New York. Orders can be picked up there or shipped in the United States. Call (646) 796-8947.',
   }
 }
 
@@ -928,7 +910,7 @@ function websiteSchema() {
     '@type': 'WebSite',
     '@id': `${SITE}/#website`,
     name: SITE_NAME,
-    alternateName: ['Stevdan Prints', 'Stevdan Prints printing', 'Stevdan nationwide print store'],
+    alternateName: 'Stevdan Prints',
     url: SITE,
     publisher: { '@id': `${SITE}/#organization` },
     potentialAction: {
@@ -1683,9 +1665,9 @@ function homePage() {
   const faqs = homeFaqs()
   return shell(
     {
-      title: 'Stevdan Prints | Online Print Store Nationwide',
+      title: 'Stevdan Prints | Business Printing in Hicksville',
       description:
-        'Stevdan Prints online print store: business cards, flyers, banners, and stickers. Live prices, free Hicksville pickup, and U.S. shipping.',
+        'Business cards, flyers, banners, and stickers printed at 459 S Broadway in Hicksville. Live prices, free pickup, and shipping across the United States.',
       path: '/',
       bodyClass: 'is-home',
       schemas: [orgSchema(), websiteSchema(), storeSchema(), faqSchema(faqs)],
@@ -1693,9 +1675,9 @@ function homePage() {
     `<section class="store-hero" data-cms-home>
   <div class="wrap store-hero-grid">
     <div class="store-hero-copy">
-      <p class="kicker">Online print store · Hicksville, New York</p>
-      <h1 data-cms="hero.headline">Business printing with the price on the page.</h1>
-      <p class="lede" data-cms="hero.lede">Choose cards, flyers, stickers, or banners, upload your file, and see the print price before you order. A person checks the artwork before press.</p>
+      <p class="kicker">Print shop · 459 S Broadway, Hicksville</p>
+      <h1 data-cms="hero.headline">Business printing, printed in Hicksville.</h1>
+      <p class="lede" data-cms="hero.lede">See the print price, upload your file, and pick the job up at 459 S Broadway or ship it anywhere in the U.S. A person checks the artwork before press.</p>
       <div class="hero-pills" aria-label="Shop popular products">
         <a href="/business-cards.html">Business cards</a>
         <a href="/flyers.html">Flyers</a>
@@ -2748,9 +2730,9 @@ function shopCatalogSchema() {
 write(
   'shop.html',
   simplePage({
-    title: 'Online Print Store — Live Prices | Stevdan Prints',
+    title: 'Print Catalog with Live Prices | Stevdan Prints',
     description:
-      'Shop Stevdan Prints online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.',
+      'Shop business cards, flyers, stickers, and banners printed in Hicksville. Live prices, file upload, free pickup, and U.S. shipping.',
     path: '/shop.html',
     h1: 'Shop print products',
     kicker: 'Live print prices',
@@ -4560,6 +4542,7 @@ function neighborhoodPage(place) {
       title,
       description,
       path,
+      robots: 'noindex, follow',
       schemas: [crumb.schema, service, faqSchema(faqs)],
     },
     `${crumb.html}
@@ -4844,6 +4827,7 @@ function marketPage(market) {
     title: market.title,
     description: market.description,
     path,
+    robots: 'noindex, follow',
     h1: market.h1,
     kicker: `${market.city}, ${market.region}`,
     schemas: [faqSchema(market.faqs)],
@@ -5517,15 +5501,14 @@ const categoryRecords = menuCategories.map((category) => {
 })
 
 const indexable = [
-  ['/shop.html', 'Online Print Store — Live Prices | Stevdan Prints', 'Shop Stevdan Prints online for cards, flyers, stickers, and banners. Live print pricing, file upload, free ground shipping at $75.'],
+  ['/shop.html', 'Print Catalog with Live Prices | Stevdan Prints', 'Shop business cards, flyers, stickers, and banners printed in Hicksville. Live prices, file upload, free pickup, and U.S. shipping.'],
   ['/nationwide-printing.html', 'Nationwide Print Shipping | Stevdan Prints', 'Order cards, flyers, banners, and stickers online from Stevdan Prints. Jobs print in Hicksville, NY, and ship across the United States. Pickup is free.'],
   ['/nationwide-print-store.html', 'Shipping and Pickup | Stevdan Prints', 'Stevdan Prints shipping and pickup details: ground rates, free ship at $75, free Hicksville pickup, and how to place an online print order.'],
   ['/markets/index.html', 'U.S. Print Market Pages | Stevdan Prints', 'Browse major U.S. market pages for nationwide commercial printing from Stevdan Prints. Every market ships from Hicksville, New York.'],
-  ...usMarkets.map((market) => [`/markets/${market.slug}.html`, market.title, market.description]),
   ['/digital-print.html', 'Marketing Materials and Stationery | Stevdan Prints', 'Stevdan Prints prints marketing materials, labels, stickers, brochures, booklets, and business stationery. Send the artwork. We ship nationwide.'],
   ...digitalRecords,
   ...categoryRecords,
-  ['/', 'Stevdan Prints | Online Print Store Nationwide', 'Stevdan Prints online print store: business cards, flyers, banners, stickers. Live prices, free ship at $75, U.S. shipping from Hicksville, NY.'],
+  ['/', 'Stevdan Prints | Business Printing in Hicksville', 'Business cards, flyers, banners, and stickers printed at 459 S Broadway in Hicksville. Live prices, free pickup, and shipping across the United States.'],
   ['/stevdan-prints-printing.html', 'Hicksville Print Shop | Stevdan Prints', 'Visit or contact the Stevdan Prints Hicksville facility for pickup, file checks, rush questions, and commercial print orders shipped across the United States.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Prints', 'Get design help before a file goes on press. Stevdan Prints checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Prints', 'Request paper, vinyl, and finish samples from Stevdan Prints before a large nationwide run. Compare stocks, then order online.'],
@@ -5564,7 +5547,6 @@ const indexable = [
   ...nyPlaces
     .filter((place) => place.seoIndex !== false && place.slug !== 'hicksville' && place.slug !== 'nassau-county')
     .map((place) => [`/${place.slug}.html`, place.title, place.description]),
-  ...neighborhoods.map((place) => [`/${place.slug}.html`, neighborhoodTitle(place.name), neighborhoodDescription(place)]),
   ...products.filter((product) => allowedRootProducts.has(product.slug)).map((product) => [`/${product.slug}.html`, product.title, product.description]),
   ['/scarves.html', scarfProduct.title, scarfProduct.description],
   ...guides.map((guide) => [`/guides/${guide.slug}.html`, `${guide.title} | Stevdan Prints`, guide.description]),

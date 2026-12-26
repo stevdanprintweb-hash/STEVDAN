@@ -150,12 +150,12 @@ Disallow: /seo-ops.html
 Disallow: /platform.html
 Disallow: /photo-brief.html
 
-Sitemap: https://stevdanprints.com/sitemap.xml
-Sitemap: https://stevdanprints.com/sitemap-images.xml
+Sitemap: https://www.stevdanprints.com/sitemap.xml
+Sitemap: https://www.stevdanprints.com/sitemap-images.xml
 # Google Merchant Center feed
-# https://stevdanprints.com/merchant-feed.xml
-# https://stevdanprints.com/merchant-feed.tsv
+# https://www.stevdanprints.com/merchant-feed.xml
+# https://www.stevdanprints.com/merchant-feed.tsv
 # Store summary for assistants
-# https://stevdanprints.com/llms.txt
+# https://www.stevdanprints.com/llms.txt
 # Shipping and pickup details
-# https://stevdanprints.com/nationwide-print-store.html
+# https://www.stevdanprints.com/nationwide-print-store.html

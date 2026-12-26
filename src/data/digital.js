@@ -335,7 +335,7 @@ export const scarfProduct = {
   slug: 'scarves',
   name: 'Scarves',
   h1: 'Custom head, neck, and twill scarves',
-  title: 'Custom Scarves Online — Live Prices | Stevdan',
+  title: 'Custom Scarves Printed in Hicksville | Stevdan',
   description:
     'Order custom scarves online with live pricing. Head, neck, and twill sizes. Free ground shipping at $75. Upload art or pick up in Hicksville, NY.',
   blurb: 'Head, neck, and twill scarves printed with your artwork.',
@@ -380,11 +380,11 @@ export function digitalProducts() {
       return {
         slug,
         name: item.name,
-        h1: `${item.name} printing, shipped nationwide`,
+        h1: `${item.name} printed in Hicksville`,
         title: (() => {
-          const full = `${item.name} Printing Online | Stevdan Prints`
+          const full = `${item.name} Printing in Hicksville | Stevdan Prints`
           if (full.length <= 60) return full
-          const mid = `${item.name} Online | Stevdan Prints`
+          const mid = `${item.name} in Hicksville | Stevdan Prints`
           if (mid.length <= 60) return mid
           const short = `${item.name} | Stevdan Prints`
           return short.length <= 60 ? short : `${short.slice(0, 57).replace(/\s+\S*$/, '').trim()}…`

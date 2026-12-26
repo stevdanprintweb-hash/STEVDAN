@@ -7,7 +7,7 @@ Stevdan Prints, Inc. prints commercial jobs at 459 S Broadway, Hicksville, NY 11
 ## Contact
 
 - Name: Stevdan Prints
-- Website: https://stevdanprints.com
+- Website: https://www.stevdanprints.com
 - Phone: (646) 796-8947
 - Email: gstevdan@gmail.com
 - Facility: 459 S Broadway, Hicksville, NY 11801
@@ -28,41 +28,41 @@ Stevdan Prints, Inc. prints commercial jobs at 459 S Broadway, Hicksville, NY 11
 
 ## Products
 
-- Business cards: https://stevdanprints.com/business-cards.html
-- Postcards: https://stevdanprints.com/postcards.html
-- Flyers: https://stevdanprints.com/flyers.html
-- Brochures: https://stevdanprints.com/digital/brochures.html
-- Booklets / catalogues: https://stevdanprints.com/digital/catalogues.html
-- Stickers and labels: https://stevdanprints.com/stickers.html
-- Posters: https://stevdanprints.com/posters.html
-- Banners: https://stevdanprints.com/banners.html
-- Letterhead / stationery: https://stevdanprints.com/stationery.html
-- Envelopes: https://stevdanprints.com/digital/envelopes.html
-- Window graphics: https://stevdanprints.com/window-graphics.html
-- Packaging: https://stevdanprints.com/packaging.html
-- Custom scarves: https://stevdanprints.com/scarves.html
-- Full store: https://stevdanprints.com/shop.html
+- Business cards: https://www.stevdanprints.com/business-cards.html
+- Postcards: https://www.stevdanprints.com/postcards.html
+- Flyers: https://www.stevdanprints.com/flyers.html
+- Brochures: https://www.stevdanprints.com/digital/brochures.html
+- Booklets / catalogues: https://www.stevdanprints.com/digital/catalogues.html
+- Stickers and labels: https://www.stevdanprints.com/stickers.html
+- Posters: https://www.stevdanprints.com/posters.html
+- Banners: https://www.stevdanprints.com/banners.html
+- Letterhead / stationery: https://www.stevdanprints.com/stationery.html
+- Envelopes: https://www.stevdanprints.com/digital/envelopes.html
+- Window graphics: https://www.stevdanprints.com/window-graphics.html
+- Packaging: https://www.stevdanprints.com/packaging.html
+- Custom scarves: https://www.stevdanprints.com/scarves.html
+- Full store: https://www.stevdanprints.com/shop.html
 
 ## Guides and answers
 
-- Printing Q&A: https://stevdanprints.com/answers/index.html
-- Print education library: https://stevdanprints.com/education/index.html
-- Print blog: https://stevdanprints.com/blog/index.html
-- How ordering works: https://stevdanprints.com/how-it-works.html
-- Shipping rates and free ground: https://stevdanprints.com/shipping.html
-- Proof and reprint policy: https://stevdanprints.com/policies.html
-- FAQ: https://stevdanprints.com/faq.html
+- Printing Q&A: https://www.stevdanprints.com/answers/index.html
+- Print education library: https://www.stevdanprints.com/education/index.html
+- Print blog: https://www.stevdanprints.com/blog/index.html
+- How ordering works: https://www.stevdanprints.com/how-it-works.html
+- Shipping rates and free ground: https://www.stevdanprints.com/shipping.html
+- Proof and reprint policy: https://www.stevdanprints.com/policies.html
+- FAQ: https://www.stevdanprints.com/faq.html
 
 ## More pages
 
-- Shipping and pickup: https://stevdanprints.com/nationwide-print-store.html
-- Nationwide print shipping: https://stevdanprints.com/nationwide-printing.html
-- Hicksville print shop: https://stevdanprints.com/stevdan-prints-printing.html
-- Long Island towns: https://stevdanprints.com/long-island-places.html
-- New York City neighborhoods: https://stevdanprints.com/nyc-neighborhoods.html
-- Turnaround and ordering: https://stevdanprints.com/launch.html
-- Call / callback: https://stevdanprints.com/call.html
-- U.S. market pages: https://stevdanprints.com/markets/index.html
-- Merchant product feed (XML): https://stevdanprints.com/merchant-feed.xml
-- Merchant product feed (TSV): https://stevdanprints.com/merchant-feed.tsv
-- About: https://stevdanprints.com/about.html
+- Shipping and pickup: https://www.stevdanprints.com/nationwide-print-store.html
+- Nationwide print shipping: https://www.stevdanprints.com/nationwide-printing.html
+- Hicksville print shop: https://www.stevdanprints.com/stevdan-prints-printing.html
+- Long Island towns: https://www.stevdanprints.com/long-island-places.html
+- New York City neighborhoods: https://www.stevdanprints.com/nyc-neighborhoods.html
+- Turnaround and ordering: https://www.stevdanprints.com/launch.html
+- Call / callback: https://www.stevdanprints.com/call.html
+- U.S. market pages: https://www.stevdanprints.com/markets/index.html
+- Merchant product feed (XML): https://www.stevdanprints.com/merchant-feed.xml
+- Merchant product feed (TSV): https://www.stevdanprints.com/merchant-feed.tsv
+- About: https://www.stevdanprints.com/about.html

@@ -1,6 +1,6 @@
 import { storeGet } from './_lib/store.js'
 
-const SITE = process.env.SITE_URL || 'https://stevdanprints.com'
+const SITE = process.env.SITE_URL || 'https://www.stevdanprints.com'
 
 function moneyCents(value) {
   const n = Number(value)
