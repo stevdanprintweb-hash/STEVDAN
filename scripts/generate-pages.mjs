@@ -488,13 +488,14 @@ function head({
   title,
   description,
   path,
+  canonicalPath,
   robots = 'index, follow',
   schemas = [],
   image = `${SITE}/images/digital/business-cards.webp`,
   ogType = 'website',
   imageAlt = 'Business cards printed at Stevdan Prints in Hicksville',
 }) {
-  const url = `${SITE}${normalizePublicPath(path)}`
+  const url = `${SITE}${normalizePublicPath(canonicalPath || path)}`
   const imageUrl = image.startsWith('http') ? image : `${SITE}${image}`
   return `<!DOCTYPE html>
 <html lang="en-US">
@@ -1115,7 +1116,7 @@ function digitalOrderForm(product) {
       <div class="custom-size" id="custom-size" hidden>
         <label><span>Width (${esc(unit)})</span><input id="custom-w" name="customW" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.w}" placeholder="${baseDims.w || ''}"></label>
         <label><span>Height (${esc(unit)})</span><input id="custom-h" name="customH" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.h}" placeholder="${baseDims.h || ''}"></label>
-        <p class="note">Custom sizes are quoted from area vs ${baseDims.w || 'standard'} × ${baseDims.h || 'standard'} ${esc(unit)}. Max ${customMax.w} × ${customMax.h} ${esc(unit)}.</p>
+        <p class="note">${esc(customSizeNote(baseDims, customMax, unit))}</p>
       </div>
       <label><span>Paper or material</span><select name="stock">${stockOptions}</select></label>
       <label><span>Color sides</span><select name="sides">
@@ -1904,8 +1905,17 @@ function faqHtml(faqs) {
 }
 
 function parseSizeDims(size) {
-  const match = String(size?.id || size?.label || '').match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)/i)
+  const source = `${size?.label || ''} ${size?.note || ''} ${size?.id || ''}`
+  const match = source.match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)/i)
   return match ? { w: Number(match[1]), h: Number(match[2]) } : { w: 0, h: 0 }
+}
+
+function customSizeNote(baseDims, customMax, unit, suffix = '') {
+  const max = `Max ${customMax.w} × ${customMax.h} ${unit}.`
+  if (!baseDims.w || !baseDims.h) {
+    return `Custom sizes are confirmed by the facility before press. ${max}`
+  }
+  return `Custom sizes are priced from the ${baseDims.w} × ${baseDims.h} ${unit} size. ${max}${suffix}`
 }
 
 function productUnit(product) {
@@ -2111,12 +2121,12 @@ function productPage(product) {
           <a class="button ghost" href="#file">Upload artwork</a>
         </div>
       </div>
-      <label><span>Size</span><select name="size">${sizeOptions}<option value="custom" data-note="Enter custom width and height below. Price scales from the standard size by area.">Custom size</option></select></label>
+      <label><span>Size</span><select name="size">${sizeOptions}<option value="custom" data-note="${baseDims.w && baseDims.h ? 'Enter custom width and height below. Price scales from the standard size by area.' : 'Enter custom width and height below. The facility confirms the size before press.'}">Custom size</option></select></label>
       <p id="size-note" class="note">${esc(product.sizes[0].note)}</p>
       <div class="custom-size" id="custom-size" hidden>
-        <label><span>Width (${esc(unit)})</span><input id="custom-w" name="customW" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.w}" placeholder="${baseDims.w}"></label>
-        <label><span>Height (${esc(unit)})</span><input id="custom-h" name="customH" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.h}" placeholder="${baseDims.h}"></label>
-        <p class="note">Custom sizes are quoted from area vs ${baseDims.w} × ${baseDims.h} ${esc(unit)}. Max ${customMax.w} × ${customMax.h} ${esc(unit)}. Facility confirms unusual sizes before press.</p>
+        <label><span>Width (${esc(unit)})</span><input id="custom-w" name="customW" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.w}" placeholder="${baseDims.w || ''}"></label>
+        <label><span>Height (${esc(unit)})</span><input id="custom-h" name="customH" type="number" inputmode="decimal" min="0.5" step="0.125" max="${customMax.h}" placeholder="${baseDims.h || ''}"></label>
+        <p class="note">${esc(customSizeNote(baseDims, customMax, unit, ' Facility confirms unusual sizes before press.'))}</p>
       </div>
       <label><span>Paper or material</span><select name="stock">${stockOptions}</select></label>
       <label><span>Color sides</span><select name="sides">
@@ -2305,13 +2315,13 @@ function guidePage(guide) {
   )
 }
 
-function simplePage({ title, description, path, h1, kicker, body, schemas = [], robots = 'index, follow', articleClass = 'wrap sheet', bodyClass = '' }) {
+function simplePage({ title, description, path, canonicalPath, h1, kicker, body, schemas = [], robots = 'index, follow', articleClass = 'wrap sheet', bodyClass = '' }) {
   const crumb = crumbs([
     { name: 'Home', path: '/' },
     { name: h1, path },
   ])
   return shell(
-    { title, description, path, robots, bodyClass, schemas: [crumb.schema, ...schemas] },
+    { title, description, path, canonicalPath, robots, bodyClass, schemas: [crumb.schema, ...schemas] },
     `${crumb.html}
 <article class="${articleClass}">
   <p class="kicker" data-reveal="rise">${kicker}</p>
@@ -3415,7 +3425,7 @@ const aboutBrandFaqs = [
 write(
   'about.html',
   simplePage({
-    title: 'About Stevdan Prints | Hicksville Print Shop',
+    title: 'About Stevdan Prints | Hicksville, NY',
     description:
       'Stevdan Prints is a Hicksville, NY print shop. Order cards, flyers, banners, and stickers online, pick up at 459 S Broadway, or ship across the United States.',
     path: '/about.html',
@@ -3452,6 +3462,8 @@ write(
     description:
       'Visit or contact the Stevdan Prints Hicksville facility for pickup, file checks, rush questions, and commercial print orders shipped across the United States.',
     path: '/stevdan-prints-printing.html',
+    canonicalPath: '/hicksville.html',
+    robots: 'noindex, follow',
     h1: 'Hicksville print shop and nationwide ordering',
     kicker: 'Hicksville facility',
     schemas: [faqSchema(aboutBrandFaqs), orgSchema()],
@@ -3494,8 +3506,8 @@ write(
     `<article class="wrap sheet">
   <p class="kicker">Moved</p>
   <h1>This page moved</h1>
-  <p class="lede">Contact details for the Hicksville shop are on the <a href="/stevdan-prints-printing.html">Hicksville print shop</a> page.</p>
-  <p><a class="button buy" href="/stevdan-prints-printing.html">Open the Hicksville page</a> <a class="button ghost" href="/shop.html">Shop products</a></p>
+  <p class="lede">Contact details for the Hicksville shop are on the <a href="/hicksville.html">Hicksville print shop</a> page.</p>
+  <p><a class="button buy" href="/hicksville.html">Open the Hicksville page</a> <a class="button ghost" href="/shop.html">Shop products</a></p>
 </article>`,
   ),
 )
@@ -3889,6 +3901,7 @@ const answerRecords = answers.map((item, index) => {
         title,
         description,
         path,
+        robots: 'noindex, follow',
         schemas: [
           crumb.schema,
           {
@@ -4731,6 +4744,8 @@ function hicksvilleProductPage(page) {
     title: page.title,
     description: page.description,
     path: page.path,
+    canonicalPath: page.productHref,
+    robots: 'noindex, follow',
     h1: page.h1,
     kicker: page.kicker,
     schemas: [orgSchema(), faqSchema(page.faqs)],
@@ -5249,6 +5264,7 @@ const educationRecords = educationPosts().map((post, index, posts) => {
         title: seoTitle(post.title),
         description: seoDescription(post.description),
         path,
+        robots: 'noindex, follow',
         image: post.image,
         imageAlt: post.imageAlt,
         ogType: 'article',
@@ -5509,11 +5525,10 @@ const indexable = [
   ...digitalRecords,
   ...categoryRecords,
   ['/', 'Stevdan Prints | Business Printing in Hicksville', 'Business cards, flyers, banners, and stickers printed at 459 S Broadway in Hicksville. Live prices, free pickup, and shipping across the United States.'],
-  ['/stevdan-prints-printing.html', 'Hicksville Print Shop | Stevdan Prints', 'Visit or contact the Stevdan Prints Hicksville facility for pickup, file checks, rush questions, and commercial print orders shipped across the United States.'],
   ['/design.html', 'Design Help for Print Files | Stevdan Prints', 'Get design help before a file goes on press. Stevdan Prints checks size, bleed, and type, then prints and ships the job anywhere in the United States.'],
   ['/samples.html', 'Material Samples for Print | Stevdan Prints', 'Request paper, vinyl, and finish samples from Stevdan Prints before a large nationwide run. Compare stocks, then order online.'],
   ['/reviews.html', 'Customer Reviews | Stevdan Prints', 'Read Stevdan Prints customer reviews on Google, see turnaround and proofing promises, and browse real facility project examples from the Hicksville press.'],
-  ['/about.html', 'About Stevdan Prints | Hicksville Print Shop', 'Stevdan Prints is a Hicksville, NY print shop. Order cards, flyers, banners, and stickers online, pick up at 459 S Broadway, or ship across the United States.'],
+  ['/about.html', 'About Stevdan Prints | Hicksville, NY', 'Stevdan Prints is a Hicksville, NY print shop. Order cards, flyers, banners, and stickers online, pick up at 459 S Broadway, or ship across the United States.'],
   ['/services.html', 'Print Services, Ships Nationwide | Stevdan Prints', 'Commercial printing, large-format graphics, signage, custom branding, and print finishing. Stevdan Prints ships nationwide.'],
   ['/production.html', 'Print Production Equipment | Stevdan Prints', 'Canon Colorado UVgel, Xerox Versant 280, Summa vinyl cutting, and DTF apparel. See which products each press supports and what ships from Hicksville.'],
   ['/operations.html', 'Capacity, QC, and Turnaround | Stevdan Prints', 'See Stevdan Prints production equipment, quality checks, typical turnaround, rush options, reprint handling, and how nationwide orders run from Hicksville.'],
@@ -5543,7 +5558,6 @@ const indexable = [
   ['/nyc-neighborhoods.html', 'NYC Neighborhood Printing | Stevdan Prints', 'New York City neighborhood printing ships from Hicksville. Manhattan, Brooklyn, Queens, the Bronx, and Staten Island have no borough counter.'],
   [hicksvilleHub.path, hicksvilleHub.title, hicksvilleHub.description],
   [nassauHub.path, nassauHub.title, nassauHub.description],
-  ...hicksvilleProducts.map((page) => [page.path, page.title, page.description]),
   ...nyPlaces
     .filter((place) => place.seoIndex !== false && place.slug !== 'hicksville' && place.slug !== 'nassau-county')
     .map((place) => [`/${place.slug}.html`, place.title, place.description]),
@@ -5560,10 +5574,8 @@ const indexable = [
   ['/launch.html', 'Print Turnaround & Online Ordering | Stevdan Prints', 'Order print online from Stevdan Prints today. Most orders ship in 1–3 business days. Rush options available. Pay cash on delivery or at pickup.'],
   ['/faq.html', 'Custom Printing FAQ | Stevdan Prints', 'Answers on uploading print files, bleed, postcard postage, U.S. shipping, and how a Stevdan Prints order ticket is saved.'],
   ['/answers/index.html', 'Printing Questions and Answers | Stevdan Prints', 'One hundred printing questions on bleed, paper, postcards, banners, stickers, files, and nationwide shipping from Stevdan Prints.'],
-  ...answerRecords,
   ['/education/index.html', 'Print Education Library | Stevdan Prints', '125 print guides on business cards, paper, banners, packaging, color, and files. Each Stevdan Prints guide has its own page.'],
   ['/blog/index.html', 'Print Blog and Education Guides | Stevdan Prints', 'Stevdan Prints print blog: 125 education guides with unique images on cards, signs, packaging, paper, color, and file setup.'],
-  ...educationRecords.map(([path, title, description]) => [path, title, description]),
 ]
 for (const [path, title, description] of indexable) remember(title, description, path)
 
@@ -5710,7 +5722,7 @@ Stevdan Prints, Inc. prints commercial jobs at 459 S Broadway, Hicksville, NY 11
 
 - Shipping and pickup: ${SITE}/nationwide-print-store.html
 - Nationwide print shipping: ${SITE}/nationwide-printing.html
-- Hicksville print shop: ${SITE}/stevdan-prints-printing.html
+- Hicksville print shop: ${SITE}/hicksville.html
 - Long Island towns: ${SITE}/long-island-places.html
 - New York City neighborhoods: ${SITE}/nyc-neighborhoods.html
 - Turnaround and ordering: ${SITE}/launch.html
@@ -5748,7 +5760,7 @@ writeFileSync(
       },
       sameAs: [SHOP.instagram, SHOP.maps],
       shippingAndPickup: `${SITE}/nationwide-print-store.html`,
-      hicksvilleShop: `${SITE}/stevdan-prints-printing.html`,
+      hicksvilleShop: `${SITE}/hicksville.html`,
       llmsTxt: `${SITE}/llms.txt`,
       merchantFeed: `${SITE}/merchant-feed.xml`,
       description:
@@ -5773,12 +5785,7 @@ writeFileSync(
 )
 writeFileSync(
   join(publicDir, 'sitemap-images.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${educationRecords
-    .map(
-      ([path, title, , image, imageAlt]) =>
-        `  <url><loc>${SITE}${normalizePublicPath(path)}</loc><image:image><image:loc>${SITE}${image}</image:loc><image:title>${esc(title)}</image:title><image:caption>${esc(imageAlt)}</image:caption></image:image></url>`,
-    )
-    .join('\n')}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n</urlset>\n`,
 )
 writeFileSync(
   join(publicDir, 'favicon.svg'),

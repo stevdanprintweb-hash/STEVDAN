@@ -24,27 +24,27 @@ export const hicksvilleHub = {
   imageAlt: 'Business cards printed at Stevdan Prints in Hicksville',
   products: [
     {
-      href: '/hicksville/business-cards.html',
+      href: '/business-cards.html',
       name: 'Business cards in Hicksville',
       text: '3.5 × 2 in cards with matte, gloss, thick, or spot UV. Pickup at our Hicksville facility when ready.',
     },
     {
-      href: '/hicksville/brochures-flyers.html',
+      href: '/flyers.html',
       name: 'Brochures and flyers',
       text: 'Folded service pieces and handout sheets for Nassau businesses.',
     },
     {
-      href: '/hicksville/signs.html',
+      href: '/banners.html',
       name: 'Signs, banners, and window graphics',
       text: 'Job-site vinyl, storefront film, and posters printed in Hicksville.',
     },
     {
-      href: '/hicksville/packaging-labels.html',
+      href: '/packaging.html',
       name: 'Packaging and labels',
       text: 'Mailers, sleeves, and kiss-cut labels for local product brands.',
     },
     {
-      href: '/hicksville/direct-mail.html',
+      href: '/postcards.html',
       name: 'Direct mail and marketing',
       text: 'Postcards and campaign print for Nassau County routes.',
     },
